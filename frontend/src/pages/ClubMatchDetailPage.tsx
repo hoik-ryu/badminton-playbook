@@ -7,7 +7,7 @@ import { isAdmin } from '../features/auth/types'
 import { ClubMatchDetailHeader, ClubMatchPublicArea } from '../features/clubmatch/ClubMatchDetailParts'
 import { ClubMatchOps } from '../features/clubmatch/ClubMatchOps'
 import { CLUB_NOT_FOUND, getPublicClubMatch, type PublicClubMatch } from '../features/clubmatch/memberApi'
-import { displayStatusOfView, publicFromOps, publicStateId } from '../features/clubmatch/publicView'
+import { publicFromOps, publicStateId } from '../features/clubmatch/publicView'
 import { ClubMatchScope } from '../features/clubmatch/ui/ClubMatchBadge'
 import { isApiError } from '../lib/api'
 import type { ShellData } from '../routes/guards'
@@ -27,8 +27,9 @@ export function ClubMatchDetailPage() {
       <ClubMatchOps
         key={matchId}
         matchId={matchId}
-        header={(view, menu) => <ClubMatchDetailHeader match={view ? { name: view.name, date: view.date, method: view.method, status: displayStatusOfView(view) } : null} menu={menu} />}
-        renderPublic={(view) => <ClubMatchPublicArea m={publicFromOps(view, me.id)} />}
+        header={(_view, menu) => <ClubMatchDetailHeader menu={menu} />}
+        // (CP-002) 운영진에게만 진행 라운드(c / L)를 진행 현황 줄에 함께 보여 줌(회원 화면은 라운드 없음, UXD-113)
+        renderPublic={(view) => <ClubMatchPublicArea m={publicFromOps(view, me.id)} rounds={view.courtCount != null && view.currentRound != null && view.status === 'confirmed' ? { current: view.currentRound, last: Math.max(1, ...view.games.map((g) => g.round ?? 1)) } : null} />}
       />
     )
   }
@@ -55,9 +56,9 @@ function MemberDetail({ matchId, meId }: { matchId: string; meId: string | null 
   const st = load.kind === 'loading' ? 'SCR-112-ST2' : load.kind === 'error' ? 'SCR-112-ST4' : load.kind === 'notFound' ? 'SCR-112-ST5' : publicStateId(m!)
   return (
     <ClubMatchScope data-scr="SCR-112" data-st={st} data-role="member" className="cm-page flex w-full max-w-[600px] flex-1 flex-col">
-      <ClubMatchDetailHeader match={m ? { name: m.name, date: m.date, method: m.method, status: m.displayStatus } : null} />
+      <ClubMatchDetailHeader />
       {/* Preview r5 SCR-112: 섹션 사이 space.6, 각 섹션이 좌우 space.4를 가짐 */}
-      <div className="flex flex-col gap-6 pt-2 pb-6">
+      <div className="flex flex-col gap-6 pb-6">
         {load.kind === 'loading' && <StateView kind="loading" rows={4} label="청백전을 불러오는 중" className="px-4" />}
         {load.kind === 'error' && <div className="px-4"><StateView kind="error" title="청백전을 불러오지 못했습니다" description="연결이 불안정합니다. 다시 시도해 주세요" action={<Button variant="secondary" fullWidth onClick={() => void refresh()}>다시 시도</Button>} /></div>}
         {load.kind === 'notFound' && (

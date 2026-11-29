@@ -4,7 +4,7 @@
   "title": "청백전 단계형 생성 페이지(SCR-241–246) — Preview r8 그대로",
   "kind": "ui",
   "goal": "(r4) Preview r8(승인 2026-11-25, design-preview 트리 fc451408…)의 레이아웃·색·카드·아이콘·이미지·여백·타이포·상호작용을 제품에 그대로 구현한다(재해석 금지, design-preview는 시각 참고만·import·복사 금지). 팀전 5단계·개인전 4단계, 단계별 저장·복원·재진입, 이탈 확인, 대진 폐기 확인, 충돌·재시도, 준비 중 삭제, 확정 후 SCR-112 연결. Preview 보류 결정 B-18(360 현행 유지)·B-21(아바타 5개+n) 적용, B-19·B-22는 이 배치에서 구현·검증 (r6) 범위는 이 배치가 바꾸는 파일 중심(기존 청백전 공용 표현 파일 ClubMatchDetailParts·ui/·clubmatch.css 제외) (r12) SCR-241·244·245의 소유를 B16으로 옮겼습니다(UX Spec r11의 라운드 상태를 B16이 구현하므로 B11 재검증과 B16 시작이 서로 막히지 않게). 이 배치는 세 화면을 touches로 둡니다.",
-  "plan_revision": 12,
+  "plan_revision": 13,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -1959,10 +1959,10 @@
     "UI Plan(.ai-workflow/build/ui/<배치>/plan.json)을 쓰고 ui-plan-validate가 통과한 뒤 구현합니다."
   ],
   "sources": {
-    "docs/design/02-screens.md": "78d8583f996405462dff0406f44aa925bdb6d96cbc297affb604627d9bbe338b",
+    "docs/design/02-screens.md": "86354297112c276ffd18e9a834fa081f7bf2a3cceaf5ec65bb89528e3c539626",
     "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
-    "docs/design/05-design-traceability.md": "f43b6ea0c5a8b6375fe0ffe0e056d5b84d92a7ef092f1a1f631bb8cf2f4abaaf",
-    "docs/design/07-design-direction.md": "2819c6b48f86cfcbd1539099fe387f2b65fd83eb80939e44db5ead447e1ee23a",
+    "docs/design/05-design-traceability.md": "7374e8934a9c173a38c9ec08b89a20d8c3d04971f13935f6305cdd8e38f1b5dd",
+    "docs/design/07-design-direction.md": "957ed0d36878b96d733603940bb8e483dfa58026b4acc5858663b28091a8ee3a",
     "docs/build/implementation-plan.json": "81f63f08a5db52211df8570adb7106317d39fdba2dc5f8d27a6ac8431ea17c02",
     "docs/build/ui-map.json": "fde099e6f8fa21362c490697026178242c720827c55f5be8aab3f765cb95c630",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
@@ -2275,7 +2275,7 @@
           },
           {
             "id": "AC-134",
-            "title": "준비 중 청백전은 삭제할 수 있고 ~~확정한~~ 진행 중인 청백전은 삭제할 수 없다 *(r9 신규, r15 수정)*",
+            "title": "준비 중 청백전은 삭제할 수 있고 ~~확정한~~ ~~진행 중인~~ 종료한 청백전은 삭제할 수 없다 *(r9 신규, r15·r16 수정)*",
             "priority": "Must",
             "states": [
               "SCR-241-ST10",
@@ -3631,7 +3631,7 @@
           {
             "id": "SCR-112-ST15",
             "label": "진행 예정",
-            "behavior": "(r6, UXD-087) 확정했고 날짜 전이며 결과가 없음: 머리글 '진행 예정' 배지, 공개된 전체 대진과 내 경기(결과 없음), '다음 경기'는 첫 경기로 표시. 운영진은 아래에 ST13 운영 기능 영역",
+            "behavior": "(r6, UXD-087) 확정했고 날짜 전이며 ~~결과가 없음~~ (CP-002) 결과 기록은 잠김: 머리글 '진행 예정' 배지, 공개된 전체 대진과 내 경기(결과 없음), '다음 경기'는 첫 경기로 표시. 운영진은 아래에 ST13 운영 기능 영역",
             "defined": true
           }
         ],
@@ -4675,7 +4675,7 @@
         ]
       }
     ],
-    "digest": "955d84b009e2d77493488cb3cbd3b7e86b87f9cb8c89db9f22d17789306e5581"
+    "digest": "54c7939125b6e55a8d3c9e2e0ec0f77d74b3de503357d2b1b771bcc6780eb048"
   },
-  "digest": "ae0e612263f273cd626dcb45370ae0d6093111c1ccb09964eff11cf07e10d462"
+  "digest": "b4bccce3b701dcb37445ed21942597a23f67c4e7d9f6fc93cdb745b46b6c5b0f"
 }

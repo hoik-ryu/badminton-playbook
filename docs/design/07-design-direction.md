@@ -695,6 +695,7 @@ based_on:
 - **근거**: 사용자 선택 EXP-V08-A, REF-002(RX-002-15·16·17·22), 04 CMP-043·CMP-052(r6), VD-022·024
 - **관련**: SCR-111, CMP-043, CMP-052, color.team.blue.bg, color.team.blue.fg, color.team.white.fg, color.bg.surface, color.bg.page, color.border.default, color.accent.mint, color.text.accent, color.text.secondary, color.text.primary, radius.md, space.3, space.2, space.1
 - **토큰 밖 값**: 있음 — 요약 줄 최소 높이 26, 팀 이름–점수 2px, 점수판 칸 높이 48(컴포넌트 치수)
+- **(CP-002) 상세(SCR-112) 스포츠 대시보드형**: 히어로는 `color.hero.bg`→`color.bg.page` 그라데이션 면(radius.sheet)에 브랜드 심볼·이름·방식 배지·날짜·상태 배지와 장식 셔틀콕(AST-046). 팀전 점수판(CMP-052 size=detail)은 청팀 칸(`team.blue.bg/fg`)·백팀 칸(`team.white` + 테두리) 사이 `Swords` VS, 양옆 월계수(AST-070, 평소 흐림·우승 팀 쪽 진하게), 큰 숫자 48. 진행 현황 줄은 진행 막대(`accent.mint`→`action.primary`). 운영 경기 카드는 편 줄을 팀 면으로 칠하고 결과 버튼 44(선택 = `action.strong` 채움). 새 토큰 없음.
 
 ### VD-055: 우승 결과 강조 *(r7)*
 - **결정**: 지난 청백전 요약 줄 맨 앞에 우승 아이콘 22px(`color.award.gold` #B7791F, 장식 `aria-hidden`), 이어서 결과 글자 16px 굵게. 팀전은 Lucide `trophy`, 개인전은 `medal`(선 아이콘, VD-042). 결과 글자 색: '청팀 승리' `color.team.blue.fg`, '백팀 승리'·'무승부'·개인전 결과('1위 이름'·'공동 1위 · n명') `color.text.primary`. 금색은 아이콘에만 쓰고 글자색으로 쓰지 않습니다(04 1.2). 결과는 글자로 읽힙니다. 대비: 금색 아이콘 3.60:1(page), '청팀 승리' 8.35:1.
@@ -702,6 +703,7 @@ based_on:
 - **근거**: 사용자 선택 EXP-V08-A, REF-002(RX-002-17), 04 CMP-043(종료: color.award.gold 아이콘 + 최종 결과), 04 1.2 `color.award.gold`
 - **관련**: SCR-111, CMP-043, color.award.gold, color.team.blue.fg, color.text.primary
 - **토큰 밖 값**: 없음
+- **(CP-002) 상세 종료 화면**: 팀전은 점수판 아래 줄에 `Trophy`(award.gold) + "청팀 승리 (청 x : 백 y)"·무승부, 우승 칸 모서리 `Trophy`, 진 팀 칸은 흐리게. 개인전 최종 순위는 1위 행을 award.gold 옅은 면·테두리와 `Medal`로 강조. 금색은 아이콘·옅은 면에만 씁니다.
 
 ### VD-056: 하단 탭 — 역할별 탭 수(VD-019 보완) *(r7)*
 - **결정**: 승인된 VD-019(아이콘·탭 높이 56·현재 탭 표시·색)는 그대로 두고 탭 배치 규칙만 더합니다.

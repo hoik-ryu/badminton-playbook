@@ -4,7 +4,7 @@
   "title": "청백전 생성 UI 라운드 확장(SCR-241·244·245·225) — 코트 수·라운드 수·라운드별 편집·확정 요약",
   "kind": "ui",
   "goal": "(r10) UX Spec r11·DD r14(VD-077–082·086)·Preview r10을 제품 코드로 옮긴다. 기존 생성 페이지(B11·B14)를 확장하고 새 화면·라우트는 만들지 않는다. SCR-241 코트 수 스테퍼(CMP-006 stepper 변형)·변경 확인·라운드 정보 없는 준비 중 안내, SCR-244 라운드 수 스테퍼·미리보기 세 줄·라운드 구역(CMP-059, 접기·휴식자)·카드 머리 '코트 m · n경기'·'코트 m에 경기 추가'·'라운드 추가'·라운드 이동 시트·k = 0·200 상한·라운드 정리 토스트, SCR-225 같은 라운드 출전자 선택 불가, SCR-245 코트·라운드 요약·라운드별 대진 보기·라운드 검증·1라운드 시작 안내. 기존 자동 생성·직접 구성·즉시 저장·미완성·실패·충돌 보호 그대로. 실제 API(B15)로 저장. Preview r10 승인 조정 3건(팀전 머리글 휴식 합계, 진행 카드 배치, 조사)을 따른다. (r12) SCR-241·244·245를 소유합니다(B11에서 이동). 세 화면의 기존 상태 증거(B11·B14 테스트)와 새 라운드 상태 증거를 함께 책임집니다. 구현 범위·AC는 r11과 같습니다.",
-  "plan_revision": 12,
+  "plan_revision": 13,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -2363,10 +2363,10 @@
     "UI Plan(.ai-workflow/build/ui/<배치>/plan.json)을 쓰고 ui-plan-validate가 통과한 뒤 구현합니다."
   ],
   "sources": {
-    "docs/design/02-screens.md": "78d8583f996405462dff0406f44aa925bdb6d96cbc297affb604627d9bbe338b",
+    "docs/design/02-screens.md": "86354297112c276ffd18e9a834fa081f7bf2a3cceaf5ec65bb89528e3c539626",
     "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
-    "docs/design/05-design-traceability.md": "f43b6ea0c5a8b6375fe0ffe0e056d5b84d92a7ef092f1a1f631bb8cf2f4abaaf",
-    "docs/design/07-design-direction.md": "2819c6b48f86cfcbd1539099fe387f2b65fd83eb80939e44db5ead447e1ee23a",
+    "docs/design/05-design-traceability.md": "7374e8934a9c173a38c9ec08b89a20d8c3d04971f13935f6305cdd8e38f1b5dd",
+    "docs/design/07-design-direction.md": "957ed0d36878b96d733603940bb8e483dfa58026b4acc5858663b28091a8ee3a",
     "docs/build/implementation-plan.json": "81f63f08a5db52211df8570adb7106317d39fdba2dc5f8d27a6ac8431ea17c02",
     "docs/build/ui-map.json": "fde099e6f8fa21362c490697026178242c720827c55f5be8aab3f765cb95c630",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
@@ -3093,5 +3093,5 @@
     ],
     "digest": "ed7b06bfb53f1ce1c207aca8002ee1b1aabbae37a01b6bac6387a8e69d876094"
   },
-  "digest": "de891496ba7e27cb7a93d3586470808c050b3da3d01ffb79419c4dd03934f51d"
+  "digest": "4d88d9c49b3fda526d470bdd6b09ca228668f1720488016d511f8bcfaf665392"
 }

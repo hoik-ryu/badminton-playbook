@@ -1,6 +1,6 @@
 ---
 doc: user-stories
-revision: 15
+revision: 16
 language: ko
 based_on:
   discovery_revision: 6
@@ -21,6 +21,8 @@ based_on:
 > **r9 개정**: 청백전 생성 UX 재설계(PRD C-31–C-34)를 US-014·US-015의 비고에 반영했습니다. 스토리를 추가하거나 폐기하지 않았습니다.
 
 > **r15 개정**: 스토리 내용은 바꾸지 않았습니다(PRD C-32 r15 삭제 범위 변경은 AC-134·AC-166에 반영). 문서 revision만 맞췄습니다.
+
+> **r16 개정**: 스토리 내용은 바꾸지 않았습니다(PRD C-20·C-32 r16 변경은 AC-081·AC-134·AC-161·AC-166에 반영). 문서 revision만 맞췄습니다.
 
 > **r14 개정**: US-015 비고의 취소 경기 복원(r13)을 뺐습니다(PRD C-37 r14, Q-032 A4). 스토리를 추가하거나 폐기하지 않았습니다.
 

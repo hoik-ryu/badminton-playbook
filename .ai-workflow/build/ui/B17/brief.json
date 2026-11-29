@@ -4,7 +4,7 @@
   "title": "상세·진행 최소 변경(SCR-112·226·225·121) + 개인전·팀전 전체 E2E·영향 배치 재검증",
   "kind": "ui",
   "goal": "(r10) UX Spec r11·DD r14(VD-079·080·083·084·085·086)·Preview r10((r11) UX Spec r12·DD r15·Preview r11: 취소 경기 복원 제거)의 상세·진행 최소 변경을 구현한다. 라운드 기반 확정 청백전의 운영진 화면: 진행 라운드 카드(CMP-060, 처리 a/b·다음 라운드 시작·시작 취소), 라운드 구역(live, 지난 라운드 접힘·진행 라운드로 스크롤), 카드 '코트 m · n경기', 시작 전 라운드 결과 잠금, 지난 라운드 승패 바꾸기만, 취소 경기 카드(복원 없음), 종료 조건. SCR-226 중도 귀가(라운드 표시·그 라운드 미출전 후보·대체 불가 '이 경기 취소' 체크). 회원 화면은 '취소' 배지와 다음 경기 제외만, 집계는 서버 값. 라운드 정보 없는 기존 청백전은 기존 화면 그대로. 상세·결과 화면의 전면 디자인 개선은 범위 밖. 마지막에 실제 API·임시 PostgreSQL로 개인전·팀전 전체 E2E와 기존 기능 회귀를 확인하고, 이번 코드 변경으로 stale이 된 기존 배치만 재검증·재승인한다.",
-  "plan_revision": 12,
+  "plan_revision": 13,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -728,10 +728,10 @@
     "UI Plan(.ai-workflow/build/ui/<배치>/plan.json)을 쓰고 ui-plan-validate가 통과한 뒤 구현합니다."
   ],
   "sources": {
-    "docs/design/02-screens.md": "78d8583f996405462dff0406f44aa925bdb6d96cbc297affb604627d9bbe338b",
+    "docs/design/02-screens.md": "86354297112c276ffd18e9a834fa081f7bf2a3cceaf5ec65bb89528e3c539626",
     "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
-    "docs/design/05-design-traceability.md": "f43b6ea0c5a8b6375fe0ffe0e056d5b84d92a7ef092f1a1f631bb8cf2f4abaaf",
-    "docs/design/07-design-direction.md": "2819c6b48f86cfcbd1539099fe387f2b65fd83eb80939e44db5ead447e1ee23a",
+    "docs/design/05-design-traceability.md": "7374e8934a9c173a38c9ec08b89a20d8c3d04971f13935f6305cdd8e38f1b5dd",
+    "docs/design/07-design-direction.md": "957ed0d36878b96d733603940bb8e483dfa58026b4acc5858663b28091a8ee3a",
     "docs/build/implementation-plan.json": "81f63f08a5db52211df8570adb7106317d39fdba2dc5f8d27a6ac8431ea17c02",
     "docs/build/ui-map.json": "fde099e6f8fa21362c490697026178242c720827c55f5be8aab3f765cb95c630",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
@@ -1029,7 +1029,7 @@
           {
             "id": "SCR-112-ST15",
             "label": "진행 예정",
-            "behavior": "(r6, UXD-087) 확정했고 날짜 전이며 결과가 없음: 머리글 '진행 예정' 배지, 공개된 전체 대진과 내 경기(결과 없음), '다음 경기'는 첫 경기로 표시. 운영진은 아래에 ST13 운영 기능 영역",
+            "behavior": "(r6, UXD-087) 확정했고 날짜 전이며 ~~결과가 없음~~ (CP-002) 결과 기록은 잠김: 머리글 '진행 예정' 배지, 공개된 전체 대진과 내 경기(결과 없음), '다음 경기'는 첫 경기로 표시. 운영진은 아래에 ST13 운영 기능 영역",
             "defined": true
           }
         ],
@@ -2307,7 +2307,7 @@
         ]
       }
     ],
-    "digest": "086aba4230c347eba979a2dca0b93fba49c61e21bd619ed8057652501ab962f4"
+    "digest": "c7701585ad8464c7ad1d7fe0a874abeb80c6864b6265342657fdbe98aee6c7e2"
   },
-  "digest": "9cbd28a70d0bf3c4caf3161483bb77787703802ce38b980586743969e686f12a"
+  "digest": "ec0fd593be00650b5f3fdaf84e96e8f1acd9c6eb5753ed7b88219fbe043b91a3"
 }

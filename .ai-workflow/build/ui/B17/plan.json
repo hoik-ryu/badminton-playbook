@@ -1,7 +1,7 @@
 {
   "format": "pb-ui-plan/v1",
   "batch": "B17",
-  "brief_digest": "9cbd28a70d0bf3c4caf3161483bb77787703802ce38b980586743969e686f12a",
+  "brief_digest": "ec0fd593be00650b5f3fdaf84e96e8f1acd9c6eb5753ed7b88219fbe043b91a3",
   "screens": {},
   "components": {
     "CMP-001": {
@@ -58,7 +58,8 @@
   "notes": [
     "(r10, UX Spec r12·DD r15·Preview r11) B17은 소유 화면 없이 SCR-112·226·225·121을 바꿉니다. 상세·결과 화면의 전면 디자인 개선은 범위 밖이라 기존 운영 경기 카드(CmOpsGameCard)·회원 카드(CmMemberGameCard)에 라운드 표시·잠금·취소만 더합니다(VD-080·084).",
     "진행 라운드 카드는 새 공통 부품 CMP-060 RoundProgressCard(frontend/src/components), 라운드 구역은 B16의 CMP-059 RoundSection(phase=live)을 재사용합니다.",
-    "라운드 정보 없는 기존 청백전(courtCount 없음)은 기존 화면 그대로(SCR-112-ST24, AC-163)."
+    "라운드 정보 없는 기존 청백전(courtCount 없음)은 기존 화면 그대로(SCR-112-ST24, AC-163).",
+    "(CP-002 재작업) SCR-112를 스포츠 대시보드형으로 표현만 바꿈: 히어로(이름·방식·날짜·상태, AST-046) → 팀전 점수판(CMP-052 detail, AST-070)/개인전 순위(CMP-042) → 진행 현황 → 다음 경기·내 경기·전체 대진 → 운영 영역(진행 라운드 카드 CMP-060, 라운드 구역 CMP-059, 운영 경기 카드 CMP-041). 기존 부품(ClubMatchDetailHeader·ClubMatchPublicArea·CmTeamWins·CmTeamFinal·CmRanking·CmMemberGameCard·CmOpsGameCard·RoundProgressCard·RoundSection·PageHeader·ConfirmDialog·Toast)을 재사용·표현 변경, 새 공통 부품 없음, 토큰은 tokens.css 의미 토큰만. 운영 영역의 중복 '결과 요약'은 위 점수판·순위로 대신(02 SCR-112 CP-002)."
   ],
   "touched": {
     "SCR-112": {

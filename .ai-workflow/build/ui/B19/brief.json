@@ -4,7 +4,7 @@
   "title": "청백전 삭제 범위 확대(CP-001): 진행 예정 삭제·운영 이력 차단·삭제 메뉴(SCR-241·SCR-112)",
   "kind": "ui",
   "goal": "변경 계약 CP-001(기획 r15 C-32·AC-134·AC-166·FLOW-005-S1c, UXD-114, VD-068 CP-001 항목)을 구현한다. 기존 삭제 API(DELETE /api/club-matches/{id}?version=)를 그대로 쓰고 서버가 권한(운영진)·상태(준비 중, 또는 확정 + 날짜가 오늘(KST)보다 뒤 + 기록된 결과 없음)·운영 이력(경기 취소·이벤트, 중도 귀가 제외, 2라운드 이상 진행)을 행 잠금 + version으로 검사한 뒤 경기 선수·경기·참가자·청백전을 한 트랜잭션에서 지운다. 회원·게스트·명단 점수는 지우지 않는다. 확정 때 1라운드가 진행 중으로 설정된 것만으로는 막지 않는다. FE Mock 어댑터도 같은 규칙. 화면: 생성 페이지 머리글 더보기 → 메뉴 '청백전 삭제'(위험 톤), 진행 예정 상세(운영진) 머리글 더보기 메뉴 '청백전 삭제', 이름 있는 확인 창, 성공 시 목록 + 토스트, 실패 시 화면 유지 + 안내, 충돌 확인 창. 삭제할 수 없는 상태·회원에게는 메뉴 없음. 마이그레이션 없음, DB 검증은 임시 PostgreSQL에서만.",
-  "plan_revision": 12,
+  "plan_revision": 13,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -609,10 +609,10 @@
     "UI Plan(.ai-workflow/build/ui/<배치>/plan.json)을 쓰고 ui-plan-validate가 통과한 뒤 구현합니다."
   ],
   "sources": {
-    "docs/design/02-screens.md": "78d8583f996405462dff0406f44aa925bdb6d96cbc297affb604627d9bbe338b",
+    "docs/design/02-screens.md": "86354297112c276ffd18e9a834fa081f7bf2a3cceaf5ec65bb89528e3c539626",
     "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
-    "docs/design/05-design-traceability.md": "f43b6ea0c5a8b6375fe0ffe0e056d5b84d92a7ef092f1a1f631bb8cf2f4abaaf",
-    "docs/design/07-design-direction.md": "2819c6b48f86cfcbd1539099fe387f2b65fd83eb80939e44db5ead447e1ee23a",
+    "docs/design/05-design-traceability.md": "7374e8934a9c173a38c9ec08b89a20d8c3d04971f13935f6305cdd8e38f1b5dd",
+    "docs/design/07-design-direction.md": "957ed0d36878b96d733603940bb8e483dfa58026b4acc5858663b28091a8ee3a",
     "docs/build/implementation-plan.json": "81f63f08a5db52211df8570adb7106317d39fdba2dc5f8d27a6ac8431ea17c02",
     "docs/build/ui-map.json": "fde099e6f8fa21362c490697026178242c720827c55f5be8aab3f765cb95c630",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
@@ -1172,7 +1172,7 @@
           {
             "id": "SCR-112-ST15",
             "label": "진행 예정",
-            "behavior": "(r6, UXD-087) 확정했고 날짜 전이며 결과가 없음: 머리글 '진행 예정' 배지, 공개된 전체 대진과 내 경기(결과 없음), '다음 경기'는 첫 경기로 표시. 운영진은 아래에 ST13 운영 기능 영역",
+            "behavior": "(r6, UXD-087) 확정했고 날짜 전이며 ~~결과가 없음~~ (CP-002) 결과 기록은 잠김: 머리글 '진행 예정' 배지, 공개된 전체 대진과 내 경기(결과 없음), '다음 경기'는 첫 경기로 표시. 운영진은 아래에 ST13 운영 기능 영역",
             "defined": true
           }
         ],
@@ -1217,7 +1217,7 @@
         "acs": [
           {
             "id": "AC-166",
-            "title": "진행 예정 청백전은 삭제할 수 있고, 진행 중·종료이거나 운영 이력이 있으면 삭제할 수 없다 *(r15 신규)*",
+            "title": "종료하지 않은 청백전은 결과·이력이 있어도 삭제할 수 있고, 종료한 청백전은 삭제할 수 없다 *(r15 신규, r16 수정)*",
             "priority": "Must",
             "states": [
               "SCR-112-ST15",
@@ -1603,7 +1603,7 @@
         ]
       }
     ],
-    "digest": "2e9f6c849c4cbca0706b8667f364143a54909475df77cda320982279c08b7ad0"
+    "digest": "aeca9620f989b5cd78aac2013b581198fc9f5ad377202a3ab344f7f966e2e397"
   },
-  "digest": "663ac1d4acff108f01774848ca1fbf11355c73d24ee4bf1c2f6bd6ede12e2a3f"
+  "digest": "37c0915cf56e9a61f642852e8079e3d6519cd3ac98de7c206cc1813543dccb64"
 }

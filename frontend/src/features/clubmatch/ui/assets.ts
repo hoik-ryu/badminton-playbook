@@ -6,3 +6,5 @@ const BASE = import.meta.env.BASE_URL
 export const CLUBMATCH_BANNER_URL = `${BASE}clubmatch/banner-ast082-1316.webp`
 /** AST-070 월계수 왼쪽 가지(94×160). 오른쪽은 CSS scaleX(-1), 표시 24×40·불투명도 28%(VD-058) */
 export const CLUBMATCH_LAUREL_URL = `${BASE}clubmatch/laurel-160.webp`
+/** (CP-002) AST-046 셔틀콕 — 상세 히어로 장식(생성 페이지 히어로와 같은 public/assets 사본) */
+export const CLUBMATCH_SHUTTLE_URL = `${BASE}assets/AST-046.png`

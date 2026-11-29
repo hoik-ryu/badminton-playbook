@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, Users } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 
@@ -20,7 +20,7 @@ import { deleteTitle, formatMatchDate, todayKst } from './display'
 import { ParticipantsPanel } from './ParticipantsPanel'
 import { SubstituteSheet } from './SubstituteSheet'
 import { ClubMatchScope } from './ui/ClubMatchBadge'
-import { CmActionButton, CmBadge, CmOpsGameCard, CmRanking, CmSection, CmTeamWins } from './ui/DetailCards'
+import { CmActionButton, CmBadge, CmOpsGameCard, CmSection } from './ui/DetailCards'
 
 // 청백전 운영 기능(운영진·슈퍼 관리자만) — 통합 상세 SCR-112(/club-matches/:matchId, UX Spec r6 UXD-085)의 운영 기능 영역(ST13·ST14).
 // (B12, UX Spec r9) 확정 전 단계(ST9–ST12: 방식·참가자·대진 설정·생성·다시 생성·확정)는 생성 페이지(SCR-241–245)로 옮겨 지웠습니다.
@@ -262,14 +262,15 @@ export function ClubMatchOps({ matchId, header, renderPublic }: Props) {
           </span>
         </h2>
         {notices}
-        <button type="button" data-testid="open-participants" onClick={openParticipants} className="flex h-11 items-center justify-between rounded-md border border-line-strong bg-page px-3 text-body text-ink">
-          <span className="tabular-nums">
+        <button type="button" data-testid="open-participants" onClick={openParticipants} className="md-row-btn">
+          <span className="lead tabular-nums">
+            <Users aria-hidden />
             {view.method === 'team' ? `참가자 ${view.summary.count}명 · 청 ${view.summary.blue.n} 백 ${view.summary.white.n}` : `참가자 ${view.summary.count}명`}
             {isRound && ` · 코트 ${view.courtCount}`}
           </span>
-          <ChevronRight aria-hidden className="size-5 text-ink-muted" />
+          <ChevronRight aria-hidden />
         </button>
-        <p className="m-0 text-body tabular-nums text-ink-muted" data-testid="ops-settings">
+        <p className="md-settings" data-testid="ops-settings">
           {settingsLine}
         </p>
         {beforeDay && (
@@ -278,16 +279,11 @@ export function ClubMatchOps({ matchId, header, renderPublic }: Props) {
           </NoticeBox>
         )}
         {rs && view.status === 'confirmed' && (
-          <RoundProgressCard round={rs.current} done={rs.done} total={rs.cur.length} cancelled={rs.cancelled} last={rs.current >= rs.last} canUndo={rs.canUndo} busy={busy} onNext={() => void startNext()} onUndo={() => setAsk({ kind: 'undoRound' })} onJump={jumpToUnprocessed} />
+          <RoundProgressCard round={rs.current} lastRound={rs.last} done={rs.done} total={rs.cur.length} cancelled={rs.cancelled} last={rs.current >= rs.last} canUndo={rs.canUndo} busy={busy} onNext={() => void startNext()} onUndo={() => setAsk({ kind: 'undoRound' })} onJump={jumpToUnprocessed} />
         )}
       </CmSection>
 
-      {view.status === 'confirmed' && (
-        <CmSection title="결과 요약">
-          {view.method === 'team' ? <CmTeamWins blue={view.team.blue} white={view.team.white} unrecorded={view.unrecorded} /> : <CmRanking view={view} />}
-        </CmSection>
-      )}
-
+      {/* (CP-002) 운영 영역의 별도 '결과 요약'은 두지 않음 — 위 공개 영역의 점수판·순위가 같은 정보(02 SCR-112 CP-002) */}
       {hasGames && rs && (
         <CmSection title={`경기 1–${view.games.length}`}>
           <div className="flex flex-col gap-3" data-testid="rounds">

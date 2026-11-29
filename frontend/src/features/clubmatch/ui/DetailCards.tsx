@@ -78,9 +78,9 @@ export function CmTeamLine({ label, team, children, trailing }: { label: string;
 
 /** CMP-041 GameCard(Preview): 테두리 1px + radius.md, 안 여백 space.3, 머리(제목·보조 글) → 배지 줄 → 팀 줄 */
 /** (B17, VD-084) dimmed: 취소된 경기(면 surface·글자 흐림) */
-export function CmGameCard({ title, meta, badges, children, dimmed = false, ...props }: { title: ReactNode; meta?: ReactNode; badges?: ReactNode; children: ReactNode; dimmed?: boolean } & Omit<ComponentProps<'article'>, 'title'>) {
+export function CmGameCard({ title, meta, badges, children, dimmed = false, className, ...props }: { title: ReactNode; meta?: ReactNode; badges?: ReactNode; children: ReactNode; dimmed?: boolean } & Omit<ComponentProps<'article'>, 'title'>) {
   return (
-    <article data-cmp="CMP-041" data-cancelled={dimmed || undefined} className={cx('flex flex-col gap-1 rounded-md border border-line p-3', dimmed ? 'bg-surface text-ink-muted [&_[data-names]]:text-ink-muted' : 'bg-page')} {...props}>
+    <article data-cmp="CMP-041" data-cancelled={dimmed || undefined} className={cx('flex flex-col gap-1 rounded-md border border-line p-3', dimmed ? 'bg-surface text-ink-muted [&_[data-names]]:text-ink-muted' : 'bg-page', className)} {...props}>
       <div className="flex items-center justify-between gap-2">
         <h3 className="m-0 text-body font-bold text-ink">{title}</h3>
         {meta && <span className="shrink-0 text-caption tabular-nums text-ink-muted">{meta}</span>}
@@ -239,8 +239,9 @@ export function CmOpsGameCard({ game, method, showResult, onPlayer: onPlayerIn, 
         disabled={busy}
         aria-pressed={on}
         onClick={() => onResult?.(w)}
-        className={cx('h-11 shrink-0 rounded-md border px-3 text-body font-bold disabled:cursor-not-allowed', on ? 'border-2 border-ink-accent bg-mint-subtle text-ink-accent' : 'border-line-strong bg-page text-ink')}
+        className="md-win-btn shrink-0 disabled:cursor-not-allowed"
       >
+        {on && <Check aria-hidden />}
         {short[w - 1]} 승
       </button>
     )
@@ -257,14 +258,17 @@ export function CmOpsGameCard({ game, method, showResult, onPlayer: onPlayerIn, 
     ) : undefined
   const lines = ([0, 1] as const).map((i) => {
     const t = i === 0 ? game.team1 : game.team2
+    // (CP-002) 편 줄 = 팀 면(팀전 청·백, 개인전 1팀·2팀), 이긴 편은 민트 테두리(VD-054 상세 운영 카드)
+    const side = method === 'team' ? (i === 0 ? 'blue' : 'white') : i === 0 ? 'p1' : 'p2'
     return (
-      <CmTeamLine
+      <OpsLine
         key={i}
         label={labels[i]}
-        team={teamOf(method, i)}
+        side={side}
+        won={game.winner === i + 1}
         trailing={
           <>
-            <span className="shrink-0 font-bold tabular-nums text-ink">={sum(t)}</span>
+            <span className="md-sum shrink-0 font-bold tabular-nums text-ink">={sum(t)}</span>
             {results && resultButton((i + 1) as 1 | 2)}
             {showResult && locked && !cancelled && (i === 0 ? (
               <span className="flex h-11 shrink-0 items-center gap-1 px-1 text-caption text-ink-muted" data-testid="locked-result" aria-label="시작 전, 결과를 기록할 수 없음">
@@ -278,12 +282,13 @@ export function CmOpsGameCard({ game, method, showResult, onPlayer: onPlayerIn, 
         }
       >
         {joinNames(t, (p) => p.key, person)}
-      </CmTeamLine>
+      </OpsLine>
     )
   })
   return (
     <CmGameCard
       id={id}
+      className="md-game"
       data-game={game.no}
       data-recorded={game.winner || cancelled ? 'true' : 'false'}
       data-phase={locked ? 'locked' : undefined}
@@ -307,6 +312,19 @@ export function CmOpsGameCard({ game, method, showResult, onPlayer: onPlayerIn, 
         </button>
       )}
     </CmGameCard>
+  )
+}
+
+/** (CP-002) 운영 카드 편 줄: 팀 태그 · 이름(성별점수) · =팀 합 · 결과 버튼. 이름 칸은 data-names(흐림 대상) */
+function OpsLine({ label, side, won, children, trailing }: { label: string; side: 'blue' | 'white' | 'p1' | 'p2'; won: boolean; children: ReactNode; trailing?: ReactNode }) {
+  return (
+    <div className="md-line" data-team={side} data-won={won ? '' : undefined} style={{ margin: 0 }}>
+      <span className="md-line-tag">{label}</span>
+      <span data-names className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1 text-body text-ink">
+        {children}
+      </span>
+      <span className="flex shrink-0 items-center gap-2">{trailing}</span>
+    </div>
   )
 }
 
