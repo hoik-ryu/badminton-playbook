@@ -1,7 +1,7 @@
 {
   "format": "pb-ui-plan/v1",
   "batch": "B16",
-  "brief_digest": "e7a1ea72e69bd5c403738adf43154c8abd043cebcd3fbe5dbe09b0583c9372ca",
+  "brief_digest": "e4f234afa67b43db370c630b9132231da17cbbc515a69f33dfbd1269ac9f0df5",
   "screens": {
     "SCR-241": {
       "tree": [

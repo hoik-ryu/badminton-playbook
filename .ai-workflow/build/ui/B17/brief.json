@@ -4,7 +4,7 @@
   "title": "상세·진행 최소 변경(SCR-112·226·225·121) + 개인전·팀전 전체 E2E·영향 배치 재검증",
   "kind": "ui",
   "goal": "(r10) UX Spec r11·DD r14(VD-079·080·083·084·085·086)·Preview r10((r11) UX Spec r12·DD r15·Preview r11: 취소 경기 복원 제거)의 상세·진행 최소 변경을 구현한다. 라운드 기반 확정 청백전의 운영진 화면: 진행 라운드 카드(CMP-060, 처리 a/b·다음 라운드 시작·시작 취소), 라운드 구역(live, 지난 라운드 접힘·진행 라운드로 스크롤), 카드 '코트 m · n경기', 시작 전 라운드 결과 잠금, 지난 라운드 승패 바꾸기만, 취소 경기 카드(복원 없음), 종료 조건. SCR-226 중도 귀가(라운드 표시·그 라운드 미출전 후보·대체 불가 '이 경기 취소' 체크). 회원 화면은 '취소' 배지와 다음 경기 제외만, 집계는 서버 값. 라운드 정보 없는 기존 청백전은 기존 화면 그대로. 상세·결과 화면의 전면 디자인 개선은 범위 밖. 마지막에 실제 API·임시 PostgreSQL로 개인전·팀전 전체 E2E와 기존 기능 회귀를 확인하고, 이번 코드 변경으로 stale이 된 기존 배치만 재검증·재승인한다.",
-  "plan_revision": 16,
+  "plan_revision": 17,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -728,10 +728,10 @@
     "UI Plan(.ai-workflow/build/ui/<배치>/plan.json)을 쓰고 ui-plan-validate가 통과한 뒤 구현합니다."
   ],
   "sources": {
-    "docs/design/02-screens.md": "0818abf07f2775412f66fdc7a2f211fd474309336a7e925ea2bd108e87bd7181",
+    "docs/design/02-screens.md": "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
     "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
     "docs/design/05-design-traceability.md": "afbe7ce228dd5aea530bbc35c3dce124ea24434c82426f551aeabf9ee89e0a49",
-    "docs/design/07-design-direction.md": "e332776ebde033ac0a611f0f9d13187d05abfb94e35b02157516e9a62607990b",
+    "docs/design/07-design-direction.md": "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
     "docs/build/implementation-plan.json": "c8a064b0aeb61d8790f29f4126a5bc4cee52562839944e7b34f211cfae0c6790",
     "docs/build/ui-map.json": "fde099e6f8fa21362c490697026178242c720827c55f5be8aab3f765cb95c630",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
@@ -2311,5 +2311,5 @@
     ],
     "digest": "aa3663a3a76b865f0adf8c1789a70cd85dbc9da0d6b80d69e701e1a4b131b687"
   },
-  "digest": "3c2106690ad7a1a82f9de537d5b18abb4ce3434cd107ac94fae2b067b3beb8f7"
+  "digest": "ca4f157e768ef14e01ae854bfeef304b3ba8449ceedc93ea0c18e0365a3a8e1d"
 }

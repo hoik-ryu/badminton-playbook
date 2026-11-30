@@ -1,0 +1,4238 @@
+{
+  "format": "design-explore-report/v1",
+  "run_id": "CV20261130-050522-fbd9ab",
+  "round": "CR-004",
+  "tool": "pd-measure-cdp",
+  "status": "completed",
+  "browser": "Chrome/158.0.8127.37",
+  "method": "emulation",
+  "results": [
+    {
+      "variant": "SCR-121-ST1",
+      "target": "SCR-121",
+      "viewport": "mobile",
+      "viewport_requested": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "method": "emulation",
+      "console_errors": [],
+      "a11y_tool": "basic-dom(button-name,link-name,image-alt,label,html-lang)",
+      "screenshot": "shots/SCR-121-ST1-SCR-121-mobile.png",
+      "interactions": [],
+      "viewport_actual": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "rendered": true,
+      "a11y": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "overflow": false,
+      "clipped": false,
+      "touch_target_violations": 0,
+      "layout": {
+        "scroll_width": 390,
+        "client_width": 390,
+        "scroll_height": 991,
+        "viewport_height": 844,
+        "elements": [],
+        "fixed": [
+          {
+            "label": "nav.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              788,
+              390,
+              56
+            ]
+          }
+        ],
+        "touch": [
+          {
+            "el": null,
+            "label": "a.mp-hero-card",
+            "w": 358,
+            "h": 112
+          },
+          {
+            "el": null,
+            "label": "button.mp-help",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "a.mp-card",
+            "w": 358,
+            "h": 84
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 328,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 328,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 328,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "button.mp-press",
+            "w": 358,
+            "h": 48
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 130,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 130,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 130,
+            "h": 55
+          }
+        ],
+        "components": [
+          {
+            "cmp": "CMP-026",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-045",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "18px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-030",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "0px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-025",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "SCR-121-ST1",
+      "target": "SCR-121",
+      "viewport": "mobile-sm",
+      "viewport_requested": {
+        "width": 360,
+        "height": 640,
+        "dpr": 2
+      },
+      "method": "emulation",
+      "console_errors": [],
+      "a11y_tool": "basic-dom(button-name,link-name,image-alt,label,html-lang)",
+      "screenshot": "shots/SCR-121-ST1-SCR-121-mobile-sm.png",
+      "interactions": [],
+      "viewport_actual": {
+        "width": 360,
+        "height": 640,
+        "dpr": 2
+      },
+      "rendered": true,
+      "a11y": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "overflow": false,
+      "clipped": false,
+      "touch_target_violations": 0,
+      "layout": {
+        "scroll_width": 360,
+        "client_width": 360,
+        "scroll_height": 1004,
+        "viewport_height": 640,
+        "elements": [],
+        "fixed": [
+          {
+            "label": "nav.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              584,
+              360,
+              56
+            ]
+          }
+        ],
+        "touch": [
+          {
+            "el": null,
+            "label": "a.mp-hero-card",
+            "w": 328,
+            "h": 112
+          },
+          {
+            "el": null,
+            "label": "button.mp-help",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "a.mp-card",
+            "w": 328,
+            "h": 84
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 298,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 298,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 298,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "button.mp-press",
+            "w": 328,
+            "h": 48
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 120,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 120,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 120,
+            "h": 55
+          }
+        ],
+        "components": [
+          {
+            "cmp": "CMP-026",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-045",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "18px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-030",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "0px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-025",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "SCR-121-ST1",
+      "target": "SCR-121",
+      "viewport": "desktop",
+      "viewport_requested": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "method": "emulation",
+      "console_errors": [],
+      "a11y_tool": "basic-dom(button-name,link-name,image-alt,label,html-lang)",
+      "screenshot": "shots/SCR-121-ST1-SCR-121-desktop.png",
+      "interactions": [],
+      "viewport_actual": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "rendered": true,
+      "a11y": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "overflow": false,
+      "clipped": false,
+      "touch_target_violations": 0,
+      "layout": {
+        "scroll_width": 1280,
+        "client_width": 1280,
+        "scroll_height": 991,
+        "viewport_height": 800,
+        "elements": [],
+        "fixed": [
+          {
+            "label": "nav.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              744,
+              1280,
+              56
+            ]
+          }
+        ],
+        "touch": [
+          {
+            "el": null,
+            "label": "a.mp-hero-card",
+            "w": 568,
+            "h": 112
+          },
+          {
+            "el": null,
+            "label": "button.mp-help",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "a.mp-card",
+            "w": 568,
+            "h": 84
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 538,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 538,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 538,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "button.mp-press",
+            "w": 568,
+            "h": 48
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 200,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 200,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 200,
+            "h": 55
+          }
+        ],
+        "components": [
+          {
+            "cmp": "CMP-026",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-045",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "18px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-030",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "0px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-025",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "SCR-121-ST3",
+      "target": "SCR-121",
+      "viewport": "mobile",
+      "viewport_requested": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "method": "emulation",
+      "console_errors": [],
+      "a11y_tool": "basic-dom(button-name,link-name,image-alt,label,html-lang)",
+      "screenshot": "shots/SCR-121-ST3-SCR-121-mobile.png",
+      "interactions": [],
+      "viewport_actual": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "rendered": true,
+      "a11y": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "overflow": false,
+      "clipped": false,
+      "touch_target_violations": 0,
+      "layout": {
+        "scroll_width": 390,
+        "client_width": 390,
+        "scroll_height": 844,
+        "viewport_height": 844,
+        "elements": [],
+        "fixed": [
+          {
+            "label": "nav.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              788,
+              390,
+              56
+            ]
+          }
+        ],
+        "touch": [
+          {
+            "el": null,
+            "label": "a.mp-hero-card",
+            "w": 358,
+            "h": 112
+          },
+          {
+            "el": null,
+            "label": "button.mp-help",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "a.mp-card",
+            "w": 358,
+            "h": 84
+          },
+          {
+            "el": null,
+            "label": "button.mp-press",
+            "w": 358,
+            "h": 48
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 130,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 130,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 130,
+            "h": 55
+          }
+        ],
+        "components": [
+          {
+            "cmp": "CMP-026",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-045",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "18px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-027",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(84, 90, 101)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(84, 90, 101)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "22px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-030",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "0px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-025",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "SCR-121-ST3",
+      "target": "SCR-121",
+      "viewport": "mobile-sm",
+      "viewport_requested": {
+        "width": 360,
+        "height": 640,
+        "dpr": 2
+      },
+      "method": "emulation",
+      "console_errors": [],
+      "a11y_tool": "basic-dom(button-name,link-name,image-alt,label,html-lang)",
+      "screenshot": "shots/SCR-121-ST3-SCR-121-mobile-sm.png",
+      "interactions": [],
+      "viewport_actual": {
+        "width": 360,
+        "height": 640,
+        "dpr": 2
+      },
+      "rendered": true,
+      "a11y": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "overflow": false,
+      "clipped": false,
+      "touch_target_violations": 0,
+      "layout": {
+        "scroll_width": 360,
+        "client_width": 360,
+        "scroll_height": 816,
+        "viewport_height": 640,
+        "elements": [],
+        "fixed": [
+          {
+            "label": "nav.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              584,
+              360,
+              56
+            ]
+          }
+        ],
+        "touch": [
+          {
+            "el": null,
+            "label": "a.mp-hero-card",
+            "w": 328,
+            "h": 112
+          },
+          {
+            "el": null,
+            "label": "button.mp-help",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "a.mp-card",
+            "w": 328,
+            "h": 84
+          },
+          {
+            "el": null,
+            "label": "button.mp-press",
+            "w": 328,
+            "h": 48
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 120,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 120,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 120,
+            "h": 55
+          }
+        ],
+        "components": [
+          {
+            "cmp": "CMP-026",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-045",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "18px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-027",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(84, 90, 101)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(84, 90, 101)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "22px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-030",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "0px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-025",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "SCR-121-ST3",
+      "target": "SCR-121",
+      "viewport": "desktop",
+      "viewport_requested": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "method": "emulation",
+      "console_errors": [],
+      "a11y_tool": "basic-dom(button-name,link-name,image-alt,label,html-lang)",
+      "screenshot": "shots/SCR-121-ST3-SCR-121-desktop.png",
+      "interactions": [],
+      "viewport_actual": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "rendered": true,
+      "a11y": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "overflow": false,
+      "clipped": false,
+      "touch_target_violations": 0,
+      "layout": {
+        "scroll_width": 1280,
+        "client_width": 1280,
+        "scroll_height": 821,
+        "viewport_height": 800,
+        "elements": [],
+        "fixed": [
+          {
+            "label": "nav.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              744,
+              1280,
+              56
+            ]
+          }
+        ],
+        "touch": [
+          {
+            "el": null,
+            "label": "a.mp-hero-card",
+            "w": 568,
+            "h": 112
+          },
+          {
+            "el": null,
+            "label": "button.mp-help",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "a.mp-card",
+            "w": 568,
+            "h": 84
+          },
+          {
+            "el": null,
+            "label": "button.mp-press",
+            "w": 568,
+            "h": 48
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 200,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 200,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 200,
+            "h": 55
+          }
+        ],
+        "components": [
+          {
+            "cmp": "CMP-026",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-045",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "18px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-027",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(84, 90, 101)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(84, 90, 101)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "22px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-030",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "0px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-025",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "SCR-121-ST7",
+      "target": "SCR-121",
+      "viewport": "mobile",
+      "viewport_requested": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "method": "emulation",
+      "console_errors": [],
+      "a11y_tool": "basic-dom(button-name,link-name,image-alt,label,html-lang)",
+      "screenshot": "shots/SCR-121-ST7-SCR-121-mobile.png",
+      "interactions": [],
+      "viewport_actual": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "rendered": true,
+      "a11y": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "overflow": false,
+      "clipped": false,
+      "touch_target_violations": 0,
+      "layout": {
+        "scroll_width": 390,
+        "client_width": 390,
+        "scroll_height": 914,
+        "viewport_height": 844,
+        "elements": [],
+        "fixed": [
+          {
+            "label": "nav.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              788,
+              390,
+              56
+            ]
+          }
+        ],
+        "touch": [
+          {
+            "el": null,
+            "label": "a.mp-hero-card",
+            "w": 358,
+            "h": 112
+          },
+          {
+            "el": null,
+            "label": "button.mp-help",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "a.mp-card",
+            "w": 358,
+            "h": 84
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 328,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 328,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "button.mp-press",
+            "w": 358,
+            "h": 48
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 130,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 130,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 130,
+            "h": 55
+          }
+        ],
+        "components": [
+          {
+            "cmp": "CMP-026",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-045",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "18px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-030",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "0px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-025",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "SCR-121-ST7",
+      "target": "SCR-121",
+      "viewport": "mobile-sm",
+      "viewport_requested": {
+        "width": 360,
+        "height": 640,
+        "dpr": 2
+      },
+      "method": "emulation",
+      "console_errors": [],
+      "a11y_tool": "basic-dom(button-name,link-name,image-alt,label,html-lang)",
+      "screenshot": "shots/SCR-121-ST7-SCR-121-mobile-sm.png",
+      "interactions": [],
+      "viewport_actual": {
+        "width": 360,
+        "height": 640,
+        "dpr": 2
+      },
+      "rendered": true,
+      "a11y": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "overflow": false,
+      "clipped": false,
+      "touch_target_violations": 0,
+      "layout": {
+        "scroll_width": 360,
+        "client_width": 360,
+        "scroll_height": 909,
+        "viewport_height": 640,
+        "elements": [],
+        "fixed": [
+          {
+            "label": "nav.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              584,
+              360,
+              56
+            ]
+          }
+        ],
+        "touch": [
+          {
+            "el": null,
+            "label": "a.mp-hero-card",
+            "w": 328,
+            "h": 112
+          },
+          {
+            "el": null,
+            "label": "button.mp-help",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "a.mp-card",
+            "w": 328,
+            "h": 84
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 298,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 298,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "button.mp-press",
+            "w": 328,
+            "h": 48
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 120,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 120,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 120,
+            "h": 55
+          }
+        ],
+        "components": [
+          {
+            "cmp": "CMP-026",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-045",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "18px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-030",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "0px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-025",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "SCR-121-ST7",
+      "target": "SCR-121",
+      "viewport": "desktop",
+      "viewport_requested": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "method": "emulation",
+      "console_errors": [],
+      "a11y_tool": "basic-dom(button-name,link-name,image-alt,label,html-lang)",
+      "screenshot": "shots/SCR-121-ST7-SCR-121-desktop.png",
+      "interactions": [],
+      "viewport_actual": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "rendered": true,
+      "a11y": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "overflow": false,
+      "clipped": false,
+      "touch_target_violations": 0,
+      "layout": {
+        "scroll_width": 1280,
+        "client_width": 1280,
+        "scroll_height": 914,
+        "viewport_height": 800,
+        "elements": [],
+        "fixed": [
+          {
+            "label": "nav.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              744,
+              1280,
+              56
+            ]
+          }
+        ],
+        "touch": [
+          {
+            "el": null,
+            "label": "a.mp-hero-card",
+            "w": 568,
+            "h": 112
+          },
+          {
+            "el": null,
+            "label": "button.mp-help",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "a.mp-card",
+            "w": 568,
+            "h": 84
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 538,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 538,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "button.mp-press",
+            "w": 568,
+            "h": 48
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 200,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 200,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 200,
+            "h": 55
+          }
+        ],
+        "components": [
+          {
+            "cmp": "CMP-026",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-045",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "18px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-030",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "0px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-025",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "SCR-122-ST1",
+      "target": "SCR-122",
+      "viewport": "mobile",
+      "viewport_requested": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "method": "emulation",
+      "console_errors": [],
+      "a11y_tool": "basic-dom(button-name,link-name,image-alt,label,html-lang)",
+      "screenshot": "shots/SCR-122-ST1-SCR-122-mobile.png",
+      "interactions": [],
+      "viewport_actual": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "rendered": true,
+      "a11y": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "overflow": false,
+      "clipped": false,
+      "touch_target_violations": 2,
+      "layout": {
+        "scroll_width": 390,
+        "client_width": 390,
+        "scroll_height": 991,
+        "viewport_height": 844,
+        "elements": [],
+        "fixed": [
+          {
+            "label": "nav.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              788,
+              390,
+              56
+            ]
+          },
+          {
+            "label": "div.fixed",
+            "position": "fixed",
+            "box": [
+              0,
+              0,
+              390,
+              844
+            ]
+          },
+          {
+            "label": "div.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              0,
+              390,
+              844
+            ]
+          }
+        ],
+        "touch": [
+          {
+            "el": null,
+            "label": "a.mp-hero-card",
+            "w": 358,
+            "h": 112
+          },
+          {
+            "el": null,
+            "label": "button.mp-help",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "a.mp-card",
+            "w": 358,
+            "h": 84
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 328,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 328,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 328,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "button.mp-press",
+            "w": 358,
+            "h": 48
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 130,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 130,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 130,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "input.h-11",
+            "w": 358,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 176,
+            "h": 38
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 176,
+            "h": 38
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 84,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 84,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 84,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 84,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 84,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 84,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 84,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 84,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 358,
+            "h": 48
+          }
+        ],
+        "components": [
+          {
+            "cmp": "CMP-026",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-045",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "18px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-030",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "0px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-025",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-021",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px 16px 0px 0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.16) 0px -4px 16px 0px",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-006",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(107, 114, 128)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "12px"
+            }
+          },
+          {
+            "cmp": "CMP-002",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(107, 114, 128)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "2px",
+              "padding-left": "2px"
+            }
+          },
+          {
+            "cmp": "CMP-003",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-001",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(64, 205, 174)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "22px",
+              "font-weight": "700",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "SCR-122-ST1",
+      "target": "SCR-122",
+      "viewport": "mobile-sm",
+      "viewport_requested": {
+        "width": 360,
+        "height": 640,
+        "dpr": 2
+      },
+      "method": "emulation",
+      "console_errors": [],
+      "a11y_tool": "basic-dom(button-name,link-name,image-alt,label,html-lang)",
+      "screenshot": "shots/SCR-122-ST1-SCR-122-mobile-sm.png",
+      "interactions": [],
+      "viewport_actual": {
+        "width": 360,
+        "height": 640,
+        "dpr": 2
+      },
+      "rendered": true,
+      "a11y": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "overflow": false,
+      "clipped": false,
+      "touch_target_violations": 2,
+      "layout": {
+        "scroll_width": 360,
+        "client_width": 360,
+        "scroll_height": 1004,
+        "viewport_height": 640,
+        "elements": [],
+        "fixed": [
+          {
+            "label": "nav.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              584,
+              360,
+              56
+            ]
+          },
+          {
+            "label": "div.fixed",
+            "position": "fixed",
+            "box": [
+              0,
+              0,
+              360,
+              640
+            ]
+          },
+          {
+            "label": "div.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              0,
+              360,
+              640
+            ]
+          }
+        ],
+        "touch": [
+          {
+            "el": null,
+            "label": "a.mp-hero-card",
+            "w": 328,
+            "h": 112
+          },
+          {
+            "el": null,
+            "label": "button.mp-help",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "a.mp-card",
+            "w": 328,
+            "h": 84
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 298,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 298,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 298,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "button.mp-press",
+            "w": 328,
+            "h": 48
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 120,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 120,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 120,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "input.h-11",
+            "w": 328,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 161,
+            "h": 38
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 161,
+            "h": 38
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 76,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 76,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 76,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 76,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 76,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 76,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 76,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 76,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 328,
+            "h": 48
+          }
+        ],
+        "components": [
+          {
+            "cmp": "CMP-026",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-045",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "18px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-030",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "0px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-025",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-021",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px 16px 0px 0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.16) 0px -4px 16px 0px",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-006",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(107, 114, 128)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "12px"
+            }
+          },
+          {
+            "cmp": "CMP-002",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(107, 114, 128)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "2px",
+              "padding-left": "2px"
+            }
+          },
+          {
+            "cmp": "CMP-003",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-001",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(64, 205, 174)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "22px",
+              "font-weight": "700",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "SCR-122-ST1",
+      "target": "SCR-122",
+      "viewport": "desktop",
+      "viewport_requested": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "method": "emulation",
+      "console_errors": [],
+      "a11y_tool": "basic-dom(button-name,link-name,image-alt,label,html-lang)",
+      "screenshot": "shots/SCR-122-ST1-SCR-122-desktop.png",
+      "interactions": [],
+      "viewport_actual": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "rendered": true,
+      "a11y": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "overflow": false,
+      "clipped": false,
+      "touch_target_violations": 0,
+      "layout": {
+        "scroll_width": 1280,
+        "client_width": 1280,
+        "scroll_height": 991,
+        "viewport_height": 800,
+        "elements": [],
+        "fixed": [
+          {
+            "label": "nav.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              744,
+              1280,
+              56
+            ]
+          },
+          {
+            "label": "div.fixed",
+            "position": "fixed",
+            "box": [
+              0,
+              0,
+              1280,
+              800
+            ]
+          },
+          {
+            "label": "div.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              0,
+              1280,
+              800
+            ]
+          }
+        ],
+        "touch": [
+          {
+            "el": null,
+            "label": "a.mp-hero-card",
+            "w": 568,
+            "h": 112
+          },
+          {
+            "el": null,
+            "label": "button.mp-help",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "a.mp-card",
+            "w": 568,
+            "h": 84
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 538,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 538,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 538,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "button.mp-press",
+            "w": 568,
+            "h": 48
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 200,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 200,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 200,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "input.h-11",
+            "w": 568,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 281,
+            "h": 38
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 281,
+            "h": 38
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 136,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 136,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 136,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 136,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 136,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 136,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 136,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 136,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 568,
+            "h": 48
+          }
+        ],
+        "components": [
+          {
+            "cmp": "CMP-026",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-045",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "18px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-030",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "0px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-025",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-021",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px 16px 0px 0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.16) 0px -4px 16px 0px",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-006",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(107, 114, 128)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "12px"
+            }
+          },
+          {
+            "cmp": "CMP-002",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(107, 114, 128)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "2px",
+              "padding-left": "2px"
+            }
+          },
+          {
+            "cmp": "CMP-003",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-001",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(64, 205, 174)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "22px",
+              "font-weight": "700",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "SCR-122-ST4",
+      "target": "SCR-122",
+      "viewport": "mobile",
+      "viewport_requested": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "method": "emulation",
+      "console_errors": [],
+      "a11y_tool": "basic-dom(button-name,link-name,image-alt,label,html-lang)",
+      "screenshot": "shots/SCR-122-ST4-SCR-122-mobile.png",
+      "interactions": [],
+      "viewport_actual": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "rendered": true,
+      "a11y": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "overflow": false,
+      "clipped": false,
+      "touch_target_violations": 2,
+      "layout": {
+        "scroll_width": 390,
+        "client_width": 390,
+        "scroll_height": 991,
+        "viewport_height": 844,
+        "elements": [],
+        "fixed": [
+          {
+            "label": "nav.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              788,
+              390,
+              56
+            ]
+          },
+          {
+            "label": "div.fixed",
+            "position": "fixed",
+            "box": [
+              0,
+              0,
+              390,
+              844
+            ]
+          },
+          {
+            "label": "div.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              0,
+              390,
+              844
+            ]
+          }
+        ],
+        "touch": [
+          {
+            "el": null,
+            "label": "a.mp-hero-card",
+            "w": 358,
+            "h": 112
+          },
+          {
+            "el": null,
+            "label": "button.mp-help",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "a.mp-card",
+            "w": 358,
+            "h": 84
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 328,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 328,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 328,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "button.mp-press",
+            "w": 358,
+            "h": 48
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 130,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 130,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 130,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "input.h-11",
+            "w": 358,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 176,
+            "h": 38
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 176,
+            "h": 38
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 84,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 84,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 84,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 84,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 84,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 84,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 84,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 84,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 358,
+            "h": 48
+          }
+        ],
+        "components": [
+          {
+            "cmp": "CMP-026",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-045",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "18px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-030",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "0px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-025",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-021",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px 16px 0px 0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.16) 0px -4px 16px 0px",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-023",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(253, 231, 229)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "10px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(179, 38, 30)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "12px",
+              "padding-left": "12px"
+            }
+          },
+          {
+            "cmp": "CMP-006",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(107, 114, 128)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "12px"
+            }
+          },
+          {
+            "cmp": "CMP-002",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(107, 114, 128)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "2px",
+              "padding-left": "2px"
+            }
+          },
+          {
+            "cmp": "CMP-003",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-001",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(64, 205, 174)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "22px",
+              "font-weight": "700",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "SCR-122-ST4",
+      "target": "SCR-122",
+      "viewport": "mobile-sm",
+      "viewport_requested": {
+        "width": 360,
+        "height": 640,
+        "dpr": 2
+      },
+      "method": "emulation",
+      "console_errors": [],
+      "a11y_tool": "basic-dom(button-name,link-name,image-alt,label,html-lang)",
+      "screenshot": "shots/SCR-122-ST4-SCR-122-mobile-sm.png",
+      "interactions": [],
+      "viewport_actual": {
+        "width": 360,
+        "height": 640,
+        "dpr": 2
+      },
+      "rendered": true,
+      "a11y": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "overflow": false,
+      "clipped": false,
+      "touch_target_violations": 2,
+      "layout": {
+        "scroll_width": 360,
+        "client_width": 360,
+        "scroll_height": 1004,
+        "viewport_height": 640,
+        "elements": [],
+        "fixed": [
+          {
+            "label": "nav.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              584,
+              360,
+              56
+            ]
+          },
+          {
+            "label": "div.fixed",
+            "position": "fixed",
+            "box": [
+              0,
+              0,
+              360,
+              640
+            ]
+          },
+          {
+            "label": "div.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              0,
+              360,
+              640
+            ]
+          }
+        ],
+        "touch": [
+          {
+            "el": null,
+            "label": "a.mp-hero-card",
+            "w": 328,
+            "h": 112
+          },
+          {
+            "el": null,
+            "label": "button.mp-help",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "a.mp-card",
+            "w": 328,
+            "h": 84
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 298,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 298,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 298,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "button.mp-press",
+            "w": 328,
+            "h": 48
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 120,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 120,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 120,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "input.h-11",
+            "w": 328,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 161,
+            "h": 38
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 161,
+            "h": 38
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 76,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 76,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 76,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 76,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 76,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 76,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 76,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 76,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 328,
+            "h": 48
+          }
+        ],
+        "components": [
+          {
+            "cmp": "CMP-026",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-045",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "18px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-030",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "0px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-025",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-021",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px 16px 0px 0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.16) 0px -4px 16px 0px",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-023",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(253, 231, 229)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "10px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(179, 38, 30)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "12px",
+              "padding-left": "12px"
+            }
+          },
+          {
+            "cmp": "CMP-006",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(107, 114, 128)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "12px"
+            }
+          },
+          {
+            "cmp": "CMP-002",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(107, 114, 128)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "2px",
+              "padding-left": "2px"
+            }
+          },
+          {
+            "cmp": "CMP-003",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-001",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(64, 205, 174)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "22px",
+              "font-weight": "700",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "SCR-122-ST4",
+      "target": "SCR-122",
+      "viewport": "desktop",
+      "viewport_requested": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "method": "emulation",
+      "console_errors": [],
+      "a11y_tool": "basic-dom(button-name,link-name,image-alt,label,html-lang)",
+      "screenshot": "shots/SCR-122-ST4-SCR-122-desktop.png",
+      "interactions": [],
+      "viewport_actual": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1
+      },
+      "rendered": true,
+      "a11y": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "overflow": false,
+      "clipped": false,
+      "touch_target_violations": 0,
+      "layout": {
+        "scroll_width": 1280,
+        "client_width": 1280,
+        "scroll_height": 991,
+        "viewport_height": 800,
+        "elements": [],
+        "fixed": [
+          {
+            "label": "nav.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              744,
+              1280,
+              56
+            ]
+          },
+          {
+            "label": "div.fixed",
+            "position": "fixed",
+            "box": [
+              0,
+              0,
+              1280,
+              800
+            ]
+          },
+          {
+            "label": "div.pointer-events-none",
+            "position": "fixed",
+            "box": [
+              0,
+              0,
+              1280,
+              800
+            ]
+          }
+        ],
+        "touch": [
+          {
+            "el": null,
+            "label": "a.mp-hero-card",
+            "w": 568,
+            "h": 112
+          },
+          {
+            "el": null,
+            "label": "button.mp-help",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "a.mp-card",
+            "w": 568,
+            "h": 84
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 538,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 538,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "a.mp-press",
+            "w": 538,
+            "h": 76
+          },
+          {
+            "el": null,
+            "label": "button.mp-press",
+            "w": 568,
+            "h": 48
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 200,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 200,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "a.flex",
+            "w": 200,
+            "h": 55
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "input.h-11",
+            "w": 568,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 281,
+            "h": 38
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 281,
+            "h": 38
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 136,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 136,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 136,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 136,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 136,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 136,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 136,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.h-11",
+            "w": 136,
+            "h": 44
+          },
+          {
+            "el": null,
+            "label": "button.flex",
+            "w": 568,
+            "h": 48
+          }
+        ],
+        "components": [
+          {
+            "cmp": "CMP-026",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          },
+          {
+            "cmp": "CMP-045",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "rgba(0, 0, 0, 0.12) 0px 1px 3px 0px",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "18px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-030",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "0px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(213, 217, 224)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "4px"
+            }
+          },
+          {
+            "cmp": "CMP-025",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "\"Pretendard Variable\", Pretendard, system-ui, sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-021",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "16px 16px 0px 0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.16) 0px -4px 16px 0px",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-023",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(253, 231, 229)",
+              "background-image": "none",
+              "color": "rgb(179, 38, 30)",
+              "border-radius": "10px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(179, 38, 30)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "12px",
+              "padding-left": "12px"
+            }
+          },
+          {
+            "cmp": "CMP-006",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(250, 255, 253)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(107, 114, 128)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "12px"
+            }
+          },
+          {
+            "cmp": "CMP-002",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "1px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(107, 114, 128)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "2px",
+              "padding-left": "2px"
+            }
+          },
+          {
+            "cmp": "CMP-003",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgba(0, 0, 0, 0)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "0px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "16px",
+              "font-weight": "400",
+              "padding-top": "0px",
+              "padding-left": "0px"
+            }
+          },
+          {
+            "cmp": "CMP-001",
+            "variant": "",
+            "state": "",
+            "el": null,
+            "style": {
+              "background-color": "rgb(64, 205, 174)",
+              "background-image": "none",
+              "color": "rgb(26, 29, 35)",
+              "border-radius": "10px",
+              "border-top-width": "0px",
+              "border-top-style": "solid",
+              "border-top-color": "rgb(26, 29, 35)",
+              "box-shadow": "none",
+              "font-family": "system-ui, -apple-system, \"Apple SD Gothic Neo\", sans-serif",
+              "font-size": "22px",
+              "font-weight": "700",
+              "padding-top": "0px",
+              "padding-left": "16px"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

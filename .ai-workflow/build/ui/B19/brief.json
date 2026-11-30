@@ -4,7 +4,7 @@
   "title": "청백전 삭제 범위 확대(CP-001, CP-002 정합화): 종료 전 삭제·종료 차단·삭제 메뉴(SCR-241·SCR-112)",
   "kind": "ui",
   "goal": "변경 계약 CP-001(기획 r15 C-32·AC-134·AC-166·FLOW-005-S1c, UXD-114, VD-068 CP-001 항목)을 구현한다. 기존 삭제 API(DELETE /api/club-matches/{id}?version=)를 그대로 쓰고 서버가 권한(운영진)·상태((CP-002·기획 r16) 종료가 아니면 결과·운영 이력이 있어도 삭제, 종료는 거부. 삭제된 결과는 회원 전적·랭크에서도 빠짐)를 행 잠금 + version으로 검사한 뒤 경기 선수·경기·참가자·청백전을 한 트랜잭션에서 지운다. 회원·게스트·명단 점수는 지우지 않는다. 확정 때 1라운드가 진행 중으로 설정된 것만으로는 막지 않는다. FE Mock 어댑터도 같은 규칙. 화면: 생성 페이지 머리글 더보기 → 메뉴 '청백전 삭제'(위험 톤), 진행 예정 상세(운영진) 머리글 더보기 메뉴 '청백전 삭제', 이름 있는 확인 창, 성공 시 목록 + 토스트, 실패 시 화면 유지 + 안내, 충돌 확인 창. 삭제할 수 없는 상태·회원에게는 메뉴 없음. 마이그레이션 없음, DB 검증은 임시 PostgreSQL에서만.",
-  "plan_revision": 16,
+  "plan_revision": 17,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -609,10 +609,10 @@
     "UI Plan(.ai-workflow/build/ui/<배치>/plan.json)을 쓰고 ui-plan-validate가 통과한 뒤 구현합니다."
   ],
   "sources": {
-    "docs/design/02-screens.md": "0818abf07f2775412f66fdc7a2f211fd474309336a7e925ea2bd108e87bd7181",
+    "docs/design/02-screens.md": "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
     "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
     "docs/design/05-design-traceability.md": "afbe7ce228dd5aea530bbc35c3dce124ea24434c82426f551aeabf9ee89e0a49",
-    "docs/design/07-design-direction.md": "e332776ebde033ac0a611f0f9d13187d05abfb94e35b02157516e9a62607990b",
+    "docs/design/07-design-direction.md": "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
     "docs/build/implementation-plan.json": "c8a064b0aeb61d8790f29f4126a5bc4cee52562839944e7b34f211cfae0c6790",
     "docs/build/ui-map.json": "fde099e6f8fa21362c490697026178242c720827c55f5be8aab3f765cb95c630",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
@@ -1607,5 +1607,5 @@
     ],
     "digest": "aeca9620f989b5cd78aac2013b581198fc9f5ad377202a3ab344f7f966e2e397"
   },
-  "digest": "00b877b47834a00cdf2969a2f98382f7cc36e9d6ed5933217428dc7ed71f9cb6"
+  "digest": "4641a16a30d987c40eee0386189f57dac3f597f390f93ca5c55de5adbc4f5369"
 }

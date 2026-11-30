@@ -4,7 +4,7 @@
   "title": "청백전 단계형 생성 페이지(SCR-241–246) — Preview r8 그대로",
   "kind": "ui",
   "goal": "(r4) Preview r8(승인 2026-11-25, design-preview 트리 fc451408…)의 레이아웃·색·카드·아이콘·이미지·여백·타이포·상호작용을 제품에 그대로 구현한다(재해석 금지, design-preview는 시각 참고만·import·복사 금지). 팀전 5단계·개인전 4단계, 단계별 저장·복원·재진입, 이탈 확인, 대진 폐기 확인, 충돌·재시도, 준비 중 삭제, 확정 후 SCR-112 연결. Preview 보류 결정 B-18(360 현행 유지)·B-21(아바타 5개+n) 적용, B-19·B-22는 이 배치에서 구현·검증 (r6) 범위는 이 배치가 바꾸는 파일 중심(기존 청백전 공용 표현 파일 ClubMatchDetailParts·ui/·clubmatch.css 제외) (r12) SCR-241·244·245의 소유를 B16으로 옮겼습니다(UX Spec r11의 라운드 상태를 B16이 구현하므로 B11 재검증과 B16 시작이 서로 막히지 않게). 이 배치는 세 화면을 touches로 둡니다.",
-  "plan_revision": 16,
+  "plan_revision": 17,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -1959,10 +1959,10 @@
     "UI Plan(.ai-workflow/build/ui/<배치>/plan.json)을 쓰고 ui-plan-validate가 통과한 뒤 구현합니다."
   ],
   "sources": {
-    "docs/design/02-screens.md": "0818abf07f2775412f66fdc7a2f211fd474309336a7e925ea2bd108e87bd7181",
+    "docs/design/02-screens.md": "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
     "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
     "docs/design/05-design-traceability.md": "afbe7ce228dd5aea530bbc35c3dce124ea24434c82426f551aeabf9ee89e0a49",
-    "docs/design/07-design-direction.md": "e332776ebde033ac0a611f0f9d13187d05abfb94e35b02157516e9a62607990b",
+    "docs/design/07-design-direction.md": "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
     "docs/build/implementation-plan.json": "c8a064b0aeb61d8790f29f4126a5bc4cee52562839944e7b34f211cfae0c6790",
     "docs/build/ui-map.json": "fde099e6f8fa21362c490697026178242c720827c55f5be8aab3f765cb95c630",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
@@ -4678,5 +4678,5 @@
     ],
     "digest": "54c7939125b6e55a8d3c9e2e0ec0f77d74b3de503357d2b1b771bcc6780eb048"
   },
-  "digest": "7a3448c71eb9ba89d4b9bf51d2826e2f50b27ea9c68624bfdca8e033efa0c8d2"
+  "digest": "694bc34af96ce4d2e040aaf7a2cf01f96166a3e13733fbab7b4c2f429f1d0d50"
 }

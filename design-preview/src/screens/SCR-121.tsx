@@ -1,6 +1,7 @@
-import { CalendarCheck, ChartColumn, ChevronRight, CircleHelp, ClipboardList, Clock, Crown, LogOut, Trophy } from 'lucide-react'
+import { CalendarCheck, ChartColumn, ChevronRight, CircleHelp, ClipboardList, Clock, Crown, LogOut, Swords, Trophy } from 'lucide-react'
 import { AppNav } from '../components/smapsh/AppNav'
 import { Screen, ScrollSafeArea } from '../components/smapsh/Layout'
+import { PageHeader } from '../components/smapsh/PageHeader'
 import { me } from '../mock/data'
 import { myActivity, myActivityNoRank } from '../mock/myPage'
 import { previewHref } from '../previewLinks'
@@ -12,6 +13,7 @@ import '../mypage.css'
 // - 랭크·승률·경기·승·패는 기존 값 그대로(C-07·C-17, 별도 산정 없음). 참여 횟수·최근 목록은 종료된 청백전만(AC-167·168)
 // - 역할 배지: 운영진·슈퍼 관리자만(AC-169). 회원은 배지 없음. 1–10 점수 없음(AC-017)
 // - 시안의 '이번 달 참여'·'누적 경기' 칸, '활동 리포트' 카드, 예시 숫자·이름·날짜는 넣지 않음(CP-003 계약)
+// (CP-004) 공통 흰 헤더 · 민트 히어로 = 프로필 카드 · 상세와 같은 카드 면 · 최근 청백전 경기 아이콘 · 로그아웃 위험 글자 한 줄
 // 상태: ST1 기본(회원) / ST1-ADMIN 기본(운영진 배지) / ST3 청백전 기록 없음(AC-055) / ST7 랭크 없음(AC-046)
 const BASE = import.meta.env.BASE_URL
 const SHUTTLE = `${BASE}assets/AST-046.png`
@@ -27,25 +29,12 @@ export function Scr121({ stateId }: { stateId: string }) {
   return (
     <Screen scr="SCR-121" st={stateId} platform="mobile">
       <div className="mp">
-        <header className="mp-head">
-          <div className="mp-logo" aria-label="SMAPSH">
-            <img src={`${BASE}brand/smapsh-symbol.svg`} alt="" aria-hidden />
-            <span aria-hidden>SMAPSH</span>
-          </div>
-        </header>
-
-        <div className="mp-hero">
-          <div className="mp-hero-light" aria-hidden />
-          <img className="mp-shuttle" src={SHUTTLE} alt="" aria-hidden />
-          <div className="mp-hero-text">
-            <h1 className="mp-title">마이페이지</h1>
-            <p className="mp-desc">나의 청백전 활동을 한눈에 확인하세요.</p>
-          </div>
-        </div>
+        {/* (CP-004) 다른 탭 화면과 같은 흰 공통 헤더, 제목 왼쪽(로고 머리글·본문 제목 없음) */}
+        <PageHeader title="마이페이지" leading="none" trailing="none" />
 
         <main className="mp-body">
           {/* 프로필 카드: 누르면 프로필 수정 시트(SCR-122). 1–10 점수 없음 */}
-          <a href={previewHref('SCR-122')} className="mp-card mp-card-tint mp-press mp-profile" aria-label={`프로필 수정: ${me.name}`} data-testid="profile-card">
+          <a href={previewHref('SCR-122')} className="mp-hero-card mp-press mp-profile" aria-label={`프로필 수정: ${me.name}`} data-testid="profile-card">
             <span className="mp-avatar" aria-hidden>
               <img src={SHUTTLE} alt="" />
             </span>
@@ -120,7 +109,7 @@ export function Scr121({ stateId }: { stateId: string }) {
               <ClipboardList aria-hidden />
               나의 경기 기록
             </h2>
-            <a href={previewHref('SCR-111')} className="mp-card mp-card-tint mp-press mp-link-card">
+            <a href={previewHref('SCR-111')} className="mp-card mp-press mp-link-card">
               <span className="mp-link-icon" aria-hidden>
                 <CalendarCheck />
               </span>
@@ -149,7 +138,7 @@ export function Scr121({ stateId }: { stateId: string }) {
                     <li key={m.id}>
                       <a href={previewHref('SCR-112')} className="mp-press mp-recent-row">
                         <span className="mp-recent-thumb" aria-hidden>
-                          <img src={SHUTTLE} alt="" />
+                          <Swords />
                         </span>
                         <span className="mp-recent-text">
                           <span className="mp-recent-name">{m.name}</span>
@@ -167,7 +156,7 @@ export function Scr121({ stateId }: { stateId: string }) {
             </div>
           </section>
 
-          <button type="button" className="mp-card mp-press mp-logout" data-cmp="CMP-030">
+          <button type="button" className="mp-press mp-logout" data-cmp="CMP-030">
             <LogOut aria-hidden />
             로그아웃
           </button>

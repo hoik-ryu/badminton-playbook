@@ -1,10 +1,10 @@
-import { CalendarCheck, ChartColumn, ChevronRight, CircleHelp, ClipboardList, Clock, Crown, LogOut, Trophy } from 'lucide-react'
+import { CalendarCheck, ChartColumn, ChevronRight, CircleHelp, ClipboardList, Clock, Crown, LogOut, Swords, Trophy } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useRevalidator, useRouteLoaderData } from 'react-router'
 
-import symbolUrl from '../assets/brand/smapsh-symbol.svg'
 import { Button } from '../components/Button'
 import { NoticeBox } from '../components/NoticeBox'
+import { PageHeader } from '../components/PageHeader'
 import { Sheet } from '../components/Sheet'
 import { useSheetRoute } from '../components/sheetHooks'
 import { StateView } from '../components/StateView'
@@ -18,6 +18,7 @@ import '../styles/mypage.css'
 
 // SCR-121 마이페이지(/me). US-019·016·025, FLOW-007-S1·S1a, AC-005·017·045·046·053·055·067, UXD-054·056·057
 // (CP-003) 카드형 개편 — 기획 r17 AC-167·168·169, VD-087, 승인 Preview(design-preview/src/screens/SCR-121.tsx)와 같은 구성
+// (CP-004) 디자인 일관성 — 흰 공통 헤더(PageHeader), 민트 히어로 = 프로필 카드, 상세와 같은 카드 면, 최근 청백전 경기 아이콘, 로그아웃 위험 글자 한 줄
 // - 순서: 히어로(로고·'마이페이지'·셔틀콕 AST-046) → 프로필 카드(이름·역할 배지·성별·급수, 누르면 프로필 수정 SCR-122 시트)
 //   → 나의 활동(참여 횟수 · 랭크와 '?' · 승률 + 경기·승·패) → 나의 경기 기록('청백전 기록' → SCR-111) → 최근 참여한 청백전(→ SCR-112) → 로그아웃
 // - 랭크·승률·경기·승·패는 서버 값 그대로(C-07·C-17, 별도 산정 없음). 참여 횟수·최근 목록은 종료된 청백전의 회원 참가만(AC-167·168)
@@ -85,21 +86,8 @@ export function MyPage() {
   const st = load.kind === 'loading' ? 'SCR-121-ST2' : load.kind === 'error' ? 'SCR-121-ST4' : load.record.games === 0 ? 'SCR-121-ST3' : load.record.rank === null ? 'SCR-121-ST7' : 'SCR-121-ST1'
   return (
     <section data-scr="SCR-121" data-st={st} className="mp flex w-full max-w-[600px] flex-1 flex-col">
-      <header className="mp-head">
-        <div className="mp-logo" aria-label="SMAPSH">
-          <img src={symbolUrl} alt="" aria-hidden />
-          <span aria-hidden>SMAPSH</span>
-        </div>
-      </header>
-
-      <div className="mp-hero">
-        <div className="mp-hero-light" aria-hidden />
-        <img className="mp-shuttle" src={SHUTTLE_URL} alt="" aria-hidden onError={(e) => (e.currentTarget.style.display = 'none')} />
-        <div className="mp-hero-text">
-          <h1 className="mp-title">마이페이지</h1>
-          <p className="mp-desc">나의 청백전 활동을 한눈에 확인하세요.</p>
-        </div>
-      </div>
+      {/* (CP-004) 다른 탭 화면과 같은 흰 공통 헤더(CMP-026), 제목 왼쪽 */}
+      <PageHeader title="마이페이지" />
 
       <div className="mp-body pb-6">
         {logoutFailed && (
@@ -121,7 +109,7 @@ export function MyPage() {
               ref={editRef}
               type="button"
               aria-labelledby={['mp-name', roleLabel ? 'mp-role' : null, 'mp-meta', 'mp-edit'].filter(Boolean).join(' ')}
-              className="mp-card mp-card-tint mp-press mp-profile"
+              className="mp-hero-card mp-press mp-profile"
               onClick={() => open('profile')}
             >
               <span className="mp-avatar" aria-hidden>
@@ -199,7 +187,7 @@ export function MyPage() {
                 <ClipboardList aria-hidden />
                 나의 경기 기록
               </h2>
-              <Link to="/club-matches" className="mp-card mp-card-tint mp-press mp-link-card">
+              <Link to="/club-matches" className="mp-card mp-press mp-link-card">
                 <span className="mp-link-icon" aria-hidden>
                   <CalendarCheck />
                 </span>
@@ -228,7 +216,7 @@ export function MyPage() {
                       <li key={m.id}>
                         <Link to={`/club-matches/${m.id}`} className="mp-press mp-recent-row">
                           <span className="mp-recent-thumb" aria-hidden>
-                            <img src={SHUTTLE_URL} alt="" />
+                            <Swords />
                           </span>
                           <span className="mp-recent-text">
                             <span className="mp-recent-name">{m.name}</span>
@@ -249,7 +237,7 @@ export function MyPage() {
         )}
 
         {/* 로그아웃: 항상 맨 아래(ST4에서도 표시), 확인 없이 */}
-        <button type="button" data-cmp="CMP-030" onClick={() => void signOut()} disabled={leaving} aria-busy={leaving || undefined} className="mp-card mp-press mp-logout disabled:opacity-60">
+        <button type="button" data-cmp="CMP-030" onClick={() => void signOut()} disabled={leaving} aria-busy={leaving || undefined} className="mp-press mp-logout disabled:opacity-60">
           <LogOut aria-hidden />
           {leaving ? '로그아웃하는 중' : '로그아웃'}
         </button>

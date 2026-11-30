@@ -1,0 +1,87 @@
+{
+  "format": "design-explore-measure-spec/v1",
+  "run_id": "CV20261130-050522-fbd9ab",
+  "round": "CR-004",
+  "phase": "change",
+  "mode": "change",
+  "method": "emulation",
+  "viewports": [
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2.0,
+      "mobile": true
+    },
+    {
+      "name": "mobile-sm",
+      "width": 360,
+      "height": 640,
+      "dpr": 2.0,
+      "mobile": true
+    },
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 800,
+      "dpr": 1.0,
+      "mobile": false
+    }
+  ],
+  "checks": {
+    "touch_min_px": 44,
+    "contrast_min": 4.5,
+    "contrast_large_min": 3.0,
+    "overlap_min_px": 4
+  },
+  "pages": [
+    {
+      "variant": "SCR-121-ST1",
+      "target": "SCR-121",
+      "file": "/var/folders/vv/nr8pb56n333fdjs9bx8jwm5r0000gn/T/pd-change-measure-vdpqes8d/preview/__pd_measure_dist/__pd_measure.html",
+      "url": "http://127.0.0.1:62801/__pd_measure.html#SCR-121/SCR-121-ST1",
+      "elements": [],
+      "layouts": []
+    },
+    {
+      "variant": "SCR-121-ST3",
+      "target": "SCR-121",
+      "file": "/var/folders/vv/nr8pb56n333fdjs9bx8jwm5r0000gn/T/pd-change-measure-vdpqes8d/preview/__pd_measure_dist/__pd_measure.html",
+      "url": "http://127.0.0.1:62801/__pd_measure.html#SCR-121/SCR-121-ST3",
+      "elements": [],
+      "layouts": []
+    },
+    {
+      "variant": "SCR-121-ST7",
+      "target": "SCR-121",
+      "file": "/var/folders/vv/nr8pb56n333fdjs9bx8jwm5r0000gn/T/pd-change-measure-vdpqes8d/preview/__pd_measure_dist/__pd_measure.html",
+      "url": "http://127.0.0.1:62801/__pd_measure.html#SCR-121/SCR-121-ST7",
+      "elements": [],
+      "layouts": []
+    },
+    {
+      "variant": "SCR-122-ST1",
+      "target": "SCR-122",
+      "file": "/var/folders/vv/nr8pb56n333fdjs9bx8jwm5r0000gn/T/pd-change-measure-vdpqes8d/preview/__pd_measure_dist/__pd_measure.html",
+      "url": "http://127.0.0.1:62801/__pd_measure.html#SCR-122/SCR-122-ST1",
+      "elements": [],
+      "layouts": []
+    },
+    {
+      "variant": "SCR-122-ST4",
+      "target": "SCR-122",
+      "file": "/var/folders/vv/nr8pb56n333fdjs9bx8jwm5r0000gn/T/pd-change-measure-vdpqes8d/preview/__pd_measure_dist/__pd_measure.html",
+      "url": "http://127.0.0.1:62801/__pd_measure.html#SCR-122/SCR-122-ST4",
+      "elements": [],
+      "layouts": []
+    }
+  ],
+  "report": "/Users/hoikryu/Desktop/badminton-playbook/.ai-workflow/changes/CR-004/runs/CV20261130-050522-fbd9ab/report.json",
+  "screenshot_dir": "shots",
+  "extensions": {},
+  "asset_fallback": false,
+  "asset_block_pattern": null,
+  "rules": [
+    "변경 요청 영향 화면 검증: 화면 단독 렌더(data-target=화면 ID). 사실만 기록하고 판정은 엔진이 합니다."
+  ]
+}

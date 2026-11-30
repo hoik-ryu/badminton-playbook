@@ -3,7 +3,7 @@
   "enabled": true,
   "enabled_at": "2026-11-26T05:04:51Z",
   "statement": "변경 패키지를 안전하게 활성화할 수 있다면 활성화 절차를 진행하세요. 활성화 자체에 동의합니다.",
-  "seq": 3,
+  "seq": 4,
   "packages": {
     "CP-001": {
       "id": "CP-001",
@@ -27760,7 +27760,510 @@
         "artifacts": "39026e442ed7ff12fcc2b72dda3edca0514be3e36c6bfb35405aad6f75168ff2"
       },
       "finalized_at": "2026-11-30T04:39:20Z"
+    },
+    "CP-004": {
+      "id": "CP-004",
+      "uid": "0ad5c478eb094560aa3dc12a872ba3cd",
+      "status": "approved",
+      "opened_at": "2026-11-30T05:01:20Z",
+      "base": {
+        "commit": "09b4f6e0d37590f8b0c0008a92a74db8e9cbcb3a",
+        "dirty": {},
+        "backed_up": [],
+        "backup_dir": ".ai-workflow/changes/CP-004/pre",
+        "planning": {
+          "mode": "approved",
+          "revision": 17,
+          "approved_revision": "17",
+          "approved_hashes": {
+            "docs/planning/02-prd.md": "1d63ce990495db8a82e06d9fae3f75aa88a4b0cd8f9e865f0f7021d98d0a3fbf",
+            "docs/planning/03-user-stories.md": "e02f1a559b98c0e07bd0b71d46b096852ebf7c1fe4dbd2e9f3da7e90b20fd444",
+            "docs/planning/04-user-flows.md": "84b80169661570488f82a1762c09674846cff548a0bbf7a67ae07c007dcf2a99",
+            "docs/planning/05-acceptance-criteria.md": "8280fc8e16086c891f75202f779aee3252204b46e97a539e2031a70e476089c4"
+          },
+          "submitted": null
+        },
+        "design_digest": "facc0e4fe441818be51b848c09f64c7c80067d25b9f58e2d097272faf46707a8",
+        "plan": {
+          "status": "approved",
+          "revision": 17,
+          "hashes": {
+            "docs/build/implementation-plan.json": "c8a064b0aeb61d8790f29f4126a5bc4cee52562839944e7b34f211cfae0c6790",
+            "docs/build/00-implementation-plan.md": "f9103e230a95a42ebf3f5b3cc4216889d5f2d7c436c1146a3048acf4dd8a5c53",
+            "docs/build/build-profile.toml": "dfc8a07b52acbf22a7363d948d567abc41924e4145b594bf605fd5f5cf3a2463"
+          }
+        }
+      },
+      "contract": {
+        "revision": 1,
+        "file": "docs/changes/CP-004.json",
+        "md": "docs/changes/CP-004.md",
+        "sha256": "9a4802748aebc5445feccc902080a2faad5a5dcfaaaba47f0e44f3bf1416e2ea",
+        "scope": {
+          "schema": "change-contract/v1",
+          "purpose": "마이페이지(SCR-121)의 머리글·히어로·카드 표현을 다른 탭 화면과 같은 공통 레이아웃으로 맞춘다(디자인 일관성, 기능·데이터·권한·흐름 불변)",
+          "policy": "① 화면 위는 다른 탭 화면과 같은 흰 공통 페이지 헤더(높이 56, 제목 '마이페이지' 왼쪽 22·굵게). SMAPSH 로고 머리글, 본문 큰 제목, 안내 문구, 화면 전체 폭 민트 그라데이션은 없앤다. ② 민트 히어로와 프로필 카드를 한 카드로 합친다: 청백전 상세 히어로와 같은 표현(hero.bg → bg.page 135° 그라데이션, radius.sheet, 테두리·그림자 없음). 내용(아바타·이름·역할 배지·성별·급수·화살표, 누르면 프로필 수정)과 접근성 이름은 그대로. 히어로 장식 셔틀콕은 두지 않고 아바타 셔틀콕 1개만 둔다. ③ 나머지 카드는 청백전 상세 카드와 같은 면(border.default 테두리 · radius.sheet · elevation.card), 민트 그림자·카드 안 그라데이션·사선 빛 제거. ④ 섹션 제목 18·700과 아이콘, 섹션 사이 space.6, 본문 좌우 16. ⑤ 최근 참여한 청백전의 셔틀콕 썸네일을 하단 탭 '청백전'과 같은 Lucide Swords 아이콘으로 바꾼다. ⑥ 로그아웃은 앱의 위험 동작 표현(더보기 메뉴 위험 항목과 같은 status.danger.fg 글자·아이콘)으로 카드 없는 한 줄(높이 48, 위쪽 구분선), 확인 없이 로그아웃(AC-005) 유지. ⑦ 정보 구성·순서·데이터·상태(ST1·ST2·ST3·ST4·ST7)·테스트 ID·영역 이름은 그대로. ⑧ 청백전 생성 화면의 승인된 로고 머리글 예외는 유지하고, 다른 화면의 여백·카드 표현 차이는 바꾸지 않고 후속 검토 목록으로 남긴다. ⑨ 제품 코드 반영 전에 Preview(튜토리얼·청백전 목록·청백전 상세와 나란히 비교)를 사용자가 먼저 확인한다.",
+          "ids": {
+            "add": [],
+            "modify": [],
+            "remove": []
+          },
+          "keep": [
+            "마이페이지 기능·데이터·권한·흐름(활동 요약·최근 청백전·역할 배지·프로필 수정 시트·랭크 기준 시트·로그아웃)과 화면 상태",
+            "기획 문서(r17)·API·DB 변경 없음",
+            "공통 페이지 헤더·하단 탭·04 토큰·공통 컴포넌트 계약은 바꾸지 않음(기존 공통 헤더를 그대로 사용)",
+            "다른 화면(튜토리얼·청백전 목록·상세·생성·운영)의 디자인과 코드",
+            "기존 테스트는 바꾸지 않음(리허설에서 FE 399·타입·린트가 수정 없이 통과함을 확인)",
+            "위험 표기(data_loss·permission·privacy·security)는 재작업 배치 B20의 계획 위험 태그를 맞춘 것. 데이터·권한·인증 동작 변경 없음"
+          ],
+          "design": {
+            "units": [
+              "SCR-121",
+              "VD-087",
+              "UXD-054"
+            ],
+            "screens": [
+              "SCR-121"
+            ],
+            "files": []
+          },
+          "build": {
+            "rework": [
+              "B20"
+            ],
+            "regression": []
+          },
+          "review": [],
+          "files": [
+            "frontend/src/pages/MyPage.tsx",
+            "frontend/src/styles/mypage.css"
+          ],
+          "db_api": {
+            "migrations": [],
+            "api": {
+              "add": [],
+              "modify": [],
+              "remove": []
+            }
+          },
+          "tests": {
+            "remove": [],
+            "modify": [],
+            "add": []
+          },
+          "risky_ops": [
+            "data_loss",
+            "permission",
+            "privacy",
+            "security"
+          ],
+          "verification": [
+            "디자인: SCR-121 Preview 수정 → preview-check·화면 실측(360·390·1440) → 튜토리얼·청백전 목록·상세와 나란히 비교한 뒤 사용자 Preview 확인",
+            "구현: B20 재작업 검증(기존 AC-053·055·167·168·169 테스트 그대로 통과), 엔진 회귀 범위 배치 회귀, make check",
+            "실제 API E2E(check-mypage-api.mjs) 회귀: 영역·테스트 ID·접근성 이름 유지 확인"
+          ]
+        }
+      },
+      "contract_approvals": [
+        {
+          "revision": 1,
+          "contract_sha256": "9a4802748aebc5445feccc902080a2faad5a5dcfaaaba47f0e44f3bf1416e2ea",
+          "impact_digest": "453a39b98df6359822c48cf564842ecf4b8b70a0520a145ccfff84370b3fe687",
+          "base": {
+            "planning_approved": {
+              "docs/planning/02-prd.md": "1d63ce990495db8a82e06d9fae3f75aa88a4b0cd8f9e865f0f7021d98d0a3fbf",
+              "docs/planning/03-user-stories.md": "e02f1a559b98c0e07bd0b71d46b096852ebf7c1fe4dbd2e9f3da7e90b20fd444",
+              "docs/planning/04-user-flows.md": "84b80169661570488f82a1762c09674846cff548a0bbf7a67ae07c007dcf2a99",
+              "docs/planning/05-acceptance-criteria.md": "8280fc8e16086c891f75202f779aee3252204b46e97a539e2031a70e476089c4"
+            },
+            "design": "facc0e4fe441818be51b848c09f64c7c80067d25b9f58e2d097272faf46707a8",
+            "plan": {
+              "docs/build/implementation-plan.json": "c8a064b0aeb61d8790f29f4126a5bc4cee52562839944e7b34f211cfae0c6790",
+              "docs/build/00-implementation-plan.md": "f9103e230a95a42ebf3f5b3cc4216889d5f2d7c436c1146a3048acf4dd8a5c53",
+              "docs/build/build-profile.toml": "dfc8a07b52acbf22a7363d948d567abc41924e4145b594bf605fd5f5cf3a2463"
+            }
+          },
+          "statement": "CP-004 변경 계약을 승인한다.",
+          "kind": "user",
+          "impact_scope": [],
+          "user_scope": {
+            "rework": [
+              "B20"
+            ],
+            "regression": []
+          },
+          "at": "2026-11-30T05:04:17Z",
+          "digest": "aaacf1a01857eb303e87db4c12fc7e8ceadff65575845287c784948f4c0f0019"
+        }
+      ],
+      "impact": {
+        "seeds": [],
+        "added": [],
+        "removed": [],
+        "items": [],
+        "direct": [],
+        "indirect": [],
+        "screens": [],
+        "review_screens": [],
+        "design_units": [],
+        "preview_files": [],
+        "stages_affected": [],
+        "stages_inherited": [
+          "ux_planning",
+          "ux_spec",
+          "design_direction",
+          "preview"
+        ],
+        "batches": [],
+        "code_mentions": {},
+        "doc_mentions": {},
+        "dangling_refs": [],
+        "historical_refs": [],
+        "widened": [],
+        "digest": "453a39b98df6359822c48cf564842ecf4b8b70a0520a145ccfff84370b3fe687"
+      },
+      "planning_diff": {
+        "known": true,
+        "added": [],
+        "modified": [],
+        "removed": []
+      },
+      "gaps": {
+        "design_units": [],
+        "batches": [],
+        "code_files": [],
+        "planning_ids": []
+      },
+      "planning": {},
+      "design": {
+        "reviewed_unchanged": []
+      },
+      "build": {},
+      "final": {
+        "bundle": {
+          "package": "CP-004",
+          "uid": "0ad5c478eb094560aa3dc12a872ba3cd",
+          "contract": {
+            "revision": 1,
+            "sha256": "9a4802748aebc5445feccc902080a2faad5a5dcfaaaba47f0e44f3bf1416e2ea",
+            "approval_digest": "aaacf1a01857eb303e87db4c12fc7e8ceadff65575845287c784948f4c0f0019"
+          },
+          "planning": null,
+          "design": {
+            "cr": "CR-004",
+            "cr_uid": "e74ed923d6874bf6be71ffb577b64e59",
+            "submitted_digest": "22fa2bc2bedbdcb2956241412766e72856bc6a041d32ca4e5e36fdf0f496d208",
+            "verification_digest": "1a7b126689c6a9944b4c2dae6bb8238fb5d846a7d34cf4f33b6bc5128d27ce0e",
+            "screen_verification": "completed"
+          },
+          "reviewed_unchanged": [],
+          "plan": null,
+          "batches": {
+            "B0": {
+              "status": "approved",
+              "run_id": "20261130-160555-90bcc8",
+              "digest": "fb70c73f861858e708c8be0c3228c8fe3be5c0fc2813bd2c3a34bba38336f943",
+              "package": "CP-004",
+              "ui_evidence": null,
+              "scope": "regression_engine"
+            },
+            "B10": {
+              "status": "verified",
+              "run_id": "20261130-160700-dd2c6f",
+              "digest": "1b3beb55d99c623585125429aabef4887f7f17bce476c391b8c4cd81107961ab",
+              "package": "CP-004",
+              "ui_evidence": null,
+              "scope": "regression_engine"
+            },
+            "B11": {
+              "status": "verified",
+              "run_id": "20261130-160808-2ef3b1",
+              "digest": "e185f43526dc32bd8194416a8b6db5b053ddf5790ea4cea2783b8b6b81aa956e",
+              "package": "CP-004",
+              "ui_evidence": "d428aa0f2004ff61118dbc96be8f6f07fedb62a84f69411cc07ce223ed611d11",
+              "scope": "regression_engine"
+            },
+            "B12": {
+              "status": "verified",
+              "run_id": "20261130-160916-7950b1",
+              "digest": "d38cd38f7c2eeca575fc67ad3ae6aa91ae0be6f865e8206c352b1bdf76863f8c",
+              "package": "CP-004",
+              "ui_evidence": null,
+              "scope": "regression_engine"
+            },
+            "B13": {
+              "status": "verified",
+              "run_id": "20261130-161025-cd3f03",
+              "digest": "782af52d3bb6ab266445fc24c7cb3ab22a385210a1b2d9ff5985c25195ea29dc",
+              "package": "CP-004",
+              "ui_evidence": null,
+              "scope": "regression_engine"
+            },
+            "B14": {
+              "status": "verified",
+              "run_id": "20261130-161127-f584af",
+              "digest": "4d0419d94d1373d2c10ab77db4688419464f5133083ca3fb2fa283e045944b1f",
+              "package": "CP-004",
+              "ui_evidence": "fa5fe49e7379523d1e7b60a6721cedc91d517519c5b758ba03cfa75888c1a09f",
+              "scope": "regression_engine"
+            },
+            "B15": {
+              "status": "verified",
+              "run_id": "20261130-161229-964a9c",
+              "digest": "7ef026800593728a0338707d9b7e258c16e2a8a7f3d3d85cd8ba80cfaf13cd70",
+              "package": "CP-004",
+              "ui_evidence": null,
+              "scope": "regression_engine"
+            },
+            "B16": {
+              "status": "verified",
+              "run_id": "20261130-161336-ab2fd9",
+              "digest": "54ae8faad11de88cd9c6abbc15189cc8fb6b679cd334d78751642bf35bf5969b",
+              "package": "CP-004",
+              "ui_evidence": "50c9d4743b0a95df85dff0ac181d67b86c2943c4c2b5c28684c7584a11eaf401",
+              "scope": "regression_engine"
+            },
+            "B17": {
+              "status": "verified",
+              "run_id": "20261130-161450-bcd2e0",
+              "digest": "941460320dccd9eacdb9eece88a5e6b321185f3ae67cb6c8db978cb474c77031",
+              "package": "CP-004",
+              "ui_evidence": "f2f662f1f834dfe765541082e439f9f903ad7b2a04bb770c9c0d33f158a18359",
+              "scope": "regression_engine"
+            },
+            "B18": {
+              "status": "verified",
+              "run_id": "20261130-161601-a2c667",
+              "digest": "44efeb89a44e7bc0a2b885518df1f728508b5ae0cdf8553cbca18e54051e945b",
+              "package": "CP-004",
+              "ui_evidence": null,
+              "scope": "regression_engine"
+            },
+            "B19": {
+              "status": "verified",
+              "run_id": "20261130-161716-762cca",
+              "digest": "1ce6975867e98c3c4d0fb759e904338458be9e164cd8516ec9ab04f4986a9ff3",
+              "package": "CP-004",
+              "ui_evidence": "e47cd1b856365a2e0feddfe8b0dd1c2e05caa1f4a22b026d8e24f2596994422a",
+              "scope": "regression_engine"
+            },
+            "B20": {
+              "status": "verified",
+              "run_id": "20261130-161826-c198ce",
+              "digest": "2425ebbaa6ea7ac123274574caff3b4dc448cd906b1d74b443d30fbba340eee2",
+              "package": "CP-004",
+              "ui_evidence": "e43c27d8ca65261201fe939a8a4beb37fb0be40b1ea2902fccec6dad49969aba",
+              "scope": "rework"
+            },
+            "B7": {
+              "status": "verified",
+              "run_id": "20261130-161937-be7c8e",
+              "digest": "9ea808c0e7412c53f007fba9ebbe9a798eff5dc94037bcc84b0785ef26fe98e7",
+              "package": "CP-004",
+              "ui_evidence": "7530599504c61df97773f73c1a849537732f4d53395c4db492080cc32faf872e",
+              "scope": "regression_engine"
+            }
+          },
+          "regression": {
+            "at": "2026-11-30T07:20:50Z",
+            "results": {
+              "B0": "approved",
+              "B10": "verified",
+              "B11": "verified",
+              "B12": "verified",
+              "B13": "verified",
+              "B14": "verified",
+              "B15": "verified",
+              "B16": "verified",
+              "B17": "verified",
+              "B18": "verified",
+              "B19": "verified",
+              "B20": "verified",
+              "B7": "verified"
+            }
+          },
+          "impact_digest": "453a39b98df6359822c48cf564842ecf4b8b70a0520a145ccfff84370b3fe687",
+          "stages_affected": [],
+          "stages_inherited": [
+            "ux_planning",
+            "ux_spec",
+            "design_direction",
+            "preview"
+          ],
+          "artifacts_after": {
+            "design-preview/src/mypage.css": "02f3b4fbd24c531b3dd4452048f5dd05b20b29d69f34e3804aba21b5df648c38",
+            "design-preview/src/screens/SCR-121.tsx": "3b5963da04f8ce73c3cee01822dd1b9587edc5f99ef4f721aecad6810a2abad9",
+            "docs/changes/CP-004.json": "9a4802748aebc5445feccc902080a2faad5a5dcfaaaba47f0e44f3bf1416e2ea",
+            "docs/changes/CP-004.md": "ef56c143319a00921bfb5109593782e4bd9360baf0b2f2f6f59b081b9d018954",
+            "docs/design/00-ux-decisions.md": "f8c90b39bdbc23a8ccdaae8132ca281aa2800fa8ad4fbdc43d69b61ce5338afc",
+            "docs/design/02-screens.md": "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
+            "docs/design/07-design-direction.md": "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
+            "frontend/src/pages/MyPage.tsx": "6324d5e3889c5f5fc257f23c9d892c971fd0512785d13e03b31ae94dc60ce705",
+            "frontend/src/styles/mypage.css": "85ae72633117cb3e9246e552b5bdceb50084b66e95109e8db0e38c6001a4d533"
+          },
+          "artifacts_before": {
+            "design-preview/src/mypage.css": "fcf9db2aeeb888cf5f9b9bea67c6d214198d7b394f184239aeecdba49590e859",
+            "design-preview/src/screens/SCR-121.tsx": "a01f6b21790921c893e974cfe75f0a940204b15b8aad7af076f45cbaccc819f2",
+            "docs/changes/CP-004.json": null,
+            "docs/changes/CP-004.md": null,
+            "docs/design/00-ux-decisions.md": "0232dc2f9a1acbccabf5cd7ab19f8b4146d409b23c565cb1eacdbdd6a793a2a3",
+            "docs/design/02-screens.md": "0818abf07f2775412f66fdc7a2f211fd474309336a7e925ea2bd108e87bd7181",
+            "docs/design/07-design-direction.md": "e332776ebde033ac0a611f0f9d13187d05abfb94e35b02157516e9a62607990b",
+            "frontend/src/pages/MyPage.tsx": "ecc159dd2bcc1239592aa96dd0658f748c97ead992d30b1ec8115a073dfde1ea",
+            "frontend/src/styles/mypage.css": "0481a8de2c179ba2ae007e300f0c6e0d0591679dfc2f4d64e580b2ac1ebb5002"
+          },
+          "preexisting_uncommitted": []
+        },
+        "digest": "bcdbcc0255dd9ece93d9953c3ec6beffd246a67fb524bf75a3c17f7a3bbb9587",
+        "submitted_at": "2026-11-30T07:21:15Z",
+        "statement": "CP-004 최종 통합 승인합니다.",
+        "at": "2026-11-30T07:23:27Z"
+      },
+      "finalize": {
+        "design": {
+          "done": true,
+          "at": "2026-11-30T07:23:42Z"
+        },
+        "build": {
+          "done": true,
+          "at": "2026-11-30T07:23:47Z"
+        }
+      },
+      "escalations": [],
+      "history": [
+        {
+          "at": "2026-11-30T05:01:20Z",
+          "event": "opened",
+          "mode": "approved"
+        },
+        {
+          "at": "2026-11-30T05:04:17Z",
+          "event": "contract_approved",
+          "revision": 1,
+          "digest": "aaacf1a01857"
+        },
+        {
+          "at": "2026-11-30T05:24:59Z",
+          "event": "regression",
+          "ok": false
+        },
+        {
+          "at": "2026-11-30T06:05:10Z",
+          "event": "regression",
+          "ok": false
+        },
+        {
+          "at": "2026-11-30T06:33:06Z",
+          "event": "regression",
+          "ok": false
+        },
+        {
+          "at": "2026-11-30T07:20:50Z",
+          "event": "regression",
+          "ok": true
+        },
+        {
+          "at": "2026-11-30T07:21:15Z",
+          "event": "final_submitted",
+          "digest": "bcdbcc0255dd"
+        },
+        {
+          "at": "2026-11-30T07:23:27Z",
+          "event": "final_approved",
+          "digest": "bcdbcc0255dd"
+        },
+        {
+          "at": "2026-11-30T07:23:47Z",
+          "event": "finalized"
+        }
+      ],
+      "regression": {
+        "at": "2026-11-30T07:20:50Z",
+        "ok": true,
+        "results": {
+          "B0": {
+            "code": 0,
+            "status": "approved",
+            "run_id": "20261130-160555-90bcc8",
+            "error": null
+          },
+          "B10": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261130-160700-dd2c6f",
+            "error": null
+          },
+          "B11": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261130-160808-2ef3b1",
+            "error": null
+          },
+          "B12": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261130-160916-7950b1",
+            "error": null
+          },
+          "B13": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261130-161025-cd3f03",
+            "error": null
+          },
+          "B14": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261130-161127-f584af",
+            "error": null
+          },
+          "B15": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261130-161229-964a9c",
+            "error": null
+          },
+          "B16": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261130-161336-ab2fd9",
+            "error": null
+          },
+          "B17": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261130-161450-bcd2e0",
+            "error": null
+          },
+          "B18": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261130-161601-a2c667",
+            "error": null
+          },
+          "B19": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261130-161716-762cca",
+            "error": null
+          },
+          "B20": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261130-161826-c198ce",
+            "error": null
+          },
+          "B7": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261130-161937-be7c8e",
+            "error": null
+          }
+        },
+        "artifacts": "f000f62c04fc3c9eeb2a3da255dbfd2fda94b8438d3ff1635b7e3be5f730391d"
+      },
+      "finalized_at": "2026-11-30T07:23:47Z"
     }
   },
-  "updated_at": "2026-11-30T04:39:20Z"
+  "updated_at": "2026-11-30T07:23:47Z"
 }

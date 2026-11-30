@@ -206,6 +206,63 @@
       "decisions": [],
       "history": [],
       "digest": "0fdd6acb2bb70705591df24bad2005430e975fccb26c1875f3f112553582c0f8"
+    },
+    {
+      "id": "EVD-001",
+      "type": "evidence_gap",
+      "title": "CP-004 계약 검증 항목 '실제 API E2E(check-mypage-api.mjs) 회귀' 미실행",
+      "description": "CP-004(마이페이지 디자인 일관성)는 계약 verification 3번에 실제 API E2E 회귀를 적었으나, 사용자 지시(2026-11-30 개발 우선·추가 검증 축소)로 실행하지 않음. 엔진 최종 묶음 조건에는 포함되지 않아 finalize는 통과. 대체 근거: B20 FE·BE·DB 테스트(영역 이름·테스트 ID·접근성 이름 그대로), 전체 회귀 1회 통과(16:05–16:20), 디자인 화면 실측 360·390·1440. CP-003의 같은 E2E는 23/23 통과 기록 있음",
+      "created_at": "2026-11-30T07:24:33Z",
+      "source": {
+        "kind": "manual"
+      },
+      "status": "open",
+      "blocking": false,
+      "category": null,
+      "provisional": null,
+      "related": {
+        "batches": [],
+        "acs": [
+          "AC-053",
+          "AC-055",
+          "AC-167",
+          "AC-168",
+          "AC-169"
+        ],
+        "docs": []
+      },
+      "rationale": "UI 표현만 바뀌고 API·데이터·접근성 이름 불변. 다음 릴리스 전 E2E 묶음 실행 때 확인",
+      "classified_by": "user",
+      "decisions": [],
+      "history": [],
+      "digest": "8a6f066c1b4b9bfcf367716e2296ebed8cb9e56a286363a19cf6c4b9d5f6fe4d"
+    },
+    {
+      "id": "DEV-002",
+      "type": "deviation",
+      "title": "CP-004 finalize가 B17·B19의 기존 승인(CP-003)을 승계하지 않음 — verified로 남음",
+      "description": "CP-004 finalize의 배치 승인 단계가 회귀 배치 B7·B10–B19를 '기존 승인 차단 항목'으로 건너뜀. B17·B19는 커밋 상태 approved(CP-003)였으나 지금 verified. finalize 직후 ui-review 차단 항목은 비어 있음(당시 사유는 엔진이 기록하지 않음). 검증은 패키지 기준 유효, 게이트 통과. 승인 상태 복원은 배치 승인 절차(approve batch --review --note)로 별도 진행",
+      "created_at": "2026-11-30T07:24:33Z",
+      "source": {
+        "kind": "manual"
+      },
+      "status": "open",
+      "blocking": false,
+      "category": null,
+      "provisional": null,
+      "related": {
+        "batches": [
+          "B17",
+          "B19"
+        ],
+        "acs": [],
+        "docs": []
+      },
+      "rationale": "엔진 finalize 순서(디자인 → 구현) 중 UI 입력 기준이 일시적으로 달라졌을 가능성. 엔진 개선 기록 대상",
+      "classified_by": "user",
+      "decisions": [],
+      "history": [],
+      "digest": "d69a4a3b633f16f94d67fa12983141d0ab6ed829ec92a25cc1d3332dcf84eedd"
     }
   ],
   "proposals": [],
@@ -263,6 +320,18 @@
       "event": "added",
       "id": "DEV-001",
       "note": "README 청백전 삭제 설명이 이전 정책(CP-001)으로 남아 있음 — 후속 정리"
+    },
+    {
+      "at": "2026-11-30T07:24:33Z",
+      "event": "added",
+      "id": "EVD-001",
+      "note": "CP-004 계약 검증 항목 '실제 API E2E(check-mypage-api.mjs) 회귀' 미실행"
+    },
+    {
+      "at": "2026-11-30T07:24:33Z",
+      "event": "added",
+      "id": "DEV-002",
+      "note": "CP-004 finalize가 B17·B19의 기존 승인(CP-003)을 승계하지 않음 — verified로 남음"
     }
   ]
 }
