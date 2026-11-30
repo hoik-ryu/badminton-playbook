@@ -96,7 +96,9 @@ describe('safeNext', () => {
 
   it('SCR-121 / AC-005: logout from My Page (Mock) ends the session and protected screens stay closed', async () => {
     const router = renderAt('/me', 'admin')
-    await waitFor(() => expect(document.querySelector('[data-scr=SCR-121]')).toHaveTextContent('박다온 · 남 · 급수 A조'))
+    // (CP-003) 프로필 카드: 이름 줄과 '성별 · 급수' 줄
+    await waitFor(() => expect(document.querySelector('[data-scr=SCR-121]')).toHaveTextContent('박다온'))
+    expect(document.querySelector('[data-scr=SCR-121]')).toHaveTextContent('남 · 급수 A조')
     fireEvent.click(screen.getByRole('button', { name: '로그아웃' }))
     await landsOn(router, '/login')
     expect(readDb().session).toBeNull()

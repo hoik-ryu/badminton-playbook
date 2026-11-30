@@ -1,28 +1,41 @@
-import { CircleHelp, LogOut } from 'lucide-react'
+import { CalendarCheck, ChartColumn, ChevronRight, CircleHelp, ClipboardList, Clock, Crown, LogOut, Trophy } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useRevalidator, useRouteLoaderData } from 'react-router'
 
+import symbolUrl from '../assets/brand/smapsh-symbol.svg'
 import { Button } from '../components/Button'
 import { NoticeBox } from '../components/NoticeBox'
-import { PageHeader } from '../components/PageHeader'
 import { Sheet } from '../components/Sheet'
 import { useSheetRoute } from '../components/sheetHooks'
 import { StateView } from '../components/StateView'
 import { logout } from '../features/auth/api'
+import type { Role } from '../features/auth/types'
 import { getMyProfile, getMyRecord, type MyRecord, type Profile } from '../features/me/api'
 import { ProfileSheet } from '../features/me/ProfileSheet'
 import { RANK_MIN_GAMES } from '../features/me/rank'
 import type { ShellData } from '../routes/guards'
+import '../styles/mypage.css'
 
 // SCR-121 마이페이지(/me). US-019·016·025, FLOW-007-S1·S1a, AC-005·017·045·046·053·055·067, UXD-054·056·057
-// - 순서: 랭크 카드(CMP-045 self: 등급 글자·승률 / '랭크 없음 · 랭크까지 n경기', '?' → 랭크 기준 시트) → 청백전 전적(경기·승·패·승률, '청백전 기록 보기' → SCR-111)
-//   → 프로필(이름 · 성별 · '급수 B조', '프로필 수정' → SCR-122 시트) → 로그아웃(확인 없이 → SCR-001)
-// - 1–10 점수·튜토리얼 권장 여부는 없음(AC-017·066). 튜토리얼 진행은 튜토리얼 홈(B6)
+// (CP-003) 카드형 개편 — 기획 r17 AC-167·168·169, VD-087, 승인 Preview(design-preview/src/screens/SCR-121.tsx)와 같은 구성
+// - 순서: 히어로(로고·'마이페이지'·셔틀콕 AST-046) → 프로필 카드(이름·역할 배지·성별·급수, 누르면 프로필 수정 SCR-122 시트)
+//   → 나의 활동(참여 횟수 · 랭크와 '?' · 승률 + 경기·승·패) → 나의 경기 기록('청백전 기록' → SCR-111) → 최근 참여한 청백전(→ SCR-112) → 로그아웃
+// - 랭크·승률·경기·승·패는 서버 값 그대로(C-07·C-17, 별도 산정 없음). 참여 횟수·최근 목록은 종료된 청백전의 회원 참가만(AC-167·168)
+// - 역할 배지: 운영진 '운영진', 슈퍼 관리자 '슈퍼 관리자'(AC-169). 1–10 점수·튜토리얼 권장 여부 없음(AC-017·066)
 // - ST2 로딩 스켈레톤 / ST3 기록 없음 "청백전 기록이 없습니다" + '랭크까지 10경기' / ST4 블록 오류 + 다시 시도(로그아웃은 항상) / ST7 랭크 없음
 // - 로그아웃: 기존 logout()(Mock: Mock 세션 해제 / api: POST /api/auth/logout). 성공 → /login 으로 기록 교체, 실패 → 안내(성공처럼 처리하지 않음)
 type Load = { kind: 'loading' } | { kind: 'error' } | { kind: 'ok'; profile: Profile; record: MyRecord }
 
-const percent = (rate: number | null) => (rate === null ? '-' : `${Math.round(rate * 100)}%`)
+const SHUTTLE_URL = `${import.meta.env.BASE_URL}assets/AST-046.png`
+const ROLE_LABEL: Partial<Record<Role, string>> = { admin: '운영진', superAdmin: '슈퍼 관리자' }
+const WEEKDAY = ['일', '월', '화', '수', '목', '금', '토']
+
+/** 'YYYY-MM-DD' → '2026. 10. 25 (일)'(VD-087, 시간대와 무관하게 날짜 그대로) */
+function recentDateLabel(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number)
+  const wd = WEEKDAY[new Date(Date.UTC(y!, m! - 1, d!)).getUTCDay()]
+  return `${y}. ${m}. ${d} (${wd})`
+}
 
 export function MyPage() {
   const data = useRouteLoaderData('member') as ShellData | undefined
@@ -35,6 +48,7 @@ export function MyPage() {
   const editRef = useRef<HTMLButtonElement>(null)
   const prevSheet = useRef<string | null>(null)
   const meId = data?.me.id ?? null
+  const roleLabel = data ? ROLE_LABEL[data.me.role] : undefined
 
   const refresh = useCallback(async () => {
     if (!meId) return
@@ -50,7 +64,7 @@ export function MyPage() {
     void refresh()
   }, [refresh])
 
-  // 시트가 닫히면 '프로필 수정' 버튼으로 포커스 복귀(02 SCR-122)
+  // 시트가 닫히면 프로필 카드('… 프로필 수정' 버튼)로 포커스 복귀(02 SCR-122)
   useEffect(() => {
     if (prevSheet.current === 'profile' && sheet === null) editRef.current?.focus()
     prevSheet.current = sheet
@@ -70,85 +84,175 @@ export function MyPage() {
 
   const st = load.kind === 'loading' ? 'SCR-121-ST2' : load.kind === 'error' ? 'SCR-121-ST4' : load.record.games === 0 ? 'SCR-121-ST3' : load.record.rank === null ? 'SCR-121-ST7' : 'SCR-121-ST1'
   return (
-    <section data-scr="SCR-121" data-st={st} className="flex w-full max-w-[600px] flex-1 flex-col">
-      <PageHeader title="마이페이지" />
-      <div className="flex flex-col gap-4 px-4 pb-6">
-        {logoutFailed && <NoticeBox tone="danger">로그아웃하지 못했습니다. 잠시 후 다시 시도해 주세요</NoticeBox>}
-        {load.kind === 'loading' && <StateView kind="loading" rows={3} label="마이페이지를 불러오는 중" />}
-        {load.kind === 'error' && <StateView kind="error" title="정보를 불러오지 못했습니다" description="연결이 불안정합니다. 다시 시도해 주세요" action={<Button variant="secondary" fullWidth onClick={() => void refresh()}>다시 시도</Button>} />}
+    <section data-scr="SCR-121" data-st={st} className="mp flex w-full max-w-[600px] flex-1 flex-col">
+      <header className="mp-head">
+        <div className="mp-logo" aria-label="SMAPSH">
+          <img src={symbolUrl} alt="" aria-hidden />
+          <span aria-hidden>SMAPSH</span>
+        </div>
+      </header>
+
+      <div className="mp-hero">
+        <div className="mp-hero-light" aria-hidden />
+        <img className="mp-shuttle" src={SHUTTLE_URL} alt="" aria-hidden onError={(e) => (e.currentTarget.style.display = 'none')} />
+        <div className="mp-hero-text">
+          <h1 className="mp-title">마이페이지</h1>
+          <p className="mp-desc">나의 청백전 활동을 한눈에 확인하세요.</p>
+        </div>
+      </div>
+
+      <div className="mp-body pb-6">
+        {logoutFailed && (
+          <div className="mb-3">
+            <NoticeBox tone="danger">로그아웃하지 못했습니다. 잠시 후 다시 시도해 주세요</NoticeBox>
+          </div>
+        )}
+        {load.kind === 'loading' && <StateView kind="loading" rows={4} label="마이페이지를 불러오는 중" className="mp-card" />}
+        {load.kind === 'error' && (
+          <div className="mp-card">
+            <StateView kind="error" title="정보를 불러오지 못했습니다" description="연결이 불안정합니다. 다시 시도해 주세요" action={<Button variant="secondary" fullWidth onClick={() => void refresh()}>다시 시도</Button>} />
+          </div>
+        )}
         {load.kind === 'ok' && (
           <>
-            {/* 랭크 카드(CMP-045 audience=self) */}
-            <section data-cmp="CMP-045" data-audience="self" aria-labelledby="rank-title" className="flex items-center gap-4 rounded-md border border-line bg-surface px-4 py-3">
-              <div className="flex min-w-0 flex-1 flex-col">
-                <h2 id="rank-title" className="m-0 text-caption font-bold text-ink-muted">
-                  랭크
-                </h2>
-                {load.record.rank ? (
-                  <>
-                    <p className="m-0 text-display font-bold text-ink-accent" aria-label={`랭크 ${load.record.rank}`}>
-                      {load.record.rank}
-                    </p>
-                    <p className="m-0 text-body text-ink">승률 {percent(load.record.rate)}</p>
-                  </>
-                ) : (
-                  <p className="m-0 py-1 text-title font-bold text-ink">
-                    랭크 없음 <span className="text-body font-normal text-ink-muted">· 랭크까지 {load.record.gamesToRank ?? RANK_MIN_GAMES}경기</span>
-                  </p>
-                )}
+            {/* 프로필 카드: 누르면 프로필 수정 시트(SCR-122). 1–10 점수 없음 */}
+            {/* 접근성 이름 = 보이는 이름·역할·성별·급수 + 동작 '프로필 수정'(화살표만 보이는 동작을 숨김 글자로 알림, WCAG 2.5.3 보이는 라벨 포함) */}
+            <button
+              ref={editRef}
+              type="button"
+              aria-labelledby={['mp-name', roleLabel ? 'mp-role' : null, 'mp-meta', 'mp-edit'].filter(Boolean).join(' ')}
+              className="mp-card mp-card-tint mp-press mp-profile"
+              onClick={() => open('profile')}
+            >
+              <span className="mp-avatar" aria-hidden>
+                <img src={SHUTTLE_URL} alt="" />
+              </span>
+              <span className="mp-profile-main">
+                <span className="mp-name-row">
+                  <strong id="mp-name" className="mp-name">{load.profile.name}</strong>
+                  {roleLabel && (
+                    <span id="mp-role" className="mp-role" data-testid="role-badge">
+                      <Crown aria-hidden />
+                      {roleLabel}
+                    </span>
+                  )}
+                </span>
+                <span id="mp-meta" className="mp-meta">
+                  {load.profile.gender} · 급수 {load.profile.grade}
+                </span>
+              </span>
+              <ChevronRight aria-hidden className="mp-chev" />
+              <span id="mp-edit" className="sr-only">
+                프로필 수정
+              </span>
+            </button>
+
+            {/* 나의 활동(CMP-045 audience=self 자리): 참여 횟수 · 랭크 · 승률 */}
+            <section className="mp-sec" aria-labelledby="mp-activity">
+              <h2 id="mp-activity" className="mp-sec-h">
+                <ChartColumn aria-hidden />
+                나의 활동
+              </h2>
+              <div className="mp-card mp-stats" data-cmp="CMP-045" data-audience="self">
+                <div className="mp-stat" data-testid="stat-matches">
+                  <CalendarCheck aria-hidden className="mp-stat-icon" />
+                  <span className="mp-stat-label">참여 횟수</span>
+                  <span className="mp-stat-value">
+                    {load.record.matchesPlayed}
+                    <small>회</small>
+                  </span>
+                </div>
+                <div className="mp-stat" data-testid="stat-rank">
+                  <Trophy aria-hidden className="mp-stat-icon" data-tone="gold" />
+                  <span className="mp-stat-label">랭크</span>
+                  <span className="mp-stat-value">
+                    {load.record.rank ? <span aria-label={`랭크 ${load.record.rank}`}>{load.record.rank}</span> : <span className="mp-stat-norank">랭크 없음</span>}
+                    <button type="button" className="mp-help" aria-label="랭크 기준 보기" onClick={() => open('rank-help')}>
+                      <CircleHelp aria-hidden />
+                    </button>
+                  </span>
+                  {!load.record.rank && <span className="mp-stat-sub">랭크까지 {load.record.gamesToRank ?? RANK_MIN_GAMES}경기</span>}
+                </div>
+                <div className="mp-stat" data-testid="stat-rate">
+                  <ChartColumn aria-hidden className="mp-stat-icon" />
+                  <span className="mp-stat-label">승률</span>
+                  <span className="mp-stat-value">
+                    {load.record.rate === null ? (
+                      '-'
+                    ) : (
+                      <>
+                        {Math.round(load.record.rate * 100)}
+                        <small>%</small>
+                      </>
+                    )}
+                  </span>
+                  <span className="mp-stat-sub">
+                    {load.record.games}경기 {load.record.wins}승 {load.record.losses}패
+                  </span>
+                </div>
               </div>
-              <Button variant="text" size="md" aria-label="랭크 기준 보기" onClick={() => open('rank-help')}>
-                <CircleHelp aria-hidden />
-              </Button>
             </section>
 
-            {/* 청백전 전적(누적, 개인전·팀전 합산) */}
-            <section aria-labelledby="record-title" className="flex flex-col gap-1">
-              <h2 id="record-title" className="m-0 text-body font-bold text-ink">
-                청백전 전적
+            {/* 나의 경기 기록: 청백전 탭(SCR-111) */}
+            <section className="mp-sec" aria-labelledby="mp-records">
+              <h2 id="mp-records" className="mp-sec-h">
+                <ClipboardList aria-hidden />
+                나의 경기 기록
               </h2>
-              {load.record.games === 0 ? (
-                <p className="m-0 text-body text-ink-muted">청백전 기록이 없습니다</p>
-              ) : (
-                <p className="m-0 text-body tabular-nums text-ink">
-                  <span className="font-bold">{load.record.games}경기</span> {load.record.wins}승 {load.record.losses}패 · 승률 {percent(load.record.rate)}
-                </p>
-              )}
-              <Link to="/club-matches" className="flex h-11 items-center self-start text-body font-bold text-ink-accent no-underline">
-                청백전 기록 보기 ›
+              <Link to="/club-matches" className="mp-card mp-card-tint mp-press mp-link-card">
+                <span className="mp-link-icon" aria-hidden>
+                  <CalendarCheck />
+                </span>
+                <span className="mp-link-text">
+                  <span className="mp-link-title">청백전 기록</span>
+                  <span className="mp-link-desc">참여한 청백전과 경기 결과 보기</span>
+                </span>
+                <ChevronRight aria-hidden className="mp-chev" />
               </Link>
             </section>
 
-            {/* 프로필(1–10 점수 없음) */}
-            <section aria-labelledby="profile-title" className="flex flex-col gap-2">
-              <h2 id="profile-title" className="m-0 text-body font-bold text-ink">
-                프로필
+            {/* 최근 참여한 청백전: 종료된 청백전 최대 3개, 본인 승·패, 누르면 상세(SCR-112) */}
+            <section className="mp-sec" aria-labelledby="mp-recent">
+              <h2 id="mp-recent" className="mp-sec-h">
+                <Clock aria-hidden />
+                최근 참여한 청백전
               </h2>
-              <p className="m-0 text-body text-ink">
-                <span className="font-bold">{load.profile.name}</span> · {load.profile.gender} · 급수 {load.profile.grade}
-              </p>
-              <Button ref={editRef} variant="secondary" size="md" className="self-start" onClick={() => open('profile')}>
-                프로필 수정
-              </Button>
+              <div className="mp-card">
+                {load.record.recent.length === 0 ? (
+                  <p className="mp-empty" data-cmp="CMP-027" data-variant="empty">
+                    청백전 기록이 없습니다
+                  </p>
+                ) : (
+                  <ul className="mp-recent">
+                    {load.record.recent.map((m) => (
+                      <li key={m.id}>
+                        <Link to={`/club-matches/${m.id}`} className="mp-press mp-recent-row">
+                          <span className="mp-recent-thumb" aria-hidden>
+                            <img src={SHUTTLE_URL} alt="" />
+                          </span>
+                          <span className="mp-recent-text">
+                            <span className="mp-recent-name">{m.name}</span>
+                            <span className="mp-recent-date">{recentDateLabel(m.date)}</span>
+                          </span>
+                          <span className="mp-wl">
+                            {m.wins}승 {m.losses}패
+                          </span>
+                          <ChevronRight aria-hidden className="mp-chev" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </section>
           </>
         )}
-        {/* 로그아웃: 항상 맨 아래(ST4에서도 표시) */}
-        <ul aria-label="계정" className="m-0 mt-2 list-none border-t border-line p-0">
-          <li>
-            <button
-              type="button"
-              data-cmp="CMP-030"
-              onClick={() => void signOut()}
-              disabled={leaving}
-              aria-busy={leaving || undefined}
-              className="flex h-12 w-full items-center gap-2 border-b border-line pr-3 pl-4 text-left text-body text-ink active:bg-surface disabled:text-ink-disabled lg:hover:bg-surface"
-            >
-              <LogOut aria-hidden className="size-5 shrink-0 text-ink-muted" />
-              <span className="flex-1">{leaving ? '로그아웃하는 중' : '로그아웃'}</span>
-            </button>
-          </li>
-        </ul>
+
+        {/* 로그아웃: 항상 맨 아래(ST4에서도 표시), 확인 없이 */}
+        <button type="button" data-cmp="CMP-030" onClick={() => void signOut()} disabled={leaving} aria-busy={leaving || undefined} className="mp-card mp-press mp-logout disabled:opacity-60">
+          <LogOut aria-hidden />
+          {leaving ? '로그아웃하는 중' : '로그아웃'}
+        </button>
       </div>
 
       {sheet === 'rank-help' && (

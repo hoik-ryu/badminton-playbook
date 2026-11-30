@@ -299,8 +299,18 @@
    "games": true,
    "gamesToRank": true,
    "losses": true,
+   "matchesPlayed": true,
    "rank": true,
    "rate": true,
+   "recent": [
+    {
+     "date": true,
+     "id": true,
+     "losses": true,
+     "name": true,
+     "wins": true
+    }
+   ],
    "wins": true
   },
   "PublicClubMatch": {

@@ -2,18 +2,18 @@
   "format": "pb-ui-review/v1",
   "batch": "B11",
   "status": "verified",
-  "run_id": "20261125-143355-c3fbc5",
-  "verified_at": "2026-11-25T05:34:46Z",
+  "run_id": "20261130-130306-a9a9a5",
+  "verified_at": "2026-11-30T04:04:12Z",
   "code": {
-    "run_id": "20261125-143355-c3fbc5",
-    "at": "2026-11-25T05:34:46Z",
+    "run_id": "20261130-130306-a9a9a5",
+    "at": "2026-11-30T04:04:12Z",
     "valid": true,
-    "code_tree": "69504a203de1c654615c81619b553445fe0a1b523e19cd69463dd79236a66092",
-    "code_only_tree": "6420aa7c9ab7f587d8c9b462fa699f140d1a0bb9a6b06f2b15ee4c9f481bccbd",
-    "head": "6d8f9acbe7b53c588da2e3b5ae97a7a892421660"
+    "code_tree": "d2c5c5414aa0b81e0474a3ab4f368d488d70efdda2aab4dd3611d9b5d87cf179",
+    "code_only_tree": "9ba4ea000cf265f1f877a32605ba8c4b5b2d9a5af60bfa93a55e4dbd093e286f",
+    "head": "650e152e25dfa68917987e07464fe949f623b567"
   },
-  "scope_tree": "50aff0fd7adde70e391142b0d32d8091c1fe44b9fa16cd4f8c0380f4f3aa91f5",
-  "evidence_digest": "feca21dce55cd84e69da58b5e564edbbe3c2d3ca97ddf9d76978adb1d11e132c",
+  "scope_tree": "521136c0795fbff67e4b4cf988f223eecc8c293f0955d4844666a548db5e713a",
+  "evidence_digest": "1901bbb8ac6e3feeca28da7a75f578380bfebe05d3bab9b51b4e19820b135016",
   "screens": {
     "SCR-111": {
       "states": {
@@ -155,9 +155,11 @@
       "states": {
         "SCR-241-ST1": {
           "label": "기본",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -166,9 +168,11 @@
         },
         "SCR-241-ST10": {
           "label": "삭제 확인",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -177,9 +181,11 @@
         },
         "SCR-241-ST2": {
           "label": "로딩",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -188,9 +194,11 @@
         },
         "SCR-241-ST4": {
           "label": "오류",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -199,9 +207,11 @@
         },
         "SCR-241-ST5": {
           "label": "권한 없음",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -210,9 +220,11 @@
         },
         "SCR-241-ST6": {
           "label": "충돌",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -221,9 +233,11 @@
         },
         "SCR-241-ST7": {
           "label": "방식 미선택",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -232,9 +246,11 @@
         },
         "SCR-241-ST8": {
           "label": "준비 중 편집",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -243,9 +259,11 @@
         },
         "SCR-241-ST9": {
           "label": "방식 변경 확인",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -276,8 +294,15 @@
         },
         "AC-134": {
           "status": "verified",
-          "level": "E2"
+          "level": "E3"
         }
+      },
+      "touched": {
+        "mode": "representative",
+        "via": [
+          "screen"
+        ],
+        "changes": "(B11 구현) 생성 페이지 기본정보 단계(방식·날짜·이름, 만들기·저장). (r12) 화면 소유는 B16(라운드 코트 수 상태는 B16)"
       }
     },
     "SCR-242": {
@@ -597,9 +622,11 @@
       "states": {
         "SCR-244-ST1": {
           "label": "기본",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -608,9 +635,11 @@
         },
         "SCR-244-ST10": {
           "label": "직접 구성 빈 대진(0경기)",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -619,9 +648,11 @@
         },
         "SCR-244-ST11": {
           "label": "미완성 경기 있음",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -630,9 +661,11 @@
         },
         "SCR-244-ST12": {
           "label": "편집 저장 중",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -641,9 +674,11 @@
         },
         "SCR-244-ST13": {
           "label": "편집 저장 실패",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -652,9 +687,11 @@
         },
         "SCR-244-ST14": {
           "label": "다시 생성 확인(편집 있음)",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -663,9 +700,11 @@
         },
         "SCR-244-ST15": {
           "label": "직접 구성 전환 확인",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -674,9 +713,11 @@
         },
         "SCR-244-ST16": {
           "label": "경기 삭제 확인",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -685,9 +726,11 @@
         },
         "SCR-244-ST17": {
           "label": "미완성 경기 이탈 확인",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -696,9 +739,11 @@
         },
         "SCR-244-ST2": {
           "label": "로딩",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -707,9 +752,11 @@
         },
         "SCR-244-ST4": {
           "label": "오류",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -718,9 +765,11 @@
         },
         "SCR-244-ST5": {
           "label": "권한 없음",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -729,9 +778,11 @@
         },
         "SCR-244-ST6": {
           "label": "충돌",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -740,9 +791,11 @@
         },
         "SCR-244-ST7": {
           "label": "대진 검토·편집",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -751,9 +804,11 @@
         },
         "SCR-244-ST8": {
           "label": "대진 폐기 확인",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -762,9 +817,11 @@
         },
         "SCR-244-ST9": {
           "label": "균등안 제안",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -797,15 +854,24 @@
           "status": "verified",
           "level": "E2"
         }
+      },
+      "touched": {
+        "mode": "representative",
+        "via": [
+          "screen"
+        ],
+        "changes": "(B11 구현) 대진 설정 단계(총 경기 수·규칙·분포 미리보기·대진 생성). (r12) 화면 소유는 B16(라운드 상태는 B16)"
       }
     },
     "SCR-245": {
       "states": {
         "SCR-245-ST1": {
           "label": "기본",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -814,9 +880,11 @@
         },
         "SCR-245-ST2": {
           "label": "로딩",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -825,9 +893,11 @@
         },
         "SCR-245-ST4": {
           "label": "오류",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -836,9 +906,11 @@
         },
         "SCR-245-ST5": {
           "label": "권한 없음",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -847,9 +919,11 @@
         },
         "SCR-245-ST6": {
           "label": "충돌",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -858,9 +932,11 @@
         },
         "SCR-245-ST7": {
           "label": "검증 실패",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -869,9 +945,11 @@
         },
         "SCR-245-ST8": {
           "label": "확정 확인",
-          "required": true,
+          "required": false,
           "status": "verified",
           "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
           "sources": [
             "test"
           ],
@@ -884,6 +962,13 @@
           "status": "verified",
           "level": "E2"
         }
+      },
+      "touched": {
+        "mode": "representative",
+        "via": [
+          "screen"
+        ],
+        "changes": "(B11 구현) 확정 단계(요약·검증·확정). (r12) 화면 소유는 B16(라운드 요약 상태는 B16)"
       }
     },
     "SCR-246": {
@@ -927,18 +1012,9 @@
       "프로필에 브라우저 검증 단계(report.format = \"pb-ui\")가 없습니다"
     ],
     "coverage": {
-      "required_states": 57,
+      "required_states": 25,
       "with_browser_pass": [],
       "without_browser": [
-        "SCR-241-ST1",
-        "SCR-241-ST10",
-        "SCR-241-ST2",
-        "SCR-241-ST4",
-        "SCR-241-ST5",
-        "SCR-241-ST6",
-        "SCR-241-ST7",
-        "SCR-241-ST8",
-        "SCR-241-ST9",
         "SCR-242-ST1",
         "SCR-242-ST10",
         "SCR-242-ST2",
@@ -962,29 +1038,6 @@
         "SCR-243-ST7",
         "SCR-243-ST8",
         "SCR-243-ST9",
-        "SCR-244-ST1",
-        "SCR-244-ST10",
-        "SCR-244-ST11",
-        "SCR-244-ST12",
-        "SCR-244-ST13",
-        "SCR-244-ST14",
-        "SCR-244-ST15",
-        "SCR-244-ST16",
-        "SCR-244-ST17",
-        "SCR-244-ST2",
-        "SCR-244-ST4",
-        "SCR-244-ST5",
-        "SCR-244-ST6",
-        "SCR-244-ST7",
-        "SCR-244-ST8",
-        "SCR-244-ST9",
-        "SCR-245-ST1",
-        "SCR-245-ST2",
-        "SCR-245-ST4",
-        "SCR-245-ST5",
-        "SCR-245-ST6",
-        "SCR-245-ST7",
-        "SCR-245-ST8",
         "SCR-246-ST1",
         "SCR-246-ST3"
       ]
@@ -1010,7 +1063,7 @@
         "status": "approved",
         "theme_file": "docs/design-profile/theme.json",
         "stage": "design_direction",
-        "approved_revision": 13,
+        "approved_revision": 15,
         "approved_hash": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941",
         "current_hash": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
       },
@@ -1185,13 +1238,13 @@
   "touched": {
     "rules": "touched-v1",
     "counts": {
-      "representative": 4,
+      "representative": 7,
       "covered": 0,
       "exempt": 0,
       "unplanned": 0
     }
   },
-  "review_id": "6117bd80d6e09e29",
+  "review_id": "6a6ffbdc522be6f9",
   "ready": true,
-  "at": "2026-11-25T05:38:54Z"
+  "at": "2026-11-30T04:39:59Z"
 }

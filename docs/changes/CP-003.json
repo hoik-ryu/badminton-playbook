@@ -1,0 +1,233 @@
+{
+  "schema": "change-contract/v1",
+  "purpose": "SCR-121 마이페이지를 사용자 시안 기준 카드형 화면으로 개편하고 참여 횟수·최근 참여한 청백전·역할 배지를 추가한다. 함께, 절차 밖에서 커밋된 SCR-112 청백전 상세 시각 조정(커밋 650e152)을 정식으로 반영한다",
+  "policy": "① 참여 횟수 = 종료된 청백전 중 본인이 회원 참가자로 들어간 청백전 수(준비 중·진행 예정·진행 중·삭제된 청백전과 게스트 참가는 세지 않음). ② 활동 통계 카드는 참여 횟수 · 랭크 · 승률 3칸이다. 랭크 칸은 새 산정 없이 기존 GET /api/me/record의 rank·gamesToRank 값을 그대로 보여 준다(C-07 10경기 이상·S 70%·A 55%·B 40% 이상·C 40% 미만, C-17 개인전·팀전 모든 경기, 게스트 제외, 확정·종료 청백전의 결과 기록 경기, 취소 경기 제외 — AC-045·046·160). 10경기 미만은 '랭크 없음 · 랭크까지 n경기', '?'는 기존 랭크 기준 시트를 연다. 승률 칸도 같은 응답의 rate 값이며, 승률 칸 아래에 경기 수·승·패를 작은 글자로 계속 보여 준다(AC-053 유지). '이번 달 참여'·'누적 경기' 칸은 두지 않는다. ③ 최근 참여한 청백전 = ①과 같은 기준의 청백전 중 날짜 최신순 최대 3개, 각각 이름·날짜·그 청백전에서 본인의 승·패(결과가 기록된 경기, 취소 경기 제외)를 보여 주고 누르면 그 청백전 상세(SCR-112)로 간다. 없으면 목록 대신 기존 빈 안내('청백전 기록이 없습니다')를 쓴다. ④ 역할 배지 = 운영진에게 '운영진', 슈퍼 관리자에게 '슈퍼 관리자' 배지를 본인 프로필 카드의 이름 옆에 보여 준다. 일반 회원은 배지 없음. 다른 회원의 역할은 어디에도 새로 노출하지 않는다. ⑤ 프로필 카드 = 이름·성별·급수(1–10 점수 없음), 카드를 누르면 기존 프로필 수정 시트(SCR-122). ⑥ 시각 표현은 첨부 시안을 기존 Soft Mint 테마·04 토큰·등록 자산(브랜드 심볼 + SMAPSH 글자, 셔틀콕 AST-046)·Lucide 아이콘으로 재해석한다. 새 테마·새 토큰·새 탐색 없음. '활동 리포트' 카드와 시안의 예시 숫자·이름·날짜는 넣지 않는다. ⑦ 제품 코드 반영 전에 Preview를 사용자가 먼저 확인한다. ⑧ (SCR-112, 커밋 650e152 정식 반영) 히어로 셔틀콕 right 15px·100×100, 팀 점수판 칸 최소 높이 90px, 청팀 칸 배경 = team.blue.bg 50% 반투명(그라데이션 제거), 점수판 월계수 장식(AST-070) 표시 안 함, 운영 경기 카드 결과 버튼은 아이콘·글자 가운데 정렬. Preview에도 같은 값으로 반영하고, 제품 CSS는 자동 포맷 전 형식으로 되돌려 기존 CSS 테스트를 고치지 않고 통과시킨다. 기능·권한·흐름 변경 없음. ⑨ 참여 횟수(종료된 청백전만)와 랭크·승률·경기 수(확정·종료 청백전의 결과 기록 경기)는 세는 대상이 다르다: 진행 중인 청백전의 결과는 랭크·승률에는 들어가지만 참여 횟수에는 종료 뒤에 들어간다.",
+  "ids": {
+    "add": [
+      "AC-167",
+      "AC-168",
+      "AC-169"
+    ],
+    "modify": [
+      "FR-019",
+      "FLOW-007-S1"
+    ],
+    "remove": []
+  },
+  "keep": [
+    "랭크 계산 기준(C-07·C-17, 10경기·S/A/B/C 구간)과 전적 집계(취소 경기 제외, 확정·종료 청백전 결과)",
+    "회원 권한 응답에 1–10 점수·지인·튜토리얼 권장 여부 없음(AC-017·066), 본인 정보만",
+    "프로필 수정 시트(SCR-122)·랭크 기준 시트·로그아웃(확인 없이 → 로그인 화면) 동작과 실패 안내",
+    "로딩·오류(다시 시도, 로그아웃은 항상 표시)·기록 없음·랭크 없음 상태(SCR-121-ST2·ST3·ST4·ST7)",
+    "하단 탭(AppNav)과 회원 셸, 다른 화면(튜토리얼 홈·청백전 목록·상세·운영)의 디자인과 동작",
+    "Soft Mint 테마 파일·04 토큰 이름과 값, 공통 컴포넌트 계약",
+    "DB 스키마·마이그레이션 없음. 청백전 운영 API·권한 검사는 바꾸지 않음",
+    "엔진 영향 분석이 넓게 잡은 다른 화면·UXD·VD·공통 CMP·Preview 공용 파일은 바꾸지 않음(review)",
+    "SCR-112의 기능·권한·흐름·다른 시각 요소(CP-002 승인 그대로), 청백전 CSS 계약 테스트(clubmatchUi.test.tsx)는 수정하지 않음",
+    "구현 순서: B20(마이페이지) → B17(SCR-112 정합화) → 회귀(B19·B2 및 엔진 회귀 범위). 같은 테스트 파일을 공유하는 배치의 재검증 반복을 피하기 위함",
+    "위험 표기(data_loss·privacy·permission·security)는 엔진이 재작업 배치 문구로 매기는 태그를 맞춘 것: B17 원 계획 data_loss, B20은 '역할 배지'(permission)·'로그아웃 유지'와 auth 테스트 경로(security)·'삭제된 청백전 제외'(data_loss)·본인 전적 응답 확장(privacy). 권한·인증·삭제 동작 변경과 DB 스키마 변경은 없음"
+  ],
+  "design": {
+    "units": [
+      "SCR-121",
+      "UXD-054",
+      "UXD-057",
+      "CMP-045",
+      "VD-087",
+      "SCR-112",
+      "VD-054",
+      "VD-058",
+      "CMP-052"
+    ],
+    "screens": [
+      "SCR-121",
+      "SCR-112"
+    ],
+    "files": []
+  },
+  "build": {
+    "rework": [
+      "B20",
+      "B17"
+    ],
+    "regression": [
+      "B2",
+      "B19"
+    ]
+  },
+  "review": [
+    "UXD-044",
+    "UXD-045",
+    "UXD-046",
+    "UXD-049",
+    "UXD-055",
+    "UXD-056",
+    "UXD-113",
+    "SCR-001",
+    "SCR-101",
+    "SCR-111",
+    "SCR-122",
+    "SCR-201",
+    "SCR-225",
+    "VD-056",
+    "CMP-001",
+    "CMP-021",
+    "CMP-025",
+    "CMP-026",
+    "design-preview/src/components/smapsh/AppNav.tsx",
+    "design-preview/src/components/smapsh/Form.tsx",
+    "design-preview/src/components/smapsh/Layout.tsx",
+    "design-preview/src/components/smapsh/PageHeader.tsx",
+    "design-preview/src/mock/data.ts",
+    "design-preview/src/previewLinks.ts",
+    "CMP-002",
+    "CMP-003",
+    "CMP-005",
+    "CMP-006",
+    "CMP-007",
+    "CMP-022",
+    "CMP-023",
+    "CMP-027",
+    "CMP-029",
+    "CMP-041",
+    "CMP-042",
+    "CMP-043",
+    "CMP-051",
+    "CMP-059",
+    "CMP-060",
+    "SCR-212",
+    "SCR-224",
+    "SCR-226",
+    "SCR-241",
+    "SCR-242",
+    "SCR-243",
+    "SCR-244",
+    "SCR-245",
+    "UXD-114",
+    "VD-020",
+    "VD-049",
+    "VD-050",
+    "VD-051",
+    "VD-052",
+    "VD-053",
+    "VD-055",
+    "VD-057",
+    "VD-068",
+    "VD-079",
+    "VD-080",
+    "VD-083",
+    "VD-084",
+    "VD-086"
+  ],
+  "files": [
+    "docs/planning/**",
+    "docs/design/**",
+    "docs/build/**",
+    "design-preview/**",
+    "frontend/src/pages/MyPage.tsx",
+    "frontend/src/features/me/**",
+    "frontend/src/styles/mypage.css",
+    "frontend/src/layout.test.tsx",
+    "frontend/src/features/auth/apiMode.test.tsx",
+    "frontend/src/routes/router.test.tsx",
+    "backend/app/modules/clubmatch/member.py",
+    "backend/app/modules/clubmatch/member_schemas.py",
+    "backend/app/modules/clubmatch/record.py",
+    "backend/tests/modules/test_clubmatch_member.py",
+    "backend/tests/modules/test_clubmatch_db.py",
+    "backend/tests/modules/test_clubmatch_api_contract.py",
+    "backend/tests/modules/test_mypage_record.py",
+    "experiments/frontend-layout/check-mypage-*.mjs",
+    "README.md",
+    "CLAUDE.md",
+    "frontend/src/styles/clubmatch.css",
+    "experiments/frontend-layout/check-clubmatch-*.mjs",
+    "frontend/src/features/clubmatch/**",
+    "frontend/src/lib/mock/**",
+    "backend/tests/golden/clubmatch_api_shapes.json"
+  ],
+  "db_api": {
+    "migrations": [],
+    "api": {
+      "add": [],
+      "modify": [
+        "GET /api/me/record"
+      ],
+      "remove": []
+    }
+  },
+  "tests": {
+    "remove": [],
+    "modify": [
+      {
+        "ac": "AC-053",
+        "paths": [
+          "frontend/src/features/clubmatch/member.test.tsx",
+          "frontend/src/features/clubmatch/live.test.tsx",
+          "frontend/src/features/auth/apiMode.test.tsx",
+          "frontend/src/layout.test.tsx",
+          "frontend/src/routes/router.test.tsx"
+        ]
+      },
+      {
+        "ac": "AC-055",
+        "paths": [
+          "frontend/src/features/clubmatch/member.test.tsx",
+          "frontend/src/features/auth/apiMode.test.tsx"
+        ]
+      },
+      {
+        "ac": "AC-053",
+        "paths": [
+          "backend/tests/modules/test_clubmatch_member.py",
+          "backend/tests/golden/clubmatch_api_shapes.json"
+        ]
+      },
+      {
+        "ac": "AC-053",
+        "paths": [
+          "frontend/src/features/clubmatch/api.shapes.test.ts"
+        ]
+      }
+    ],
+    "add": [
+      {
+        "ac": "AC-167",
+        "paths": [
+          "backend/tests/modules/test_mypage_record.py",
+          "frontend/src/features/me/MyPage.test.tsx"
+        ]
+      },
+      {
+        "ac": "AC-168",
+        "paths": [
+          "backend/tests/modules/test_mypage_record.py",
+          "frontend/src/features/me/MyPage.test.tsx"
+        ]
+      },
+      {
+        "ac": "AC-169",
+        "paths": [
+          "frontend/src/features/me/MyPage.test.tsx"
+        ]
+      }
+    ]
+  },
+  "risky_ops": [
+    "data_loss",
+    "privacy",
+    "permission",
+    "security"
+  ],
+  "verification": [
+    "기획: 바뀐 ID가 계약 ID와 일치(snapshot-planning), 추적성 검사",
+    "디자인: SCR-121 Preview 재작성 → preview-check·화면 실측(360·390·1440) → 사용자 Preview 확인 후 제품 반영",
+    "BE: 참여 횟수·최근 3개(종료만, 게스트·준비 중·진행 중·삭제 제외, 취소 경기 제외 승패), 본인 것만, 다른 회원·1–10 점수 미노출 — 임시 PostgreSQL에서 DB 테스트",
+    "FE: 회원·운영진·슈퍼 관리자 배지, ST1·ST2·ST3·ST4·ST7, 최근 청백전 → 상세 이동, 프로필 카드 → 수정 시트, 로그아웃",
+    "구현: B20 재작업 검증, B2 및 엔진 회귀 범위 배치 회귀, make check·test-db",
+    "SCR-112: Preview·제품 값 일치, 화면 실측(390), clubmatchUi CSS 테스트 수정 없이 통과, B17 재작업 검증",
+    "계약 밖 파일 변경(작업 중 사용자 수정 TutorialHomePage.tsx 1줄)은 저장소 밖에 보관·원복하고, CP-003 종료 뒤 별도 변경으로 처리",
+    "BE: /api/me/record 응답 키 허용 목록(AC-053 테스트)과 API 형태 골든을 새 필드(matchesPlayed·recent)에 맞춰 갱신 — 기존 6개 필드의 값·계산 검사는 그대로",
+    "FE: API 형태 계약 테스트(api.shapes.test.ts)의 MyRecord 키를 승인된 응답 필드(matchesPlayed·recent)에 맞춤 — 서버 골든과 FE 타입 일치 검사는 그대로"
+  ]
+}

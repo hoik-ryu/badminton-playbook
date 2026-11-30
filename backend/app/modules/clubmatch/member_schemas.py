@@ -96,6 +96,16 @@ class PublicClubMatchItem(BaseModel):
     result: ClubMatchResult | None
 
 
+class MyRecentMatch(BaseModel):
+    """(CP-003, AC-168) 최근 참여한 청백전: 청백전 id·이름·날짜와 그 청백전의 본인 승·패만."""
+
+    id: str
+    name: str
+    date: dt.date
+    wins: int
+    losses: int
+
+
 class MyRecord(BaseModel):
     """본인 누적 전적·랭크(C-07·C-17, AC-045·046·053). 본인 것만."""
 
@@ -105,3 +115,6 @@ class MyRecord(BaseModel):
     wins: int
     losses: int
     rate: float | None
+    # (CP-003, AC-167·168) 활동 요약: 참여 횟수(종료된 청백전 회원 참가)·최근 참여한 청백전 최대 3개
+    matchesPlayed: int  # noqa: N815
+    recent: list[MyRecentMatch]

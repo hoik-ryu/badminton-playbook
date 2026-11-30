@@ -1,8 +1,8 @@
 {
-  "at": "2026-11-27T05:41:20Z",
+  "at": "2026-11-30T03:30:13Z",
   "ok": true,
-  "brief_digest": "68b84ee36551c6e340d8241be8b794d4c952d7a38ec223e1b769403589c242ae",
-  "plan_sha256": "1ef8c501532556b69b7541227c35fe25b959f912d4f72c3fcf7d4f8b821e6f03",
+  "brief_digest": "c27cd5e3a3480a1ff7a46dac9a4f176681e776de9d0239f0302a08dda750f34a",
+  "plan_sha256": "1b071aa43369f75067b321bc686de7298688257c962472c58884dc9e8e4fb64a",
   "errors": [],
   "warnings": [
     "[touched_plan_legacy] (touched_missing) SCR-101: 이 배치가 바꾸는 화면(touches)의 계획이 없습니다. touched.SCR-101에 changes·via와 대표 상태(states)·위임(covered_by)·예외(exempt) 중 하나를 적으세요 — 이미 시작된 배치의 이전 UI Plan이라 경고만 합니다(다시 계획하면 적용)",

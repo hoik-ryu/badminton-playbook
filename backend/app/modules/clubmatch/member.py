@@ -20,13 +20,14 @@ from app.modules.clubmatch.member_schemas import (
     MemberGame,
     MemberPlayer,
     MemberStanding,
+    MyRecentMatch,
     MyRecord,
     PublicClubMatch,
     PublicClubMatchItem,
     TeamWins,
 )
 from app.modules.clubmatch.models import ClubMatch, ClubMatchParticipant
-from app.modules.clubmatch.record import club_record, rank_for
+from app.modules.clubmatch.record import club_activity, club_record, rank_for
 from app.modules.clubmatch.router import (
     DELETED_GUEST,
     _aware,
@@ -248,10 +249,21 @@ def get_public_club_match(match_id: str, user: ApprovedUser, db: DbSession) -> P
 
 @record_router.get("/record")
 def my_record(user: ApprovedUser, db: DbSession) -> MyRecord:
-    """SCR-121 내 전적·랭크(본인 것만)."""
+    """SCR-121 내 전적·랭크(본인 것만). (CP-003) 참여 횟수·최근 참여한 청백전(AC-167·168)."""
     wins, losses = club_record(db, user.id)
     games = wins + losses
     rank, to_rank, rate = rank_for(games, wins)
+    played, recent = club_activity(db, user.id)
     return MyRecord(
-        rank=rank, gamesToRank=to_rank, games=games, wins=wins, losses=losses, rate=rate
+        rank=rank,
+        gamesToRank=to_rank,
+        games=games,
+        wins=wins,
+        losses=losses,
+        rate=rate,
+        matchesPlayed=played,
+        recent=[
+            MyRecentMatch(id=str(r.id), name=r.name, date=r.date, wins=r.wins, losses=r.losses)
+            for r in recent
+        ],
     )

@@ -3505,6 +3505,170 @@
           ]
         }
       ]
+    },
+    {
+      "id": "B20",
+      "kind": "ui",
+      "title": "마이페이지 카드형 개편과 활동 요약(CP-003): 참여 횟수·최근 참여한 청백전·역할 배지(SCR-121)",
+      "goal": "변경 계약 CP-003(기획 r17 FR-019·FLOW-007-S1·AC-167·AC-168·AC-169, UXD-054·057, VD-087)을 구현한다. GET /api/me/record 응답에 matchesPlayed(종료된 청백전 중 본인이 회원 참가자인 수)와 recent(같은 기준 날짜 최신순 최대 3개: id·이름·날짜·본인 승·패, 취소·미기록 경기 제외)를 더한다. 기존 rank·gamesToRank·games·wins·losses·rate 계산(C-07·C-17)은 그대로 쓰고 새 랭크 산정은 없다. 본인 것만, 1–10 점수·다른 회원 정보 없음. FE Mock 어댑터도 같은 규칙. 화면: 승인된 Preview(SCR-121, VD-087)대로 히어로(브랜드 로고·제목·셔틀콕 AST-046) → 프로필 카드(이름·성별·급수, 운영진·슈퍼 관리자 역할 배지, 누르면 프로필 수정 시트) → 활동 요약(참여 횟수·랭크·승률 + 경기·승·패) → 청백전 기록 카드(→ 청백전 탭) → 최근 참여한 청백전(→ 상세) → 로그아웃. ST2 로딩·ST3 기록 없음·ST4 오류(로그아웃 항상)·ST7 랭크 없음 유지. DB 스키마·마이그레이션 없음.",
+      "screens": [],
+      "touches": [
+        "SCR-121"
+      ],
+      "stories": [
+        "US-019"
+      ],
+      "acs": [
+        "AC-167",
+        "AC-168",
+        "AC-169"
+      ],
+      "components": {
+        "reuse": [
+          "CMP-001",
+          "CMP-021",
+          "CMP-025",
+          "CMP-026",
+          "CMP-045"
+        ],
+        "new": []
+      },
+      "depends_on": [
+        "B0"
+      ],
+      "risk_tags": [
+        "privacy"
+      ],
+      "approval": "user",
+      "paths": {
+        "allow": [
+          "backend/app/modules/clubmatch/member.py",
+          "backend/app/modules/clubmatch/member_schemas.py",
+          "backend/app/modules/clubmatch/record.py",
+          "backend/tests/modules/test_mypage_record.py",
+          "backend/tests/modules/test_clubmatch_member.py",
+          "backend/tests/modules/test_clubmatch_db.py",
+          "backend/tests/modules/test_clubmatch_api_contract.py",
+          "frontend/src/pages/MyPage.tsx",
+          "frontend/src/features/me/**",
+          "frontend/src/styles/mypage.css",
+          "frontend/src/features/clubmatch/*.test.tsx",
+          "frontend/src/features/clubmatch/*.test.ts",
+          "frontend/src/features/auth/apiMode.test.tsx",
+          "frontend/src/layout.test.tsx",
+          "frontend/src/routes/router.test.tsx",
+          "experiments/frontend-layout/check-mypage-*.mjs",
+          "README.md",
+          "CLAUDE.md"
+        ],
+        "shared": [
+          "frontend/src/lib/**",
+          "frontend/src/features/clubmatch/api.ts",
+          "backend/tests/conftest.py",
+          "experiments/frontend-layout/e2e-guard.mjs"
+        ]
+      },
+      "done_criteria": [
+        "BE: matchesPlayed는 종료된 청백전 중 본인 회원 참가만 셈(준비 중·진행 예정·진행 중·게스트 참가 제외, 삭제된 청백전은 행이 없어 제외), recent는 같은 기준 최신순 최대 3개와 본인 승·패(취소·미기록 경기 제외), 다른 회원·1–10 점수 없음(임시 PostgreSQL 포함)",
+        "랭크·승률·경기·승·패는 기존 계산 그대로(AC-045·046·053·160 테스트 통과, 랭크 산정 변경 없음)",
+        "UI: 승인 Preview와 같은 구성·순서, 역할 배지(운영진·슈퍼 관리자만), 최근 항목 → /club-matches/{id}, 프로필 카드 → 수정 시트(포커스 복귀), ST2·ST3·ST4·ST7, 390·360·1440 실측",
+        "AC-167·168·169 새 테스트는 구현 전 실패를 엔진에 기록한 뒤 통과. AC-053·055 기존 테스트는 계약대로 새 화면 구성(제목 순서·링크 이름)에 맞춰 수정(검사 기준 완화 아님)",
+        "test-be·test-fe·test-db·lint·typecheck·build 통과"
+      ],
+      "test_plan": [
+        {
+          "ac": "AC-167",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-168",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-168",
+          "kind": "e2e"
+        },
+        {
+          "ac": "AC-169",
+          "kind": "integration"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "B20-T1",
+          "layer": "test",
+          "title": "실패 우선 테스트([AC-167]·[AC-168]·[AC-169] 태그): BE test_mypage_record.py(종료만 셈·게스트/진행 중 제외·최근 3개·승패·취소 제외·본인만, @pytest.mark.db), FE features/me/MyPage.test.tsx(활동 요약·최근 목록·배지·이동). verify --batch B20 --lock으로 구현 전 실패 기록",
+          "refs": [
+            "AC-167",
+            "AC-168",
+            "AC-169"
+          ]
+        },
+        {
+          "id": "B20-T2",
+          "layer": "be",
+          "title": "record.py에 참여 청백전 집계(club_activity) 추가, member_schemas.MyRecord에 matchesPlayed·recent, member.py /api/me/record 응답 확장(기존 필드·계산 불변)",
+          "refs": [
+            "AC-167",
+            "AC-168"
+          ],
+          "depends_on": [
+            "B20-T1"
+          ]
+        },
+        {
+          "id": "B20-T3",
+          "layer": "fe",
+          "title": "features/me/api.ts 타입·Mock 어댑터(서버와 같은 규칙)",
+          "refs": [
+            "AC-167",
+            "AC-168"
+          ],
+          "depends_on": [
+            "B20-T2"
+          ]
+        },
+        {
+          "id": "B20-T4",
+          "layer": "fe",
+          "title": "MyPage.tsx + styles/mypage.css: 승인 Preview(VD-087) 구성, 역할 배지(셸 me.role), 기존 시트·로그아웃·상태 유지. AC-053·055 기존 테스트를 계약대로 새 구성에 맞춤",
+          "refs": [
+            "AC-167",
+            "AC-168",
+            "AC-169",
+            "AC-053",
+            "AC-055"
+          ],
+          "depends_on": [
+            "B20-T3"
+          ]
+        },
+        {
+          "id": "B20-T5",
+          "layer": "test",
+          "title": "UI 검증·E2E: ui-brief → UI Plan(touched SCR-121) → ui-plan-validate, token-check·audit, 실제 API E2E(check-mypage-*.mjs, e2e-guard·임시 DB: 종료 청백전 참가 회원의 활동 요약·최근 목록·상세 이동, 운영진 배지, 360·390·1440), make check",
+          "refs": [
+            "AC-167",
+            "AC-168",
+            "AC-169"
+          ],
+          "depends_on": [
+            "B20-T4"
+          ]
+        },
+        {
+          "id": "B20-T6",
+          "layer": "docs",
+          "title": "README·CLAUDE.md의 마이페이지·/api/me/record 설명 갱신",
+          "refs": [
+            "AC-167",
+            "AC-168"
+          ],
+          "depends_on": [
+            "B20-T5"
+          ]
+        }
+      ]
     }
   ],
   "deferred": [

@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 
 import { isApiError } from '../../lib/api'
 import { readDb, updateDb, type MockClubGame } from '../../lib/mock/db'
-import type { MyRecord } from '../me/api'
+import type { MyRecord, RecentMatch } from '../me/api'
 import type { MemberStatus } from '../roster/api'
 import { CLUB_ERRORS, confirmClub, createClubMatch, excludeWithSubstitutes, finishClub, generateClub, getClubMatchView, recordResult, setParticipating, swapClub, type ClubMatchListItem, type ClubMatchView, type GameView, type ParticipantRow, type Person, type Relaxation } from './api'
 import type { ClubMatchResult } from './display'
@@ -60,7 +60,8 @@ const memberGame = spec<MemberGame>({ no: true, team1: list(memberPlayer), team2
 const memberStanding = spec<MemberStanding>({ key: true, name: true, guest: true, me: true, wins: true, games: true, rank: true, tied: true })
 const publicMatch = spec<PublicClubMatch>({ id: true, name: true, date: true, method: true, status: true, modifiedAt: true, resultModifiedAt: true, games: list(memberGame), standings: list(memberStanding), team: teamWins, unrecorded: true, participating: true, displayStatus: true, currentRound: true })
 const publicItem = spec<PublicClubMatchItem>({ id: true, name: true, date: true, method: true, status: true, team: teamWins, games: true, participants: true, unrecorded: true, resultText: true, displayStatus: true, result: clubResult })
-const myRecord = spec<MyRecord>({ rank: true, gamesToRank: true, games: true, wins: true, losses: true, rate: true })
+// (CP-003, AC-167·168) 활동 요약 필드: 참여 횟수 + 최근 참여한 청백전(청백전 id·이름·날짜·본인 승패)
+const myRecord = spec<MyRecord>({ rank: true, gamesToRank: true, games: true, wins: true, losses: true, rate: true, matchesPlayed: true, recent: list(spec<RecentMatch>({ id: true, name: true, date: true, wins: true, losses: true })) })
 const memberStatus = spec<MemberStatus>({ referrer: true, rank: true, gamesToRank: true, record: { games: true, wins: true, losses: true }, tutorial: list({ course: true, name: true, passed: true, total: true }), recommended: true })
 
 /** 골든과 같은 형식(키 정렬)으로 */

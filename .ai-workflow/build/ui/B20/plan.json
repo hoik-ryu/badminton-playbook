@@ -1,0 +1,79 @@
+{
+  "format": "pb-ui-plan/v1",
+  "batch": "B20",
+  "brief_digest": "9681f2075f3a7584a63728e8cb6d7e6b1ddb04f3d1939cef09f8088665462a15",
+  "screens": {},
+  "components": {
+    "CMP-001": {
+      "action": "reuse",
+      "part": "Button",
+      "file": "frontend/src/components/Button.tsx"
+    },
+    "CMP-021": {
+      "action": "reuse",
+      "part": "Sheet",
+      "file": "frontend/src/components/Sheet.tsx"
+    },
+    "CMP-025": {
+      "action": "reuse",
+      "part": "AppNav",
+      "file": "frontend/src/components/AppNav.tsx"
+    },
+    "CMP-026": {
+      "action": "reuse",
+      "part": "PageHeader",
+      "file": "frontend/src/components/PageHeader.tsx"
+    },
+    "CMP-045": {
+      "action": "reuse",
+      "part": "RecordSummary",
+      "file": "frontend/src/components/RecordSummary.tsx"
+    }
+  },
+  "notes": [],
+  "touched": {
+    "SCR-121": {
+      "changes": "(CP-003) 카드형 개편(VD-087): 히어로(로고·제목·셔틀콕 AST-046)·프로필 카드(이름·역할 배지·성별·급수, 누르면 프로필 수정 시트)·나의 활동(참여 횟수·랭크(?)·승률+경기·승·패)·청백전 기록 카드·최근 참여한 청백전(최대 3개, 상세 이동)·로그아웃. ST2·ST4 유지",
+      "via": [
+        "CMP-001",
+        "CMP-021",
+        "CMP-025",
+        "CMP-026",
+        "CMP-045"
+      ],
+      "states": {
+        "SCR-121-ST1": {
+          "how": "test",
+          "ref": "frontend/src/features/me/MyPage.test.tsx [SCR-121-ST1]"
+        },
+        "SCR-121-ST3": {
+          "how": "test",
+          "ref": "frontend/src/features/me/MyPage.test.tsx [SCR-121-ST3]"
+        },
+        "SCR-121-ST7": {
+          "how": "test",
+          "ref": "frontend/src/features/me/MyPage.test.tsx [SCR-121-ST7]"
+        }
+      },
+      "acs": {
+        "AC-167": {
+          "states": [
+            "SCR-121-ST1",
+            "SCR-121-ST7"
+          ]
+        },
+        "AC-168": {
+          "states": [
+            "SCR-121-ST1",
+            "SCR-121-ST3"
+          ]
+        },
+        "AC-169": {
+          "states": [
+            "SCR-121-ST1"
+          ]
+        }
+      }
+    }
+  }
+}

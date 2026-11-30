@@ -297,7 +297,7 @@ describe('club match live rounds (B17)', () => {
     const gone = v.games.filter((g) => [...g.team1, ...g.team2].some((p) => p.key === leaver.key)).map((g) => g.no)
     // 취소 전 마이페이지 전적
     const me0 = renderAt('/me', 'member')
-    const before = (await screen.findByRole('region', { name: '청백전 전적' })).textContent
+    const before = (await screen.findByRole('region', { name: '나의 활동' })).textContent // (CP-003) 전적 영역 = '나의 활동'
     me0.unmount()
     v = await excludeWithSubstitutes(id, v.version, leaver.key, [], gone)
     expect(v.games.find((g) => g.no === myFirst.no)!.cancelled).not.toBeNull()
@@ -325,7 +325,7 @@ describe('club match live rounds (B17)', () => {
     un2()
     // 마이페이지 전적: 취소 경기는 결과가 없어 전적에 들어가지 않음(서버·Mock 집계 그대로)
     renderAt('/me', 'member')
-    const rec = await screen.findByRole('region', { name: '청백전 전적' })
+    const rec = await screen.findByRole('region', { name: '나의 활동' })
     expect(rec.textContent).toBe(before)
   })
 

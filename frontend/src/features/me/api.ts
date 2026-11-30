@@ -1,6 +1,6 @@
 import { api, ApiError } from '../../lib/api'
 import { featureSource, mockDelay } from '../../lib/data/source'
-import { readDb, updateDb } from '../../lib/mock/db'
+import { readDb, updateDb, type MockClubMatch } from '../../lib/mock/db'
 import type { Gender, Grade } from '../auth/types'
 import { clubRecordOf, read as readClubDb } from '../clubmatch/api'
 import { rankFor, type Rank } from './rank'
@@ -12,7 +12,19 @@ const profileSource = featureSource('profile')
 const recordSource = featureSource('clubmatch')
 
 export type Profile = { name: string; gender: Gender; grade: Grade }
-export type MyRecord = { rank: Rank | null; gamesToRank: number | null; games: number; wins: number; losses: number; rate: number | null }
+/** (CP-003, AC-168) 최근 참여한 청백전: 청백전 id·이름·날짜(YYYY-MM-DD)와 그 청백전의 본인 승·패 */
+export type RecentMatch = { id: string; name: string; date: string; wins: number; losses: number }
+/** 랭크·승률·전적은 기존 기준(C-07·C-17). (CP-003, AC-167) matchesPlayed = 종료된 청백전 중 회원 참가 수, recent = 같은 기준 최신순 최대 3개 */
+export type MyRecord = {
+  rank: Rank | null
+  gamesToRank: number | null
+  games: number
+  wins: number
+  losses: number
+  rate: number | null
+  matchesPlayed: number
+  recent: RecentMatch[]
+}
 
 const unauthenticated = () => new ApiError(401, { code: 'unauthenticated', message: '로그인이 필요합니다' })
 
@@ -47,5 +59,24 @@ export async function getMyRecord(meId: string): Promise<MyRecord> {
   const club = clubRecordOf(db, meId)
   const wins = base.wins + club.wins
   const games = base.games + club.wins + club.losses
-  return mockDelay({ ...rankFor(games, wins), games, wins, losses: games - wins })
+  return mockDelay({ ...rankFor(games, wins), games, wins, losses: games - wins, ...activityOf(db.clubMatches ?? [], `member:${meId}`) })
+}
+
+/** (CP-003, AC-167·168) Mock 활동 요약 — 서버 record.club_activity와 같은 규칙.
+ *  종료(finished)된 청백전 중 회원 참가만(게스트·준비 중·확정 제외), 날짜 최신순 최대 3개, 승·패는 결과 기록 경기만(취소 제외) */
+export function activityOf(matches: readonly MockClubMatch[], key: string, limit = 3): { matchesPlayed: number; recent: RecentMatch[] } {
+  const mine = matches.filter((m) => m.status === 'finished' && key in m.participants).sort((a, b) => b.date.localeCompare(a.date))
+  const recent = mine.slice(0, limit).map((m) => {
+    let wins = 0
+    let losses = 0
+    for (const g of m.games) {
+      if (!g.winner || g.cancelled) continue
+      const side = g.team1.includes(key) ? 1 : g.team2.includes(key) ? 2 : 0
+      if (!side) continue
+      if (side === g.winner) wins++
+      else losses++
+    }
+    return { id: m.id, name: m.name, date: m.date, wins, losses }
+  })
+  return { matchesPlayed: mine.length, recent }
 }

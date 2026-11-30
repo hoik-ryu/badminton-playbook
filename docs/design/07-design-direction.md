@@ -696,6 +696,7 @@ based_on:
 - **관련**: SCR-111, CMP-043, CMP-052, color.team.blue.bg, color.team.blue.fg, color.team.white.fg, color.bg.surface, color.bg.page, color.border.default, color.accent.mint, color.text.accent, color.text.secondary, color.text.primary, radius.md, space.3, space.2, space.1
 - **토큰 밖 값**: 있음 — 요약 줄 최소 높이 26, 팀 이름–점수 2px, 점수판 칸 높이 48(컴포넌트 치수)
 - **(CP-002) 상세(SCR-112) 스포츠 대시보드형**: 히어로는 `color.hero.bg`→`color.bg.page` 그라데이션 면(radius.sheet)에 브랜드 심볼·이름·방식 배지·날짜·상태 배지와 장식 셔틀콕(AST-046). 팀전 점수판(CMP-052 size=detail)은 청팀 칸(`team.blue.bg/fg`)·백팀 칸(`team.white` + 테두리) 사이 `Swords` VS, 양옆 월계수(AST-070, 평소 흐림·우승 팀 쪽 진하게), 큰 숫자 48. 진행 현황 줄은 진행 막대(`accent.mint`→`action.primary`). 운영 경기 카드는 편 줄을 팀 면으로 칠하고 결과 버튼 44(선택 = `action.strong` 채움). 새 토큰 없음.
+- **(CP-003) 상세(SCR-112) 표현 조정(사용자 직접 수정 정합화, 2026-11-30)**: 히어로 장식 셔틀콕 100×100(오른쪽 15px, 세로 가운데), 팀 점수판 칸 최소 높이 90, 청팀 칸 배경 = `team.blue.bg` 50% 반투명(그라데이션 없음), 점수판 양옆 월계수 장식은 상세에서 표시하지 않음(VD-058), 운영 경기 카드 결과 버튼은 아이콘·글자를 가운데 정렬. 새 토큰 없음.
 
 ### VD-055: 우승 결과 강조 *(r7)*
 - **결정**: 지난 청백전 요약 줄 맨 앞에 우승 아이콘 22px(`color.award.gold` #B7791F, 장식 `aria-hidden`), 이어서 결과 글자 16px 굵게. 팀전은 Lucide `trophy`, 개인전은 `medal`(선 아이콘, VD-042). 결과 글자 색: '청팀 승리' `color.team.blue.fg`, '백팀 승리'·'무승부'·개인전 결과('1위 이름'·'공동 1위 · n명') `color.text.primary`. 금색은 아이콘에만 쓰고 글자색으로 쓰지 않습니다(04 1.2). 결과는 글자로 읽힙니다. 대비: 금색 아이콘 3.60:1(page), '청팀 승리' 8.35:1.
@@ -735,6 +736,7 @@ based_on:
 - **근거**: 사용자 선택 EXP-V08-A, REF-002(RX-002-14·16)
 - **관련**: SCR-111, CMP-052, AST-070
 - **토큰 밖 값**: 있음 — 이미지 자체 색, 불투명도 28%
+- **(CP-003)**: 청백전 상세(SCR-112) 점수판에서는 월계수를 표시하지 않습니다(사용자 직접 수정 정합화, VD-054 CP-003). 자산 AST-070과 권리 기록은 그대로입니다.
 
 ### VD-059: 생성 페이지 머리글·히어로(SCR-241–245) *(r12)*
 - **결정**: 머리글은 뒤로(Lucide `ChevronLeft`) · 가운데 SMAPSH 로고(기존 브랜드 심볼 `smapsh-symbol.svg` + 'SMAPSH' 워드마크) · 오른쪽 자리(SCR-241 저장 뒤 더보기 `MoreVertical` → '청백전 삭제', 그 밖에는 비움. 시안의 알림 종은 넣지 않음).
@@ -1061,6 +1063,23 @@ based_on:
 - **근거**: 사용자 지시(2026-11-25) "라운드 그룹 추가로 경기 카드가 불필요하게 커지거나 화면의 정보 밀도가 떨어지지 않도록 주의", VD-072(카드 높이 유지), 04 3.1
 - **관련**: SCR-244, SCR-112, SCR-245, CMP-041, CMP-059, CMP-060, VD-072, VD-079, VD-083
 
+### VD-087: 마이페이지(SCR-121) 카드형 *(CP-003)*
+- **결정**: 사용자 시안(마이페이지, 변경 계약 CP-003에서 디자인 방향으로 확정)을 Soft Mint 토큰·등록 자산으로 재해석합니다.
+  - 화면 바탕: 위쪽 민트 빛(`color.hero.bg` 방사형 + 세로 그라데이션 → `color.bg.page`). 머리글 가운데 SMAPSH 로고(브랜드 심볼 + 'SMAPSH' 워드마크, VD-059와 같은 로고).
+  - 히어로: 제목 '마이페이지'(`font.size.display` 800) + 안내 한 줄(`font.size.body` `color.text.secondary`), 오른쪽 위 장식 셔틀콕 AST-046(약 136px, 살짝 기울임, 그림자)과 흰 사선 빛 2줄(장식, `aria-hidden`).
+  - 카드: 흰 면 `color.bg.page`, 반경 `radius.sheet`, 옅은 테두리, 민트 그림자(`color.hero.accent` 8%) + `elevation.card`. 프로필·기록 카드는 오른쪽으로 옅은 민트 그라데이션과 흰 사선 빛.
+  - 프로필 카드: 민트 원형 아바타(76, AST-046 장식) · 이름(`font.size.heading` 800) · 역할 배지(`color.action.strong` 알약, 흰 글자 13 굵게, 왕관 아이콘 `color.award.gold` 옅게) · '성별 · 급수' · 오른쪽 화살표. 카드 전체가 누름 영역.
+  - '나의 활동': 섹션 제목(`font.size.title` 800, 민트 아이콘) + 3칸 카드(세로 구분선). 칸마다 아이콘(참여 횟수 `CalendarCheck`, 랭크 `Trophy` `color.award.gold`, 승률 `ChartColumn`) → 이름(본문 `color.text.secondary`) → 값(`font.size.heading` 800, 단위 `font.size.title`). 랭크 칸 '?'(44 누름 영역), 승률 칸 아래 경기·승·패(캡션).
+  - '나의 경기 기록': '청백전 기록' 카드(민트 원 아이콘 52 + 제목 18 + 캡션 설명 + 화살표). 시안의 '활동 리포트' 카드는 두지 않습니다(CP-003).
+  - '최근 참여한 청백전': 한 카드 안 목록(행 높이 76 이상, 구분선). 행 = 민트 사각 썸네일(AST-046 작게) · 이름(굵게)·날짜(캡션) · 승패 알약(`color.accent.subtle` 면, `color.text.accent` 굵게) · 화살표.
+  - 로그아웃: 흰 카드 한 줄(64), `color.status.danger.fg` 아이콘·글자.
+  - 아이콘은 Lucide(VD-042). 시안의 예시 숫자·이름·날짜는 쓰지 않습니다.
+- **상태**: 승인 — 사용자 결정 2026-11-30(변경 계약 CP-003: 첨부 시안을 디자인 방향으로 확정, 디자인 탐색 없음). 공식 기록은 CP-003 최종 통합 승인
+- **자산**: 셔틀콕은 기존 등록 자산(VD-046·VD-059와 같은 파일, 권리 확인 기록 그대로)을 장식으로만 다시 씁니다. 새 자산 없음
+- **근거**: 사용자 시안(CP-003 요청 첨부 이미지, 디자인 탐색 없이 방향 확정 — 사용자 결정 2026-11-30)
+- **관련**: SCR-121, CMP-045, color.hero.bg, color.hero.accent, color.bg.page, color.action.strong, color.action.onStrong, color.accent.mint, color.accent.subtle, color.award.gold, color.text.accent, color.text.secondary, color.status.danger.fg, radius.sheet, radius.md
+- **토큰 밖 값**: 있음 — 그라데이션·반투명 비율(color-mix), 아바타 76·셔틀콕 136 등 장식 크기
+
 ## 4. 정책 값
 
 프로젝트가 정한 값입니다. 엔진 기본값은 없습니다. 아래 density는 승인 명세 구조(안내 줄 포함, 흰 헤더, 탭 56)로 **계산한 기준값**이며, 첫 렌더의 측정값과 차이가 나면 원인을 분석해 기록합니다(구조를 바꿔 맞추지 않음).
@@ -1194,7 +1213,7 @@ UX Spec r4(04 CMP-001·1.2)에 따라 큰 CTA(`variant=primary`·`size=lg`)는 2
 | SCR-103 | SCR-103-ST1, SCR-103-ST2, SCR-103-ST4, SCR-103-ST7 | VD-001, VD-002, VD-003, VD-004, VD-020, VD-021, VD-022, VD-023, VD-026, VD-027, VD-029, VD-031, VD-033, VD-037, VD-038, VD-039, VD-040, VD-041, VD-042, VD-045, VD-047, VD-048 |
 | SCR-111 | SCR-111-ST1, SCR-111-ST3, SCR-111-ST4 | VD-001, VD-002, VD-003, VD-004, VD-019, VD-020, VD-021, VD-022, VD-023, VD-024, VD-038, VD-039, VD-040, VD-041, VD-042, VD-049, VD-050, VD-051, VD-052, VD-053, VD-054, VD-055, VD-056, VD-057, VD-058 |
 | SCR-112 | SCR-112-ST1, SCR-112-ST3, SCR-112-ST7, SCR-112-ST8, SCR-112-ST12, SCR-112-ST13, SCR-112-ST16, SCR-112-ST17, SCR-112-ST18, SCR-112-ST19, SCR-112-ST20, SCR-112-ST21, SCR-112-ST22, SCR-112-ST23, SCR-112-ST24, SCR-112-ST25 | VD-001, VD-002, VD-003, VD-004, VD-019, VD-020, VD-021, VD-022, VD-023, VD-024, VD-038, VD-039, VD-040, VD-041, VD-042, VD-079, VD-080, VD-083, VD-084, VD-086, VD-068 |
-| SCR-121 | SCR-121-ST1, SCR-121-ST3, SCR-121-ST7 | VD-001, VD-002, VD-003, VD-004, VD-019, VD-020, VD-021, VD-022, VD-023, VD-024, VD-038, VD-039, VD-040, VD-041, VD-042, VD-056 |
+| SCR-121 | SCR-121-ST1, SCR-121-ST3, SCR-121-ST7 | VD-001, VD-002, VD-003, VD-004, VD-019, VD-020, VD-021, VD-022, VD-023, VD-024, VD-038, VD-039, VD-040, VD-041, VD-042, VD-056, VD-087 |
 | SCR-122 | SCR-122-ST1, SCR-122-ST4 | VD-001, VD-002, VD-003, VD-020, VD-021, VD-025, VD-038, VD-039, VD-040, VD-041, VD-042 |
 | SCR-241 | SCR-241-ST1, SCR-241-ST4, SCR-241-ST7, SCR-241-ST8, SCR-241-ST9, SCR-241-ST10, SCR-241-ST11, SCR-241-ST12 | VD-001, VD-002, VD-003, VD-004, VD-020, VD-021, VD-022, VD-023, VD-038, VD-039, VD-040, VD-041, VD-042, VD-059, VD-060, VD-061, VD-062, VD-063, VD-068, VD-069, VD-070, VD-077 |
 | SCR-242 | SCR-242-ST1, SCR-242-ST2, SCR-242-ST3, SCR-242-ST4, SCR-242-ST7, SCR-242-ST8, SCR-242-ST10 | VD-001, VD-002, VD-003, VD-004, VD-020, VD-021, VD-022, VD-023, VD-038, VD-039, VD-040, VD-041, VD-042, VD-059, VD-060, VD-061, VD-062, VD-063, VD-068, VD-069, VD-070, VD-064, VD-076 |

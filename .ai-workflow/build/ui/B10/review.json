@@ -2,10 +2,10 @@
   "format": "pb-ui-review/v1",
   "batch": "B10",
   "status": "verified",
-  "run_id": "20261125-090306-0aecda",
-  "verified_at": "2026-11-25T00:03:53Z",
+  "run_id": "20261130-130155-4e8a70",
+  "verified_at": "2026-11-30T04:03:04Z",
   "code": null,
-  "scope_tree": "f34ef64974299abf01a143af58f6cc9273e2dd79fc0778d536700a26f0b7625b",
+  "scope_tree": "e47bad8b012718e8ec626c5caa53531dd5780e714ac78efded8d00f5b9ffea69",
   "evidence_digest": null,
   "screens": {},
   "browser": {
@@ -39,7 +39,7 @@
   "blockers": [
     "UI 증거가 있는 최종 검증이 없습니다(verify --batch)"
   ],
-  "review_id": "8d5a9b091f0dbccf",
+  "review_id": "a9e4f608a2f71622",
   "ready": false,
-  "at": "2026-11-25T01:29:06Z"
+  "at": "2026-11-30T04:39:58Z"
 }

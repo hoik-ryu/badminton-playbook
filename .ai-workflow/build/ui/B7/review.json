@@ -2,19 +2,108 @@
   "format": "pb-ui-review/v1",
   "batch": "B7",
   "status": "verified",
-  "run_id": "20261113-160845-03361c",
-  "verified_at": "2026-11-13T07:09:26Z",
+  "run_id": "20261130-131451-b0fe95",
+  "verified_at": "2026-11-30T04:15:58Z",
   "code": {
-    "run_id": "20261113-160845-03361c",
-    "at": "2026-11-13T07:09:26Z",
+    "run_id": "20261130-131451-b0fe95",
+    "at": "2026-11-30T04:15:58Z",
     "valid": true,
-    "code_tree": "9aa0a0db54b5e05bc1517bb09d9579267d2208d891a0d92d5af357c893c35ba6",
-    "code_only_tree": "65a43b959f71d294367a09260e31bb08921c8b937f54174bfe26f508dce0c025",
-    "head": "120a9368a8f390773050a624f7d4e2d7f8a29b6e"
+    "code_tree": "d2c5c5414aa0b81e0474a3ab4f368d488d70efdda2aab4dd3611d9b5d87cf179",
+    "code_only_tree": "9ba4ea000cf265f1f877a32605ba8c4b5b2d9a5af60bfa93a55e4dbd093e286f",
+    "head": "650e152e25dfa68917987e07464fe949f623b567"
   },
-  "scope_tree": "7813edbe61d93346a418729ed257de42a6f4acb00ded536269cdd51d1e473bab",
-  "evidence_digest": "0975e849dc8cec8be2fc35536dd1f993e750ece80db9c475461e8165b8acbc0f",
-  "screens": {},
+  "scope_tree": "30c451bf1a521b4509c4969d961f3f9a91537c212a9126919863c19e93a3848d",
+  "evidence_digest": "a13311c15cae87425dbd4b5d4ed0994c584cc84eb5300446684cbefa1dcb3886",
+  "screens": {
+    "SCR-101": {
+      "states": {},
+      "acs": {},
+      "touched": {
+        "mode": "unplanned",
+        "via": []
+      }
+    },
+    "SCR-112": {
+      "states": {},
+      "acs": {},
+      "touched": {
+        "mode": "unplanned",
+        "via": []
+      }
+    },
+    "SCR-121": {
+      "states": {},
+      "acs": {},
+      "touched": {
+        "mode": "unplanned",
+        "via": []
+      }
+    },
+    "SCR-201": {
+      "states": {},
+      "acs": {},
+      "touched": {
+        "mode": "unplanned",
+        "via": []
+      }
+    },
+    "SCR-202": {
+      "states": {},
+      "acs": {},
+      "touched": {
+        "mode": "unplanned",
+        "via": []
+      }
+    },
+    "SCR-203": {
+      "states": {},
+      "acs": {},
+      "touched": {
+        "mode": "unplanned",
+        "via": []
+      }
+    },
+    "SCR-205": {
+      "states": {},
+      "acs": {},
+      "touched": {
+        "mode": "unplanned",
+        "via": []
+      }
+    },
+    "SCR-211": {
+      "states": {},
+      "acs": {},
+      "touched": {
+        "mode": "unplanned",
+        "via": []
+      }
+    },
+    "SCR-212": {
+      "states": {},
+      "acs": {},
+      "touched": {
+        "mode": "unplanned",
+        "via": []
+      }
+    },
+    "SCR-224": {
+      "states": {},
+      "acs": {},
+      "touched": {
+        "mode": "unplanned",
+        "via": []
+      }
+    },
+    "SCR-225": {
+      "states": {},
+      "acs": {},
+      "touched": {
+        "mode": "unplanned",
+        "via": []
+      }
+    }
+  },
   "browser": {
     "status": "not_configured",
     "steps": {},
@@ -34,8 +123,8 @@
       "source": "theme:docs/design-profile/theme.json",
       "format": "css-vars",
       "counts": {
-        "approved": 63,
-        "matched": 63,
+        "approved": 74,
+        "matched": 74,
         "missing": 0,
         "mismatch": 0,
         "excepted": 0
@@ -43,13 +132,22 @@
       "missing": [],
       "mismatch": [],
       "excepted": [],
-      "stale_exceptions": []
+      "stale_exceptions": [],
+      "theme_approval": {
+        "status": "approved",
+        "theme_file": "docs/design-profile/theme.json",
+        "stage": "design_direction",
+        "approved_revision": 15,
+        "approved_hash": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941",
+        "current_hash": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
+      },
+      "expected_basis": "approved"
     },
     "now": {
       "ok": true,
       "counts": {
-        "approved": 63,
-        "matched": 63,
+        "approved": 74,
+        "matched": 74,
         "missing": 0,
         "mismatch": 0,
         "excepted": 0
@@ -99,12 +197,54 @@
     }
   },
   "manual": [],
-  "feedback": [],
-  "warnings": [
-    "프로필에 브라우저 검증 단계(report.format = \"pb-ui\")가 없습니다"
+  "feedback": [
+    {
+      "id": "FB-001",
+      "summary": "데스크톱 600px 열이 바깥과 구분되지 않음 — Design Direction r3 VD-021(바깥 color.bg.surface, 열 그림자 elevation.card)과 코드(shells.css 바깥 흰색·그림자 없음)가 다름",
+      "route": "code_fix",
+      "status": "open",
+      "category": "결함"
+    }
   ],
-  "blockers": [],
-  "review_id": "edb0177763ef5e13",
-  "ready": true,
-  "at": "2026-11-13T07:09:35Z"
+  "warnings": [
+    "[touched_unplanned] SCR-101: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-112: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-121: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-201: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-202: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-203: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-205: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-211: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-212: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-224: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-225: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "프로필에 브라우저 검증 단계(report.format = \"pb-ui\")가 없습니다",
+    "[evidence_empty] 화면 증거가 하나도 없습니다(상태 증거·브라우저 결과·수동 확인 0건). 사용자가 볼 시각 근거가 없는 묶음입니다"
+  ],
+  "blockers": [
+    "[touched_unplanned] SCR-101: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-112: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-121: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-201: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-202: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-203: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-205: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-211: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-212: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-224: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "[touched_unplanned] SCR-225: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
+    "해결되지 않은 수정 요청: FB-001"
+  ],
+  "touched": {
+    "rules": "touched-v1",
+    "counts": {
+      "representative": 0,
+      "covered": 0,
+      "exempt": 0,
+      "unplanned": 11
+    }
+  },
+  "review_id": "772ed008e9b25363",
+  "ready": false,
+  "at": "2026-11-30T04:39:58Z"
 }

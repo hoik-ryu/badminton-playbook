@@ -168,19 +168,21 @@ describe('B5 My Page (SCR-121·122)', () => {
     seed()
   })
 
-  it('SCR-121 / AC-053·017 / UXD-054: rank → record → profile → logout, no 1–10 score', async () => {
+  it('SCR-121 / AC-053·017 / UXD-054 (CP-003): profile → activity(rank·win rate·record) → records → recent → logout, no 1–10 score', async () => {
     renderAt('/me')
-    const page = await screen.findByText('청백전 전적')
+    const page = await screen.findByText('나의 활동')
     const root = page.closest('[data-scr=SCR-121]') as HTMLElement
     await waitFor(() => expect(root).toHaveAttribute('data-st', 'SCR-121-ST1'))
     expect(within(root).getByLabelText(/^랭크 [SABC]$/)).toBeInTheDocument()
-    expect(root).toHaveTextContent(/승률 \d+%/)
-    expect(root).toHaveTextContent(/\d+경기 \d+승 \d+패 · 승률 \d+%/)
-    expect(root).toHaveTextContent('김가람 · 남 · 급수 C조')
+    expect(within(root).getByTestId('stat-rate')).toHaveTextContent(/승률\d+%/)
+    expect(within(root).getByTestId('stat-rate')).toHaveTextContent(/\d+경기 \d+승 \d+패/)
+    expect(root).toHaveTextContent('김가람')
+    expect(root).toHaveTextContent('남 · 급수 C조')
     expect(root.textContent).not.toMatch(/7점|점수/)
     const headings = within(root).getAllByRole('heading').map((h) => h.textContent)
-    expect(headings).toEqual(['마이페이지', '랭크', '청백전 전적', '프로필'])
-    expect(within(root).getByRole('link', { name: '청백전 기록 보기 ›' })).toHaveAttribute('href', '/club-matches')
+    expect(headings).toEqual(['마이페이지', '나의 활동', '나의 경기 기록', '최근 참여한 청백전'])
+    expect(within(root).getByRole('button', { name: /프로필 수정$/ })).toBeInTheDocument()
+    expect(within(root).getByRole('link', { name: /청백전 기록/ })).toHaveAttribute('href', '/club-matches')
     expect(within(root).getByRole('button', { name: '로그아웃' })).toBeInTheDocument()
   })
 
@@ -214,7 +216,7 @@ describe('B5 My Page (SCR-121·122)', () => {
 
   it('SCR-122 / AC-054·098: edit name and grade → saved, toast, roster reflects it', async () => {
     renderAt('/me')
-    fireEvent.click(await screen.findByRole('button', { name: '프로필 수정' }))
+    fireEvent.click(await screen.findByRole('button', { name: /프로필 수정$/ }))
     const sheet = await screen.findByTestId('profile-sheet')
     expect(within(sheet).getByLabelText('이름')).toHaveValue('김가람')
     fireEvent.change(within(sheet).getByLabelText('이름'), { target: { value: '   ' } })
@@ -225,14 +227,16 @@ describe('B5 My Page (SCR-121·122)', () => {
     fireEvent.click(within(sheet).getByRole('button', { name: '저장' }))
     expect(await screen.findByText('저장했습니다')).toBeInTheDocument()
     await waitFor(() => expect(screen.queryByTestId('profile-sheet')).toBeNull())
-    await waitFor(() => expect(document.querySelector('[data-scr=SCR-121]')).toHaveTextContent('김가람새 · 남 · 급수 B조'))
+    // (CP-003) 프로필 카드: 이름 줄과 '성별 · 급수' 줄
+    await waitFor(() => expect(document.querySelector('[data-scr=SCR-121]')).toHaveTextContent('김가람새'))
+    expect(document.querySelector('[data-scr=SCR-121]')).toHaveTextContent('남 · 급수 B조')
     const roster = await listRoster()
     expect(roster.members.find((m) => m.id === 'u-member')).toMatchObject({ name: '김가람새', grade: 'B조' })
   })
 
   it('SCR-122: closing with changes asks "변경 내용을 버릴까요?"', async () => {
     renderAt('/me')
-    fireEvent.click(await screen.findByRole('button', { name: '프로필 수정' }))
+    fireEvent.click(await screen.findByRole('button', { name: /프로필 수정$/ }))
     const sheet = await screen.findByTestId('profile-sheet')
     fireEvent.click(within(sheet).getByRole('radio', { name: '여' }))
     fireEvent.click(within(sheet).getByRole('button', { name: '닫기' }))

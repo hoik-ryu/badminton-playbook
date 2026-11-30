@@ -1,6 +1,6 @@
 ---
 doc: user-stories
-revision: 16
+revision: 17
 language: ko
 based_on:
   discovery_revision: 6
@@ -23,6 +23,8 @@ based_on:
 > **r15 개정**: 스토리 내용은 바꾸지 않았습니다(PRD C-32 r15 삭제 범위 변경은 AC-134·AC-166에 반영). 문서 revision만 맞췄습니다.
 
 > **r16 개정**: 스토리 내용은 바꾸지 않았습니다(PRD C-20·C-32 r16 변경은 AC-081·AC-134·AC-161·AC-166에 반영). 문서 revision만 맞췄습니다.
+
+> **r17 개정**: 스토리 내용은 바꾸지 않았습니다(PRD r17 마이페이지 변경은 FR-019와 새 AC에 반영). 문서 revision만 맞췄습니다.
 
 > **r14 개정**: US-015 비고의 취소 경기 복원(r13)을 뺐습니다(PRD C-37 r14, Q-032 A4). 스토리를 추가하거나 폐기하지 않았습니다.
 

@@ -183,7 +183,7 @@ describe('My Page logout (API mode)', () => {
       }
       if (url === '/api/auth/me') return Promise.resolve(session ? json(session) : unauth())
       if (url === '/api/me/profile') return Promise.resolve(session ? json({ name: session.name, gender: '남', grade: 'A조' }) : unauth())
-      if (url === '/api/me/record') return Promise.resolve(session ? json({ rank: null, gamesToRank: 10, games: 0, wins: 0, losses: 0, rate: null }) : unauth()) // I3-d4
+      if (url === '/api/me/record') return Promise.resolve(session ? json({ rank: null, gamesToRank: 10, games: 0, wins: 0, losses: 0, rate: null, matchesPlayed: 0, recent: [] }) : unauth()) // I3-d4
       if (url === '/api/auth/dev-login') return Promise.resolve(json({ enabled: true }))
       if (url === '/api/approvals/count') return Promise.resolve(json({ count: 0 }))
       return Promise.resolve(json({ error: { code: 'http_404', message: 'Not Found' } }, 404))
@@ -197,7 +197,9 @@ describe('My Page logout (API mode)', () => {
   ])('%s: calls the server logout, lands on /login and cannot reopen protected screens', async (_, me) => {
     const calls = stubSession(me)
     const router = renderAt('/me')
-    await waitFor(() => expect(document.querySelector('[data-scr=SCR-121]')).toHaveTextContent(`${me.name} · 남 · 급수 A조`))
+    // (CP-003) 프로필 카드: 이름 줄과 '성별 · 급수' 줄
+    await waitFor(() => expect(document.querySelector('[data-scr=SCR-121]')).toHaveTextContent(me.name))
+    expect(document.querySelector('[data-scr=SCR-121]')).toHaveTextContent('남 · 급수 A조')
     fireEvent.click(screen.getByRole('button', { name: '로그아웃' }))
     await waitFor(() => expect(router.state.location.pathname).toBe('/login'))
     expect(calls).toContain('POST /api/auth/logout')
@@ -264,17 +266,18 @@ describe('My Page profile (SCR-122, API mode)', () => {
       }
       if (url === '/api/me/profile') return Promise.resolve(json(profile))
       // I3-d4: 전적·랭크는 서버 계산(기록 없음)
-      if (url === '/api/me/record') return Promise.resolve(json({ rank: null, gamesToRank: 10, games: 0, wins: 0, losses: 0, rate: null }))
+      if (url === '/api/me/record') return Promise.resolve(json({ rank: null, gamesToRank: 10, games: 0, wins: 0, losses: 0, rate: null, matchesPlayed: 0, recent: [] }))
       return Promise.resolve(json({ error: { code: 'http_404', message: 'Not Found' } }, 404))
     })
     renderAt('/me')
     expect(await screen.findByText('청백전 기록이 없습니다')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: '프로필 수정' }))
+    fireEvent.click(screen.getByRole('button', { name: /프로필 수정$/ }))
     const sheet = await screen.findByTestId('profile-sheet')
     fireEvent.click(within(sheet).getByRole('radio', { name: 'C조' }))
     fireEvent.click(within(sheet).getByRole('button', { name: '저장' }))
     await waitFor(() => expect(puts).toEqual([{ name: '실회원', gender: '여', grade: 'C조' }]))
-    await waitFor(() => expect(document.querySelector('[data-scr=SCR-121]')).toHaveTextContent('실회원 · 여 · 급수 C조'))
+    await waitFor(() => expect(document.querySelector('[data-scr=SCR-121]')).toHaveTextContent('실회원'))
+    expect(document.querySelector('[data-scr=SCR-121]')).toHaveTextContent('여 · 급수 C조')
   })
 })
 

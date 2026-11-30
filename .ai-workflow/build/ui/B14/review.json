@@ -2,18 +2,18 @@
   "format": "pb-ui-review/v1",
   "batch": "B14",
   "status": "verified",
-  "run_id": "20261125-143158-a0fbb2",
-  "verified_at": "2026-11-25T05:32:51Z",
+  "run_id": "20261130-130631-65a3d0",
+  "verified_at": "2026-11-30T04:07:36Z",
   "code": {
-    "run_id": "20261125-143158-a0fbb2",
-    "at": "2026-11-25T05:32:51Z",
+    "run_id": "20261130-130631-65a3d0",
+    "at": "2026-11-30T04:07:36Z",
     "valid": true,
-    "code_tree": "69504a203de1c654615c81619b553445fe0a1b523e19cd69463dd79236a66092",
-    "code_only_tree": "6420aa7c9ab7f587d8c9b462fa699f140d1a0bb9a6b06f2b15ee4c9f481bccbd",
-    "head": "6d8f9acbe7b53c588da2e3b5ae97a7a892421660"
+    "code_tree": "d2c5c5414aa0b81e0474a3ab4f368d488d70efdda2aab4dd3611d9b5d87cf179",
+    "code_only_tree": "9ba4ea000cf265f1f877a32605ba8c4b5b2d9a5af60bfa93a55e4dbd093e286f",
+    "head": "650e152e25dfa68917987e07464fe949f623b567"
   },
-  "scope_tree": "20d5ba76e6da7bb24772f6c0430068cbd3ed312e9f4df31c3cc61a45c8eacdfc",
-  "evidence_digest": "bbcdbeb2e41054cec1f83694d845b26c7ce506c39d75a0186ce4fc0908935d3f",
+  "scope_tree": "e2a0c7dbcb76ac1f89869f2014ea00842b8b869023ace5b50df1e4f04a8c6911",
+  "evidence_digest": "c3a8a84e30b5d264885854186f6c674f35e7b33b7571247710c11290de0447b0",
   "screens": {
     "SCR-225": {
       "states": {
@@ -138,15 +138,15 @@
       "acs": {
         "AC-137": {
           "status": "verified",
-          "level": "E3"
+          "level": "E2"
         },
         "AC-139": {
           "status": "verified",
-          "level": "E3"
+          "level": "E2"
         },
         "AC-141": {
           "status": "verified",
-          "level": "E3"
+          "level": "E2"
         }
       },
       "touched": {
@@ -369,27 +369,27 @@
       "acs": {
         "AC-136": {
           "status": "verified",
-          "level": "E3"
+          "level": "E2"
         },
         "AC-137": {
           "status": "verified",
-          "level": "E3"
+          "level": "E2"
         },
         "AC-138": {
           "status": "verified",
-          "level": "E3"
+          "level": "E2"
         },
         "AC-139": {
           "status": "verified",
-          "level": "E3"
+          "level": "E2"
         },
         "AC-141": {
           "status": "verified",
-          "level": "E3"
+          "level": "E2"
         },
         "AC-142": {
           "status": "verified",
-          "level": "E3"
+          "level": "E2"
         }
       },
       "touched": {
@@ -494,7 +494,7 @@
         "status": "approved",
         "theme_file": "docs/design-profile/theme.json",
         "stage": "design_direction",
-        "approved_revision": 13,
+        "approved_revision": 15,
         "approved_hash": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941",
         "current_hash": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
       },
@@ -603,7 +603,7 @@
       "unplanned": 0
     }
   },
-  "review_id": "994aa6beb8ecf465",
+  "review_id": "765b6b4a1149307a",
   "ready": true,
-  "at": "2026-11-25T05:38:54Z"
+  "at": "2026-11-30T04:40:00Z"
 }

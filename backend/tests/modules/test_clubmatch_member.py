@@ -86,7 +86,9 @@ DETAIL_KEYS = {
     "rank",
     "tied",
 }
-RECORD_KEYS = {"rank", "gamesToRank", "games", "wins", "losses", "rate"}
+RECORD_KEYS = {"rank", "gamesToRank", "games", "wins", "losses", "rate", "matchesPlayed", "recent"}
+# (CP-003, AC-167·168) recent 항목: 청백전 id·이름·날짜와 그 청백전의 본인 승·패만
+RECENT_KEYS = {"id", "name", "date", "wins", "losses"}
 # 어디에도 있으면 안 되는 이름(운영 정보·내부 식별자)
 FORBIDDEN = {
     "score",
@@ -291,7 +293,7 @@ def test_openapi_member_response_schemas_have_no_forbidden_fields(admin: TestCli
         names = set(openapi_names(schema, ok, set()))
         assert names, path
         assert not names & FORBIDDEN, (path, names & FORBIDDEN)
-        allowed = RECORD_KEYS if path == "/api/me/record" else LIST_KEYS | DETAIL_KEYS
+        allowed = RECORD_KEYS | RECENT_KEYS if path == "/api/me/record" else LIST_KEYS | DETAIL_KEYS
         assert names <= allowed, (path, names - allowed)
 
 
