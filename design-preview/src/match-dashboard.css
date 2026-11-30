@@ -21,7 +21,7 @@
 .md-hero-date { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; margin: var(--space-1) 0 0; font-size: var(--font-size-body); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
 .md-hero-date svg { width: 16px; height: 16px; }
 .md-hero-status { position: relative; z-index: 1; margin-top: var(--space-3); }
-.md-hero-shuttle { position: absolute; z-index: 0; right: -6px; top: 50%; width: 118px; height: 118px; transform: translateY(-50%) rotate(-18deg); object-fit: contain; pointer-events: none; }
+.md-hero-shuttle { position: absolute; z-index: 0; right: 15px; top: 50%; width: 100px; height: 100px; transform: translateY(-50%) rotate(-18deg); object-fit: contain; pointer-events: none; }
 
 /* 배지(VD-053와 같은 알약, 상세는 높이 26) */
 .md-pill { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 12px; border-radius: 9999px; font-size: var(--font-size-caption); font-weight: var(--font-weight-bold); white-space: nowrap; line-height: 1; }
