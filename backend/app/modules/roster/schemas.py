@@ -21,6 +21,8 @@ class RosterPerson(BaseModel):
     tutorialRecommendedUnpassed: bool = False  # noqa: N815
     # 동시 수정 감지용 토큰(내용 기반). 저장 요청에 그대로 돌려보냄
     version: str
+    # (CP-005) 승인 회원의 사진 주소(키 기반). 게스트·사진 없음은 null
+    avatarUrl: str | None = None  # noqa: N815
 
 
 class Roster(BaseModel):
@@ -84,3 +86,17 @@ class ScoreUpdate(BaseModel):
     score: int
     # 점수만 연달아 입력(SCR-214): 화면이 알고 있던 이전 점수. 그사이 바뀌었으면 409 conflict
     previous: int | None
+
+
+class AvatarRemoveReason(BaseModel):
+    """(CP-005, AC-175) 운영진 사진 삭제 이유(필수, 감사 기록)."""
+
+    reason: str = Field(max_length=200)
+
+    @field_validator("reason")
+    @classmethod
+    def reason_not_blank(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("삭제 이유를 입력해 주세요")
+        return value

@@ -102,6 +102,11 @@ Template 기능을 쓸 수 없다면 `git clone --depth 1 <url> my-product && cd
 - API: `GET·PUT /api/me/profile`(본인 이름·성별·급수, 승인된 본인), 명단(I1, 운영진): `GET /api/roster`, `GET /api/roster/members/{id}/status`, `PUT /api/roster/{members|guests}/{id}`(+ `/score`), `POST /api/roster/{guests|members}`, `GET /api/roster/guests/{id}/delete-info`, `DELETE /api/roster/guests/{id}`(소프트 삭제), 튜토리얼 진행(I2, 승인된 본인): `GET /api/me/tutorial/progress`, `PUT /api/me/tutorial/stages/{id}`(`{score, total}` — 통과는 서버가 다시 계산, 멱등), `GET /api/auth/me`, `POST /api/auth/signup`, `GET·DELETE /api/auth/signup/ticket`, `POST /api/auth/logout`, `GET /api/approvals`(`/count`), `POST /api/approvals/{id}/approve|reject`, `POST /api/approvals/approve`, `GET /api/roles`, `PUT /api/roles/{id}`. 상태 변경 요청은 허용된 Origin만(CSRF).
 - **최초 슈퍼 관리자**: 지정할 사람이 실제 카카오로 가입 신청 → `make users status=pending`으로 UUID 확인 → `make super-admin id=<UUID>`(승인 + 슈퍼 관리자). 이메일·닉네임으로 자동 부여하지 않으며, 이미 있으면 `--additional` 없이 거부합니다. 그 뒤 운영진 지정은 화면(역할 관리)에서.
 - 운영 환경: `APP_ENV`가 `local`이 아니면 `SESSION_SECRET`(32자 이상 무작위)이 필수이고, HTTPS에서는 `SESSION_COOKIE_SECURE=true`.
+- **프로필 사진(CP-005, C-39)**: `backend/app/modules/avatar`. 마이그레이션 `0012`(`user_avatars` 회원당 1행·256px WebP bytea·무작위 키, `user_avatar_events` 등록·삭제·운영진 삭제 감사 기록). 이미지는 Pillow로 JPEG·PNG·WebP만 받아 EXIF·위치 정보를 지우고 256px WebP로 저장합니다.
+  - 저장: `PUT /api/me/profile`에 바꿨을 때만 `avatar: {action: "set", data: <Base64>}` 또는 `{action: "remove"}` — 프로필과 한 트랜잭션(사진이 잘못되면 이름도 저장 안 됨). 응답에 `avatarUrl`.
+  - 조회: `GET /api/avatars/{key}` — 승인 세션만, 소유자가 승인 상태일 때만, `Cache-Control: private, no-cache` + ETag. 사진을 바꾸면 키가 바뀌어 이전 주소는 404.
+  - 운영진 삭제: `DELETE /api/roster/members/{id}/avatar` `{reason}`(이유 필수, 운영진→회원, 슈퍼 관리자→운영진·회원). 명단·청백전 운영 응답의 `avatarUrl`은 승인 회원만(회원용 청백전 응답은 변경 없음).
+  - 요청 본문 상한 `MAX_REQUEST_BODY_BYTES`(기본 4,000,000, 본문을 읽기 전 413 `payload_too_large`). 검증 오류(422) 세부에는 입력값을 넣지 않습니다(`loc`·`msg`·`type`만).
 
 ### 로컬 개발용 운영진 로그인
 

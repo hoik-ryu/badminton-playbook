@@ -1,15 +1,15 @@
-import { CalendarCheck, ChartColumn, ChevronRight, CircleHelp, ClipboardList, Clock, Crown, LogOut, Swords, Trophy } from 'lucide-react'
+import { CalendarCheck, ChartColumn, ChevronRight, ClipboardList, Clock, Crown, LogOut, Swords, Trophy } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useRevalidator, useRouteLoaderData } from 'react-router'
 
 import { Button } from '../components/Button'
 import { NoticeBox } from '../components/NoticeBox'
 import { PageHeader } from '../components/PageHeader'
-import { Sheet } from '../components/Sheet'
 import { useSheetRoute } from '../components/sheetHooks'
 import { StateView } from '../components/StateView'
 import { logout } from '../features/auth/api'
 import type { Role } from '../features/auth/types'
+import { ActivityStat } from '../features/me/ActivityStat'
 import { getMyProfile, getMyRecord, type MyRecord, type Profile } from '../features/me/api'
 import { ProfileSheet } from '../features/me/ProfileSheet'
 import { RANK_MIN_GAMES } from '../features/me/rank'
@@ -23,7 +23,7 @@ import '../styles/mypage.css'
 //   → 나의 활동(참여 횟수 · 랭크와 '?' · 승률 + 경기·승·패) → 나의 경기 기록('청백전 기록' → SCR-111) → 최근 참여한 청백전(→ SCR-112) → 로그아웃
 // - 랭크·승률·경기·승·패는 서버 값 그대로(C-07·C-17, 별도 산정 없음). 참여 횟수·최근 목록은 종료된 청백전의 회원 참가만(AC-167·168)
 // - 역할 배지: 운영진 '운영진', 슈퍼 관리자 '슈퍼 관리자'(AC-169). 1–10 점수·튜토리얼 권장 여부 없음(AC-017·066)
-// - ST2 로딩 스켈레톤 / ST3 기록 없음 "청백전 기록이 없습니다" + '랭크까지 10경기' / ST4 블록 오류 + 다시 시도(로그아웃은 항상) / ST7 랭크 없음
+// - ST2 로딩 스켈레톤 / ST3 기록 없음 "청백전 기록이 없습니다" + '미달성'(남은 경기는 랭크 팝오버) / ST4 블록 오류 + 다시 시도(로그아웃은 항상) / ST7 랭크 없음
 // - 로그아웃: 기존 logout()(Mock: Mock 세션 해제 / api: POST /api/auth/logout). 성공 → /login 으로 기록 교체, 실패 → 안내(성공처럼 처리하지 않음)
 type Load = { kind: 'loading' } | { kind: 'error' } | { kind: 'ok'; profile: Profile; record: MyRecord }
 
@@ -46,6 +46,7 @@ export function MyPage() {
   const [load, setLoad] = useState<Load>({ kind: 'loading' })
   const [leaving, setLeaving] = useState(false)
   const [logoutFailed, setLogoutFailed] = useState(false)
+  const [failedPhoto, setFailedPhoto] = useState<string | null>(null) // (CP-005) 불러오지 못한 사진 → 셔틀콕
   const editRef = useRef<HTMLButtonElement>(null)
   const prevSheet = useRef<string | null>(null)
   const meId = data?.me.id ?? null
@@ -112,8 +113,12 @@ export function MyPage() {
               className="mp-hero-card mp-press mp-profile"
               onClick={() => open('profile')}
             >
-              <span className="mp-avatar" aria-hidden>
-                <img src={SHUTTLE_URL} alt="" />
+              <span className="mp-avatar" aria-hidden data-photo={load.profile.avatarUrl && load.profile.avatarUrl !== failedPhoto ? 'true' : 'false'}>
+                {load.profile.avatarUrl && load.profile.avatarUrl !== failedPhoto ? (
+                  <img className="mp-avatar-photo" src={load.profile.avatarUrl} alt="" onError={() => setFailedPhoto(load.profile.avatarUrl ?? null)} />
+                ) : (
+                  <img src={SHUTTLE_URL} alt="" />
+                )}
               </span>
               <span className="mp-profile-main">
                 <span className="mp-name-row">
@@ -142,42 +147,67 @@ export function MyPage() {
                 나의 활동
               </h2>
               <div className="mp-card mp-stats" data-cmp="CMP-045" data-audience="self">
-                <div className="mp-stat" data-testid="stat-matches">
-                  <CalendarCheck aria-hidden className="mp-stat-icon" />
-                  <span className="mp-stat-label">참여 횟수</span>
-                  <span className="mp-stat-value">
-                    {load.record.matchesPlayed}
-                    <small>회</small>
-                  </span>
-                </div>
-                <div className="mp-stat" data-testid="stat-rank">
-                  <Trophy aria-hidden className="mp-stat-icon" data-tone="gold" />
-                  <span className="mp-stat-label">랭크</span>
-                  <span className="mp-stat-value">
-                    {load.record.rank ? <span aria-label={`랭크 ${load.record.rank}`}>{load.record.rank}</span> : <span className="mp-stat-norank">랭크 없음</span>}
-                    <button type="button" className="mp-help" aria-label="랭크 기준 보기" onClick={() => open('rank-help')}>
-                      <CircleHelp aria-hidden />
-                    </button>
-                  </span>
-                  {!load.record.rank && <span className="mp-stat-sub">랭크까지 {load.record.gamesToRank ?? RANK_MIN_GAMES}경기</span>}
-                </div>
-                <div className="mp-stat" data-testid="stat-rate">
-                  <ChartColumn aria-hidden className="mp-stat-icon" />
-                  <span className="mp-stat-label">승률</span>
-                  <span className="mp-stat-value">
-                    {load.record.rate === null ? (
+                {/* (CP-005) 칸마다 아이콘·항목명·핵심 수치 3줄, 보조 정보는 칸을 눌러(PC는 올리거나 포커스) 팝오버로. 랭크 기준 도움말도 랭크 칸에 통합 */}
+                <ActivityStat
+                  testId="stat-matches"
+                  icon={<CalendarCheck aria-hidden className="mp-stat-icon" />}
+                  label="참여 횟수"
+                  value={
+                    <>
+                      {load.record.matchesPlayed}
+                      <small>회</small>
+                    </>
+                  }
+                  title="참여 횟수"
+                >
+                  <p className="m-0">종료된 청백전 중 회원으로 참가한 청백전 수입니다.</p>
+                  <p className="m-0 mt-1 text-caption text-ink-muted">준비 중·진행 중인 청백전과 게스트 참가는 세지 않습니다.</p>
+                </ActivityStat>
+                <ActivityStat
+                  testId="stat-rank"
+                  icon={<Trophy aria-hidden className="mp-stat-icon" data-tone="gold" />}
+                  label="랭크"
+                  value={load.record.rank ? <span aria-label={`랭크 ${load.record.rank}`}>{load.record.rank}</span> : <span className="mp-stat-norank">미달성</span>}
+                  title="랭크 기준"
+                >
+                  {!load.record.rank && <p className="m-0 mb-1 font-bold text-ink-accent">{load.record.gamesToRank ?? RANK_MIN_GAMES}경기 남음</p>}
+                  <p className="m-0">청백전을 {RANK_MIN_GAMES}경기 이상 하면 승률에 따라 랭크가 매겨집니다.</p>
+                  <dl className="m-0 mt-1 grid grid-cols-[auto_1fr] gap-x-3 text-caption">
+                    <dt className="font-bold">S</dt>
+                    <dd className="m-0">승률 70% 이상</dd>
+                    <dt className="font-bold">A</dt>
+                    <dd className="m-0">승률 55% 이상</dd>
+                    <dt className="font-bold">B</dt>
+                    <dd className="m-0">승률 40% 이상</dd>
+                    <dt className="font-bold">C</dt>
+                    <dd className="m-0">승률 40% 미만</dd>
+                  </dl>
+                  <p className="m-0 mt-1 text-caption text-ink-muted">개인전·팀전 모든 청백전 경기의 승패가 반영됩니다(전체 누적).</p>
+                </ActivityStat>
+                <ActivityStat
+                  testId="stat-rate"
+                  icon={<ChartColumn aria-hidden className="mp-stat-icon" />}
+                  label="승률"
+                  value={
+                    load.record.rate === null ? (
                       '-'
                     ) : (
                       <>
                         {Math.round(load.record.rate * 100)}
                         <small>%</small>
                       </>
-                    )}
-                  </span>
-                  <span className="mp-stat-sub">
-                    {load.record.games}경기 {load.record.wins}승 {load.record.losses}패
-                  </span>
-                </div>
+                    )
+                  }
+                  title="전체 전적"
+                >
+                  {load.record.games === 0 ? (
+                    <p className="m-0">아직 기록된 경기가 없습니다.</p>
+                  ) : (
+                    <p className="m-0 tabular-nums">
+                      {load.record.games}경기 · {load.record.wins}승 · {load.record.losses}패
+                    </p>
+                  )}
+                </ActivityStat>
               </div>
             </section>
 
@@ -243,24 +273,6 @@ export function MyPage() {
         </button>
       </div>
 
-      {sheet === 'rank-help' && (
-        <Sheet open title="랭크 기준" onRequestClose={close} testId="rank-help-sheet">
-          <div className="flex flex-col gap-3 pb-2 text-body text-ink">
-            <p className="m-0">청백전을 {RANK_MIN_GAMES}경기 이상 하면 승률에 따라 랭크가 매겨집니다.</p>
-            <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-              <dt className="font-bold">S</dt>
-              <dd className="m-0">승률 70% 이상</dd>
-              <dt className="font-bold">A</dt>
-              <dd className="m-0">승률 55% 이상</dd>
-              <dt className="font-bold">B</dt>
-              <dd className="m-0">승률 40% 이상</dd>
-              <dt className="font-bold">C</dt>
-              <dd className="m-0">승률 40% 미만</dd>
-            </dl>
-            <p className="m-0 text-ink-muted">개인전·팀전 모든 청백전 경기의 승패가 반영됩니다(전체 누적).</p>
-          </div>
-        </Sheet>
-      )}
       {sheet === 'profile' && load.kind === 'ok' && (
         <ProfileSheet
           profile={load.profile}

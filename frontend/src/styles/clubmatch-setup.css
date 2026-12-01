@@ -328,6 +328,12 @@
 /* VD-076 Avatar 크기: sm 24(경기 카드 자리) · 기본 32 · md 40(시트 머리글) */
 .su-avatar[data-size='sm'] { width: 24px; height: 24px; border-width: 1px; font-size: 11px; }
 .su-avatar[data-size='md'] { width: 40px; height: 40px; font-size: var(--font-size-body); }
+/* (CP-005, VD-076 개정·VD-088) 사진은 원 가득, 없으면 셔틀콕 기본 이미지(원 안 70%, 민트 보조 면) */
+.su-avatar { overflow: hidden; }
+.su-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.su-avatar[data-photo='false'] { background: var(--color-accent-subtle); }
+.su-avatar[data-photo='false'] img { width: 70%; height: 70%; object-fit: contain; }
+.su-avatar[data-size='lg'] { width: 100px; height: 100px; border-width: 3px; }
 
 /* VD-072 편집 경기 카드: 기존 카드 + 머리 줄(번호·배지·실력차·삭제). 배지가 길면 머리 줄 안에서 줄바꿈 */
 .su-game[data-phase='edit'] { gap: 4px; padding: 6px 8px 6px 12px; }

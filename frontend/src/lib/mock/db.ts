@@ -16,6 +16,8 @@ export type MockUser = {
   appliedAt: string
   /** 1–10 실력 점수(운영진만, 미설정 null) */
   score: number | null
+  /** (CP-005) 프로필 사진(Mock은 data URL 그대로, 없으면 없음) */
+  avatarUrl?: string | null
   /** 튜토리얼 통과 현황 씨앗(새 과정별 앞에서부터 통과한 스테이지 수, PRD r7 ASM-033) */
   tutorial: { intro: number; starter: number; basic: number }
   /** 서버가 판정하는 '튜토리얼 미통과'(정의는 명세 미확정 — docs/workflow-proposals/frontend-implementation-deviations.md) */

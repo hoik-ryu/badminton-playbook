@@ -18,10 +18,12 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
 from app.modules.auth.deps import AdminUser, DbSession, now_utc, verify_origin
+from app.modules.avatar import service as avatar
 from app.modules.clubmatch.involvement import guest_involvement, remove_guest_from_drafts
 from app.modules.clubmatch.record import club_record, rank_for
 from app.modules.roster.models import Guest, MemberRating
 from app.modules.roster.schemas import (
+    AvatarRemoveReason,
     GuestDeleteInfo,
     MemberCreate,
     MemberStatus,
@@ -60,7 +62,7 @@ def guest_version(guest: Guest) -> str:
     return version_of("g", guest.name, guest.gender, guest.grade, guest.score)
 
 
-def member_row(user: User, score: int | None) -> RosterPerson:
+def member_row(user: User, score: int | None, avatar_key: str | None = None) -> RosterPerson:
     return RosterPerson(
         id=str(user.id),
         kind="member",
@@ -69,6 +71,7 @@ def member_row(user: User, score: int | None) -> RosterPerson:
         grade=user.grade,
         score=score,
         version=member_version(user, score),
+        avatarUrl=avatar.avatar_url(avatar_key),
     )
 
 
@@ -141,8 +144,9 @@ def list_roster(_: AdminUser, db: DbSession) -> Roster:
     guests = db.scalars(
         select(Guest).where(Guest.deleted_at.is_(None)).order_by(Guest.name, Guest.id)
     ).all()
+    keys = avatar.visible_avatar_keys(db, (u.id for u, _ in members))
     return Roster(
-        members=[member_row(u, score) for u, score in members],
+        members=[member_row(u, score, keys.get(u.id)) for u, score in members],
         guests=[guest_row(g) for g in guests],
     )
 
@@ -199,7 +203,7 @@ def update_member(
     user.name, user.gender, user.grade = body.name, body.gender, body.grade
     _set_rating(db, user.id, body.score, actor)
     db.commit()
-    return member_row(user, body.score)
+    return member_row(user, body.score, avatar.own_avatar_key(db, user.id))
 
 
 @router.put("/guests/{guest_id}")
@@ -234,7 +238,7 @@ def set_member_score(
         raise _conflict()
     _set_rating(db, user.id, body.score, actor)
     db.commit()
-    return member_row(user, body.score)
+    return member_row(user, body.score, avatar.own_avatar_key(db, user.id))
 
 
 @router.put("/guests/{guest_id}/score")
@@ -310,4 +314,24 @@ def delete_guest(guest_id: uuid.UUID, actor: AdminUser, db: DbSession) -> None:
     guest.grade = None
     guest.gender = None
     guest.score = None
+    db.commit()
+
+
+# ── (CP-005) 운영진 사진 삭제 ──
+
+ROLE_RANK = {"member": 0, "admin": 1, "super_admin": 2}
+
+
+@router.delete("/members/{user_id}/avatar", status_code=status.HTTP_204_NO_CONTENT)
+def remove_member_avatar(
+    user_id: uuid.UUID, body: AvatarRemoveReason, actor: AdminUser, db: DbSession
+) -> None:
+    """부적절한 사진 삭제(AC-175). 이유 필수, 운영진→회원, 슈퍼 관리자→운영진·회원. 감사 기록."""
+    user = _member(db, user_id, lock=True)
+    if ROLE_RANK.get(actor.role, 0) <= ROLE_RANK.get(user.role, 0):
+        db.rollback()
+        raise AppError("forbidden", "이 회원의 사진은 지울 수 없습니다", 403)
+    if not avatar.remove_avatar(db, user, actor, reason=body.reason):
+        db.rollback()
+        raise AppError("avatar_not_found", "지울 사진이 없습니다", 404)
     db.commit()

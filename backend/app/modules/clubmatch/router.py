@@ -20,6 +20,7 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
 from app.modules.auth.deps import AdminUser, DbSession, verify_origin
+from app.modules.avatar import service as avatar
 from app.modules.clubmatch import display, schedule
 from app.modules.clubmatch.models import (
     ClubMatch,
@@ -102,7 +103,7 @@ def parse_key(key: str) -> tuple[Literal["member", "guest"], uuid.UUID]:
     raise AppError(NOT_FOUND, "사람을 찾을 수 없습니다", 404)
 
 
-def _member_person(user: User, score: int | None) -> Person:
+def _member_person(user: User, score: int | None, avatar_key: str | None = None) -> Person:
     return Person(
         key=member_key(user.id),
         id=str(user.id),
@@ -111,6 +112,7 @@ def _member_person(user: User, score: int | None) -> Person:
         gender=user.gender,
         grade=user.grade,
         score=score,
+        avatarUrl=avatar.avatar_url(avatar_key),
     )
 
 
@@ -144,7 +146,8 @@ def _people(db: Session, participants: Iterable[ClubMatchParticipant]) -> dict[s
     guests = db.scalars(
         select(Guest).where(Guest.deleted_at.is_(None) | Guest.id.in_(guest_ids))
     ).all()
-    out = {member_key(u.id): _member_person(u, s) for u, s in users}
+    keys = avatar.visible_avatar_keys(db, (u.id for u, _ in users))  # 승인 회원만, 한 번에
+    out = {member_key(u.id): _member_person(u, s, keys.get(u.id)) for u, s in users}
     out.update({guest_key(g.id): _guest_person(g) for g in guests})
     return out
 

@@ -2,6 +2,7 @@
 
 from app.core.db import Base
 from app.modules.auth.models import AuthSession
+from app.modules.avatar.models import UserAvatar, UserAvatarEvent
 from app.modules.clubmatch.models import (
     ClubMatch,
     ClubMatchGame,
@@ -26,5 +27,7 @@ __all__ = [
     "TutorialProgress",
     "TutorialRun",
     "User",
+    "UserAvatar",
+    "UserAvatarEvent",
     "UserIdentity",
 ]

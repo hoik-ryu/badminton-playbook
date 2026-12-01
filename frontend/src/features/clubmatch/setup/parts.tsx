@@ -111,7 +111,7 @@ export function CheckMark({ on }: { on: boolean }) {
 export function PersonPickRow({ p, checked, onToggle, problem }: { p: ParticipantRow; checked: boolean; onToggle: () => void; problem?: string }) {
   return (
     <button type="button" role="checkbox" aria-checked={checked} className="su-row" onClick={onToggle} aria-label={`${personLabel(p)}${problem ? `, ${problem}` : ''}`}>
-      <Avatar name={p.name} />
+      <Avatar name={p.name} src={p.avatarUrl} />
       <span className="su-who">
         <span className="su-name">{p.name}</span>
         <PersonMeta p={p} />

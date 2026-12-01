@@ -66,7 +66,10 @@ async def _http_error_handler(_: Request, exc: Exception) -> JSONResponse:
 
 async def _validation_error_handler(_: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, RequestValidationError)
-    return _response(422, "validation_error", "Request validation failed", exc.errors())
+    # (CP-005, AC-173) 보낸 값(input)·내부 정보(ctx·url)는 되돌려 주지 않음 — 사진 Base64·개인정보가
+    # 오류 응답·기록에 실리지 않게(전체 API 공통). 위치(loc)·종류(type)·안내(msg)만 남김
+    details = [{k: e[k] for k in ("loc", "msg", "type") if k in e} for e in exc.errors()]
+    return _response(422, "validation_error", "Request validation failed", details)
 
 
 async def _unhandled_error_handler(_: Request, __: Exception) -> JSONResponse:

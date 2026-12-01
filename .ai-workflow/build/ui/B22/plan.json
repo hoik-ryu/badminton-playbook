@@ -1,0 +1,137 @@
+{
+  "format": "pb-ui-plan/v1",
+  "batch": "B22",
+  "brief_digest": "da5612b5236b97a52561ef469e70c18082b817fbe33f37eb3758d656b50b64f0",
+  "screens": {},
+  "components": {
+    "CMP-001": {
+      "action": "reuse",
+      "part": "Button",
+      "file": "frontend/src/components/Button.tsx"
+    },
+    "CMP-021": {
+      "action": "reuse",
+      "part": "Sheet",
+      "file": "frontend/src/components/Sheet.tsx"
+    },
+    "CMP-022": {
+      "action": "reuse",
+      "part": "ConfirmDialog",
+      "file": "frontend/src/components/ConfirmDialog.tsx"
+    },
+    "CMP-057": {
+      "action": "reuse",
+      "part": "Avatar",
+      "file": "frontend/src/components/Avatar.tsx"
+    }
+  },
+  "notes": [],
+  "touched": {
+    "SCR-121": {
+      "changes": "(CP-005) 프로필 카드 아바타: 본인 사진이 있으면 원 가득, 없거나 실패하면 셔틀콕(VD-087 개정)",
+      "via": [
+        "CMP-001",
+        "CMP-021"
+      ],
+      "states": {
+        "SCR-121-ST1": {
+          "how": "test",
+          "ref": "frontend/src/features/me/ProfilePhoto.test.tsx [SCR-121-ST1]"
+        }
+      },
+      "acs": {
+        "AC-176": {
+          "states": [
+            "SCR-121-ST1"
+          ]
+        }
+      }
+    },
+    "SCR-122": {
+      "changes": "(CP-005) 시트 위 사진 원(Avatar lg)·사진 선택/변경·기본 이미지로(확인 창), 시트 안 영역 조정(AvatarCropper), 저장 때 함께 반영(VD-088, UXD-055)",
+      "via": [
+        "CMP-001",
+        "CMP-021",
+        "CMP-022"
+      ],
+      "states": {
+        "SCR-122-ST1": {
+          "how": "test",
+          "ref": "frontend/src/features/me/ProfilePhoto.test.tsx [SCR-122-ST1]"
+        }
+      },
+      "acs": {
+        "AC-176": {
+          "states": [
+            "SCR-122-ST1"
+          ]
+        }
+      }
+    },
+    "SCR-212": {
+      "changes": "(CP-005) 회원 사진 표시(Avatar md)와 운영진 프로필 사진 삭제(이유 필수 확인 창, 권한 밖이면 안내)(VD-088)",
+      "via": [
+        "CMP-001",
+        "CMP-021",
+        "CMP-022"
+      ],
+      "states": {
+        "SCR-212-ST1": {
+          "how": "test",
+          "ref": "frontend/src/features/roster/RosterPhoto.test.tsx [SCR-212-ST1]"
+        }
+      },
+      "acs": {}
+    },
+    "SCR-242": {
+      "changes": "(CP-005) 참가자 행 Avatar에 사진 주소 전달(VD-076 개정)",
+      "via": [
+        "CMP-001",
+        "CMP-022"
+      ],
+      "states": {
+        "SCR-242-ST1": {
+          "how": "test",
+          "ref": "frontend/src/components/Avatar.test.tsx [SCR-242-ST1]"
+        }
+      },
+      "acs": {
+        "AC-176": {
+          "states": [
+            "SCR-242-ST1"
+          ]
+        }
+      }
+    },
+    "SCR-243": {
+      "changes": "(CP-005) 팀 구성 Avatar에 사진 주소 전달(VD-076 개정)",
+      "via": [
+        "CMP-001",
+        "CMP-022"
+      ],
+      "acs": {},
+      "covered_by": "SCR-242"
+    },
+    "SCR-244": {
+      "changes": "(CP-005) 대진 자리 Avatar에 사진 주소 전달(VD-076 개정)",
+      "via": [
+        "CMP-001",
+        "CMP-021",
+        "CMP-022",
+        "CMP-057"
+      ],
+      "acs": {},
+      "covered_by": "SCR-242"
+    },
+    "SCR-225": {
+      "changes": "(CP-005) 교체 시트 Avatar에 사진 주소 전달(VD-076 개정)",
+      "via": [
+        "CMP-021",
+        "CMP-022",
+        "CMP-057"
+      ],
+      "acs": {},
+      "covered_by": "SCR-212"
+    }
+  }
+}

@@ -27,6 +27,8 @@ class Person(BaseModel):
     gender: Gender | None
     grade: Grade | None
     score: int | None
+    # (CP-005) 운영진 화면 아바타: 승인 회원 사진 주소(키 기반). 게스트·사진 없음은 null
+    avatarUrl: str | None = None  # noqa: N815
 
 
 class ParticipantRow(Person):

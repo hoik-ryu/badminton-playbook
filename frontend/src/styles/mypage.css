@@ -29,6 +29,8 @@
   background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--color-accent-mint) 55%, var(--color-bg-page)) 0%, var(--color-accent-mint) 70%, color-mix(in srgb, var(--color-accent-mint) 80%, var(--color-hero-accent)) 100%);
   box-shadow: inset 0 -6px 12px color-mix(in srgb, var(--color-hero-accent) 18%, transparent); }
 .mp-avatar img { width: 50px; height: auto; }
+/* (CP-005, VD-087 개정) 본인 사진이 있으면 원 가득 */
+.mp-avatar img.mp-avatar-photo { width: 100%; height: 100%; object-fit: cover; }
 .mp-profile-main { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 6px; }
 .mp-name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .mp-name { margin: 0; font-size: var(--font-size-heading); line-height: 1.25; font-weight: var(--font-weight-bold); letter-spacing: -0.01em; overflow-wrap: anywhere; }
@@ -44,19 +46,20 @@
 .mp-sec-h svg { width: 24px; height: 24px; flex-shrink: 0; color: var(--color-text-accent); }
 
 /* ── 활동 요약: 참여 횟수 · 랭크 · 승률(경기·승·패) ── */
-.mp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 18px 4px 16px; }
-.mp-stat { position: relative; display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 4px; padding: 0 6px; text-align: center; }
-.mp-stat + .mp-stat::before { content: ''; position: absolute; left: 0; top: 10%; bottom: 10%; width: 1px; background: color-mix(in srgb, var(--color-border-default) 70%, transparent); }
-.mp-stat-icon { width: 30px; height: 30px; margin-bottom: 4px; color: var(--color-text-accent); }
+.mp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 6px 4px; } /* (CP-005) 3줄 칸: 카드 높이 약 90–105 */
+/* 칸 = 팝오버 버튼(아이콘·항목명+정보 아이콘·수치). 칸 전체가 누름 영역, 보조 정보는 팝오버(포털)라 높이 변화 없음 */
+.mp-stat { position: relative; display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; padding: 6px 6px; border: 0; border-radius: var(--radius-md);
+  background: transparent; color: inherit; font: inherit; text-align: center; cursor: pointer; }
+.mp-stat:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: -2px; }
+.mp-stat[data-state='open'] { background: color-mix(in srgb, var(--color-accent-subtle) 45%, transparent); }
+.mp-stat + .mp-stat::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: color-mix(in srgb, var(--color-border-default) 70%, transparent); }
+.mp-stat-icon { width: 22px; height: 22px; flex-shrink: 0; color: var(--color-text-accent); }
 .mp-stat-icon[data-tone='gold'] { color: var(--color-award-gold); }
-.mp-stat-label { font-size: var(--font-size-body); color: var(--color-text-secondary); white-space: nowrap; }
-.mp-stat-value { display: flex; align-items: center; justify-content: center; min-height: 34px; font-size: var(--font-size-heading); line-height: 1.2; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.mp-stat-label { display: inline-flex; align-items: center; gap: 3px; font-size: var(--font-size-body); line-height: 1.3; color: var(--color-text-secondary); white-space: nowrap; }
+.mp-stat-info { width: 14px; height: 14px; flex-shrink: 0; color: var(--color-text-secondary); opacity: 0.8; }
+.mp-stat-value { display: flex; align-items: center; justify-content: center; height: 28px; font-size: var(--font-size-heading); line-height: 1.2; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 .mp-stat-value small { margin-left: 1px; font-size: var(--font-size-title); font-weight: 800; }
-.mp-help { display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -14px -6px -6px; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--color-text-secondary); cursor: pointer; }
-.mp-help svg { width: 20px; height: 20px; }
-.mp-help:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: -2px; }
 .mp-stat-norank { font-size: var(--font-size-body); font-weight: 800; }
-.mp-stat-sub { font-size: var(--font-size-caption); line-height: 1.35; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; word-break: keep-all; }
 
 /* ── 청백전 기록 카드 ── */
 .mp-link-card { gap: 14px; min-height: 84px; padding: 14px 14px 14px 16px; }
@@ -85,6 +88,6 @@
 .mp-logout svg { width: 20px; height: 20px; }
 
 @media (max-width: 370px) {
-  .mp-stat-label { font-size: var(--font-size-caption); }
+  .mp-stat-label { font-size: 10px; }
   .mp-wl { padding: 0 10px; }
 }

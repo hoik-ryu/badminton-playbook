@@ -19,7 +19,7 @@ export function SelectedSheet({ people, onRemove, onClose }: { people: Participa
             {people.map((p) => (
               <li key={p.key}>
                 <div className="su-row">
-                  <Avatar name={p.name} />
+                  <Avatar name={p.name} src={p.avatarUrl} />
                   <span className="su-who">
                     <span className="su-name" data-bold="true">
                       {p.name}

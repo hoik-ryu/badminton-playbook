@@ -336,4 +336,5 @@ def test_ac_017_066_member_responses_never_include_score(
     for path in ("/api/auth/me", "/api/me/profile"):
         data = member.get(path).json()
         assert "score" not in data and "rating" not in data, path
-        assert set(data) <= {"id", "name", "role", "status", "gender", "grade"}, path
+        # (CP-005) 사진 주소(avatarUrl)는 허용, 점수는 여전히 없음
+        assert set(data) <= {"id", "name", "role", "status", "gender", "grade", "avatarUrl"}, path

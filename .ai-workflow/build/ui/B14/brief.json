@@ -619,11 +619,11 @@
     "UI Plan(.ai-workflow/build/ui/<배치>/plan.json)을 쓰고 ui-plan-validate가 통과한 뒤 구현합니다."
   ],
   "sources": {
-    "docs/design/02-screens.md": "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
+    "docs/design/02-screens.md": "a9addd5bb1b7fa7671e875b840d13882b35eb5e119d378f694d3bf7493e6e78b",
     "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
-    "docs/design/05-design-traceability.md": "afbe7ce228dd5aea530bbc35c3dce124ea24434c82426f551aeabf9ee89e0a49",
-    "docs/design/07-design-direction.md": "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
-    "docs/build/implementation-plan.json": "c8a064b0aeb61d8790f29f4126a5bc4cee52562839944e7b34f211cfae0c6790",
+    "docs/design/05-design-traceability.md": "83b9d71333531d33d43d9754bbe0099c7d51a72424e955ee53f25dca53bc4718",
+    "docs/design/07-design-direction.md": "71b3d0860827de0c706feda3b686559fbd40d8807a3693b88b935b4810c47941",
+    "docs/build/implementation-plan.json": "9002012aec604d5bc9a9cb3f667db42ecc1c174f0c9d9af5d998c8910ee8e415",
     "docs/build/ui-map.json": "fde099e6f8fa21362c490697026178242c720827c55f5be8aab3f765cb95c630",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
   },
@@ -2839,5 +2839,5 @@
     ],
     "digest": "67471af3c0470664a8ad529d966615dc5912efb6846c9836e3146930f80f7fd3"
   },
-  "digest": "6229fb4bf340abfdbd7393f09d4ff7b6688c915db71d7d08b282bd17fc91d285"
+  "digest": "d8922052571da9045b392134256a0ac4dd0c14b87b83c4716914d8a00dcdc26b"
 }

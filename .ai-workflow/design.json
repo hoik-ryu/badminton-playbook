@@ -4929,9 +4929,58 @@
       "event": "change_approved",
       "revision": null,
       "note": "CR-004 → AMD-004 digest 4fb479203062: [CP-004 최종 통합 승인 2026-11-30T07:23:27Z · 묶음 bcdbcc0255dd] CP-004 최종 통합 승인합니다."
+    },
+    {
+      "at": "2026-11-30T11:14:10Z",
+      "stage": "design",
+      "event": "change_opened",
+      "revision": null,
+      "note": "CR-005 변경 패키지 CP-005"
+    },
+    {
+      "at": "2026-11-30T11:15:48Z",
+      "stage": "design",
+      "event": "change_submitted",
+      "revision": null,
+      "note": "CR-005 digest 4f9cc431313a"
+    },
+    {
+      "at": "2026-11-30T11:19:22Z",
+      "stage": "design",
+      "event": "change_submitted",
+      "revision": null,
+      "note": "CR-005 digest c8d180f1bbd6"
+    },
+    {
+      "at": "2026-11-30T23:56:36Z",
+      "stage": "design",
+      "event": "change_submitted",
+      "revision": null,
+      "note": "CR-005 digest d79190cd04a0"
+    },
+    {
+      "at": "2026-12-01T00:35:58Z",
+      "stage": "design",
+      "event": "change_submitted",
+      "revision": null,
+      "note": "CR-005 digest ef88fcb836bf"
+    },
+    {
+      "at": "2026-12-01T00:51:33Z",
+      "stage": "design",
+      "event": "change_escalated",
+      "revision": null,
+      "note": "CR-005: 최소 유형 E > 선택 E"
+    },
+    {
+      "at": "2026-12-01T00:53:46Z",
+      "stage": "design",
+      "event": "change_submitted",
+      "revision": null,
+      "note": "CR-005 digest 366e76290233"
     }
   ],
-  "updated_at": "2026-11-30T07:23:42Z",
+  "updated_at": "2026-12-01T00:53:46Z",
   "config": {
     "workflow": "v2",
     "theme_file": "docs/design-profile/theme.json",
@@ -169348,6 +169397,1065 @@
         },
         "amendment": "AMD-004",
         "amendment_digest": "4fb479203062d7a590e50a67b2f8d6c206105b5649fe73649085a52645a073cf"
+      },
+      "CR-005": {
+        "id": "CR-005",
+        "uid": "753d7b7aac724688983e371b3db7e526",
+        "status": "awaiting_confirmation",
+        "package": "CP-005",
+        "purpose": "회원 프로필 사진(선택)을 도입한다: 본인 등록·변경·기본 이미지 복원, 승인 회원·운영진 열람, 운영진 부적절 사진 삭제, 공통 Avatar의 사진·셔틀콕 기본 이미지 표시",
+        "request": {
+          "path": null,
+          "sha256": null,
+          "items": [
+            {
+              "id": "CP-005",
+              "summary": "회원 프로필 사진(선택)을 도입한다: 본인 등록·변경·기본 이미지 복원, 승인 회원·운영진 열람, 운영진 부적절 사진 삭제, 공통 Avatar의 사진·셔틀콕 기본 이미지 표시",
+              "facts": []
+            }
+          ]
+        },
+        "type": {
+          "recommended": "E",
+          "minimum": "E",
+          "selected": "E",
+          "possible": [
+            "E"
+          ],
+          "selected_by": "package",
+          "reasons": [
+            "변경 패키지 계약"
+          ]
+        },
+        "consent": {
+          "package": {
+            "statement": "CP-005 변경 계약 승인",
+            "contract_approval_digest": "99476fed0d2ff4b258e573f0c7e07d66720000b5523906a785961a070f916273",
+            "kind": "package_contract"
+          }
+        },
+        "base": {
+          "files": {
+            ".ai-workflow/state.yaml": "637ccfb741fd334f8f12a151ca00e95273861da814a5340d10153620da622273",
+            "design-preview/.gitignore": "61022f949eb49fe0ee5b774835be844845b3d71d9001f676d9ac82bd433e49a7",
+            "design-preview/README.md": "41e05cf4972777da5f3a60234c3b650d5e8c56bb66e56dbdafeb3ef7fff51a43",
+            "design-preview/index.html": "b2c2beabb4b9ddb5907023cdd87f89591512a5011a6b8df0dd30005204f3a317",
+            "design-preview/package.json": "52d03ba3a4acd52399f6e04e7e46db7098f93c2683045459386b7aba29b74d55",
+            "design-preview/pnpm-lock.yaml": "f20b58e03fd9d6a85b742bf9434c98af2da2ab74648633801719d890ba6d5b70",
+            "design-preview/preview.manifest.json": "dd6f973ec5a0fed923d1e00196fa758a6404a78739cf84c574f1bde7a87fcb6c",
+            "design-preview/public/assets/AST-027.png": "a0f00ba6cada12253d066f17047605331be13395f3d20ffb322999147c9922e3",
+            "design-preview/public/assets/AST-028.png": "53da5e7ab9f71150194635b3145c2f0b23934a0d69eef39f6227e01fd6c38ce7",
+            "design-preview/public/assets/AST-029.png": "f305f736ce0665d2ab1e203c3d0c37fd18a0c51a3e13d83ca32a4dede1efd377",
+            "design-preview/public/assets/AST-030.png": "305ca3428adbe0da605fdb5ff77e36c68ea1587ba6075b3489401e89c475a840",
+            "design-preview/public/assets/AST-031.png": "cf023a9128bd0bf1ee98de690745510c888a29fc99ca0149f0e253bcd3615c2b",
+            "design-preview/public/assets/AST-032.png": "6ac3e716834c200d833c1057767b2b7b6f09f328a8461933adbe98f400bc8be9",
+            "design-preview/public/assets/AST-033.png": "d99e8a2ce385c455c5abc8d91296a2bfbaef28f6bfef99f63c79501229d21757",
+            "design-preview/public/assets/AST-034.png": "935382a96bc4fe89f8e01b95c2ed47db0517dffb962f659716f132c629c99f2b",
+            "design-preview/public/assets/AST-035.png": "14b5914c8eb4b30a4e34e62664ebe25fb389724b00b9d7d8bdfbd9438b31cacd",
+            "design-preview/public/assets/AST-036.png": "7dd56ca4015b64256abddf95eb02ab96f9a2844a5e4170c0089e0b3f629db381",
+            "design-preview/public/assets/AST-037.png": "ac763c8121cc4dcaf5aa0c0d417b362ff721475690721b1bf80b1cf5a20c48cb",
+            "design-preview/public/assets/AST-046.png": "a43abbd331d64a2567fa781b41d2771fc12151ed86b81cf97aa6fe1d200995df",
+            "design-preview/public/assets/AST-070.png": "cdbde68a348820550b6ebf6751d26597f5f433fa83d5a8a5a8f25375a0153b12",
+            "design-preview/public/assets/AST-082.png": "f2ad2b2e700dac7300e849e00bcefcbc8dec44c3f13caccd69439886b5a6328a",
+            "design-preview/public/brand/smapsh-symbol.svg": "d84aedf2eaacb66146d61b20e87df2c629656045d3abcb55aefeed3b50c2f381",
+            "design-preview/public/game/me-flipped.webp": "206e8a02f8bb9f3ac27af89fb2eda7eb7a9306018e833ba5797d84f9098a1156",
+            "design-preview/public/game/me.webp": "cc0e8a5e2b9ae06659611b18e52d68b56dc5002dd13a11d96c8e0f7623b5ecfe",
+            "design-preview/public/game/meta.json": "656ce08b11dc52d14fc2540dc48ddd1fce022d9897aaf39e264d73487ab9fb7a",
+            "design-preview/public/game/oppF-flipped.webp": "dd47db160f7edea36d611f075856fd75f2e222781faae2b6034b89856a1628ab",
+            "design-preview/public/game/oppF.webp": "b567f81360831cb55ed18d35e225174d9221a1a2dcea92f1a5eaf92bd69d13df",
+            "design-preview/public/game/oppM-flipped.webp": "653ea0d299947d660a9f741292b4056aa3bd9a503b1a2e2a5c7d3b5c1b72d624",
+            "design-preview/public/game/oppM.webp": "2371b14a766c97bf6a59efb437db9abfdcf3f1eb9f2282c1bf1b47e292ee8304",
+            "design-preview/public/game/partner-flipped.webp": "aa9ab36cfeb4fd5a8ee081fd12f08410f1c34a73ceda8121b0d278600b76df6a",
+            "design-preview/public/game/partner.webp": "1b43fe55d7f8c4706e2da8ae86ab43c93b214e91b815d0d8ae200ff711c20c58",
+            "design-preview/public/game/player-me-flipped.png": "ceae043175e5b03e4f9814a69a27922c441f49df55e3689abbd77e25d3793e79",
+            "design-preview/public/game/player-opp-female-flipped.png": "30a9fea67082507484ae2bb0e301cde7a2a6b773c6cfcc5dba398d17fc132130",
+            "design-preview/public/game/player-opp-male-flipped.png": "54e20be1ed88506fe12947079f411b34444d0e593a9466b6bd87f85a26736bc0",
+            "design-preview/public/game/player-partner-flipped.png": "ac1fa43f644c39738170673ca20d1d66a64fce9bd34c5b58e2569e5109b3393f",
+            "design-preview/public/game/shuttle.webp": "bfed1cbb737cdbce6f0c4fc0629fdc4efc56cdfd6c98b260b9375662985302e7",
+            "design-preview/public/game/stadium.webp": "5d46b8e74d31faefc6ed9e631824f718afb648f1c96e8c4ef19284ba38e7b906",
+            "design-preview/src/PreviewApp.tsx": "137fcd03a7e43772339a1fbe49c28e385ac65735decc586f530b98f077afec41",
+            "design-preview/src/app.css": "e9b8d8083bedd6cb34a2d012aa28f18c11b6476582e6c7bbd37912bfb7846378",
+            "design-preview/src/clubmatch.css": "a23c226b6ea4a6cb5dfdd70018fd2e9c6cd6affc1e83334bda6ea5b3af785320",
+            "design-preview/src/components/smapsh/AppNav.tsx": "547e178327cab3a14cc3f1e6e67a75b2844d1744dda3bbf6fe4c02220f2acd36",
+            "design-preview/src/components/smapsh/ClubMatchOps.tsx": "b417e874618634a23090e8a9b02c58798bcb6ca31e40c2fef0e283d2478651bc",
+            "design-preview/src/components/smapsh/Form.tsx": "1ca917f029ee5a0fda8a33e5473fd1f977978fa3e55b36e217fd62184ab3c525",
+            "design-preview/src/components/smapsh/GameCard.tsx": "c903f450f7914a32b307bdd28f185126aafb36c381d48ba41a13484745470ea1",
+            "design-preview/src/components/smapsh/GuestAddButton.tsx": "da54d07593b8a2aed8e773035b50a9cb465c8536c3d92cb49a2f65066bd314ee",
+            "design-preview/src/components/smapsh/Layout.tsx": "95c99db04192342866b2e80a4f50a072c5d56d3e10224fcae801696f2a1f04b4",
+            "design-preview/src/components/smapsh/ListItem.tsx": "19ad4b4a019f3af3ebb5c9407e1cae91370475bed978458328fb2eca6976b285",
+            "design-preview/src/components/smapsh/MatchDashboard.tsx": "4b9edd89a67eca36c7f45c58efdf449bed7bc3786f213461fa2718a69ea57834",
+            "design-preview/src/components/smapsh/NoticeBox.tsx": "b99f64ceaf715a4c86f5d5a0806d77c042bd80daf30d5605e7fe8d4ac7071886",
+            "design-preview/src/components/smapsh/PageHeader.tsx": "ad738c8f60d4fc2d27fe8f0e3d88d4b486dac6cceabc05586c29f056f045f704",
+            "design-preview/src/components/smapsh/PersonRow.tsx": "c7ce7f0baa8a989ff81a5f763b93c4f8afa57ded943fae63c20255a3b488cac7",
+            "design-preview/src/components/smapsh/PickSheet.tsx": "42229ca2e78b74ca5d861bc9fb99997ba0eb000afdae9d7502fb7522651c6c00",
+            "design-preview/src/components/smapsh/README.md": "bd5f862fbe40986c60867b72d8f1da02a9a4ee1b17a9e6748c1f3596c6edfeba",
+            "design-preview/src/components/smapsh/RosterControls.tsx": "49fede9960a6c9ba7a90f02467cab712ee5e56fedae24b63ed280bf229d41dfb",
+            "design-preview/src/components/smapsh/RoundLive.tsx": "12444d64de9cfb320f293c521955cfeab3cbc304ec50ebdeb848105b6a256e2d",
+            "design-preview/src/components/smapsh/Rounds.tsx": "4edd16f7542fc2c644e41bf3b0eef6e452a62d446a22f35b006b6942d7dd6c34",
+            "design-preview/src/components/smapsh/SearchField.tsx": "ac1eb663e261b054039eba3d097fa32e3f40c21b0b404f2e3635beb7bfc3042f",
+            "design-preview/src/components/smapsh/Setup.tsx": "21b672a831ca1bb495fe0c9a0792f386bcb1e0ce27540f439f311f55d06a00a6",
+            "design-preview/src/components/smapsh/Sheet.tsx": "7d8259e2a429b7b4850c034f49c5d7fa30e3f87ee4900b7ed690a12808da5060",
+            "design-preview/src/components/smapsh/StadiumCourt.tsx": "d9b8786bd5d0c23beea8e6cacbd7e78f93f5805e12f71fb8b2ed40ae4be71531",
+            "design-preview/src/components/smapsh/StateBlock.tsx": "8ab1a0cfba18a4511f454d8883f02f29de36be3c6002f284cdbda29147c0b14c",
+            "design-preview/src/components/smapsh/TutorialCourt.tsx": "d8b99792e807a1b9d2256b78a1cc713c6544dc85136c826e15a19f4be9b5af4f",
+            "design-preview/src/components/smapsh/courtProjection.ts": "5c070a885d45e5e114d1a7345215f0915618154cfc9060ade238e90d9e285f4e",
+            "design-preview/src/components/ui/badge.tsx": "59953420d01d23d172b4e32583426db153ff09226e2d460d53526b9f25282801",
+            "design-preview/src/components/ui/button.tsx": "08e5f87833c5db8436e89337ebde0f776bcdbf649d3de69fb89be6441ca2e366",
+            "design-preview/src/components/ui/input.tsx": "75418e030b2a54dd017ac0f4588db4bbdbabca7525e88bbc9d84cb3e18bcb905",
+            "design-preview/src/components/ui/switch.tsx": "8903dbe224f754c3e287ccb9aa3140039a7ef008068ca57faf366aa1f0750b36",
+            "design-preview/src/components/ui/toggle.tsx": "aafa82253550574c833d0072c9f6f4a71e36efdbbeddb8ddf1b09db1fbc1f621",
+            "design-preview/src/main.tsx": "0651448bdfeb6a95e79546b1358e72b2f6da065b06c6cb508534a3370caf9fff",
+            "design-preview/src/match-dashboard.css": "054d1c25a44d6bd5cd494c07383849f197bb1af74facd6b2ef712fc64b126f37",
+            "design-preview/src/mock/data.ts": "5ce5d44c85faa79e070aab338bd5f0859c668fd443efb9a149c3b81bcbff11bc",
+            "design-preview/src/mock/editor.ts": "d3a8469f096a2cb3b66d5e94bdfc436fff2c5504390b2261f0598c57ae1ec44e",
+            "design-preview/src/mock/myPage.ts": "757576922af42f6367052dbd3f3d90c99ec4741f63093bf6148088c1a537605d",
+            "design-preview/src/mock/setup.ts": "7f90eee8d5f6988c629977fda6b9295457aa6c3e687772f671f6f4a0e1f2307a",
+            "design-preview/src/mock/tutorial.ts": "6b61f98b9e7a07b35f93d85fc27249437fd63b1911e65868e93695c26d484024",
+            "design-preview/src/mock/tutorialFlow.ts": "64e8a0d9cebb2a38b08307f74ca8d17d2dbcf37a7489bd8f740531000dd260e6",
+            "design-preview/src/mypage.css": "02f3b4fbd24c531b3dd4452048f5dd05b20b29d69f34e3804aba21b5df648c38",
+            "design-preview/src/preview.css": "aaf3d4540e155dd1e36fde50d0fce268527946e44406bbd3f876772357df3c19",
+            "design-preview/src/previewLinks.ts": "6f15dd3cad9d2703ef02ee2e311f560c06939b82e7edc530aced4d8c67d16dea",
+            "design-preview/src/registry.tsx": "708d92e2547faa6b413faee6ee7dd11b1a68db87ca9a9be2ea1bdac08c3e41a7",
+            "design-preview/src/screens/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "design-preview/src/screens/SCR-101.tsx": "6ae136721da46c84338b5d7afd868e1f03128e6270cdbcbf2280ccc1d7074a42",
+            "design-preview/src/screens/SCR-102.tsx": "bb5d8f69a6ddd060be6f1943e915a69b1ba16e63f8d678d23fba93a38b546221",
+            "design-preview/src/screens/SCR-103.tsx": "55eae2ebeb0b0ccffe65bc1f2c5e738890c3716db9c682f30c3105379acedfeb",
+            "design-preview/src/screens/SCR-111.tsx": "cb13ef0d29ecdd72c5eaa90a5aa9aa732d5907d7a522d958378b60ed22fe001a",
+            "design-preview/src/screens/SCR-112.tsx": "8ac11ce54724c15392318a2353ad0a532e58960175ece3558d5700942a52fa22",
+            "design-preview/src/screens/SCR-121.tsx": "3b5963da04f8ce73c3cee01822dd1b9587edc5f99ef4f721aecad6810a2abad9",
+            "design-preview/src/screens/SCR-122.tsx": "d0e108a0a882d95edf1cfeae24f7b7d122a6e5f9d4cd4e429a99fc55c46d70d5",
+            "design-preview/src/screens/SCR-201.tsx": "f9113ea3db7a83da358d6c786d37ccf6c375b5cc761955e5da65c1422bf36a28",
+            "design-preview/src/screens/SCR-202.tsx": "e44ac0f451e1b50e4789456673b8b15bf08ac7d2a6c896cf771d8834517a844d",
+            "design-preview/src/screens/SCR-203.tsx": "6603a07ca614d642b5fe60bc244893ac3caa3029feb146c530016db8abef430f",
+            "design-preview/src/screens/SCR-211.tsx": "a3296aa5a8bca10fdac752d068a7723746ddb120cb50e50ad1a9fb82bf9b1550",
+            "design-preview/src/screens/SCR-212.tsx": "70f97de94218aed28187a202835f0b2ae56d803f81ca0602b3b266b08cf10699",
+            "design-preview/src/screens/SCR-213.tsx": "9613dc3120bd96339bf3f5d7b86be99203b8357fecf5e92af5b66ce39523a93b",
+            "design-preview/src/screens/SCR-225.tsx": "5543b20def5f8dd01b356867924130aa672078eade3f0d1425454c30d5803bb7",
+            "design-preview/src/screens/SCR-226.tsx": "210114349317bbea4c8f5ca642e73cb7cecb1301984344ee08fc573591c1e8dc",
+            "design-preview/src/screens/SCR-241.tsx": "69ae994dc0b3745580a73aa37d19bd9a9b992a89d12c6c641b01756d37155e8d",
+            "design-preview/src/screens/SCR-242.tsx": "ce6cef3496fe1d1796be48d42838525b2bbb79c57d8ba1f0da27c53da7215d7b",
+            "design-preview/src/screens/SCR-243.tsx": "df916afecc77ddea3b77b43ce27289df463642396ae9fe68dca315e4649ceab1",
+            "design-preview/src/screens/SCR-244.tsx": "bf890f6e48ede8ad0730cb059585b72f5d4cd80ac68172723bd583cdc51bc8c3",
+            "design-preview/src/screens/SCR-245.tsx": "1015f1ce0459ec5486d8b75277b87961078daad92a8a45117d96bc3feb78d44c",
+            "design-preview/src/screens/SCR-246.tsx": "48c2aa5ce5447e7b2679aa9755d6e7885e52349314e050c33c9ba998a6e30245",
+            "design-preview/src/setup.css": "efd7920432b022ddd15f4cd6acdf62f8ac7168e6303a95776a53eeebbe282c43",
+            "design-preview/src/tokens.css": "8058373cab1c16ae3e217e15eff94df7c888cb8ea2bd49ae70bd6b9c047eb894",
+            "design-preview/src/tutorial.css": "eef813e38628c002f1c47c3f00907a4b896feea14eda88dd7b39cd3e59fa2bc6",
+            "design-preview/tsconfig.json": "753d1acfc0ac4baf7ad5ed29448db55f6e0a95f2456cfc26727a75a0dda345cc",
+            "design-preview/vite.config.ts": "9e8338e4b24b49c7818dbf68490b4c5bec0f3df4fb00f36fbda18d218a7fa632",
+            "design-profile/assets.json": "1b6f0114c79182dfd7b817c104eaf12b1f6f07e3de7f0f57e69e32d6797b320c",
+            "design-profile/assets/AST-001.svg": "c59ddf6c92d493fcc4cf7e2523dc9396b13ba7028fc3d5f27e87dff14a30805a",
+            "design-profile/assets/AST-002.svg": "99fe6d184b35cc24f346c2c5b94091d153419dec1e5d2bce5fd327bcfebea82f",
+            "design-profile/assets/AST-003.svg": "cef8a98899841947c6b51c143eb61bfd9415423afbc93adf0fbc1df1bd601128",
+            "design-profile/assets/AST-004.svg": "698a63cbc58c01335f34d5a1dee7ef09db2f314ec841abf02cad856987ebaf12",
+            "design-profile/assets/AST-005.svg": "04f8cc34de7599a5882a5c1124f4900549c2df4cc9820f6e61eb3e7c0a93aa9f",
+            "design-profile/assets/AST-006.svg": "16d5e9fa0c8d8a451a23b4eeaa36854d6a6d85a28766a3f991c2440d331b067f",
+            "design-profile/assets/AST-007.svg": "82bf48db175cb6dec10e15ab4bde7b1d0e34371e716f9fb05ee8e87c7dc69236",
+            "design-profile/assets/AST-008.svg": "6638d74e920a8262a3ab7bd0e597f768d09c970933da54d5f19abf950ba70d20",
+            "design-profile/assets/AST-009.svg": "f1877670b9198844daaf39613ce4fd81010529a7214b1a3f6c1069bbf8f707eb",
+            "design-profile/assets/AST-010.svg": "9118955e2a2bc25b2210eb6e956650d3fe1f519484fd2183bdf0264c535da3c1",
+            "design-profile/assets/AST-011.svg": "72e94602befcad9603f8458ecd82ee63cd2455a0eb50c71b510fad2ea4718709",
+            "design-profile/assets/AST-012.svg": "026c600d6662a2d4fc81775936ce5f25515d4aa0d8c0ebacb5dea162b302f2ed",
+            "design-profile/assets/AST-013.svg": "b3e802770a237cde0bfda93e86184cb99c4677492eff7344f458f19a7f66c4c4",
+            "design-profile/assets/AST-014.svg": "423931822a54c885734d040f322697172d5fe8f682c97e075987f4bf10181ca0",
+            "design-profile/assets/AST-015.svg": "968cc037f6491c5618c541edfe7d604a7df29fcf5d0274e6f17145d669961f56",
+            "design-profile/assets/AST-016.svg": "529444b462f004fa981f8cdc5deb95c2014456557f865bc84cdee7bfafb1feb1",
+            "design-profile/assets/AST-017.svg": "7e8b36f44a59e021dcbe6a099ee746c616151151cd906441a96de4afdb32844f",
+            "design-profile/assets/AST-018.svg": "fd2578555b9ff71d3c1bfc11138f324fda73fe55136acbc329f19766dbe6897a",
+            "design-profile/assets/AST-019.svg": "7d1bb2f5f239f523c89fa94a6d09f53b8b7e8dd50bd5f2f77dd44df8a9d51e42",
+            "design-profile/assets/AST-020.svg": "59d914fa674d0e5de8a278dd2fbb860686953c6b24613a3991510caa8a27de4d",
+            "design-profile/assets/AST-021.svg": "1fb032933a302a6bd7add23e24a3e986bd3e7533af2cdcfbc1a85bbca110ab3e",
+            "design-profile/assets/AST-022.svg": "2781fc8e83d60926cbc8a6f872e9c50f52e91c14382fb296ad686b076f7e4ac6",
+            "design-profile/assets/AST-023.svg": "0bacdedbe169e249d0152125959105a0a835256999f69b4dc2d092aa6674016c",
+            "design-profile/assets/AST-024.svg": "1471d498fe79a90816f627fc6f7b9405b943ba9be2af5918d2c6b48b56d86061",
+            "design-profile/assets/AST-025.svg": "eda2a886c351dbd0153f49327b84dcaf13d2f6a6333e16852046aedafbf479a5",
+            "design-profile/assets/AST-026.png": "5f245753a5ebaedb95c995740ecd280c7942100fb8c6626ef8c2fae95a5a830f",
+            "design-profile/assets/AST-027.png": "a0f00ba6cada12253d066f17047605331be13395f3d20ffb322999147c9922e3",
+            "design-profile/assets/AST-028.png": "53da5e7ab9f71150194635b3145c2f0b23934a0d69eef39f6227e01fd6c38ce7",
+            "design-profile/assets/AST-029.png": "f305f736ce0665d2ab1e203c3d0c37fd18a0c51a3e13d83ca32a4dede1efd377",
+            "design-profile/assets/AST-030.png": "305ca3428adbe0da605fdb5ff77e36c68ea1587ba6075b3489401e89c475a840",
+            "design-profile/assets/AST-031.png": "cf023a9128bd0bf1ee98de690745510c888a29fc99ca0149f0e253bcd3615c2b",
+            "design-profile/assets/AST-032.png": "6ac3e716834c200d833c1057767b2b7b6f09f328a8461933adbe98f400bc8be9",
+            "design-profile/assets/AST-033.png": "d99e8a2ce385c455c5abc8d91296a2bfbaef28f6bfef99f63c79501229d21757",
+            "design-profile/assets/AST-034.png": "935382a96bc4fe89f8e01b95c2ed47db0517dffb962f659716f132c629c99f2b",
+            "design-profile/assets/AST-035.png": "14b5914c8eb4b30a4e34e62664ebe25fb389724b00b9d7d8bdfbd9438b31cacd",
+            "design-profile/assets/AST-036.png": "7dd56ca4015b64256abddf95eb02ab96f9a2844a5e4170c0089e0b3f629db381",
+            "design-profile/assets/AST-037.png": "ac763c8121cc4dcaf5aa0c0d417b362ff721475690721b1bf80b1cf5a20c48cb",
+            "design-profile/assets/AST-038.png": "336ff7d930344a80738e4a730834efd8b8b82229b02cd42ff83437099bea15e1",
+            "design-profile/assets/AST-039.png": "9e1302fecf444adfb1db76918943bab8875ddc6111bf733e790aea99930fe1b9",
+            "design-profile/assets/AST-040.png": "3e2b171647601ae1f1763eca54e7d22efa850ccd5a25f024768ab275cfaedb3b",
+            "design-profile/assets/AST-041.png": "49b96f8b9900bdbd6b4c9a8663d9fabd5b1df773aa498cad08b10cfe70dc31e8",
+            "design-profile/assets/AST-042.png": "23b56e71e8c15fb04f17b2f2f3f7d0a13229f685566c7971cf379f9b71d64f13",
+            "design-profile/assets/AST-043.png": "e9e656bb65d31752851c64cbcec29261b697126599f94df6fb4352d5149bd37b",
+            "design-profile/assets/AST-044.png": "e7738c0ef518d52f97161ee0bb94808a5b3a8acdda65d3657ece3912b19c7d0e",
+            "design-profile/assets/AST-045.png": "e79b83ab3740c1f3351e599e499569da05009dfcbaab7c6075f880a2faf2b409",
+            "design-profile/assets/AST-046.png": "a43abbd331d64a2567fa781b41d2771fc12151ed86b81cf97aa6fe1d200995df",
+            "design-profile/assets/AST-047.svg": "d9924d230eaabc2857c57fa0471f2b821d7031ecb61c83efed9254479a56ed7a",
+            "design-profile/assets/AST-048.svg": "0f0b07934007010cf539557149b1ee5099087d97732f10a8a6f94ea410554f0e",
+            "design-profile/assets/AST-049.svg": "481e01d2c1d49731629ebcda2f6ef1c8c4392376252c9afda393638f6f84fda8",
+            "design-profile/assets/AST-050.svg": "47b47c4629e0c2de4216d3b369cf1dc10a996639c7c2aa9429a8d508bdff49cc",
+            "design-profile/assets/AST-051.svg": "c87c1c480e21227842846b35ea11c7f31a71cf99a531fadbd12c74016acf45c7",
+            "design-profile/assets/AST-052.svg": "740232feb6ab2d360d7cf7434985984a94bc03e63837503d022cb2409c102771",
+            "design-profile/assets/AST-053.svg": "e3ef475f3e6d40d15be54b07296e73c420bf53e70a9688996c411c2e1c4b1944",
+            "design-profile/assets/AST-054.svg": "087986481f55d3d15da05c3ff5796cd8bcdf1c7fcf2d93d5db0d5fd095b0e5d2",
+            "design-profile/assets/AST-055.svg": "06b4c0537d06bd3f6c482e872b0803da5bd2be2008d6bcae4e7cc428df96c435",
+            "design-profile/assets/AST-056.svg": "13f1dfef027e6c60f3ef9ef3b12c0b7265df418e6fa7975dda5b53d45572188f",
+            "design-profile/assets/AST-057.png": "0110deea8d598b65a092cdaa764bca7d80838d06c0cbb2f5745fd0f543ef2dcf",
+            "design-profile/assets/AST-058.png": "c76bb6c4f6d090de93a96832dde4b3611186ff5d65b2d27934951f8031721882",
+            "design-profile/assets/AST-059.png": "703cc1ac5ae90ca8d6d22d60a7ae61fc0b3cb186b441237bf507d20dbd168d70",
+            "design-profile/assets/AST-060.png": "14ce1f8671f79c197aa04045f5f250e315b280c764968d4f1a8ab4e3c1476be4",
+            "design-profile/assets/AST-061.png": "ed800ffc52c285136837f734b4cad92d95bdcd450b10575f6d9c99703a9ff74e",
+            "design-profile/assets/AST-062.png": "fe78bb41ff9cf8b68d77b94a302b6129a458963030dd258fac5d4a94a269f5c7",
+            "design-profile/assets/AST-063.png": "ceae043175e5b03e4f9814a69a27922c441f49df55e3689abbd77e25d3793e79",
+            "design-profile/assets/AST-064.png": "ac1fa43f644c39738170673ca20d1d66a64fce9bd34c5b58e2569e5109b3393f",
+            "design-profile/assets/AST-065.png": "54e20be1ed88506fe12947079f411b34444d0e593a9466b6bd87f85a26736bc0",
+            "design-profile/assets/AST-066.png": "30a9fea67082507484ae2bb0e301cde7a2a6b773c6cfcc5dba398d17fc132130",
+            "design-profile/assets/AST-067.png": "64cf674ec86ad27d9305e6603f9170f4666ad0163ef41750088c2540eb945fec",
+            "design-profile/assets/AST-068.png": "9a053a2cd95fb4e532ab66a6a38c4951efcfb4a4757dbfca895f71d5c2912df1",
+            "design-profile/assets/AST-069.png": "060b6748f1f88b93302afccc8931b5863014dc2411cd94557f21ac9456eb7a00",
+            "design-profile/assets/AST-070.png": "cdbde68a348820550b6ebf6751d26597f5f433fa83d5a8a5a8f25375a0153b12",
+            "design-profile/assets/AST-071.svg": "9d7645b67d5188c4dce7b1200e61bb22ef369dce862e29e1a64878633ea734b8",
+            "design-profile/assets/AST-072.svg": "d5228e8c292770650c821a0938b7ea18e054dad36896286b7a8c9aeb6f53a5b9",
+            "design-profile/assets/AST-073.svg": "1c6fd2dc0350c55edf8dadefee19cb46c94c97004fa0e905f4a1b773a6150ff4",
+            "design-profile/assets/AST-074.svg": "cddd1bc94477b88e7de52cbd0a98c5bc7161eae83e3874ea8cf937584ef10b34",
+            "design-profile/assets/AST-075.svg": "80b764b321ffc35a4dc84280571cd5970ee940ea635248f8f199bd8429a37947",
+            "design-profile/assets/AST-076.svg": "734ffa3577623ae2b8e64c5dd7d4d44510a6d837dc1fd33bf81cfdcec142481c",
+            "design-profile/assets/AST-077.svg": "9a50482d82bb88200058513e0f9b7481027c71288c20200b718bba0c5bca3e55",
+            "design-profile/assets/AST-078.svg": "6d805e5d9162d2581728acff146589b064f0f93ca7db6442f28ac317fb4c2b35",
+            "design-profile/assets/AST-079.png": "20b509f6e838385e6685b00f599796fe4b324b8138b0183b5a8b63283310c701",
+            "design-profile/assets/AST-080.png": "7a0b6fa2759f240b6649aaac6df155448d098871c7ee5188e77d7efc060279d7",
+            "design-profile/assets/AST-081.png": "7d67451ff8cb37473bfa3601cd8de2927c19652b0ea8f0770af5127721133027",
+            "design-profile/assets/AST-082.png": "f2ad2b2e700dac7300e849e00bcefcbc8dec44c3f13caccd69439886b5a6328a",
+            "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941",
+            "docs/design/00-ux-decisions.md": "f8c90b39bdbc23a8ccdaae8132ca281aa2800fa8ad4fbdc43d69b61ce5338afc",
+            "docs/design/01-information-architecture.md": "7f11db59f5dd3746a3e2091df466ddd28126cd97819790bf5f046adbaa71d4a4",
+            "docs/design/02-screens.md": "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
+            "docs/design/03-screen-flows.md": "923ced634d375def8f356a2ba3f1c66ca64694bd40fb3b3cfe552452f0b7f301",
+            "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
+            "docs/design/05-design-traceability.md": "afbe7ce228dd5aea530bbc35c3dce124ea24434c82426f551aeabf9ee89e0a49",
+            "docs/design/06-preview-review.md": "2747f4f03f00c956bffcbb68a65860eb7634546e5f2fc24851e382e54984d1bd",
+            "docs/design/07-design-direction.md": "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
+            "docs/planning/02-prd.md": "7bdbdb9cf9915f2239f034f9504f77a9ad23fc3d7c25db9f22cfeb4e5835ebd0",
+            "docs/planning/03-user-stories.md": "a1cbc1c09927a2154106e890014aee75df16d3adb524d79ccd0e6123f567cedb",
+            "docs/planning/04-user-flows.md": "5a83e105c1e6df7ed0529e1c837430537bf2e48040016008b932582cc6f072c2",
+            "docs/planning/05-acceptance-criteria.md": "dd4aeeac05d00d167bb3cd105692bccaf36d063c9b02092700f420201e0669cd"
+          },
+          "registry": {
+            "AST-001": "b0415e840024f9bea868dbd1d2f2fce49e531d7e85408ed4e2debe3ca58f4465",
+            "AST-002": "27b207efd92bdfb8429ff7c4556c564bad00c6ed764580739c500906cdc29ccd",
+            "AST-003": "e095d6f810ef773a7b2b1f2cdafb9e8d1c0b96db211a219e381c6109650762db",
+            "AST-004": "61bd0302889372ecd57c23c892926e9881b3f90b7a5ffce7455498e51dd518c8",
+            "AST-005": "a118d696c68095f9af972c1fc850b11ccdefbd72a835ab16267e4221dbbd5e3f",
+            "AST-006": "12889b7a11b0a622948b9b49d1bc5400241b6b201561a3ae94f6323dcb0ee7ad",
+            "AST-007": "ebf3d2ca9b74e82aac0704d8278e2fffefd08a32d8a545e0c25c077c023bc5d7",
+            "AST-008": "21f75a53b76ef1d12d181423727da750ca0b9b7932c368bc211e595c26830530",
+            "AST-009": "d79f819a011d7a91511856496833fff67a3db8ae43da2bebe0f8e7701e30ea19",
+            "AST-010": "388df2e2424f8fcc717c6262ecd6fd72c0172eb6620df3c7922a77edabdfedfa",
+            "AST-011": "7d4910bf747e1adf7300398c30d8f4fd1e9b1892b80868e43ad2217df144a213",
+            "AST-012": "c4b6d0c34869fa39d0a8283e15bac7e1c94d4e3f01a3e75fc8eb6c0f393bcff2",
+            "AST-013": "2c9bd1180795dbd5ec0a43939e999e851fefecb8fa9cf7b1efd1b53a69c12975",
+            "AST-014": "b6096df2ad6e1963e70d939d7c0821d46ef3f2fb960af7284a88c094246ec6c7",
+            "AST-015": "f070c7650bc8284710551ce2e3974c7bb7764e94687979c8d75e34994d05746e",
+            "AST-016": "3da2c32d486b5847bd10ee014fd48051acf65cd05fbed8f48c8d42373dedc886",
+            "AST-017": "c8b51ca53e290d22539da3e30e84daaf8d7be014d74f9f3af10f9821f5cbac65",
+            "AST-018": "b9844b0183e72ba710e8a7b5c753b910a9aed615d15b7310c43c80644409cba5",
+            "AST-019": "9daa38c4de6c6eebb78ec1cdcb09f4e07c0a407e0cc516270dd5e9cc0159b8ae",
+            "AST-020": "59552d8afb58793a5a29969badd5be568b8f0dda98b49964d57e994d901c56d1",
+            "AST-021": "74cc3d98b1d8443d4f8657ab1603cb1e940fba8b27c3c55ff140ff4135709ede",
+            "AST-022": "d6f2024f039d2dabd4ac745780ccbb2b7b4e5acb81bac1d2513b02872363ac9b",
+            "AST-023": "2ec87e0723e7a9cbc7b399df1d0cc3b30dfb3e8d63c814b46c5c8b3635abfecb",
+            "AST-024": "34c7534b4f23aa163a75b02e3d020f277673475644f0a6b7827db1e4a4b99bd9",
+            "AST-025": "b4d5df2353b7d3e63e3940fc46a64eda7d0f5a9cf2788954cd4b21d87089fab2",
+            "AST-026": "119dea48425164b12ab3d051e986b0188039019c4f52bcedb6a3d8f284bb666a",
+            "AST-027": "8b70300bdfd81368875170166e94e8a37e7f2b6f06f898ae0299f5b431f1b790",
+            "AST-028": "0267027fc88534fb1c6a9d26d99a238c39d65f1b3ba82ff79e4ef73b509b563a",
+            "AST-029": "baf601c68614f768d7e24754aec28b5bda730dce0281973a66ed75b2fcdf11da",
+            "AST-030": "7f7f0b7872d4d3445514cc62bf1ae15e7c2eff72ce968056b9c867b756e9c898",
+            "AST-031": "80f790985a8246ea3dc3be41a24ff144e365dd939afb094def64a91d1938d710",
+            "AST-032": "c1eae4fa26f8ec28cea8ca9110f407553ab2e3ef9dfd67751d5c4be65c0d8ce6",
+            "AST-033": "05372800441526931fa2a82d6bfebeb827ebe7bc47f15bed9969f4e94ddfcc12",
+            "AST-034": "410db1e64b6b2367dcddd7b8029e472d67122d92bc7720c4d320751a1da91f4a",
+            "AST-035": "943e0cbd4a86a58b775c8eb06e39d5e9a4d4e539966bf531c9f7869d17863581",
+            "AST-036": "6a897e53f953d72ee51e7b23092afdb09e4f92716cba9be44c92eed3a9591a7a",
+            "AST-037": "cd069c107eddc989a76c80487d5ce943f9cd7dd9fb430fb5e349029cbbbaf041",
+            "AST-038": "e2cd74905a4d11475477cafdec9f5416e852704306eafefe77b5ca25c4076be5",
+            "AST-039": "aa0efb5d109d688f4e842d1452c32d6ba121ab914d9c334f31b740891e2b1eb3",
+            "AST-040": "016e29c44b36f44c20fbef6076a4489225a8d27c569fc512342d2aa426bcb2f6",
+            "AST-041": "9fbc296a22d1927d6b5c49c69f17ba6c34f8df70bcc5368c272c9a6850f98e92",
+            "AST-042": "59ea8c8e76ec2df7db19389d67b86d8fbf38f3b38e254173490b43279ed31c8a",
+            "AST-043": "9a3c9502d4fc09269e68c9452879844db482d15860ed6e77c6dbbefeb9183d04",
+            "AST-044": "5bc6fcc519765d7be7d3d105d0ff9702dec5e3735a5849c47dca1a3427e0b23a",
+            "AST-045": "0f609c4457ed3faa2923940f4c277982bc3d3acb6a4d65b4137a42b9416bc525",
+            "AST-046": "6d684aed0964fcce61dc546c850233518cc1e46c98afed5c3a4269af3daa6fbb",
+            "AST-047": "e67f2414f31b90ce42ab254ec8ef3fc99e6c36d44c1ff04c850036be44566bce",
+            "AST-048": "ac31cb158fe5ef8dd474696b1f63c16885e5e0269b1dfa2c1e6665581c70ddc9",
+            "AST-049": "56e1c5c51ef12dbaf2e6520800e4077d742c62ae866004c97b4a77c3bfac74ef",
+            "AST-050": "4d650f9219b095c84f39922d3da37ef17c8afcb965619d4b918c46d54f384bee",
+            "AST-051": "a7a5b27890659864151bb1bb98677a563908c61fef3cfe4a4f83d91fb42b648d",
+            "AST-052": "9f63c37d445b8a9a56d8154877e85cfc02cf9d9a518e5fc4882f65bf590c1750",
+            "AST-053": "a542ebc52cbe06043a35606f03a361f2bcc3ccdb47cc6ee07491a81ec4445157",
+            "AST-054": "1e774bb2a4fa58d5ce87771e7a3e24678e2a3f3e8a31d5c4648dcf1ed6bd7707",
+            "AST-055": "46be9fa9f85558d71fcb0bfba548f0348b38fbd220c8abf2b6ff48bb6c821649",
+            "AST-056": "9395836100a9fd70f4ec4cf69513e989c58a56e8093804e180f1c384d0c0c963",
+            "AST-057": "49e44d0e12ea72332055b0e892fd53b13f79e082253076baeb8ae10801c241fa",
+            "AST-058": "89a947c8b3e18a2827b2a63a930f801cf6595ca192037678df1eae15bbd19a32",
+            "AST-059": "4c6ed1fb3ce1d1019f931bdb7d8a61f76383cc983ba4bc0976c46104d42f9f3c",
+            "AST-060": "061aa912d0d8e6cc62efb2edde1ea34f1689ecc14653b916674dbcdae2abf95c",
+            "AST-061": "c9cca85347bc2185c957dfcf0c44250e1c7b8f5cfd253c23455752584de6ec6f",
+            "AST-062": "ecc6daec9af4e136be87cc7525ca6b5c04da18ce61246a6766327c1fc6426cb1",
+            "AST-063": "21448bb2a788002c19313f59e8b8eb05553926858afcdfd5c53cf733ec628bdf",
+            "AST-064": "8596d04c6aa3e5a68dd92e753e907378857af0d5f81794c4c193a6a2aa573ff0",
+            "AST-065": "5e78b83d3ad2df4e6917b6ce75cbc2871a3881ec78bd5d3d1b099786e86ed272",
+            "AST-066": "c8ae5fd85d648132b53955bcb4f3b40fb6a5388dcec8fb447300174e7e3468b9",
+            "AST-067": "d6b68d097c02859d6fa6651b4d2d05dc7c762484c1fd65e0080c62336d5890c1",
+            "AST-068": "b11619c3918c36c3f7d356bf9b936d49ce75a00af22b3d3888bbc92d7e799b95",
+            "AST-069": "efef3edef2e19bb005299ead99d9125a900718b534ae711a6f48d2b8a68f1810",
+            "AST-070": "acc63f571948eb49195a9ca3f672dc9ff7bffb28662157017c820c7767333239",
+            "AST-071": "59a960b839dd460b30d6e471755239be266a69ba958b8de714df41b81e5dca58",
+            "AST-072": "8b0ed10c129e1b0af65e00e2e89a7b38947ea02ab43142ccd288aab364f1dc7f",
+            "AST-073": "f37d7cddb3547e451dfaec9a69e4e929b7a263be0bf5eb6fc59bf3d59eee6204",
+            "AST-074": "723fcb82d92ebd97bc27457f2855938a10fc045c058bea6c50ca4f2c2d45cb68",
+            "AST-075": "d8929dc735dec8e5025ab5deded2e102b94e12d127c7e3e6976521737e099cc8",
+            "AST-076": "974bc9a270e14504f5e32ac9d66cd299d0c1cdcd481448567ffd5b9b04a269d6",
+            "AST-077": "d6e03e474072bca1aac94799b13d23b73f7fb22f218bb88dfe9fe952e85c8fa6",
+            "AST-078": "69e1d4acd01a5f3e345904fa1f19b50efdd277136ff134292e5cd9d4156df594",
+            "AST-079": "b0efb2e17df780b4ecef167b8b16766d9080bddbf579546a9228e04a48ab5cde",
+            "AST-080": "6326c4a64efef721ef051ffcc029c9b7e8de881fcd1e7b6e986d3fdfd15df2c6",
+            "AST-081": "900de696278d83c873ae6c5330ca4c2b8be9c36252eb503f1c789b7405c404b6",
+            "AST-082": "d2812bdb41924c91216c222fcb0cb92b2a250b39c3d4447957acae3b51a0d849"
+          },
+          "head_commit": "f602ee8c134835e5ac6c1a9bd77c3eacd70764af",
+          "effective_digest": "98aa1d4f2c1535752028986efddcc048c2cdcb1a318f3e52e9ac050d7ab0c946",
+          "chain_head": {
+            "count": 4,
+            "digest": "4fb479203062d7a590e50a67b2f8d6c206105b5649fe73649085a52645a073cf"
+          },
+          "stage_revisions": {
+            "ux_planning": 12,
+            "ux_spec": 12,
+            "preview": 11,
+            "design_direction": 15
+          },
+          "at": "2026-11-30T11:14:10Z",
+          "backup_dir": ".ai-workflow/changes/CP-005/pre"
+        },
+        "scope": {
+          "files": [
+            "design-preview/.gitignore",
+            "design-preview/README.md",
+            "design-preview/index.html",
+            "design-preview/package.json",
+            "design-preview/pnpm-lock.yaml",
+            "design-preview/preview.manifest.json",
+            "design-preview/public/assets/AST-027.png",
+            "design-preview/public/assets/AST-028.png",
+            "design-preview/public/assets/AST-029.png",
+            "design-preview/public/assets/AST-030.png",
+            "design-preview/public/assets/AST-031.png",
+            "design-preview/public/assets/AST-032.png",
+            "design-preview/public/assets/AST-033.png",
+            "design-preview/public/assets/AST-034.png",
+            "design-preview/public/assets/AST-035.png",
+            "design-preview/public/assets/AST-036.png",
+            "design-preview/public/assets/AST-037.png",
+            "design-preview/public/assets/AST-046.png",
+            "design-preview/public/assets/AST-070.png",
+            "design-preview/public/assets/AST-082.png",
+            "design-preview/public/brand/smapsh-symbol.svg",
+            "design-preview/public/game/me-flipped.webp",
+            "design-preview/public/game/me.webp",
+            "design-preview/public/game/meta.json",
+            "design-preview/public/game/oppF-flipped.webp",
+            "design-preview/public/game/oppF.webp",
+            "design-preview/public/game/oppM-flipped.webp",
+            "design-preview/public/game/oppM.webp",
+            "design-preview/public/game/partner-flipped.webp",
+            "design-preview/public/game/partner.webp",
+            "design-preview/public/game/player-me-flipped.png",
+            "design-preview/public/game/player-opp-female-flipped.png",
+            "design-preview/public/game/player-opp-male-flipped.png",
+            "design-preview/public/game/player-partner-flipped.png",
+            "design-preview/public/game/shuttle.webp",
+            "design-preview/public/game/stadium.webp",
+            "design-preview/src/PreviewApp.tsx",
+            "design-preview/src/app.css",
+            "design-preview/src/clubmatch.css",
+            "design-preview/src/components/smapsh/AppNav.tsx",
+            "design-preview/src/components/smapsh/ClubMatchOps.tsx",
+            "design-preview/src/components/smapsh/Form.tsx",
+            "design-preview/src/components/smapsh/GameCard.tsx",
+            "design-preview/src/components/smapsh/GuestAddButton.tsx",
+            "design-preview/src/components/smapsh/Layout.tsx",
+            "design-preview/src/components/smapsh/ListItem.tsx",
+            "design-preview/src/components/smapsh/MatchDashboard.tsx",
+            "design-preview/src/components/smapsh/NoticeBox.tsx",
+            "design-preview/src/components/smapsh/PageHeader.tsx",
+            "design-preview/src/components/smapsh/PersonRow.tsx",
+            "design-preview/src/components/smapsh/PickSheet.tsx",
+            "design-preview/src/components/smapsh/README.md",
+            "design-preview/src/components/smapsh/RosterControls.tsx",
+            "design-preview/src/components/smapsh/RoundLive.tsx",
+            "design-preview/src/components/smapsh/Rounds.tsx",
+            "design-preview/src/components/smapsh/SearchField.tsx",
+            "design-preview/src/components/smapsh/Setup.tsx",
+            "design-preview/src/components/smapsh/Sheet.tsx",
+            "design-preview/src/components/smapsh/StadiumCourt.tsx",
+            "design-preview/src/components/smapsh/StateBlock.tsx",
+            "design-preview/src/components/smapsh/TutorialCourt.tsx",
+            "design-preview/src/components/smapsh/courtProjection.ts",
+            "design-preview/src/components/ui/badge.tsx",
+            "design-preview/src/components/ui/button.tsx",
+            "design-preview/src/components/ui/input.tsx",
+            "design-preview/src/components/ui/switch.tsx",
+            "design-preview/src/components/ui/toggle.tsx",
+            "design-preview/src/main.tsx",
+            "design-preview/src/match-dashboard.css",
+            "design-preview/src/mock/data.ts",
+            "design-preview/src/mock/editor.ts",
+            "design-preview/src/mock/myPage.ts",
+            "design-preview/src/mock/setup.ts",
+            "design-preview/src/mock/tutorial.ts",
+            "design-preview/src/mock/tutorialFlow.ts",
+            "design-preview/src/mypage.css",
+            "design-preview/src/preview.css",
+            "design-preview/src/previewLinks.ts",
+            "design-preview/src/registry.tsx",
+            "design-preview/src/screens/.gitkeep",
+            "design-preview/src/screens/SCR-101.tsx",
+            "design-preview/src/screens/SCR-102.tsx",
+            "design-preview/src/screens/SCR-103.tsx",
+            "design-preview/src/screens/SCR-111.tsx",
+            "design-preview/src/screens/SCR-112.tsx",
+            "design-preview/src/screens/SCR-121.tsx",
+            "design-preview/src/screens/SCR-122.tsx",
+            "design-preview/src/screens/SCR-201.tsx",
+            "design-preview/src/screens/SCR-202.tsx",
+            "design-preview/src/screens/SCR-203.tsx",
+            "design-preview/src/screens/SCR-211.tsx",
+            "design-preview/src/screens/SCR-212.tsx",
+            "design-preview/src/screens/SCR-213.tsx",
+            "design-preview/src/screens/SCR-225.tsx",
+            "design-preview/src/screens/SCR-226.tsx",
+            "design-preview/src/screens/SCR-241.tsx",
+            "design-preview/src/screens/SCR-242.tsx",
+            "design-preview/src/screens/SCR-243.tsx",
+            "design-preview/src/screens/SCR-244.tsx",
+            "design-preview/src/screens/SCR-245.tsx",
+            "design-preview/src/screens/SCR-246.tsx",
+            "design-preview/src/setup.css",
+            "design-preview/src/tokens.css",
+            "design-preview/src/tutorial.css",
+            "design-preview/tsconfig.json",
+            "design-preview/vite.config.ts",
+            "design-profile/assets.json",
+            "docs/design/00-ux-decisions.md",
+            "docs/design/01-information-architecture.md",
+            "docs/design/02-screens.md",
+            "docs/design/03-screen-flows.md",
+            "docs/design/04-ui-system.md",
+            "docs/design/05-design-traceability.md",
+            "docs/design/06-preview-review.md",
+            "docs/design/07-design-direction.md"
+          ],
+          "assets": [],
+          "successors": {},
+          "successor_pending": [],
+          "screens": [
+            "SCR-112",
+            "SCR-121",
+            "SCR-122",
+            "SCR-212",
+            "SCR-225",
+            "SCR-226",
+            "SCR-242",
+            "SCR-243",
+            "SCR-244",
+            "SCR-246"
+          ],
+          "screens_known": true,
+          "accepted_expansions": []
+        },
+        "verification": {
+          "result": "pass",
+          "at": "2026-12-01T00:53:45Z",
+          "diff_digest": "938c2619ba478064679bd40787e4324fac1c9326fb1cc9e0b483a5727371d806",
+          "screens": [
+            "SCR-112",
+            "SCR-121",
+            "SCR-122",
+            "SCR-212",
+            "SCR-225",
+            "SCR-226",
+            "SCR-242",
+            "SCR-243",
+            "SCR-244",
+            "SCR-246"
+          ],
+          "screens_known": true,
+          "checks": [
+            {
+              "name": "asset_rights",
+              "ok": true,
+              "errors": []
+            },
+            {
+              "name": "asset_pixels",
+              "ok": true,
+              "results": []
+            }
+          ],
+          "steps": [],
+          "preview_touched": false,
+          "minimum": "E",
+          "screen_verification": {
+            "status": "not_applicable",
+            "reason": "프리뷰 파일 변경 없음"
+          }
+        },
+        "submitted": {
+          "stages": {
+            "ux_planning": {
+              "base_revision": 12,
+              "files": {
+                "docs/design/00-ux-decisions.md": {
+                  "before": "f8c90b39bdbc23a8ccdaae8132ca281aa2800fa8ad4fbdc43d69b61ce5338afc",
+                  "after": "4258667c35f7638c37f238738c17439073fe477a1b0da3e7f1f4bac56cadddfa"
+                }
+              }
+            },
+            "ux_spec": {
+              "base_revision": 12,
+              "files": {
+                "docs/design/02-screens.md": {
+                  "before": "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
+                  "after": "da7bdbe3b68a77c27e4f3c98f0d033314cd5e72afbfd9b4000b73da6f9d82522"
+                },
+                "docs/design/03-screen-flows.md": {
+                  "before": "923ced634d375def8f356a2ba3f1c66ca64694bd40fb3b3cfe552452f0b7f301",
+                  "after": "f811fd587983ebb12aaeef8e617a6ac1680fd1de031bffdb8057f40ad50bd744"
+                },
+                "docs/design/05-design-traceability.md": {
+                  "before": "afbe7ce228dd5aea530bbc35c3dce124ea24434c82426f551aeabf9ee89e0a49",
+                  "after": "baec8b8d3a690bcdacbb605904c2e1ff4c1f06d4017df9fa3878acee122c797f"
+                }
+              }
+            },
+            "design_direction": {
+              "base_revision": 15,
+              "files": {
+                "docs/design/07-design-direction.md": {
+                  "before": "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
+                  "after": "51407be224f886f813288f4984df10811d04ef7faa3d9a3590a0479ca167bf4f"
+                }
+              }
+            }
+          },
+          "file_transitions": {
+            "docs/design/00-ux-decisions.md": [
+              "f8c90b39bdbc23a8ccdaae8132ca281aa2800fa8ad4fbdc43d69b61ce5338afc",
+              "4258667c35f7638c37f238738c17439073fe477a1b0da3e7f1f4bac56cadddfa"
+            ],
+            "docs/design/02-screens.md": [
+              "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
+              "da7bdbe3b68a77c27e4f3c98f0d033314cd5e72afbfd9b4000b73da6f9d82522"
+            ],
+            "docs/design/03-screen-flows.md": [
+              "923ced634d375def8f356a2ba3f1c66ca64694bd40fb3b3cfe552452f0b7f301",
+              "f811fd587983ebb12aaeef8e617a6ac1680fd1de031bffdb8057f40ad50bd744"
+            ],
+            "docs/design/05-design-traceability.md": [
+              "afbe7ce228dd5aea530bbc35c3dce124ea24434c82426f551aeabf9ee89e0a49",
+              "baec8b8d3a690bcdacbb605904c2e1ff4c1f06d4017df9fa3878acee122c797f"
+            ],
+            "docs/design/07-design-direction.md": [
+              "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
+              "51407be224f886f813288f4984df10811d04ef7faa3d9a3590a0479ca167bf4f"
+            ]
+          },
+          "screens": [
+            "SCR-112",
+            "SCR-121",
+            "SCR-122",
+            "SCR-212",
+            "SCR-225",
+            "SCR-226",
+            "SCR-242",
+            "SCR-243",
+            "SCR-244",
+            "SCR-246"
+          ],
+          "pixels": [],
+          "rights_inheritance": {},
+          "verification_digest": "e61e1094e58fef14fe78eb21855aa113d1e0d75a5776243167a56c3fecfe36e9",
+          "screen_verification": {
+            "status": "not_applicable",
+            "passed": null,
+            "run_id": null,
+            "report_sha256": null,
+            "screens": null,
+            "waiver": null
+          },
+          "at": "2026-12-01T00:53:46Z",
+          "diff_digest": "938c2619ba478064679bd40787e4324fac1c9326fb1cc9e0b483a5727371d806",
+          "digest": "366e762902330854b4241d138bec1f43b86b2f740374433464b2fb844e3ff85c"
+        },
+        "approval": null,
+        "history": [
+          {
+            "at": "2026-11-30T11:14:10Z",
+            "event": "opened",
+            "package": "CP-005"
+          },
+          {
+            "at": "2026-11-30T11:15:37Z",
+            "event": "verified"
+          },
+          {
+            "at": "2026-11-30T11:15:48Z",
+            "event": "submitted"
+          },
+          {
+            "at": "2026-11-30T11:19:21Z",
+            "event": "resubmission_started"
+          },
+          {
+            "at": "2026-11-30T11:19:21Z",
+            "event": "verified"
+          },
+          {
+            "at": "2026-11-30T11:19:22Z",
+            "event": "submitted"
+          },
+          {
+            "at": "2026-11-30T23:56:35Z",
+            "event": "resubmission_started"
+          },
+          {
+            "at": "2026-11-30T23:56:35Z",
+            "event": "verified"
+          },
+          {
+            "at": "2026-11-30T23:56:36Z",
+            "event": "submitted"
+          },
+          {
+            "at": "2026-12-01T00:35:57Z",
+            "event": "resubmission_started"
+          },
+          {
+            "at": "2026-12-01T00:35:57Z",
+            "event": "verified"
+          },
+          {
+            "at": "2026-12-01T00:35:58Z",
+            "event": "submitted"
+          },
+          {
+            "at": "2026-12-01T00:51:32Z",
+            "event": "resubmission_started"
+          },
+          {
+            "at": "2026-12-01T00:51:33Z",
+            "event": "escalated",
+            "minimum": "E"
+          },
+          {
+            "at": "2026-12-01T00:53:45Z",
+            "event": "verified"
+          },
+          {
+            "at": "2026-12-01T00:53:46Z",
+            "event": "submitted"
+          }
+        ],
+        "last_evaluation": {
+          "at": "2026-12-01T00:53:45Z",
+          "event": "verify",
+          "minimum": "E",
+          "expanded": [],
+          "changed_files": [
+            "docs/design/00-ux-decisions.md",
+            "docs/design/02-screens.md",
+            "docs/design/03-screen-flows.md",
+            "docs/design/05-design-traceability.md",
+            "docs/design/07-design-direction.md"
+          ],
+          "diff_digest": "938c2619ba478064679bd40787e4324fac1c9326fb1cc9e0b483a5727371d806"
+        },
+        "submission_history": [
+          {
+            "at": "2026-11-30T11:19:21Z",
+            "submitted": {
+              "stages": {
+                "ux_planning": {
+                  "base_revision": 12,
+                  "files": {
+                    "docs/design/00-ux-decisions.md": {
+                      "before": "f8c90b39bdbc23a8ccdaae8132ca281aa2800fa8ad4fbdc43d69b61ce5338afc",
+                      "after": "51b6dbd29e40c158e1ad1df293aea306d9c3e6b4a52f697f3dfd1271f2e59937"
+                    }
+                  }
+                },
+                "ux_spec": {
+                  "base_revision": 12,
+                  "files": {
+                    "docs/design/02-screens.md": {
+                      "before": "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
+                      "after": "84f75f401b6ac963a7a5025f33e9cf1ac580f5e03e8c5f3ca1ea9cf668809882"
+                    },
+                    "docs/design/03-screen-flows.md": {
+                      "before": "923ced634d375def8f356a2ba3f1c66ca64694bd40fb3b3cfe552452f0b7f301",
+                      "after": "f811fd587983ebb12aaeef8e617a6ac1680fd1de031bffdb8057f40ad50bd744"
+                    },
+                    "docs/design/04-ui-system.md": {
+                      "before": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
+                      "after": "2c1c5eb5caf18e6934954c92d39464c7adcb9f609a950b5b7f6f40d3eea3ac2c"
+                    },
+                    "docs/design/05-design-traceability.md": {
+                      "before": "afbe7ce228dd5aea530bbc35c3dce124ea24434c82426f551aeabf9ee89e0a49",
+                      "after": "83b9d71333531d33d43d9754bbe0099c7d51a72424e955ee53f25dca53bc4718"
+                    }
+                  }
+                },
+                "design_direction": {
+                  "base_revision": 15,
+                  "files": {
+                    "docs/design/07-design-direction.md": {
+                      "before": "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
+                      "after": "71b3d0860827de0c706feda3b686559fbd40d8807a3693b88b935b4810c47941"
+                    }
+                  }
+                }
+              },
+              "file_transitions": {
+                "docs/design/00-ux-decisions.md": [
+                  "f8c90b39bdbc23a8ccdaae8132ca281aa2800fa8ad4fbdc43d69b61ce5338afc",
+                  "51b6dbd29e40c158e1ad1df293aea306d9c3e6b4a52f697f3dfd1271f2e59937"
+                ],
+                "docs/design/02-screens.md": [
+                  "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
+                  "84f75f401b6ac963a7a5025f33e9cf1ac580f5e03e8c5f3ca1ea9cf668809882"
+                ],
+                "docs/design/03-screen-flows.md": [
+                  "923ced634d375def8f356a2ba3f1c66ca64694bd40fb3b3cfe552452f0b7f301",
+                  "f811fd587983ebb12aaeef8e617a6ac1680fd1de031bffdb8057f40ad50bd744"
+                ],
+                "docs/design/04-ui-system.md": [
+                  "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
+                  "2c1c5eb5caf18e6934954c92d39464c7adcb9f609a950b5b7f6f40d3eea3ac2c"
+                ],
+                "docs/design/05-design-traceability.md": [
+                  "afbe7ce228dd5aea530bbc35c3dce124ea24434c82426f551aeabf9ee89e0a49",
+                  "83b9d71333531d33d43d9754bbe0099c7d51a72424e955ee53f25dca53bc4718"
+                ],
+                "docs/design/07-design-direction.md": [
+                  "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
+                  "71b3d0860827de0c706feda3b686559fbd40d8807a3693b88b935b4810c47941"
+                ]
+              },
+              "screens": [
+                "SCR-112",
+                "SCR-121",
+                "SCR-122",
+                "SCR-212",
+                "SCR-225",
+                "SCR-226",
+                "SCR-242",
+                "SCR-243",
+                "SCR-244",
+                "SCR-246"
+              ],
+              "pixels": [],
+              "rights_inheritance": {},
+              "verification_digest": "de1946434e45992fd72cc63cf3c6c8c1559aea9c96be83c13b523965f4c110cc",
+              "screen_verification": {
+                "status": "not_applicable",
+                "passed": null,
+                "run_id": null,
+                "report_sha256": null,
+                "screens": null,
+                "waiver": null
+              },
+              "at": "2026-11-30T11:15:48Z",
+              "diff_digest": "c5d390c5f1f206cde1a7c75bf5d5e5cd1c9492752c11fe685e1cfdae7ef741ce",
+              "digest": "4f9cc431313a5f3b038b8b7f9c0c9acfeecc2b1de6c71e9ab3e505436a862e8e"
+            },
+            "verification_digest": "de1946434e45992fd72cc63cf3c6c8c1559aea9c96be83c13b523965f4c110cc"
+          },
+          {
+            "at": "2026-11-30T23:56:35Z",
+            "submitted": {
+              "stages": {
+                "ux_planning": {
+                  "base_revision": 12,
+                  "files": {
+                    "docs/design/00-ux-decisions.md": {
+                      "before": "f8c90b39bdbc23a8ccdaae8132ca281aa2800fa8ad4fbdc43d69b61ce5338afc",
+                      "after": "51b6dbd29e40c158e1ad1df293aea306d9c3e6b4a52f697f3dfd1271f2e59937"
+                    }
+                  }
+                },
+                "ux_spec": {
+                  "base_revision": 12,
+                  "files": {
+                    "docs/design/02-screens.md": {
+                      "before": "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
+                      "after": "a9addd5bb1b7fa7671e875b840d13882b35eb5e119d378f694d3bf7493e6e78b"
+                    },
+                    "docs/design/03-screen-flows.md": {
+                      "before": "923ced634d375def8f356a2ba3f1c66ca64694bd40fb3b3cfe552452f0b7f301",
+                      "after": "f811fd587983ebb12aaeef8e617a6ac1680fd1de031bffdb8057f40ad50bd744"
+                    },
+                    "docs/design/05-design-traceability.md": {
+                      "before": "afbe7ce228dd5aea530bbc35c3dce124ea24434c82426f551aeabf9ee89e0a49",
+                      "after": "83b9d71333531d33d43d9754bbe0099c7d51a72424e955ee53f25dca53bc4718"
+                    }
+                  }
+                },
+                "design_direction": {
+                  "base_revision": 15,
+                  "files": {
+                    "docs/design/07-design-direction.md": {
+                      "before": "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
+                      "after": "71b3d0860827de0c706feda3b686559fbd40d8807a3693b88b935b4810c47941"
+                    }
+                  }
+                }
+              },
+              "file_transitions": {
+                "docs/design/00-ux-decisions.md": [
+                  "f8c90b39bdbc23a8ccdaae8132ca281aa2800fa8ad4fbdc43d69b61ce5338afc",
+                  "51b6dbd29e40c158e1ad1df293aea306d9c3e6b4a52f697f3dfd1271f2e59937"
+                ],
+                "docs/design/02-screens.md": [
+                  "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
+                  "a9addd5bb1b7fa7671e875b840d13882b35eb5e119d378f694d3bf7493e6e78b"
+                ],
+                "docs/design/03-screen-flows.md": [
+                  "923ced634d375def8f356a2ba3f1c66ca64694bd40fb3b3cfe552452f0b7f301",
+                  "f811fd587983ebb12aaeef8e617a6ac1680fd1de031bffdb8057f40ad50bd744"
+                ],
+                "docs/design/05-design-traceability.md": [
+                  "afbe7ce228dd5aea530bbc35c3dce124ea24434c82426f551aeabf9ee89e0a49",
+                  "83b9d71333531d33d43d9754bbe0099c7d51a72424e955ee53f25dca53bc4718"
+                ],
+                "docs/design/07-design-direction.md": [
+                  "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
+                  "71b3d0860827de0c706feda3b686559fbd40d8807a3693b88b935b4810c47941"
+                ]
+              },
+              "screens": [
+                "SCR-112",
+                "SCR-121",
+                "SCR-122",
+                "SCR-212",
+                "SCR-225",
+                "SCR-226",
+                "SCR-242",
+                "SCR-243",
+                "SCR-244",
+                "SCR-246"
+              ],
+              "pixels": [],
+              "rights_inheritance": {},
+              "verification_digest": "c7f228cd5d4dc04866062edfa6fbf2207e2c706ab5219c0cc1c9663458a8d0da",
+              "screen_verification": {
+                "status": "not_applicable",
+                "passed": null,
+                "run_id": null,
+                "report_sha256": null,
+                "screens": null,
+                "waiver": null
+              },
+              "at": "2026-11-30T11:19:22Z",
+              "diff_digest": "a10cc78c758e4bb47e1a2631eddc19f25b943fcedc1ad8b3742537e95499c8a0",
+              "digest": "c8d180f1bbd616d99223bf4706fbe34239bdf3497815ea38f003a3be0c3c8f6f"
+            },
+            "verification_digest": "c7f228cd5d4dc04866062edfa6fbf2207e2c706ab5219c0cc1c9663458a8d0da"
+          },
+          {
+            "at": "2026-12-01T00:35:57Z",
+            "submitted": {
+              "stages": {
+                "ux_planning": {
+                  "base_revision": 12,
+                  "files": {
+                    "docs/design/00-ux-decisions.md": {
+                      "before": "f8c90b39bdbc23a8ccdaae8132ca281aa2800fa8ad4fbdc43d69b61ce5338afc",
+                      "after": "85d9584c1ce73f08d0b54016fb5c34d1f9d4f230c33ad12e518f0a3fd1a4295e"
+                    }
+                  }
+                },
+                "ux_spec": {
+                  "base_revision": 12,
+                  "files": {
+                    "docs/design/02-screens.md": {
+                      "before": "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
+                      "after": "f567b98381eae4a6bd9c0bbc9b13c13c2be4bda291d4cf9c1bad34a57fe5f889"
+                    },
+                    "docs/design/03-screen-flows.md": {
+                      "before": "923ced634d375def8f356a2ba3f1c66ca64694bd40fb3b3cfe552452f0b7f301",
+                      "after": "f811fd587983ebb12aaeef8e617a6ac1680fd1de031bffdb8057f40ad50bd744"
+                    },
+                    "docs/design/05-design-traceability.md": {
+                      "before": "afbe7ce228dd5aea530bbc35c3dce124ea24434c82426f551aeabf9ee89e0a49",
+                      "after": "83b9d71333531d33d43d9754bbe0099c7d51a72424e955ee53f25dca53bc4718"
+                    }
+                  }
+                },
+                "design_direction": {
+                  "base_revision": 15,
+                  "files": {
+                    "docs/design/07-design-direction.md": {
+                      "before": "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
+                      "after": "0218bc4ccc474c742f8f2b8a50acb2a77a4000e26295150f376d0e1e481b3868"
+                    }
+                  }
+                }
+              },
+              "file_transitions": {
+                "docs/design/00-ux-decisions.md": [
+                  "f8c90b39bdbc23a8ccdaae8132ca281aa2800fa8ad4fbdc43d69b61ce5338afc",
+                  "85d9584c1ce73f08d0b54016fb5c34d1f9d4f230c33ad12e518f0a3fd1a4295e"
+                ],
+                "docs/design/02-screens.md": [
+                  "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
+                  "f567b98381eae4a6bd9c0bbc9b13c13c2be4bda291d4cf9c1bad34a57fe5f889"
+                ],
+                "docs/design/03-screen-flows.md": [
+                  "923ced634d375def8f356a2ba3f1c66ca64694bd40fb3b3cfe552452f0b7f301",
+                  "f811fd587983ebb12aaeef8e617a6ac1680fd1de031bffdb8057f40ad50bd744"
+                ],
+                "docs/design/05-design-traceability.md": [
+                  "afbe7ce228dd5aea530bbc35c3dce124ea24434c82426f551aeabf9ee89e0a49",
+                  "83b9d71333531d33d43d9754bbe0099c7d51a72424e955ee53f25dca53bc4718"
+                ],
+                "docs/design/07-design-direction.md": [
+                  "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
+                  "0218bc4ccc474c742f8f2b8a50acb2a77a4000e26295150f376d0e1e481b3868"
+                ]
+              },
+              "screens": [
+                "SCR-112",
+                "SCR-121",
+                "SCR-122",
+                "SCR-212",
+                "SCR-225",
+                "SCR-226",
+                "SCR-242",
+                "SCR-243",
+                "SCR-244",
+                "SCR-246"
+              ],
+              "pixels": [],
+              "rights_inheritance": {},
+              "verification_digest": "23f880528cf2284183499658954e2a1611f0dd51727f291e136a79b5e444334a",
+              "screen_verification": {
+                "status": "not_applicable",
+                "passed": null,
+                "run_id": null,
+                "report_sha256": null,
+                "screens": null,
+                "waiver": null
+              },
+              "at": "2026-11-30T23:56:36Z",
+              "diff_digest": "2e424265533770d53dbee1df68e8c1191f4f90b73f620ebf396f34ded265eb7a",
+              "digest": "d79190cd04a04c1cd1bf3daa1c9b33c0ad69d81f06e7af6c8891e73160c9d9b1"
+            },
+            "verification_digest": "23f880528cf2284183499658954e2a1611f0dd51727f291e136a79b5e444334a"
+          },
+          {
+            "at": "2026-12-01T00:51:32Z",
+            "submitted": {
+              "stages": {
+                "ux_planning": {
+                  "base_revision": 12,
+                  "files": {
+                    "docs/design/00-ux-decisions.md": {
+                      "before": "f8c90b39bdbc23a8ccdaae8132ca281aa2800fa8ad4fbdc43d69b61ce5338afc",
+                      "after": "85d9584c1ce73f08d0b54016fb5c34d1f9d4f230c33ad12e518f0a3fd1a4295e"
+                    }
+                  }
+                },
+                "ux_spec": {
+                  "base_revision": 12,
+                  "files": {
+                    "docs/design/02-screens.md": {
+                      "before": "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
+                      "after": "f3519380fc01fe9612fae9f8e15192a96614606d409338a1ca3e371a9cd202cc"
+                    },
+                    "docs/design/03-screen-flows.md": {
+                      "before": "923ced634d375def8f356a2ba3f1c66ca64694bd40fb3b3cfe552452f0b7f301",
+                      "after": "f811fd587983ebb12aaeef8e617a6ac1680fd1de031bffdb8057f40ad50bd744"
+                    },
+                    "docs/design/05-design-traceability.md": {
+                      "before": "afbe7ce228dd5aea530bbc35c3dce124ea24434c82426f551aeabf9ee89e0a49",
+                      "after": "1f84c268316ac5e2baf4093d1531af8c32f7d7a38933cb1888a5016ecd3b66a0"
+                    }
+                  }
+                },
+                "design_direction": {
+                  "base_revision": 15,
+                  "files": {
+                    "docs/design/07-design-direction.md": {
+                      "before": "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
+                      "after": "2e966a5e2019c2409190af4a86432d1925c3d921358023c95006d13f350bf225"
+                    }
+                  }
+                }
+              },
+              "file_transitions": {
+                "docs/design/00-ux-decisions.md": [
+                  "f8c90b39bdbc23a8ccdaae8132ca281aa2800fa8ad4fbdc43d69b61ce5338afc",
+                  "85d9584c1ce73f08d0b54016fb5c34d1f9d4f230c33ad12e518f0a3fd1a4295e"
+                ],
+                "docs/design/02-screens.md": [
+                  "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
+                  "f3519380fc01fe9612fae9f8e15192a96614606d409338a1ca3e371a9cd202cc"
+                ],
+                "docs/design/03-screen-flows.md": [
+                  "923ced634d375def8f356a2ba3f1c66ca64694bd40fb3b3cfe552452f0b7f301",
+                  "f811fd587983ebb12aaeef8e617a6ac1680fd1de031bffdb8057f40ad50bd744"
+                ],
+                "docs/design/05-design-traceability.md": [
+                  "afbe7ce228dd5aea530bbc35c3dce124ea24434c82426f551aeabf9ee89e0a49",
+                  "1f84c268316ac5e2baf4093d1531af8c32f7d7a38933cb1888a5016ecd3b66a0"
+                ],
+                "docs/design/07-design-direction.md": [
+                  "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
+                  "2e966a5e2019c2409190af4a86432d1925c3d921358023c95006d13f350bf225"
+                ]
+              },
+              "screens": [
+                "SCR-112",
+                "SCR-121",
+                "SCR-122",
+                "SCR-212",
+                "SCR-225",
+                "SCR-226",
+                "SCR-242",
+                "SCR-243",
+                "SCR-244",
+                "SCR-246"
+              ],
+              "pixels": [],
+              "rights_inheritance": {},
+              "verification_digest": "27f8b4d072f960c729dd533d87174ca294d58697a7388758589b08ecddd889ce",
+              "screen_verification": {
+                "status": "not_applicable",
+                "passed": null,
+                "run_id": null,
+                "report_sha256": null,
+                "screens": null,
+                "waiver": null
+              },
+              "at": "2026-12-01T00:35:58Z",
+              "diff_digest": "8f223c6d346489f7a5d1b46b7e265e8591a1d64c581179464b0fdcbd76ad60f4",
+              "digest": "ef88fcb836bf8d184e78660bb48a32b1e6a5c9b4217449488019f51e54089a19"
+            },
+            "verification_digest": "27f8b4d072f960c729dd533d87174ca294d58697a7388758589b08ecddd889ce"
+          }
+        ]
       }
     },
     "chain": [
@@ -169918,6 +171026,6 @@
       "count": 4,
       "digest": "4fb479203062d7a590e50a67b2f8d6c206105b5649fe73649085a52645a073cf"
     },
-    "seq": 4
+    "seq": 5
   }
 }

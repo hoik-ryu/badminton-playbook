@@ -3,6 +3,7 @@ from fastapi import APIRouter
 from app.api.routes import health
 from app.modules.approval.router import router as approval_router
 from app.modules.auth.router import router as auth_router
+from app.modules.avatar.router import router as avatar_router
 from app.modules.clubmatch.member import record_router as my_record_router
 from app.modules.clubmatch.member import router as clubmatch_member_router
 from app.modules.clubmatch.router import router as clubmatch_router
@@ -17,6 +18,7 @@ api_router.include_router(auth_router)
 api_router.include_router(approval_router)
 api_router.include_router(role_router)
 api_router.include_router(user_router)
+api_router.include_router(avatar_router)
 api_router.include_router(roster_router)
 api_router.include_router(tutorial_router)
 api_router.include_router(clubmatch_router)

@@ -22,7 +22,7 @@ type Spec = true | readonly [Spec] | { readonly [k: string]: Spec }
 const spec = <T,>(s: { [K in keyof Required<T>]: Spec }) => s
 const list = (s: Spec) => [s] as const
 
-const person = spec<Person>({ key: true, id: true, kind: true, name: true, gender: true, grade: true, score: true })
+const person = spec<Person>({ key: true, id: true, kind: true, name: true, gender: true, grade: true, score: true, avatarUrl: true })
 const relaxation = spec<Relaxation>({ rule: true, reason: true })
 const game = spec<GameView>({ no: true, team1: list(person), team2: list(person), winner: true, gap: true, genderRelaxed: true, repeatedMatchup: true, relaxations: list(relaxation), manual: true, changed: true, resultChanged: true, round: true, court: true, cancelled: true })
 const row = spec<ParticipantRow>({ ...person, participating: true, team: true, games: true, left: true, inUnrecorded: true, available: true })

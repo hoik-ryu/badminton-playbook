@@ -503,7 +503,7 @@ export function EditGameCard({ l, v, busy, locked, onSlot, onDelete, label, game
             const r = k ? rows.get(k) : undefined
             return k ? (
               <button key={idx} type="button" className="su-slot" disabled={locked} aria-label={`${l.no}경기 ${tl} ${r?.name ?? '선수'} 교체`} onClick={() => onSlot(side, idx)}>
-                <Avatar name={r?.name ?? '?'} size="sm" />
+                <Avatar name={r?.name ?? '?'} src={r?.avatarUrl} size="sm" />
                 {r?.name ?? '선수'} <small>{r?.score ?? ''}</small>
                 <ArrowLeftRight aria-hidden />
               </button>

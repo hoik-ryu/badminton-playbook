@@ -121,7 +121,7 @@ export function TeamsStep({ c, frame, go }: StepProps) {
         </h4>
         <div className="su-stack" aria-hidden>
           {list.slice(0, 5).map((r) => (
-            <Avatar key={r.key} name={r.name} />
+            <Avatar key={r.key} name={r.name} src={r.avatarUrl} />
           ))}
           {list.length > 5 && <span className="su-plus">+{list.length - 5}</span>}
           {list.length === 0 && <span className="su-team-meta">아직 없음</span>}
@@ -138,7 +138,7 @@ export function TeamsStep({ c, frame, go }: StepProps) {
       return (
         <li key={r.key}>
           <div className="su-row" data-mode="assign">
-            <Avatar name={r.name} />
+            <Avatar name={r.name} src={r.avatarUrl} />
             <span className="su-who">
               <span className="su-name">{r.name}</span>
               <PersonMeta p={r} />
@@ -158,7 +158,7 @@ export function TeamsStep({ c, frame, go }: StepProps) {
       <li key={r.key}>
         <button type="button" className="su-row" data-mode="move" onClick={() => move(r.key, other(t))} aria-label={`${personLabel(r)}, ${NAME[t]}. 누르면 ${NAME[other(t)]}으로 이동`}>
           <span className="su-band" data-team={t} aria-hidden />
-          <Avatar name={r.name} />
+          <Avatar name={r.name} src={r.avatarUrl} />
           <span className="su-who">
             <span className="su-name">{r.name}</span>
             <PersonMeta p={r} />

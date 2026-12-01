@@ -75,7 +75,7 @@ export function PickSheet({ view, lineups, target, confirmed = view.status !== '
           aria-label={label}
           onClick={() => !off && !busyKey && onPick(c)}
         >
-          <Avatar name={c.row.name} />
+          <Avatar name={c.row.name} src={c.row.avatarUrl} />
           <span className="su-who">
             <span className="su-name" data-bold="true">
               {c.row.name}
@@ -119,7 +119,7 @@ export function PickSheet({ view, lineups, target, confirmed = view.status !== '
         <div className="su-pickhead" data-testid="pick-head">
           {me ? (
             <>
-              <Avatar name={meRow?.name ?? '?'} size="md" />
+              <Avatar name={meRow?.name ?? '?'} src={meRow?.avatarUrl} size="md" />
               <span className="su-who">
                 <span className="su-name su-pickname">{meRow?.name ?? '선수'}</span>
                 {meRow && <PersonMeta p={meRow} />}

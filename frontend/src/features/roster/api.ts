@@ -25,6 +25,8 @@ export type RosterPerson = {
   tutorialRecommendedUnpassed: boolean
   /** 동시 수정 감지 토큰(서버가 줌, Mock은 없음). 저장할 때 그대로 돌려보냄 */
   version?: string
+  /** (CP-005) 승인 회원 사진 주소(키 기반). 게스트·사진 없음은 null */
+  avatarUrl?: string | null
 }
 
 export type Roster = { members: RosterPerson[]; guests: RosterPerson[] }
@@ -52,8 +54,8 @@ export const ROSTER_CONFLICT = 'conflict'
 
 const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, 'ko')
 const isRecommended = (u: MockUser) => u.status === 'approved' && (u.score === null || u.score <= 3)
-const memberRow = (u: MockUser): RosterPerson => ({ id: u.id, kind: 'member', name: u.name, gender: u.gender, grade: u.grade, score: u.score, tutorialRecommendedUnpassed: isRecommended(u) && u.tutorialUnpassed })
-const guestRow = (g: MockGuest): RosterPerson => ({ id: g.id, kind: 'guest', name: g.name, gender: g.gender, grade: g.grade, score: g.score, tutorialRecommendedUnpassed: false })
+const memberRow = (u: MockUser): RosterPerson => ({ id: u.id, kind: 'member', name: u.name, gender: u.gender, grade: u.grade, score: u.score, tutorialRecommendedUnpassed: isRecommended(u) && u.tutorialUnpassed, avatarUrl: u.avatarUrl ?? null })
+const guestRow = (g: MockGuest): RosterPerson => ({ id: g.id, kind: 'guest', name: g.name, gender: g.gender, grade: g.grade, score: g.score, tutorialRecommendedUnpassed: false, avatarUrl: null })
 
 const checkScore = (score: number | null) => {
   if (score !== null && !(Number.isInteger(score) && score >= 1 && score <= 10)) throw new ApiError(422, { code: INVALID_SCORE, message: '점수는 1–10 중에서 골라 주세요' })
@@ -167,6 +169,28 @@ export async function deleteGuest(id: string): Promise<void> {
     discardGuestFromSessions(db, id) // 확정 전 대진 폐기·참석 제거와 삭제를 한 번에(C-26)
     removeGuestFromClubMatches(db, id) // 확정 전 청백전 대진 폐기·참가자 제거도 함께
     db.guests = db.guests.filter((x) => x.id !== id) // 지난 라운드 기록에는 '삭제된 게스트'로 남음
+  })
+}
+
+const ROLE_RANK = { member: 0, admin: 1, superAdmin: 2 } as const
+
+/**
+ * (CP-005, AC-175) 운영진 프로필 사진 삭제: 이유 필수(감사 기록). 운영진→회원, 슈퍼 관리자→운영진·회원(서버가 판단, 밖이면 403).
+ */
+export async function removeMemberAvatar(id: string, reason: string): Promise<void> {
+  if (dataSource === 'api') {
+    await api.delete(`/api/roster/members/${encodeURIComponent(id)}/avatar`, { body: { reason } })
+    return
+  }
+  await mockDelay(null, 400)
+  updateDb((db) => {
+    const actor = db.users.find((x) => x.id === db.session)
+    const u = db.users.find((x) => x.id === id && x.status === 'approved')
+    if (!u) throw new ApiError(404, { code: 'not_found', message: '회원을 찾을 수 없습니다' })
+    if (!reason.trim()) throw new ApiError(422, { code: 'validation_error', message: '삭제 이유를 입력해 주세요' })
+    if (!actor || ROLE_RANK[actor.role as keyof typeof ROLE_RANK] <= ROLE_RANK[u.role as keyof typeof ROLE_RANK]) throw new ApiError(403, { code: 'forbidden', message: '이 회원의 사진은 지울 수 없습니다' })
+    if (!u.avatarUrl) throw new ApiError(404, { code: 'avatar_not_found', message: '지울 사진이 없습니다' })
+    u.avatarUrl = null
   })
 }
 

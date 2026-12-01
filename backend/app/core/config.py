@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     # True in any HTTPS environment. Local http://localhost must stay False.
     session_cookie_secure: bool = False
 
+    # --- (CP-005) 요청 본문 크기 상한(바이트). 본문을 읽기 전에 검사(413).
+    # Vercel 함수 한도 4.5MB보다 낮게 ---
+    max_request_body_bytes: int = 4_000_000
+
     # --- 개발용 운영진 ID/PW 로그인(로컬 전용) ---
     # 기본 꺼짐. APP_ENV=local·e2e 일 때만 켤 수 있음(그 밖에서 켜면 서버가 시작하지 않음).
     # e2e는 임시 테스트 DB에만 연결할 수 있음(app/core/dbguard.py).

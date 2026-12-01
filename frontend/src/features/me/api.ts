@@ -11,7 +11,8 @@ import { rankFor, type Rank } from './rank'
 const profileSource = featureSource('profile')
 const recordSource = featureSource('clubmatch')
 
-export type Profile = { name: string; gender: Gender; grade: Grade }
+/** (CP-005) avatarUrl: 본인 사진 주소(없으면 null → 셔틀콕 기본 이미지) */
+export type Profile = { name: string; gender: Gender; grade: Grade; avatarUrl?: string | null }
 /** (CP-003, AC-168) 최근 참여한 청백전: 청백전 id·이름·날짜(YYYY-MM-DD)와 그 청백전의 본인 승·패 */
 export type RecentMatch = { id: string; name: string; date: string; wins: number; losses: number }
 /** 랭크·승률·전적은 기존 기준(C-07·C-17). (CP-003, AC-167) matchesPlayed = 종료된 청백전 중 회원 참가 수, recent = 같은 기준 최신순 최대 3개 */
@@ -33,20 +34,25 @@ export async function getMyProfile(): Promise<Profile> {
   const db = readDb()
   const u = db.users.find((x) => x.id === db.session)
   if (!u) throw unauthenticated()
-  return mockDelay({ name: u.name, gender: u.gender, grade: u.grade })
+  return mockDelay({ name: u.name, gender: u.gender, grade: u.grade, avatarUrl: u.avatarUrl ?? null })
 }
 
-/** 저장(AC-054·098): 이름·성별·급수. 운영진 명단에도 반영 */
-export async function updateMyProfile(input: Profile): Promise<Profile> {
-  const body = { ...input, name: input.name.trim() }
+/** (CP-005) 사진 지시: set = Base64 사진(서버가 256 WebP로 변환), remove = 기본 이미지로 */
+export type AvatarChange = { action: 'set'; data: string } | { action: 'remove' }
+
+/** 저장(AC-054·098): 이름·성별·급수. 운영진 명단에도 반영. (CP-005, AC-170–172) 사진은 바꿨을 때만 같은 요청에 */
+export async function updateMyProfile(input: Pick<Profile, 'name' | 'gender' | 'grade'>, avatar?: AvatarChange): Promise<Profile> {
+  const fields = { name: input.name.trim(), gender: input.gender, grade: input.grade }
+  const body = avatar ? { ...fields, avatar } : fields
   if (profileSource === 'api') return api.put<Profile>('/api/me/profile', body)
   await mockDelay(null, 400)
   return updateDb((db) => {
     const u = db.users.find((x) => x.id === db.session)
     if (!u) throw unauthenticated()
-    if (!body.name) throw new ApiError(422, { code: 'validation_error', message: '이름을 입력해 주세요' })
-    Object.assign(u, body)
-    return { name: u.name, gender: u.gender, grade: u.grade }
+    if (!fields.name) throw new ApiError(422, { code: 'validation_error', message: '이름을 입력해 주세요' })
+    Object.assign(u, fields)
+    if (avatar) u.avatarUrl = avatar.action === 'set' ? `data:image/jpeg;base64,${avatar.data}` : null
+    return { name: u.name, gender: u.gender, grade: u.grade, avatarUrl: u.avatarUrl ?? null }
   })
 }
 

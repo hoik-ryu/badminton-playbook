@@ -175,7 +175,8 @@ describe('B5 My Page (SCR-121·122)', () => {
     await waitFor(() => expect(root).toHaveAttribute('data-st', 'SCR-121-ST1'))
     expect(within(root).getByLabelText(/^랭크 [SABC]$/)).toBeInTheDocument()
     expect(within(root).getByTestId('stat-rate')).toHaveTextContent(/승률\d+%/)
-    expect(within(root).getByTestId('stat-rate')).toHaveTextContent(/\d+경기 \d+승 \d+패/)
+    fireEvent.click(within(root).getByTestId('stat-rate')) // (CP-005) 경기·승·패는 팝오버
+    expect(await screen.findByTestId('stat-rate-info')).toHaveTextContent(/\d+경기 · \d+승 · \d+패/)
     expect(root).toHaveTextContent('김가람')
     expect(root).toHaveTextContent('남 · 급수 C조')
     expect(root.textContent).not.toMatch(/7점|점수/)
@@ -193,7 +194,8 @@ describe('B5 My Page (SCR-121·122)', () => {
     })
     renderAt('/me')
     expect(await screen.findByText('청백전 기록이 없습니다')).toBeInTheDocument()
-    expect(screen.getByText(/랭크까지 10경기/)).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('stat-rank'))
+    expect(await screen.findByTestId('stat-rank-info')).toHaveTextContent('10경기 남음')
   })
 
   it('AC-046: fewer than 10 games → no rank with remaining games', async () => {
@@ -202,14 +204,15 @@ describe('B5 My Page (SCR-121·122)', () => {
       db.clubMatches = db.clubMatches!.filter((m) => m.id === 'cm-3') // cm-3에서 몇 경기만
     })
     renderAt('/me')
-    expect(await screen.findByText(/랭크까지 \d경기/)).toBeInTheDocument()
+    fireEvent.click(await screen.findByTestId('stat-rank'))
+    expect(await screen.findByTestId('stat-rank-info')).toHaveTextContent(/\d경기 남음/)
     expect(document.querySelector('[data-scr=SCR-121]')).toHaveAttribute('data-st', 'SCR-121-ST7')
   })
 
   it("UXD-056: '?' opens the rank criteria sheet", async () => {
     renderAt('/me')
-    fireEvent.click(await screen.findByRole('button', { name: '랭크 기준 보기' }))
-    const sheet = await screen.findByTestId('rank-help-sheet')
+    fireEvent.click(await screen.findByTestId('stat-rank')) // (CP-005) '?' 시트 → 랭크 칸 팝오버로 통합
+    const sheet = await screen.findByTestId('stat-rank-info')
     expect(sheet).toHaveTextContent('승률 70% 이상')
     expect(sheet).toHaveTextContent('개인전·팀전 모든 청백전 경기의 승패가 반영됩니다')
   })

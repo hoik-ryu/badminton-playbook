@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useBlocker } from 'react-router'
 
+import { Avatar } from '../../components/Avatar'
 import { Badge } from '../../components/Badge'
 import { Button } from '../../components/Button'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
@@ -12,6 +13,7 @@ import { isApiError } from '../../lib/api'
 import { eulReul } from '../../lib/josa'
 import { deleteGuest, getGuestDeleteInfo, getMemberStatus, INVALID_SCORE, ROSTER_CONFLICT, updatePerson, type GuestDeleteInfo, type MemberStatus, type RosterPerson } from './api'
 import { PersonFields } from './PersonFields'
+import { RemovePhotoDialog } from './RemovePhotoDialog'
 import { focusFirstError, validatePerson, type PersonDraft, type PersonErrors } from './personForm'
 
 // SCR-212 회원·게스트 편집(패널: 모바일 하단 시트 최대 90%, PC 명단 옆 패널 400).
@@ -33,6 +35,7 @@ export function EditPerson({ person, onClose, onChanged }: Props) {
   const [status, setStatus] = useState<MemberStatus | 'loading' | 'error' | null>(person.kind === 'member' ? 'loading' : null)
   const [deleteInfo, setDeleteInfo] = useState<GuestDeleteInfo | null>(null)
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [removePhoto, setRemovePhoto] = useState(false) // (CP-005, AC-175)
   const formRef = useRef<HTMLDivElement>(null)
   const leaving = useRef(false) // 저장·삭제 성공 후 닫을 때는 확인하지 않음
   const original = toDraft(person)
@@ -126,6 +129,12 @@ export function EditPerson({ person, onClose, onChanged }: Props) {
   const body = (
     <div ref={formRef} data-scr="SCR-212" data-st={st} className="flex flex-col gap-6 pt-1">
       {notice && <NoticeBox tone="danger">{notice}</NoticeBox>}
+      {person.kind === 'member' && person.avatarUrl && (
+        <div className="flex items-center gap-3" data-testid="member-photo">
+          <Avatar name={person.name} src={person.avatarUrl} size="md" />
+          <span className="text-body text-ink-muted">프로필 사진</span>
+        </div>
+      )}
       <PersonFields draft={draft} errors={errors} onChange={change} />
       {person.kind === 'member' && (
         <section aria-label="현황" className="flex flex-col gap-3 border-t border-line pt-4">
@@ -139,6 +148,13 @@ export function EditPerson({ person, onClose, onChanged }: Props) {
           )}
           {status === 'error' && <NoticeBox tone="warning">현황을 불러오지 못했습니다</NoticeBox>}
           {status && typeof status === 'object' && <RecordSummary status={status} />}
+        </section>
+      )}
+      {person.kind === 'member' && person.avatarUrl && (
+        <section aria-label="프로필 사진 삭제" className="flex flex-col items-start gap-2 border-t border-line pt-4">
+          <Button variant="text" size="md" className="px-0 text-danger-fg" onClick={() => setRemovePhoto(true)}>
+            프로필 사진 삭제
+          </Button>
         </section>
       )}
       {person.kind === 'guest' && (
@@ -183,6 +199,18 @@ export function EditPerson({ person, onClose, onChanged }: Props) {
         }}
       />
       <ConfirmDialog open={confirmDelete} onOpenChange={setConfirmDelete} title={deleteText.title} description={deleteText.description} tone="danger" confirmLabel="삭제" onConfirm={remove} />
+      {person.kind === 'member' && (
+        <RemovePhotoDialog
+          open={removePhoto}
+          memberId={person.id}
+          memberName={person.name}
+          onOpenChange={setRemovePhoto}
+          onRemoved={() => {
+            toast('프로필 사진을 삭제했습니다')
+            onChanged()
+          }}
+        />
+      )}
     </>
   )
 }

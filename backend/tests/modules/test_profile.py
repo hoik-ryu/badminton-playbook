@@ -16,7 +16,7 @@ def test_ac_053_profile_has_only_name_gender_grade(client: TestClient, db: Sessi
     kakao_login(client, "6001")
     res = client.get("/api/me/profile")
     assert res.status_code == 200
-    assert res.json() == {"name": "본인", "gender": "여", "grade": "C조"}
+    assert res.json() == {"name": "본인", "gender": "여", "grade": "C조", "avatarUrl": None}
     for forbidden in ("score", "referrer", "tutorial", "rank", "role", "status"):
         assert forbidden not in res.text
 
@@ -26,7 +26,12 @@ def test_ac_054_098_update_profile_reflects_everywhere(client: TestClient, db: S
     kakao_login(client, "6002")
     body = {"name": "  새이름 ", "gender": "남", "grade": "B조"}
     res = client.put("/api/me/profile", json=body)
-    assert res.json() == {"name": "새이름", "gender": "남", "grade": "B조"}
+    assert res.json() == {
+        "name": "새이름",
+        "gender": "남",
+        "grade": "B조",
+        "avatarUrl": None,
+    }
     assert client.get("/api/auth/me").json()["name"] == "새이름"
     db.refresh(user)  # 운영진 명단이 읽는 같은 users 행
     assert (user.name, user.gender, user.grade) == ("새이름", "남", "B조")

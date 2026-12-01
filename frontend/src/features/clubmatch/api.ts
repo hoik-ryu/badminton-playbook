@@ -15,7 +15,7 @@ const dataSource = featureSource('clubmatch') // I3-d4: api 모드에서 실제 
 export type { ClubMethod, ClubRules, Relaxation, RoundPreview, Team }
 export type ClubStatus = MockClubMatch['status']
 /** 삭제된(비식별화된) 게스트는 성별·급수·점수 없음(C안) */
-export type Person = { key: string; id: string; kind: 'member' | 'guest'; name: string; gender: Gender | null; grade: Grade | null; score: number | null }
+export type Person = { key: string; id: string; kind: 'member' | 'guest'; name: string; gender: Gender | null; grade: Grade | null; score: number | null; /** (CP-005) 승인 회원 사진 주소(키 기반). 게스트·사진 없음은 null */ avatarUrl?: string | null }
 
 export const CLUB_ERRORS = {
   conflict: 'conflict',
@@ -72,23 +72,23 @@ const err = (status: number, code: string, message: string, details?: unknown) =
 
 export function people(db: MockDb): Map<string, Person> {
   const m = new Map<string, Person>()
-  for (const u of db.users) if (u.status === 'approved') m.set(`member:${u.id}`, { key: `member:${u.id}`, id: u.id, kind: 'member', name: u.name, gender: u.gender, grade: u.grade, score: u.score })
+  for (const u of db.users) if (u.status === 'approved') m.set(`member:${u.id}`, { key: `member:${u.id}`, id: u.id, kind: 'member', name: u.name, gender: u.gender, grade: u.grade, score: u.score, avatarUrl: u.avatarUrl ?? null })
   for (const g of db.guests) m.set(`guest:${g.id}`, { key: `guest:${g.id}`, id: g.id, kind: 'guest', name: g.name, gender: g.gender, grade: g.grade, score: g.score })
   return m
 }
 
 const DELETED_GUEST = '삭제된 게스트'
-const deletedGuest = (key: string): Person => ({ key, id: key.slice('guest:'.length), kind: 'guest', name: DELETED_GUEST, gender: null, grade: null, score: null })
+const deletedGuest = (key: string): Person => ({ key, id: key.slice('guest:'.length), kind: 'guest', name: DELETED_GUEST, gender: null, grade: null, score: null, avatarUrl: null })
 
 /** 참가한 사람은 비활성 회원·삭제된 게스트여도 기록에 남음(U5·U6). 삭제된 게스트는 이름·성별·급수·점수 없음 */
 function personOf(db: MockDb, key: string): Person {
   const [kind, id] = [key.slice(0, key.indexOf(':')), key.slice(key.indexOf(':') + 1)]
   if (kind === 'member') {
     const u = db.users.find((x) => x.id === id)
-    if (u) return { key, id, kind: 'member', name: u.name, gender: u.gender, grade: u.grade, score: u.score }
+    if (u) return { key, id, kind: 'member', name: u.name, gender: u.gender, grade: u.grade, score: u.score, avatarUrl: u.status === 'approved' ? (u.avatarUrl ?? null) : null }
   }
   const g = kind === 'guest' ? db.guests.find((x) => x.id === id) : undefined
-  return g ? { key, id, kind: 'guest', name: g.name, gender: g.gender, grade: g.grade, score: g.score } : deletedGuest(key)
+  return g ? { key, id, kind: 'guest', name: g.name, gender: g.gender, grade: g.grade, score: g.score, avatarUrl: null } : deletedGuest(key)
 }
 /** 새 참가·교체·대체 대상(U6·P-5): 승인 회원·삭제 안 된 게스트 */
 const isAvailable = (db: MockDb, key: string) => (key.startsWith('member:') ? db.users.some((u) => `member:${u.id}` === key && u.status === 'approved') : db.guests.some((g) => `guest:${g.id}` === key))

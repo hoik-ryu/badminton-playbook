@@ -1,0 +1,372 @@
+{
+  "schema": "change-contract/v1",
+  "purpose": "회원 프로필 사진(선택)을 도입한다: 본인 등록·변경·기본 이미지 복원, 승인 회원·운영진 열람, 운영진 부적절 사진 삭제, 공통 Avatar의 사진·셔틀콕 기본 이미지 표시",
+  "policy": "합의 정책 P1–P9·D1–D10(설계 문서 2026-11-30-cp005-profile-photo-design.md) 그대로. ① 선택 수집(NFR-006 개정), 본인만 등록·변경·삭제, 삭제는 운영 DB에서 제거(백업·캐시 즉시 영구 삭제 보장 안 함). ② 승인 회원·운영진만 열람, 비로그인·미승인 불가, 비활성·거절 회원 사진 비표시, 사진 주소는 무작위 키(내부 회원 UUID 비노출), 회원용 청백전 응답은 바꾸지 않음. ③ 운영진 삭제: 이유 필수, 권한 계층(운영진→회원, 슈퍼 관리자→운영진·회원), 감사 기록. ④ PostgreSQL bytea·별도 user_avatars(목록 조회는 키만). ⑤ JPEG·PNG·WebP, 원본 5MB(브라우저 선택 단계), 서버 본문 상한은 Vercel 함수 한도 아래(본문을 읽기 전에 적용), 저장 256px WebP, EXIF·위치 제거, HEIC 서버 미지원. ⑥ 사진 없음·실패·게스트는 셔틀콕(AST-046), 기존 Avatar 사용처 포함. ⑦ 프로필과 사진을 한 요청·한 트랜잭션으로 저장(사진 지시는 바꿨을 때만 보냄), 저장 안 하고 닫으면 미반영. ⑧ 사진 조회는 private, no-cache + ETag, 권한 확인 후 304. ⑨ 사진 데이터를 요청·오류 기록에 남기지 않음(검증 오류 세부에서 입력값 제거 — 전체 API 영향). ⑩ 원형 영역 미리보기와 간단한 위치·확대 조정만. ⑪ 화면 표시는 기존 Avatar 자리(청백전 생성·교체 시트) + 마이페이지·프로필 수정 + 명단 회원 편집(사용자 결정 2026-11-30). ⑫ 새 시안·이미지 생성 없음, Preview는 필요한 화면·상태만.",
+  "ids": {
+    "add": [
+      "C-39",
+      "AC-170",
+      "AC-171",
+      "AC-172",
+      "AC-173",
+      "AC-174",
+      "AC-175",
+      "AC-176",
+      "AC-177"
+    ],
+    "modify": [
+      "NFR-006",
+      "FR-004",
+      "FR-019",
+      "US-019",
+      "FLOW-007-S2",
+      "AC-046",
+      "AC-055",
+      "AC-167"
+    ],
+    "remove": []
+  },
+  "keep": [
+    "기존 프로필(이름·성별·급수) 수정·저장 동작과 검증",
+    "회원용 청백전 응답·허용 목록·청범위 키(p:)·내부 UUID 비노출 테스트",
+    "랭크·전적 계산, 다른 권한 규칙, 카카오 로그인",
+    "04 토큰·테마, 다른 화면 디자인(영향 분석의 나머지 단위는 검토만)",
+    "기존 테스트는 계약에 적은 4개(키 목록·골든·형식 계약) 외 수정하지 않음"
+  ],
+  "design": {
+    "units": [
+      "SCR-121",
+      "SCR-122",
+      "SCR-212",
+      "CMP-057",
+      "VD-076",
+      "VD-087",
+      "UXD-055",
+      "VD-088",
+      "UXD-056"
+    ],
+    "screens": [
+      "SCR-121",
+      "SCR-122",
+      "SCR-212",
+      "SCR-225",
+      "SCR-226",
+      "SCR-242",
+      "SCR-243",
+      "SCR-244",
+      "SCR-246"
+    ],
+    "files": []
+  },
+  "build": {
+    "rework": [
+      "B21",
+      "B22"
+    ],
+    "regression": []
+  },
+  "review": [
+    "CMP-001",
+    "CMP-002",
+    "CMP-003",
+    "CMP-004",
+    "CMP-005",
+    "CMP-006",
+    "CMP-007",
+    "CMP-021",
+    "CMP-022",
+    "CMP-023",
+    "CMP-024",
+    "CMP-025",
+    "CMP-026",
+    "CMP-027",
+    "CMP-028",
+    "CMP-029",
+    "CMP-030",
+    "CMP-041",
+    "CMP-042",
+    "CMP-044",
+    "CMP-045",
+    "CMP-052",
+    "CMP-053",
+    "CMP-054",
+    "CMP-058",
+    "CMP-059",
+    "CMP-060",
+    "SCR-001",
+    "SCR-101",
+    "SCR-111",
+    "SCR-112",
+    "SCR-201",
+    "SCR-202",
+    "SCR-211",
+    "SCR-214",
+    "SCR-224",
+    "SCR-241",
+    "SCR-245",
+    "UXD-012",
+    "UXD-014",
+    "UXD-022",
+    "UXD-026",
+    "UXD-044",
+    "UXD-045",
+    "UXD-046",
+    "UXD-049",
+    "UXD-054",
+    "UXD-057",
+    "UXD-063",
+    "UXD-067",
+    "UXD-073",
+    "UXD-074",
+    "UXD-100",
+    "UXD-113",
+    "UXD-114",
+    "VD-020",
+    "VD-054",
+    "VD-056",
+    "VD-058",
+    "VD-059",
+    "VD-060",
+    "VD-061",
+    "VD-062",
+    "VD-063",
+    "VD-064",
+    "VD-065",
+    "VD-066",
+    "VD-068",
+    "VD-069",
+    "VD-070",
+    "VD-071",
+    "VD-072",
+    "VD-073",
+    "VD-074",
+    "VD-077",
+    "VD-078",
+    "VD-079",
+    "VD-080",
+    "VD-081",
+    "VD-083",
+    "VD-084",
+    "VD-086",
+    "backend/alembic/versions/20261120_0010_add_tutorial_runs.py",
+    "backend/app/modules/tutorial/models.py",
+    "backend/app/modules/tutorial/router.py",
+    "backend/app/modules/tutorial/schemas.py",
+    "backend/tests/modules/test_tutorial.py",
+    "backend/tests/modules/test_tutorial_runs.py",
+    "frontend/src/features/tutorial/api.ts",
+    "frontend/src/pages/StagePlayPage.tsx",
+    "CMP-043",
+    "CMP-047",
+    "CMP-048",
+    "CMP-049",
+    "CMP-050",
+    "CMP-051",
+    "SCR-003",
+    "SCR-004",
+    "SCR-005",
+    "SCR-102",
+    "SCR-103",
+    "VD-019",
+    "VD-032",
+    "VD-033",
+    "VD-034",
+    "VD-035",
+    "VD-036",
+    "VD-038",
+    "VD-039",
+    "VD-040",
+    "VD-041",
+    "VD-042",
+    "VD-043",
+    "VD-046",
+    "VD-047",
+    "VD-048",
+    "VD-049",
+    "VD-050",
+    "VD-051",
+    "VD-052",
+    "VD-053",
+    "VD-055",
+    "VD-057",
+    "backend/app/modules/clubmatch/member.py",
+    "backend/app/modules/clubmatch/member_schemas.py",
+    "backend/app/modules/clubmatch/record.py",
+    "backend/tests/modules/test_clubmatch_member.py",
+    "backend/tests/modules/test_mypage_record.py",
+    "experiments/frontend-layout/check-mypage-api.mjs"
+  ],
+  "files": [
+    "docs/planning/**",
+    "docs/design/**",
+    "docs/build/**",
+    "design-preview/**",
+    "backend/app/modules/user/**",
+    "backend/app/modules/roster/**",
+    "backend/app/modules/clubmatch/schemas.py",
+    "backend/app/modules/clubmatch/router.py",
+    "backend/app/core/errors.py",
+    "backend/app/core/config.py",
+    "backend/app/main.py",
+    "backend/app/api/router.py",
+    "backend/app/models.py",
+    "backend/app/modules/avatar/**",
+    "backend/alembic/versions/*_0012_*.py",
+    "backend/pyproject.toml",
+    "backend/uv.lock",
+    "backend/.env.example",
+    "backend/tests/modules/test_profile.py",
+    "backend/tests/modules/test_roster.py",
+    "backend/tests/golden/clubmatch_api_shapes.json",
+    "backend/tests/modules/test_profile_photo.py",
+    "backend/tests/modules/test_profile_photo_db.py",
+    "backend/tests/modules/test_errors_redaction.py",
+    "frontend/src/components/Avatar.tsx",
+    "frontend/src/components/AvatarCropper.tsx",
+    "frontend/src/components/*.test.tsx",
+    "frontend/src/features/me/**",
+    "frontend/src/features/roster/**",
+    "frontend/src/features/clubmatch/**",
+    "frontend/src/pages/MyPage.tsx",
+    "frontend/src/pages/RosterPage.tsx",
+    "frontend/src/styles/mypage.css",
+    "frontend/src/styles/clubmatch-setup.css",
+    "frontend/src/lib/mock/**",
+    "experiments/frontend-layout/check-profile-photo-*.mjs",
+    "experiments/frontend-layout/check-roster-api.mjs",
+    "README.md",
+    "CLAUDE.md"
+  ],
+  "db_api": {
+    "migrations": [
+      "backend/alembic/versions/*_0012_*.py"
+    ],
+    "api": {
+      "add": [
+        "GET /api/avatars/{avatar_key}",
+        "DELETE /api/roster/members/{id}/avatar"
+      ],
+      "modify": [
+        "GET /api/me/profile",
+        "PUT /api/me/profile",
+        "GET /api/roster (avatarUrl)",
+        "운영진 청백전 응답 Person(avatarUrl)",
+        "검증 오류 응답 details(입력값 제거)"
+      ],
+      "remove": []
+    }
+  },
+  "tests": {
+    "remove": [],
+    "modify": [
+      {
+        "ac": "AC-053",
+        "paths": [
+          "backend/tests/modules/test_profile.py",
+          "backend/tests/golden/clubmatch_api_shapes.json",
+          "frontend/src/features/clubmatch/api.shapes.test.ts"
+        ]
+      },
+      {
+        "ac": "AC-017",
+        "paths": [
+          "backend/tests/modules/test_roster.py"
+        ]
+      },
+      {
+        "ac": "AC-167",
+        "paths": [
+          "frontend/src/features/me/MyPage.test.tsx",
+          "frontend/src/features/clubmatch/member.test.tsx"
+        ]
+      },
+      {
+        "ac": "AC-046",
+        "paths": [
+          "frontend/src/features/me/MyPage.test.tsx"
+        ]
+      },
+      {
+        "ac": "AC-055",
+        "paths": [
+          "frontend/src/features/me/MyPage.test.tsx",
+          "frontend/src/features/clubmatch/member.test.tsx"
+        ]
+      }
+    ],
+    "add": [
+      {
+        "ac": "AC-170",
+        "paths": [
+          "backend/tests/modules/test_profile_photo.py",
+          "frontend/src/features/me/ProfilePhoto.test.tsx"
+        ]
+      },
+      {
+        "ac": "AC-171",
+        "paths": [
+          "backend/tests/modules/test_profile_photo.py",
+          "frontend/src/features/me/ProfilePhoto.test.tsx"
+        ]
+      },
+      {
+        "ac": "AC-172",
+        "paths": [
+          "backend/tests/modules/test_profile_photo.py",
+          "backend/tests/modules/test_profile_photo_db.py",
+          "frontend/src/features/me/ProfilePhoto.test.tsx"
+        ]
+      },
+      {
+        "ac": "AC-173",
+        "paths": [
+          "backend/tests/modules/test_profile_photo.py",
+          "backend/tests/modules/test_errors_redaction.py"
+        ]
+      },
+      {
+        "ac": "AC-174",
+        "paths": [
+          "backend/tests/modules/test_profile_photo.py",
+          "backend/tests/modules/test_profile_photo_db.py"
+        ]
+      },
+      {
+        "ac": "AC-175",
+        "paths": [
+          "backend/tests/modules/test_profile_photo.py",
+          "frontend/src/features/roster/RosterPhoto.test.tsx"
+        ]
+      },
+      {
+        "ac": "AC-176",
+        "paths": [
+          "frontend/src/components/Avatar.test.tsx"
+        ]
+      },
+      {
+        "ac": "AC-177",
+        "paths": [
+          "backend/tests/modules/test_profile_photo.py"
+        ]
+      }
+    ]
+  },
+  "risky_ops": [
+    "security",
+    "permission",
+    "data_loss",
+    "schema_migration",
+    "external_contract",
+    "privacy",
+    "spec_change"
+  ],
+  "verification": [
+    "기획 snapshot(바뀐 ID = 계약 ID)",
+    "디자인: 필요한 화면·상태만 Preview 수정 → 화면 실측(360·390·1440), 사용자 확인은 최종 승인 때 390 1장",
+    "BE: 권한(401·403·404·304)·비활성 숨김·UUID 비노출·이유 필수·권한 계층·감사 기록·형식·크기(본문 읽기 전 413)·EXIF 제거·원자적 저장·로그/오류 비노출 — 실제 PostgreSQL 포함",
+    "FE: Avatar 사진·셔틀콕·실패 대체, 프로필 시트 미리보기·영역 조정·저장/취소/실패, 명단 삭제",
+    "개발 중에는 범위 테스트·타입·린트·빌드만, 전체 회귀는 구현 완료 뒤 1회",
+    "실제 API E2E(프로필 사진)는 릴리스 전 E2E 묶음(EVD-001과 함께)"
+  ]
+}
