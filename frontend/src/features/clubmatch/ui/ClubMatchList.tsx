@@ -31,27 +31,26 @@ export type ClubMatchEntry = {
 
 const STATUS_LABEL: Record<DisplayStatus, string> = { live: '진행 중', upcoming: '진행 예정', pending: '준비 중', ended: '종료' }
 
-/** CMP-051 ClubMatchHero(VD-052 r11) — 이미지는 장식 img(alt 빈 값·aria-hidden, object-fit: contain), 제목·설명만 읽힘. 이미지 실패 시 숨김 → hero.bg 바탕 + 글자 */
+/** CMP-051 ClubMatchHero(VD-052 r11) — 이미지는 장식 img(alt 빈 값·aria-hidden), 제목·설명만 읽힘. 이미지 실패 시 숨김 → hero.bg 바탕 + 글자.
+ *  (CP-008) 외곽 반경은 공통 .tab-banner — 이미지 모서리 보정용 감싸개(cm-hero-wrap) 제거 */
 export function ClubMatchHero() {
   const [imgFailed, setImgFailed] = useState(false)
   return (
-    <div className="cm-hero-wrap">
-      <div className="cm-hero" data-cmp="CMP-051" data-testid="cm-hero">
-        <div className="cm-hero-art">
-          {!imgFailed && <img className="cm-hero-img" src={CLUBMATCH_BANNER_URL} data-asset="AST-082" alt="" aria-hidden="true" onError={() => setImgFailed(true)} />}
-        </div>
-        <div className="cm-hero-copy">
-          <span className="cm-hero-badge">SMAPSH 청백전</span>
-          <p className="cm-hero-title">
-            우리 동호회의
-            <br />
-            <span className="cm-hero-accent">청팀</span> vs 백팀 대결
-          </p>
-          <p className="cm-hero-desc">
-            팀을 나눠 실전처럼 경기하고
-            <br className="cm-hero-br" /> 기록과 랭킹을 함께 쌓아요.
-          </p>
-        </div>
+    <div className="tab-banner cm-hero" data-cmp="CMP-051" data-testid="cm-hero">
+      <div className="cm-hero-art">
+        {!imgFailed && <img className="cm-hero-img" src={CLUBMATCH_BANNER_URL} data-asset="AST-083" alt="" aria-hidden="true" onError={() => setImgFailed(true)} />}
+      </div>
+      <div className="cm-hero-copy">
+        <span className="cm-hero-badge">SMAPSH 청백전</span>
+        <p className="cm-hero-title">
+          우리 동호회의
+          <br />
+          <span className="cm-hero-accent">청팀</span> vs 백팀 대결
+        </p>
+        <p className="cm-hero-desc">
+          팀을 나눠 실전처럼 경기하고
+          <br className="cm-hero-br" /> 기록과 랭킹을 함께 쌓아요.
+        </p>
       </div>
     </div>
   )
@@ -61,13 +60,13 @@ export function ClubMatchHero() {
 export function ClubMatchSection({ kind, title, count, items }: { kind: 'live' | 'planned' | 'past'; title: string; count?: number; items: ClubMatchEntry[] }) {
   const Icon = kind === 'live' ? Activity : Clock
   return (
-    <section className="flex flex-col gap-2 px-4" data-testid={`cm-section-${kind}`} aria-labelledby={`cm-h-${kind}`}>
-      <h2 id={`cm-h-${kind}`} className="m-0 flex items-center gap-2 text-title font-bold text-ink">
+    <section className="flex flex-col gap-2" data-testid={`cm-section-${kind}`} aria-labelledby={`cm-h-${kind}`}>
+      <h2 id={`cm-h-${kind}`} className="tab-sec-title flex items-center gap-2 text-ink">
         <Icon aria-hidden className="size-[22px] text-ink-accent" />
         {title}
         {count !== undefined && <span className="text-body font-normal text-ink-muted tabular-nums">{count}건</span>}
       </h2>
-      <ul className="m-0 flex list-none flex-col gap-3 p-0">
+      <ul className="tab-cards m-0 flex list-none flex-col p-0">
         {items.map((m) => (
           <li key={m.id}>
             <ClubMatchCard m={m} />
@@ -117,7 +116,7 @@ export function ClubMatchCard({ m }: { m: ClubMatchEntry }) {
     )
   }
   return (
-    <Link to={m.to} className="cm-card" data-cmp="CMP-043" data-status={m.status} data-match={m.id} data-testid={`cm-item-${m.status}`}>
+    <Link to={m.to} className="tab-card cm-card" data-cmp="CMP-043" data-status={m.status} data-match={m.id} data-testid={`cm-item-${m.status}`}>
       <span className="cm-top">
         <span className="cm-title">
           {m.name}

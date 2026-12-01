@@ -28,8 +28,8 @@ describe('B6 tutorial home (SCR-101) access', () => {
     expect(r1.state.location.search).toBe('?next=%2Ftutorial%2Fstages%2Fbeginner-1')
   })
 
-  it('SCR-101-ST5: pending account is sent to account status', async () => {
-    const r = renderAt('/tutorial', 'pending')
+  it('SCR-101-ST5: inactive account is sent to account status (pending can use the tutorial, CP-006)', async () => {
+    const r = renderAt('/tutorial', 'inactive')
     await waitFor(() => expect(r.state.location.pathname).toBe('/account-status'))
   })
 

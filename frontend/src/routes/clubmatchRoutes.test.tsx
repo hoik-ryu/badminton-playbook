@@ -58,18 +58,20 @@ describe('club match routes (4단계)', () => {
   })
 
   it('제한 계정: /ops/club-matches → /account-status', async () => {
-    const router = renderAt('/ops/club-matches', 'pending')
-    await landsOn(router, '/account-status')
+    // (CP-006) 계정 제한은 이용 정지만, 인증 대기는 운영 권한이 없어 /forbidden
+    await landsOn(renderAt('/ops/club-matches', 'inactive'), '/account-status')
+    await landsOn(renderAt('/ops/club-matches', 'pending'), '/forbidden')
   })
 
   it('SCR-201: 청백전 관리 → /club-matches', async () => {
     const router = renderAt('/ops', 'admin')
-    const menu = await screen.findByRole('list', { name: '운영 메뉴' })
-    const link = within(menu).getByRole('link', { name: '청백전 관리' })
+    // (CP-006) 운영 홈 개편: '경기 및 명단 관리' 2열 카드, 오늘 운동은 히어로의 '오늘 운동 관리'
+    const menu = await screen.findByRole('list', { name: '경기 및 명단 관리' })
+    const link = within(menu).getByRole('link', { name: /^청백전 관리/ })
     expect(link).toHaveAttribute('href', '/club-matches')
     // 다른 관리 링크는 그대로
-    expect(within(menu).getByRole('link', { name: '오늘 운동' })).toHaveAttribute('href', '/ops/session')
-    expect(within(menu).getByRole('link', { name: '명단' })).toHaveAttribute('href', '/ops/roster')
+    expect(screen.getByRole('link', { name: '오늘 운동 관리' })).toHaveAttribute('href', '/ops/session')
+    expect(within(menu).getByRole('link', { name: /^명단/ })).toHaveAttribute('href', '/ops/roster')
     fireEvent.click(link)
     await landsOn(router, '/club-matches')
     await waitFor(() => expect(scr()).toHaveAttribute('data-scr', 'SCR-111'))

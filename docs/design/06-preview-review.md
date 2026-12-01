@@ -16,6 +16,7 @@ based_on:
 - (r9) 기준: UX Planning **r10**, UX Spec **r10**(승인 2026-11-25), Design Direction **r13**(승인 2026-11-25, 07 sha256 `a3ddb6b8…aa69c2a2`). 테마·토큰·자산은 r8과 같음
 - (r8 기준이었던 값은 위 줄, r7 기준이었던 값: UX Planning r7, UX Spec r7, Design Direction r11 07 `d076086f…bfe21`)
 - 테마·배너(r7과 같음): 테마 `docs/design-profile/theme.json` `0.4.0-soft-mint`(sha256 `8aee575f…36941`, r6와 같음), 배너 AST-082(sha256 `f2ad2b2e…a6328a`)
+- (CP-008) 배너는 AST-082의 후속 자산 AST-083(사용자 제공 1774×887 직사각형, sha256 `c99a7c84…`)으로 바뀌었고 제품은 공통 반경 10을 씁니다. 이 프리뷰의 배너(이전 AST-082 사본·이미지 반경 모서리)는 수정하지 않은 이력이며, 배너 기준은 07 VD-052(CP-008)와 제품입니다.
 - (r6 기준이었던 값: Design Direction r9 07 `1efd70cf…42bc577`, 배너 AST-080 `7a0b6fa2…279d7`)
 - 실행 환경: Node 20.19.5, pnpm, Vite 7 + React 19 + Tailwind v4. `src/tokens.css`는 `theme-check --print-css` 생성값
 

@@ -82,7 +82,8 @@ def test_db_signup_approve_relogin(
     assert me["status"] == "pending"
     # 같은 카카오 계정 재가입 → 기존 계정(AC-002)
     again = browser()
-    assert kakao_login(again, applicant_kid).headers["location"] == "/account-status"
+    # (CP-006) 인증 대기 회원도 회원 홈으로(AC-001·178 r19)
+    assert kakao_login(again, applicant_kid).headers["location"] == "/tutorial"
 
     admin = browser()
     kakao_login(admin, admin_kid)

@@ -4,7 +4,7 @@
   "title": "마이페이지 카드형 개편과 활동 요약(CP-003): 참여 횟수·최근 참여한 청백전·역할 배지(SCR-121)",
   "kind": "ui",
   "goal": "변경 계약 CP-003(기획 r17 FR-019·FLOW-007-S1·AC-167·AC-168·AC-169, UXD-054·057, VD-087)을 구현한다. GET /api/me/record 응답에 matchesPlayed(종료된 청백전 중 본인이 회원 참가자인 수)와 recent(같은 기준 날짜 최신순 최대 3개: id·이름·날짜·본인 승·패, 취소·미기록 경기 제외)를 더한다. 기존 rank·gamesToRank·games·wins·losses·rate 계산(C-07·C-17)은 그대로 쓰고 새 랭크 산정은 없다. 본인 것만, 1–10 점수·다른 회원 정보 없음. FE Mock 어댑터도 같은 규칙. 화면: 승인된 Preview(SCR-121, VD-087)대로 히어로(브랜드 로고·제목·셔틀콕 AST-046) → 프로필 카드(이름·성별·급수, 운영진·슈퍼 관리자 역할 배지, 누르면 프로필 수정 시트) → 활동 요약(참여 횟수·랭크·승률 + 경기·승·패) → 청백전 기록 카드(→ 청백전 탭) → 최근 참여한 청백전(→ 상세) → 로그아웃. ST2 로딩·ST3 기록 없음·ST4 오류(로그아웃 항상)·ST7 랭크 없음 유지. DB 스키마·마이그레이션 없음.",
-  "plan_revision": 17,
+  "plan_revision": 20,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -314,17 +314,18 @@
     "UI Plan(.ai-workflow/build/ui/<배치>/plan.json)을 쓰고 ui-plan-validate가 통과한 뒤 구현합니다."
   ],
   "sources": {
-    "docs/design/02-screens.md": "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
+    "docs/design/02-screens.md#screens": "ebba6dd8d1e832bf8e9035b646a1a48437c6378170f375cebdf941132ccf6c98",
+    "docs/design/05-design-traceability.md#rows": "2ae92d17db81b82cf34cb919efe49158049d382147a513ad77b4359b77e6bd97",
+    "docs/build/implementation-plan.json#batches": "17f32a97408109b3945f09520c74339ec6beaf8211b876f64ea5fa190be33675",
     "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
-    "docs/design/05-design-traceability.md": "afbe7ce228dd5aea530bbc35c3dce124ea24434c82426f551aeabf9ee89e0a49",
-    "docs/design/07-design-direction.md": "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
-    "docs/build/implementation-plan.json": "c8a064b0aeb61d8790f29f4126a5bc4cee52562839944e7b34f211cfae0c6790",
+    "docs/design/07-design-direction.md": "080594c9a892a000f425438c0e64f9157af5c9cca5dde6010bd2de9e673964d3",
     "docs/build/ui-map.json": "fde099e6f8fa21362c490697026178242c720827c55f5be8aab3f765cb95c630",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
   },
   "warnings": [
     "VD-087: 07에는 '승인'이지만 Design Direction 승인 기록에 없는 VD입니다(쓰지 않음, 재승인 필요)"
   ],
+  "sources_scope": "screen-v1",
   "layout": {
     "note": "승인된 02 '레이아웃'·04 '공통 패턴' 원문과 승인 토큰 중 간격·글자·브레이크포인트 토큰입니다. 엔진은 해석·보완하지 않습니다. 원문에 없는 레이아웃 규칙은 만들지 않고, 필요하면 원장(ledger)에 올립니다.",
     "screens": {},
@@ -485,7 +486,7 @@
           {
             "id": "SCR-121-ST3",
             "label": "빈 상태",
-            "behavior": "청백전 기록 없음: 전적 자리에 \"청백전 기록이 없습니다\"(AC-055), 랭크 카드는 '랭크까지 10경기'. (CP-003) 참여 횟수 0회·승률 '-'·0경기, 최근 참여한 청백전 자리에 \"청백전 기록이 없습니다\"",
+            "behavior": "청백전 기록 없음: 전적 자리에 \"청백전 기록이 없습니다\"(AC-055), 랭크 칸은 (CP-005) '미달성'(정보 창에 '10경기 남음'). (CP-003) 참여 횟수 0회·승률 '-'·0경기, 최근 참여한 청백전 자리에 \"청백전 기록이 없습니다\"",
             "defined": true
           },
           {
@@ -509,7 +510,7 @@
           {
             "id": "SCR-121-ST7",
             "label": "랭크 없음",
-            "behavior": "10경기 미만: '랭크 없음 · 랭크까지 n경기'(AC-046)",
+            "behavior": "10경기 미만: (CP-005) '미달성', 정보 창에 'n경기 남음'(AC-046)",
             "defined": true
           }
         ],
@@ -882,7 +883,7 @@
         ]
       }
     ],
-    "digest": "600490c6f2d8c9c3c4aa90211c8bf698b2279b5d18a75f7d93e574e213cb74a9"
+    "digest": "2fce958a369d8b280a4533f7186d2f90276933d8e679284c330a46607be1796c"
   },
-  "digest": "edf7d1a573a82f8bfee36a857ca006fda1c346f9a8849aed34adc85c6f84735e"
+  "digest": "87ed844bda9cfd6c6c0e17e53ffc52fea451e23faff340bee16238cf52b57f4a"
 }

@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-01T06:58:08Z",
+  "ok": true,
+  "brief_digest": "da1039106b20ad55845276047468c28a00b39525c3f14daffc0a01581b0a780f",
+  "plan_sha256": "9a2a8ca2991cbd23d1b837f20df3373f2cdfd0d692651dc9e14209b6bf39821a",
+  "errors": [],
+  "warnings": [],
+  "counts": {
+    "screens": 0,
+    "states": 0,
+    "cmps_used": 0,
+    "touched": {
+      "screens": 8,
+      "representative": 3,
+      "covered": 5,
+      "exempt": 0
+    }
+  },
+  "rules": "touched-v1"
+}

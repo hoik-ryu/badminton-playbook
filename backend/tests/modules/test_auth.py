@@ -135,7 +135,9 @@ def test_ac_002_duplicate_signup_reuses_existing_account(
     assert second.json()["name"] == "첫째"
     assert count(db, User) == 1
     # 이미 가입된 계정으로 다시 로그인하면 가입 화면이 아니라 상태 안내로
-    assert kakao_login(make_client(), "1003").headers["location"] == "/account-status"
+    assert (
+        kakao_login(make_client(), "1003").headers["location"] == "/tutorial"
+    )  # (CP-006) 인증 대기도 회원 홈으로
 
 
 def test_signup_requires_ticket(client: TestClient) -> None:
@@ -189,12 +191,19 @@ def test_approved_user_login_goes_to_next_or_home(client: TestClient, db: Sessio
     assert count(db, AuthSession) == 1
 
 
-@pytest.mark.parametrize("status", ["pending", "rejected", "inactive"])
+@pytest.mark.parametrize(
+    ("status", "target"),
+    [("pending", "/ops"), ("rejected", "/ops"), ("inactive", "/account-status")],
+)
 def test_restricted_user_login_goes_to_account_status(
-    client: TestClient, db: Session, status: str
+    client: TestClient, db: Session, status: str, target: str
 ) -> None:
+    """(CP-006) 이용 정지만 계정 상태 안내.
+
+    인증 대기·거절은 요청한 곳으로(운영 화면은 FE 가드가 막음).
+    """
     make_user(db, kakao_id="2002", status=status)
-    assert kakao_login(client, "2002", "/ops").headers["location"] == "/account-status"
+    assert kakao_login(client, "2002", "/ops").headers["location"] == target
     assert client.get("/api/auth/me").json()["status"] == status
 
 

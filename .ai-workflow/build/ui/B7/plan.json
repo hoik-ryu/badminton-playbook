@@ -1,7 +1,7 @@
 {
   "format": "pb-ui-plan/v1",
   "batch": "B7",
-  "brief_digest": "a128fe0f06752ecbb74e47b88039cd1e24a4535062a74e26b818d0aa5873d989",
+  "brief_digest": "118672f84ba45d8bd8c428daca7bde4b3f715c1a2e7092b4888c2ac3ebe2dc8e",
   "screens": {},
   "components": {
     "CMP-021": {
@@ -31,5 +31,164 @@
     "새 CMP·토큰 없음. 승인된 프리뷰는 시각 참고만(코드 import·복사 안 함).",
     "(2026-11-17) Design Direction r3 VD-021 변경 반영: 열 바깥 color.bg.surface, 열 color.bg.page + 그림자 elevation.card(shells.css --app-outer-bg·--app-column-shadow).",
     "(2026-11-25, B12 회귀 재검증) Brief를 계획 r6·DD r12·UX Spec r9 기준으로 다시 만듦. 이 Plan은 화면 없이 CMP-021·025·026·030 재사용만 가리키며 해당 파일이 그대로라 내용 변경 없음(digest만 갱신). SCR-223 참조는 계획 r6에서 SCR-112로 바뀜."
-  ]
+  ],
+  "touched": {
+    "SCR-211": {
+      "changes": "(CP-007) 명단 목록 카드·섹션 제목·아바타 행(VD-089), 기존 B7 하단 시트·한 열 배치 유지",
+      "via": [
+        "CMP-030",
+        "layout"
+      ],
+      "states": {
+        "SCR-211-ST1": {
+          "how": "test",
+          "ref": "frontend/src/pages/RosterRoles.test.tsx [SCR-211-ST1]"
+        }
+      },
+      "acs": {}
+    },
+    "SCR-232": {
+      "changes": "(CP-007) 역할 관리 목록 카드·섹션 제목·아바타 행(VD-089)",
+      "via": [
+        "CMP-030",
+        "layout"
+      ],
+      "states": {
+        "SCR-232-ST1": {
+          "how": "test",
+          "ref": "frontend/src/pages/RosterRoles.test.tsx [SCR-232-ST1]"
+        }
+      },
+      "acs": {}
+    },
+    "SCR-101": {
+      "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음",
+      "via": [
+        "layout"
+      ],
+      "acs": {
+        "AC-050": {
+          "states": [
+            "SCR-101-ST1"
+          ]
+        }
+      },
+      "states": {
+        "SCR-101-ST1": {
+          "how": "test",
+          "ref": "frontend/src/layout.test.tsx [SCR-101-ST1]"
+        }
+      }
+    },
+    "SCR-112": {
+      "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음",
+      "via": [
+        "layout"
+      ],
+      "covered_by": "SCR-211",
+      "acs": {}
+    },
+    "SCR-121": {
+      "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음",
+      "via": [
+        "layout"
+      ],
+      "acs": {
+        "AC-050": {
+          "states": [
+            "SCR-121-ST1"
+          ]
+        }
+      },
+      "states": {
+        "SCR-121-ST1": {
+          "how": "test",
+          "ref": "frontend/src/features/me/MyPage.test.tsx [SCR-121-ST1]"
+        }
+      }
+    },
+    "SCR-201": {
+      "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음",
+      "via": [
+        "layout"
+      ],
+      "covered_by": "SCR-211",
+      "acs": {}
+    },
+    "SCR-202": {
+      "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음",
+      "via": [
+        "layout"
+      ],
+      "covered_by": "SCR-211",
+      "acs": {}
+    },
+    "SCR-203": {
+      "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음",
+      "via": [
+        "layout"
+      ],
+      "covered_by": "SCR-211",
+      "acs": {}
+    },
+    "SCR-205": {
+      "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음",
+      "via": [
+        "layout"
+      ],
+      "covered_by": "SCR-211",
+      "acs": {}
+    },
+    "SCR-212": {
+      "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음",
+      "via": [
+        "layout"
+      ],
+      "covered_by": "SCR-211",
+      "acs": {}
+    },
+    "SCR-224": {
+      "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음",
+      "via": [
+        "layout"
+      ],
+      "covered_by": "SCR-211",
+      "acs": {}
+    },
+    "SCR-225": {
+      "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음",
+      "via": [
+        "layout"
+      ],
+      "covered_by": "SCR-211",
+      "acs": {}
+    },
+    "SCR-111": {
+      "changes": "(CP-008) 청백전 배너 AST-083 교체본·모서리 보정 예외 제거, 공통 .tab-banner 반경 10(크기·문구·배치 유지)",
+      "via": [
+        "layout"
+      ],
+      "states": {
+        "SCR-111-ST1": {
+          "how": "test",
+          "ref": "frontend/src/features/clubmatch/ui/clubmatchUi.test.tsx [SCR-111-ST1]"
+        }
+      },
+      "acs": {}
+    },
+    "SCR-231": {
+      "changes": "(CP-008) 회원 인증 목록을 카드 안 목록(VD-089)으로 — 섹션 제목·전체 선택 줄·아바타 행·상태 배지와 조작 줄 분리, 기능·권한·문구 유지",
+      "via": [
+        "CMP-030",
+        "layout"
+      ],
+      "states": {
+        "SCR-231-ST1": {
+          "how": "test",
+          "ref": "frontend/src/features/approval/verification.test.tsx [SCR-231-ST1]"
+        }
+      },
+      "acs": {}
+    }
+  }
 }

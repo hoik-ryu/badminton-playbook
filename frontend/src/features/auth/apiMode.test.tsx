@@ -67,17 +67,18 @@ describe('real API mode (auth)', () => {
   })
 
   it('pending account is sent to account status', async () => {
-    stubServer({ id: 'u2', name: '대기', role: 'member', status: 'pending' })
+    // (CP-006) 이용 정지만 계정 상태 안내
+    stubServer({ id: 'u2', name: '정지', role: 'member', status: 'inactive' })
     const r = renderAt('/tutorial')
     await waitFor(() => expect(r.state.location.pathname).toBe('/account-status'))
   })
 
   it('an admin session lists applicants from the server (SCR-231)', async () => {
     stubServer({ id: 'a1', name: '운영진', role: 'admin', status: 'approved' }, [
-      { id: 'p1', name: '실제신청자', gender: '여', grade: 'D조', referrer: null, appliedAt: '2026-11-11T07:00:00Z', duplicateName: false },
+      { id: 'p1', name: '실제신청자', gender: '여', grade: 'D조', referrer: null, appliedAt: '2026-11-11T07:00:00Z', duplicateName: false, status: 'pending', avatarUrl: null },
     ])
     renderAt('/ops/approvals')
-    const list = await screen.findByRole('list', { name: '승인 대기 신청' })
+    const list = await screen.findByRole('list', { name: '회원 인증 대상' }) // (CP-006) '가입 승인' → '회원 인증'
     expect(within(list).getAllByText('실제신청자').length).toBeGreaterThan(0)
   })
 

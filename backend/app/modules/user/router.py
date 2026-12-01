@@ -11,7 +11,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.orm import Session
 
-from app.modules.auth.deps import ApprovedUser, DbSession, verify_origin
+from app.modules.auth.deps import DbSession, MemberUser, verify_origin
 from app.modules.avatar import service as avatar
 from app.modules.user.models import User
 from app.modules.user.schemas import Gender, Grade
@@ -56,12 +56,12 @@ class ProfileUpdate(BaseModel):
 
 
 @router.get("/profile")
-def get_profile(user: ApprovedUser, db: DbSession) -> ProfileRead:
+def get_profile(user: MemberUser, db: DbSession) -> ProfileRead:
     return ProfileRead.of(user, db)
 
 
 @router.put("/profile")
-def update_profile(body: ProfileUpdate, db: DbSession, user: ApprovedUser) -> ProfileRead:
+def update_profile(body: ProfileUpdate, db: DbSession, user: MemberUser) -> ProfileRead:
     """이름·성별·급수(+사진) 저장(AC-054·170–172). 운영진 명단(같은 users 행)에도 그대로 반영.
 
     사진은 먼저 검사·변환하고, 실패하면 아무것도 바꾸지 않습니다(한 트랜잭션).

@@ -42,7 +42,7 @@ from sqlalchemy.dialects import postgresql, sqlite
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
-from app.modules.auth.deps import ApprovedUser, DbSession, now_utc, verify_origin
+from app.modules.auth.deps import DbSession, MemberUser, now_utc, verify_origin
 from app.modules.tutorial.content import (
     Situation,
     StageContent,
@@ -113,7 +113,7 @@ def _released_stage_or_404(stage_id: str) -> StageInfo:
 
 
 @router.get("/courses")
-def courses(_: ApprovedUser) -> CoursesRead:
+def courses(_: MemberUser) -> CoursesRead:
     """SCR-101 목록(AC-093·120): 과정 순서대로, 출시 과정만 스테이지 목록(미출시는 '준비 중')."""
     registry = get_registry()
     content = get_content()
@@ -151,7 +151,7 @@ def courses(_: ApprovedUser) -> CoursesRead:
 
 
 @router.get("/stages/{stage_id}")
-def stage(stage_id: str, _: ApprovedUser) -> StageRead:
+def stage(stage_id: str, _: MemberUser) -> StageRead:
     """SCR-102 한 스테이지의 공개 콘텐츠. 판정 데이터는 서버에만 둠(D-T2)."""
     info = _released_stage_or_404(stage_id)
     registry = get_registry()
@@ -189,7 +189,7 @@ def stage(stage_id: str, _: ApprovedUser) -> StageRead:
 
 
 @router.get("/progress")
-def my_progress(user: ApprovedUser, db: DbSession) -> dict[str, StageProgressRead]:
+def my_progress(user: MemberUser, db: DbSession) -> dict[str, StageProgressRead]:
     rows = db.scalars(select(TutorialProgress).where(TutorialProgress.user_id == user.id)).all()
     known = get_registry().stages
     return {r.stage_id: _read(r) for r in rows if r.stage_id in known}
@@ -301,7 +301,7 @@ def _run_result(run: TutorialRun) -> RunResultRead:
 
 
 @router.post("/stages/{stage_id}/runs")
-def start_run(stage_id: str, user: ApprovedUser, db: DbSession) -> RunStartRead:
+def start_run(stage_id: str, user: MemberUser, db: DbSession) -> RunStartRead:
     """회차 시작. 같은 스테이지의 끝나지 않은 내 회차는 새 회차로 대체(다시 하기·재시작)."""
     st = _stage_content(stage_id)
     now = now_utc()
@@ -330,7 +330,7 @@ def start_run(stage_id: str, user: ApprovedUser, db: DbSession) -> RunStartRead:
 
 
 @router.post("/runs/{run_id}/judge")
-def judge(run_id: uuid.UUID, body: JudgeBody, user: ApprovedUser, db: DbSession) -> JudgeRead:
+def judge(run_id: uuid.UUID, body: JudgeBody, user: MemberUser, db: DbSession) -> JudgeRead:
     run = _locked_run(db, run_id, user.id)
     if run.completed_at is not None:
         raise AppError("run_completed", "이미 결과를 저장한 회차입니다", 409)
@@ -379,7 +379,7 @@ def judge(run_id: uuid.UUID, body: JudgeBody, user: ApprovedUser, db: DbSession)
 
 
 @router.get("/runs/{run_id}")
-def run_review(run_id: uuid.UUID, user: ApprovedUser, db: DbSession) -> RunReviewRead:
+def run_review(run_id: uuid.UUID, user: MemberUser, db: DbSession) -> RunReviewRead:
     """완료된 본인 회차만. 틀린 상황의 정답 칸·동선·해설은 판정 때 이미 공개한 것과 같음(D-T2)."""
     run = db.scalars(select(TutorialRun).where(TutorialRun.id == run_id)).one_or_none()
     if run is None or run.user_id != user.id:
@@ -418,7 +418,7 @@ def run_review(run_id: uuid.UUID, user: ApprovedUser, db: DbSession) -> RunRevie
 
 @router.put("/stages/{stage_id}")
 def save_stage_result(
-    stage_id: str, body: CompleteBody, user: ApprovedUser, db: DbSession
+    stage_id: str, body: CompleteBody, user: MemberUser, db: DbSession
 ) -> StageSaveRead:
     """회차 완료 → 서버가 계산한 점수로 진행 기록 저장(멱등)."""
     _released_stage_or_404(stage_id)

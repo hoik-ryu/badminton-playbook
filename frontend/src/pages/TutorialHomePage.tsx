@@ -75,7 +75,7 @@ export function TutorialHomePage() {
   return (
     <section data-scr="SCR-101" data-st={st} data-error={errorKind} className="flex w-full max-w-[600px] flex-1 flex-col bg-page">
       <PageHeader title="튜토리얼" />
-      <div className="flex flex-col px-3 pb-6">
+      <div className="tab-body">
         {courses.kind === 'loading' ? (
           <ListSkeleton />
         ) : courses.kind === 'error' ? (
@@ -92,11 +92,11 @@ export function TutorialHomePage() {
           <>
             <Banner>
               {progress.kind === 'loading' ? (
-                <div aria-busy="true" aria-label="진행 기록을 불러오는 중" className="tu-soft relative mt-3.5 h-10 animate-pulse rounded-md bg-page motion-reduce:animate-none" />
+                <div aria-busy="true" aria-label="진행 기록을 불러오는 중" className="tab-card relative mt-3.5 h-10 animate-pulse motion-reduce:animate-none" />
               ) : progress.kind === 'error' ? (
                 <ProgressError onRetry={() => void loadProgress()} />
               ) : (
-                <div data-cmp="CMP-049" data-variant="overall" className="tu-soft relative mt-3.5 flex h-10 items-center gap-3 rounded-md bg-page px-3">
+                <div data-cmp="CMP-049" data-variant="overall" className="tab-card relative mt-3.5 flex h-10 items-center gap-3 px-3">
                   <span className="text-caption font-bold whitespace-nowrap text-ink">전체 진행률</span>
                   <span role="progressbar" aria-label="전체 진행률" aria-valuenow={passedCount} aria-valuemin={0} aria-valuemax={allStages.length} className="h-2 flex-1 overflow-hidden rounded-md bg-surface">
                     <i className="block h-full rounded-md bg-action" style={{ width: `${allStages.length ? (passedCount / allStages.length) * 100 : 0}%` }} />
@@ -108,17 +108,17 @@ export function TutorialHomePage() {
               )}
             </Banner>
 
-            {progress.kind === 'loading' && <div aria-hidden className="tu-soft-lg mt-3 h-[66px] animate-pulse rounded-md border border-line/70 bg-page motion-reduce:animate-none" />}
+            {progress.kind === 'loading' && <div aria-hidden className="tab-card mt-3 h-[66px] animate-pulse motion-reduce:animate-none" />}
             {map && next && <ContinueCard course={next.course} stage={next.stage} best={map[next.stage.id]?.best ?? null} />}
 
-            <div className="mt-5 flex flex-col gap-[18px]">
+            <div className="tab-sections mt-6 flex flex-col">
               {released.map((c) => (
                 <CourseCard key={c.id} course={c} progress={progress} />
               ))}
             </div>
 
             {comingSoon.length > 0 && (
-              <div className="mt-5 grid grid-cols-2 gap-2">
+              <div className="mt-6 grid grid-cols-2 gap-2">
                 {comingSoon.map((c) => (
                   <button key={c.id} type="button" disabled aria-disabled="true" aria-label={`${c.name} 과정, 준비 중, 선택할 수 없음`} data-cmp="CMP-048" data-variant="comingSoon" className="flex h-12 items-center justify-between rounded-md border border-dashed border-line bg-page pr-3 pl-3.5">
                     <span className="text-body font-bold text-ink-disabled">{c.name} 과정</span>
@@ -137,7 +137,7 @@ export function TutorialHomePage() {
 /** VD-033 소개 배너(공통 안내 '처음이라면 입문자부터' 포함, C-22·23). children = 전체 진행률 자리 */
 function Banner({ children }: { children: ReactNode }) {
   return (
-    <section data-testid="intro-banner" aria-labelledby="tutorial-banner-title" className="tu-banner relative overflow-hidden rounded-md px-4 pt-[18px] pb-3">
+    <section data-testid="intro-banner" aria-labelledby="tutorial-banner-title" className="tab-banner tu-banner relative overflow-hidden px-4 pt-[18px] pb-3">
       <span aria-hidden className="tu-streaks pointer-events-none absolute inset-0" />
       <img src={assetUrl('AST-046')} alt="" aria-hidden className="tu-shuttle absolute top-1.5 right-2 w-[102px]" />
       <p className="relative m-0 text-caption font-bold text-ink-accent">SMAPSH 위치 학습</p>
@@ -154,7 +154,7 @@ function Banner({ children }: { children: ReactNode }) {
 
 function ContinueCard({ course, stage, best }: { course: TutorialCourse; stage: TutorialCourseStage; best: number | null }) {
   return (
-    <Link to={`/tutorial/stages/${stage.id}`} data-cmp="CMP-050" className="tu-soft-lg mt-3 flex items-center gap-3 rounded-md border border-line/70 bg-page px-3 py-2.5 text-ink no-underline">
+    <Link to={`/tutorial/stages/${stage.id}`} data-cmp="CMP-050" className="tab-card mt-3 flex items-center gap-3 px-3 py-2.5 text-ink no-underline">
       <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border-2 border-ink-accent bg-page text-ink-accent">
         <Play className="size-5 fill-current" />
       </span>
@@ -180,7 +180,7 @@ function CourseCard({ course, progress }: { course: TutorialCourse; progress: Lo
       <div className="mb-2 flex items-center gap-2 px-1">
         {course.icon && <img src={assetUrl(course.icon)} alt="" aria-hidden className="size-6 object-contain" />}
         <span className="grid flex-1">
-          <h2 id={`course-${course.id}`} className="m-0 text-title leading-tight font-extrabold tracking-tight text-ink">
+          <h2 id={`course-${course.id}`} className="tab-sec-title tracking-tight text-ink">
             {course.name} 과정
           </h2>
           {course.description && <span className="text-caption text-ink-muted">{course.description}</span>}
@@ -192,7 +192,7 @@ function CourseCard({ course, progress }: { course: TutorialCourse; progress: Lo
           </span>
         )}
       </div>
-      <ul className="m-0 flex list-none flex-col gap-[7px] p-0" aria-label={`${course.name} 스테이지`}>
+      <ul className="tab-cards m-0 flex list-none flex-col p-0" aria-label={`${course.name} 스테이지`}>
         {course.stages.map((s) => (
           <StageRow key={s.id} stage={s} progress={progress} />
         ))}
@@ -216,7 +216,7 @@ function StageRow({ stage, progress }: { stage: TutorialCourseStage; progress: L
   ].join(', ')
   return (
     <li>
-      <Link to={`/tutorial/stages/${stage.id}`} aria-label={label} data-cmp="CMP-047" data-variant={status} className="tu-soft flex min-h-14 items-center gap-3 rounded-md border border-line/70 bg-page py-1.5 pr-2.5 pl-1.5 text-ink no-underline">
+      <Link to={`/tutorial/stages/${stage.id}`} aria-label={label} data-cmp="CMP-047" data-variant={status} className="tab-card flex min-h-14 items-center gap-3 py-1.5 pr-2.5 pl-1.5 text-ink no-underline">
         {stage.thumbnail ? <img src={assetUrl(stage.thumbnail)} alt="" aria-hidden className="h-12 w-20 shrink-0 rounded-sm bg-mint-subtle object-cover" /> : <span aria-hidden className="h-12 w-20 shrink-0 rounded-sm bg-mint-subtle" />}
         <span className="grid min-w-0 flex-1 overflow-hidden">
           <span className="flex items-center gap-1.5 text-body leading-tight font-extrabold tracking-tight whitespace-nowrap">

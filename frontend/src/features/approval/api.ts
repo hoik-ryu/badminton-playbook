@@ -16,6 +16,10 @@ export type Applicant = {
   appliedAt: string
   /** 명단에 같은 이름·성별의 회원이 있음(UXD-014 경고) */
   duplicateName: boolean
+  /** (CP-006) 인증 대기·인증 거절(거절 회원도 다시 인증 가능) */
+  status: 'pending' | 'rejected'
+  /** (CP-006, AC-182) 운영진이 보는 대상자 사진 */
+  avatarUrl: string | null
 }
 
 /** 다른 운영진이 이미 처리한 신청(SCR-231-ST4) */
@@ -26,14 +30,14 @@ export async function getPendingApprovalCount(): Promise<number> {
   return mockDelay(readDb().users.filter((u) => u.status === 'pending').length, 0)
 }
 
-/** 승인 대기 신청자(신청 순서) */
+/** (CP-006) 회원 인증 대상: 인증 대기 → 인증 거절, 각각 가입 순서 */
 export async function listApplicants(): Promise<Applicant[]> {
   if (dataSource === 'api') return api.get<Applicant[]>('/api/approvals')
   const { users } = readDb()
   const roster = users.filter((u) => u.status === 'approved' || u.status === 'inactive')
   const list = users
-    .filter((u) => u.status === 'pending')
-    .sort((a, b) => a.appliedAt.localeCompare(b.appliedAt))
+    .filter((u): u is typeof u & { status: 'pending' | 'rejected' } => u.status === 'pending' || u.status === 'rejected')
+    .sort((a, b) => a.status.localeCompare(b.status) || a.appliedAt.localeCompare(b.appliedAt))
     .map((u) => ({
       id: u.id,
       name: u.name,
@@ -42,14 +46,18 @@ export async function listApplicants(): Promise<Applicant[]> {
       referrer: u.referrer,
       appliedAt: u.appliedAt,
       duplicateName: roster.some((r) => r.name === u.name && r.gender === u.gender),
+      status: u.status,
+      avatarUrl: u.avatarUrl ?? null,
     }))
   return mockDelay(list)
 }
 
 function decide(ids: string[], status: 'approved' | 'rejected') {
   return updateDb((db) => {
+    // (CP-006) 인증은 인증 대기·거절 회원, 인증 거절은 인증 대기 회원만(서버와 같은 규칙)
+    const allowed = status === 'approved' ? ['pending', 'rejected'] : ['pending']
     const targets = ids.map((id) => db.users.find((u) => u.id === id))
-    if (targets.some((u) => !u || u.status !== 'pending')) {
+    if (targets.some((u) => !u || !allowed.includes(u.status))) {
       throw new ApiError(409, { code: ALREADY_PROCESSED, message: '이미 처리된 신청입니다' })
     }
     for (const u of targets) if (u) u.status = status

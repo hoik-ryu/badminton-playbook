@@ -4,7 +4,7 @@
   "title": "청백전 생성 UI 라운드 확장(SCR-241·244·245·225) — 코트 수·라운드 수·라운드별 편집·확정 요약",
   "kind": "ui",
   "goal": "(r10) UX Spec r11·DD r14(VD-077–082·086)·Preview r10을 제품 코드로 옮긴다. 기존 생성 페이지(B11·B14)를 확장하고 새 화면·라우트는 만들지 않는다. SCR-241 코트 수 스테퍼(CMP-006 stepper 변형)·변경 확인·라운드 정보 없는 준비 중 안내, SCR-244 라운드 수 스테퍼·미리보기 세 줄·라운드 구역(CMP-059, 접기·휴식자)·카드 머리 '코트 m · n경기'·'코트 m에 경기 추가'·'라운드 추가'·라운드 이동 시트·k = 0·200 상한·라운드 정리 토스트, SCR-225 같은 라운드 출전자 선택 불가, SCR-245 코트·라운드 요약·라운드별 대진 보기·라운드 검증·1라운드 시작 안내. 기존 자동 생성·직접 구성·즉시 저장·미완성·실패·충돌 보호 그대로. 실제 API(B15)로 저장. Preview r10 승인 조정 3건(팀전 머리글 휴식 합계, 진행 카드 배치, 조사)을 따른다. (r12) SCR-241·244·245를 소유합니다(B11에서 이동). 세 화면의 기존 상태 증거(B11·B14 테스트)와 새 라운드 상태 증거를 함께 책임집니다. 구현 범위·AC는 r11과 같습니다.",
-  "plan_revision": 17,
+  "plan_revision": 20,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -2363,11 +2363,11 @@
     "UI Plan(.ai-workflow/build/ui/<배치>/plan.json)을 쓰고 ui-plan-validate가 통과한 뒤 구현합니다."
   ],
   "sources": {
-    "docs/design/02-screens.md": "ab7a9964165ac0f768e611481cc7e46fa9e165381e0b6adf2d220361b89d3a4d",
+    "docs/design/02-screens.md#screens": "ff919e942d8e193a1cd1a8d7beb7337705e429d398c8d74ba50de261a0b4fdbb",
+    "docs/design/05-design-traceability.md#rows": "ce93aab386f2949e305b8f02170cc1855072d9d5e36b89cbbb2fd032142f333f",
+    "docs/build/implementation-plan.json#batches": "0a168e8a98c89d1e56ce62dab06db277e7819b97bd66a7d78929adff5d1ea818",
     "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
-    "docs/design/05-design-traceability.md": "afbe7ce228dd5aea530bbc35c3dce124ea24434c82426f551aeabf9ee89e0a49",
-    "docs/design/07-design-direction.md": "c6fad24f21b690c9d87d2920f406347942eea1a84d52657d840be797b5bac20c",
-    "docs/build/implementation-plan.json": "c8a064b0aeb61d8790f29f4126a5bc4cee52562839944e7b34f211cfae0c6790",
+    "docs/design/07-design-direction.md": "080594c9a892a000f425438c0e64f9157af5c9cca5dde6010bd2de9e673964d3",
     "docs/build/ui-map.json": "fde099e6f8fa21362c490697026178242c720827c55f5be8aab3f765cb95c630",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
   },
@@ -2375,6 +2375,7 @@
     "VD-087: 07에는 '승인'이지만 Design Direction 승인 기록에 없는 VD입니다(쓰지 않음, 재승인 필요)",
     "CMP-041: 대응표에도 이 배치·선행 배치의 신규 목록에도 없습니다(계획 보완 필요)"
   ],
+  "sources_scope": "screen-v1",
   "layout": {
     "note": "승인된 02 '레이아웃'·04 '공통 패턴' 원문과 승인 토큰 중 간격·글자·브레이크포인트 토큰입니다. 엔진은 해석·보완하지 않습니다. 원문에 없는 레이아웃 규칙은 만들지 않고, 필요하면 원장(ledger)에 올립니다.",
     "screens": {},
@@ -3094,5 +3095,5 @@
     ],
     "digest": "ed7b06bfb53f1ce1c207aca8002ee1b1aabbae37a01b6bac6387a8e69d876094"
   },
-  "digest": "e4f234afa67b43db370c630b9132231da17cbbc515a69f33dfbd1269ac9f0df5"
+  "digest": "7ae74196d44714f57da6bd6fef90ee1cc3c40be8bff2a76db2ccbaaa58907bb0"
 }

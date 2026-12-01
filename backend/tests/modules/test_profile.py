@@ -59,7 +59,7 @@ def test_profile_validation(client: TestClient, db: Session, body: dict[str, str
         assert res.status_code == 422 and user.name == "검증"
 
 
-@pytest.mark.parametrize("status", ["pending", "rejected", "inactive"])
+@pytest.mark.parametrize("status", ["inactive"])  # (CP-006) 인증 대기·거절은 허용(AC-178)
 def test_restricted_accounts_cannot_use_profile(
     client: TestClient, db: Session, status: str
 ) -> None:

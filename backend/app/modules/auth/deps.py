@@ -72,8 +72,20 @@ def current_user(user: Annotated[User | None, Depends(optional_user)]) -> User:
     return user
 
 
+# (CP-006, C-40) 회원 인증 상태: pending=인증 대기, approved=인증, rejected=인증 거절,
+# inactive=이용 정지
+MEMBER_STATUSES = ("pending", "approved", "rejected")
+
+
+def member_user(user: Annotated[User, Depends(current_user)]) -> User:
+    """(CP-006, AC-178) 회원용 조회·본인 프로필: 인증 대기·인증·인증 거절 허용, 이용 정지만 거부."""
+    if user.status not in MEMBER_STATUSES:
+        raise AppError("account_restricted", "이용할 수 없는 계정 상태입니다", 403)
+    return user
+
+
 def approved_user(user: Annotated[User, Depends(current_user)]) -> User:
-    """승인 대기·거절·비활성은 서비스 기능을 쓸 수 없음."""
+    """인증된 회원만(운영 권한·경기 참여 쪽). 인증 대기·거절·이용 정지는 거부."""
     if user.status != "approved":
         raise AppError("account_restricted", "이용할 수 없는 계정 상태입니다", 403)
     return user
@@ -107,6 +119,7 @@ def verify_origin(request: Request, settings: AppSettings) -> None:
 
 
 CurrentUser = Annotated[User, Depends(current_user)]
+MemberUser = Annotated[User, Depends(member_user)]
 ApprovedUser = Annotated[User, Depends(approved_user)]
 AdminUser = Annotated[User, Depends(admin_user)]
 SuperAdminUser = Annotated[User, Depends(super_admin_user)]

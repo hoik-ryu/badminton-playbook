@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { beforeEach, describe, expect, it } from 'vitest'
 
@@ -145,5 +145,23 @@ describe('CP-003 My Page (SCR-121) activity summary', () => {
     expect(screen.getByRole('link', { name: /청백전 기록/ })).toHaveAttribute('href', '/club-matches')
     fireEvent.click(card)
     expect(await screen.findByTestId('profile-sheet')).toBeInTheDocument()
+  })
+})
+
+// (CP-006) SCR-121 미인증 회원 안내 — 기획 r19 AC-181(Mock 모드)
+describe('CP-006 My Page verification notice', () => {
+  beforeEach(() => window.localStorage.clear())
+
+  it('[SCR-121-ST1] [AC-181] pending and rejected members see their verification state and the play restriction; verified members do not', async () => {
+    for (const [persona, label] of [['pending', '회원 인증 대기'], ['rejected', '회원 인증 거절']] as const) {
+      renderAt('/me', persona)
+      const notice = await screen.findByTestId('verification-notice')
+      expect(notice).toHaveTextContent(label)
+      expect(notice).toHaveTextContent('경기 참여는 회원 인증 후 할 수 있습니다')
+      cleanup()
+    }
+    renderAt('/me', 'member')
+    await screen.findByRole('region', { name: '나의 활동' })
+    expect(screen.queryByTestId('verification-notice')).toBeNull()
   })
 })

@@ -48,8 +48,10 @@ describe('routes and access rules', () => {
   })
 
   it('sends restricted accounts to the account status screen (SCR-003)', async () => {
-    const router = renderAt('/tutorial', 'pending')
-    await landsOn(router, '/account-status')
+    // (CP-006, AC-178) 이용 정지만 계정 상태 안내, 인증 대기·거절은 회원 화면
+    await landsOn(renderAt('/tutorial', 'inactive'), '/account-status')
+    await landsOn(renderAt('/tutorial', 'pending'), '/tutorial')
+    await landsOn(renderAt('/me', 'rejected'), '/me')
   })
 
   it('blocks members from ops screens (SCR-004)', async () => {
@@ -61,9 +63,10 @@ describe('routes and access rules', () => {
   it('lets admins into ops but keeps role management for super admins', async () => {
     const admin = renderAt('/ops', 'admin')
     await landsOn(admin, '/ops')
-    const menu = await screen.findByRole('list', { name: '운영 메뉴' })
-    expect(menu).toHaveTextContent('가입 승인')
-    expect(menu).not.toHaveTextContent('역할 관리') // 슈퍼 관리자만(AC-003)
+    // (CP-006) 운영 홈 개편: '회원 및 권한 관리'에 회원 인증만, 역할 관리는 슈퍼 관리자만(AC-003)
+    const members = await screen.findByRole('list', { name: '회원 및 권한 관리' })
+    expect(members).toHaveTextContent('회원 인증')
+    expect(members).not.toHaveTextContent('역할 관리')
   })
 
   it('blocks admins from role management and allows super admins', async () => {

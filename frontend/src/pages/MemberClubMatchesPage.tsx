@@ -58,8 +58,8 @@ export function MemberClubMatchesPage() {
   return (
     <ClubMatchScope data-scr="SCR-111" data-st={st} data-role={admin ? 'admin' : 'member'} className="cm-page flex w-full max-w-[600px] flex-1 flex-col">
       <PageHeader title="청백전" />
-      <div className="flex flex-col gap-6 pt-2">
-        <div className="flex flex-col gap-3 px-4">
+      <div className="tab-body tab-sections">
+        <div className="flex flex-col gap-3">
           <ClubMatchHero />
           {admin && (
             <button type="button" className="cm-create" data-cmp="CMP-001" data-variant="primary" data-testid="cm-create" onClick={() => navigate('/club-matches/new')}>
@@ -67,19 +67,19 @@ export function MemberClubMatchesPage() {
             </button>
           )}
         </div>
-        {load.kind === 'loading' && <StateView kind="loading" rows={3} label="청백전을 불러오는 중" className="px-4 py-0" />}
+        {load.kind === 'loading' && <StateView kind="loading" rows={3} label="청백전을 불러오는 중" className="py-0" />}
         {load.kind === 'error' && (
-          <div className="px-4">
+          <div>
             <StateView kind="error" title="청백전 목록을 불러오지 못했습니다" description="연결이 불안정합니다. 다시 시도해 주세요" action={<Button variant="secondary" fullWidth onClick={() => void refresh()}>다시 시도</Button>} />
           </div>
         )}
         {adminEmpty && (
-          <div className="px-4">
+          <div>
             <StateView kind="empty" title="아직 청백전이 없습니다" description="'새 청백전'으로 첫 청백전을 만들어 보세요" />
           </div>
         )}
         {memberEmpty && (
-          <div className="px-4">
+          <div>
             <StateView kind="empty" title="아직 공개된 청백전이 없습니다" description="대진이 확정되면 여기에 나옵니다" />
           </div>
         )}

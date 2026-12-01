@@ -1,0 +1,65 @@
+{
+  "schema": "change-contract/v1",
+  "scale": "light",
+  "purpose": "명단(SCR-211)·역할 관리(SCR-232) 목록을 메인 탭 공통 레이아웃(VD-089)과 운영 홈 표현(카드 묶음·민트 아이콘 섹션 제목·아바타 행)으로 맞춘다. 기능·정책·화면 구성은 그대로",
+  "policy": "사용자 결정(2026-12-01): '공통 규칙 적용 + 운영 홈 스타일'. 기존 기능·정책·데이터 변경 없음, 새 토큰·이미지·디자인 탐색 없음. 목록 카드 행(아바타·이름·메타·오른쪽 값/버튼) 규칙을 base.css 공통 클래스로 추가해 이후 운영 하위 화면도 재사용(VD-089 보완). 편집 시트·확인 창·필터·검색·떠 있는 '게스트 추가' 버튼·역할 묶음 순서·접근성 이름은 그대로",
+  "ids": {
+    "add": [],
+    "modify": [],
+    "remove": []
+  },
+  "keep": [
+    "명단·역할 관리 기능·API·권한(CP-006 그대로)",
+    "목록 접근성 이름(회원·게스트·슈퍼 관리자 · 운영진)과 행 버튼 이름",
+    "편집·추가 시트, 확인 창, 필터·검색",
+    "로컬 회원 데이터"
+  ],
+  "design": {
+    "units": [
+      "SCR-211",
+      "SCR-232",
+      "VD-089"
+    ],
+    "screens": [
+      "SCR-211",
+      "SCR-232"
+    ],
+    "files": []
+  },
+  "build": {
+    "rework": [
+      "B7"
+    ],
+    "regression": []
+  },
+  "review": [],
+  "files": [
+    "docs/design/**",
+    "design-preview/**",
+    "frontend/src/pages/RosterPage.tsx",
+    "frontend/src/pages/RolesPage.tsx",
+    "frontend/src/styles/base.css",
+    "frontend/src/pages/RosterRoles.test.tsx",
+    "docs/build/implementation-plan.json",
+    "docs/build/00-implementation-plan.md"
+  ],
+  "db_api": {
+    "migrations": [],
+    "api": {
+      "add": [],
+      "modify": [],
+      "remove": []
+    }
+  },
+  "tests": {
+    "remove": [],
+    "modify": [],
+    "add": []
+  },
+  "risky_ops": [],
+  "verification": [
+    "관련 FE 테스트(명단·역할·라우트)·타입·린트",
+    "실제 브라우저 390·1440(Mock): 공통 수치·카드·행 높이·가로 넘침·역할별 접근",
+    "전체 회귀는 공식 완료 조건일 때 최종 단계에서 1회(결과 재사용)"
+  ]
+}

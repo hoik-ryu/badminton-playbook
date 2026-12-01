@@ -1736,6 +1736,29 @@
       "width": 1692,
       "height": 693,
       "bytes": 1919944
+    },
+    "AST-083": {
+      "kind": "image",
+      "role": "decorative",
+      "source": "generated_tool",
+      "refs": [
+        "SCR-111"
+      ],
+      "depicts": "청백전 소개 배너 통합 이미지 — (CP-008, AST-082의 후속) 사용자 제공 이미지를 그대로 사용: 1774×887(2:1) 직사각형, 투명 영역·둥근 모서리 없음(RGB). 청팀 VS 백팀 배지·월계관·셔틀콕·네트·민트 코트. 제품 WebP 1316×658(경로 banner-ast082-1316.webp 유지), 표시는 기존 상자(1692/693)에 cover·아래 기준. AST-082(1692×693, 투명 모서리)는 이력",
+      "fallback": "hide",
+      "rights": {
+        "license": "OpenAI-Output (user-owned per OpenAI Terms of Use)",
+        "confirmed_by_user": true,
+        "statement": "사용자 선택(질문 답변 원문, 2026-12-01): \"이전 배너와 같은 조건으로 확인함\" — 선택지 설명 원문: \"첨부한 새 배너 이미지는 이전 배너와 같은 방식(OpenAI ChatGPT 이미지 생성)으로 제가 만든 것이며, SMAPSH 서비스 내 사용과 AST-082 자산 등록에 동의합니다.\" 후속 자산 등록 결정 원문: \"후속 자산 AST-083으로 등록 (Recommended)\"",
+        "at": "2026-12-01T06:53:59Z"
+      },
+      "added_at": "2026-12-01T06:29:23Z",
+      "file": "design-profile/assets/AST-083.png",
+      "sha256": "c99a7c84f327c4aafd92d5da9267541e11147e842296c0d1052bb2d6ea21e089",
+      "format": "png",
+      "width": 1774,
+      "height": 887,
+      "bytes": 1535931
     }
   }
 }

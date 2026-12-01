@@ -1028,7 +1028,7 @@
       "id": "B7",
       "title": "UX Spec r2·Design Direction r2 레이아웃 정합(B-04)",
       "kind": "ui",
-      "goal": "FE를 승인 명세에 맞춘다: 시트 PC·모바일 공통 하단(CMP-021 presentation=bottom), PC 옆 패널·넓은 배치·왼쪽 메뉴 제거, h1 22px, 카드 그림자 제거·메뉴 목록 Flat, FE 토큰 600px. 새 부품·토큰 없음.",
+      "goal": "FE를 승인 명세에 맞춘다: 시트 PC·모바일 공통 하단(CMP-021 presentation=bottom), PC 옆 패널·넓은 배치·왼쪽 메뉴 제거, h1 22px, 카드 그림자 제거·메뉴 목록 Flat, FE 토큰 600px. 새 부품·토큰 없음. (CP-007) 명단(SCR-211)·역할 관리(SCR-232) 목록을 공통 레이아웃·운영 홈 표현(카드 묶음·민트 아이콘 섹션 제목·아바타 행)으로 맞춤, 목록 카드 행 공통 클래스. (CP-008) 청백전 배너(SCR-111) AST-082 교체본 반영·모서리 보정 예외 제거(공통 .tab-banner), 회원 인증(SCR-231) 목록을 같은 카드 안 목록 표현(상태 배지와 조작 버튼 분리)으로 맞춤.",
       "screens": [],
       "touches": [
         "SCR-101",
@@ -1041,7 +1041,10 @@
         "SCR-211",
         "SCR-212",
         "SCR-224",
-        "SCR-225"
+        "SCR-225",
+        "SCR-232",
+        "SCR-111",
+        "SCR-231"
       ],
       "acs": [
         "AC-050"
@@ -1173,7 +1176,16 @@
           "frontend/src/styles/tokens.css",
           "frontend/src/routes/layouts/shells.css",
           "frontend/src/routes/layouts/Shells.tsx",
-          "frontend/src/layout.test.tsx"
+          "frontend/src/layout.test.tsx",
+          "frontend/src/pages/RolesPage.tsx",
+          "frontend/src/styles/base.css",
+          "frontend/src/pages/RosterRoles.test.tsx",
+          "frontend/public/clubmatch/banner-ast082-1316.webp",
+          "frontend/src/styles/clubmatch.css",
+          "frontend/src/features/clubmatch/ui/ClubMatchList.tsx",
+          "frontend/src/features/clubmatch/ui/clubmatchUi.test.tsx",
+          "frontend/src/pages/ApprovalsPage.tsx",
+          "frontend/src/features/approval/verification.test.tsx"
         ],
         "shared": []
       },
@@ -3911,6 +3923,255 @@
           ],
           "depends_on": [
             "B22-T1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B23",
+      "kind": "non_ui",
+      "title": "회원 인증·역할 권한 서버(CP-006): 미인증 회원 열람 허용, 경기 참여 인증 회원만, 인증 거절 후 재인증, 인증 대상자 사진 열람, 역할 지정 제약",
+      "goal": "변경 계약 CP-006(기획 r19 C-40·FR-001–003, AC-178–184·AC-001·004·006·007·174)의 서버 부분. 새 권한 의존성(로그인 + 인증 대기·인증·인증 거절 허용, 이용 정지 거부)을 회원용 조회 API(튜토리얼·회원 청백전·내 전적·본인 프로필·사진)에 적용. 운영·역할 API는 인증된 운영진 이상 그대로. 로그인 리다이렉트는 이용 정지만 계정 상태 안내. 회원 인증 API는 인증 대기·거절 회원만 대상(거절 회원 재인증), 응답에 사진 주소. 사진 조회는 본인·인증 회원(승인 소유자)·운영진(인증 대상자)만. 역할 지정은 인증 회원만, 슈퍼 관리자 변경 불가. 청백전 참가 후보·참가·팀·교체는 기존 인증 회원 제한 유지(테스트로 고정). 상태 값·DB 변경 없음.",
+      "screens": [],
+      "touches": [],
+      "stories": [
+        "US-001",
+        "US-003",
+        "US-004",
+        "US-019"
+      ],
+      "acs": [
+        "AC-178",
+        "AC-179",
+        "AC-180",
+        "AC-182",
+        "AC-184"
+      ],
+      "components": {
+        "reuse": [],
+        "new": []
+      },
+      "depends_on": [
+        "B21"
+      ],
+      "risk_tags": [
+        "security",
+        "permission",
+        "privacy"
+      ],
+      "approval": "user",
+      "paths": {
+        "allow": [
+          "backend/app/modules/auth/**",
+          "backend/app/modules/approval/**",
+          "backend/app/modules/role/**",
+          "backend/app/modules/user/**",
+          "backend/app/modules/tutorial/router.py",
+          "backend/app/modules/clubmatch/member.py",
+          "backend/app/modules/avatar/**",
+          "backend/tests/modules/test_member_verification.py",
+          "backend/tests/modules/test_member_verification_db.py",
+          "backend/tests/modules/test_auth.py",
+          "backend/tests/modules/test_auth_db.py",
+          "backend/tests/modules/test_tutorial.py",
+          "backend/tests/modules/test_profile.py",
+          "backend/tests/modules/test_clubmatch_member.py",
+          "backend/tests/modules/test_approval.py",
+          "backend/tests/modules/test_profile_photo.py",
+          "README.md",
+          "CLAUDE.md"
+        ],
+        "shared": [
+          "backend/tests/conftest.py",
+          "backend/tests/modules/conftest.py",
+          "backend/tests/modules/authkit.py"
+        ]
+      },
+      "done_criteria": [
+        "역할×상태 권한 표: 비로그인 401, 이용 정지 403, 인증 대기·거절은 회원용 조회·본인 프로필 허용, 운영·역할 API는 인증된 운영진 이상만",
+        "경기 참여 대상: 인증 회원만(서버 거부), 실제 PostgreSQL 포함",
+        "회원 인증: 대기·거절만 대상, 거절 후 재인증, 인증 회원·운영진 대상 거부, 사진 주소",
+        "사진: 본인·운영진(인증 대상자) 열람, 다른 일반 회원 거부",
+        "역할: 인증 회원만 운영진 지정, 슈퍼 관리자 변경 불가",
+        "test-be·test-db·lint·typecheck 통과"
+      ],
+      "test_plan": [
+        {
+          "ac": "AC-178",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-179",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-180",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-182",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-184",
+          "kind": "integration"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "B23-T1",
+          "layer": "test",
+          "title": "실패 우선 테스트([AC-178]–[AC-180]·[AC-182]·[AC-184]): test_member_verification.py·test_member_verification_db.py, verify --lock으로 실패 기록",
+          "refs": [
+            "AC-178",
+            "AC-179",
+            "AC-180",
+            "AC-182",
+            "AC-184"
+          ]
+        },
+        {
+          "id": "B23-T2",
+          "layer": "be",
+          "title": "권한 의존성·회원용 조회 API 개방·로그인 리다이렉트·회원 인증 대상·사진 열람·역할 지정 제약, 기존 차단 테스트를 계약대로 정합화",
+          "refs": [
+            "AC-178",
+            "AC-179",
+            "AC-180",
+            "AC-182",
+            "AC-184"
+          ],
+          "depends_on": [
+            "B23-T1"
+          ]
+        },
+        {
+          "id": "B23-T3",
+          "layer": "docs",
+          "title": "README·CLAUDE.md 권한 설명 갱신",
+          "refs": [
+            "AC-178"
+          ],
+          "depends_on": [
+            "B23-T2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B24",
+      "kind": "ui",
+      "title": "회원 인증·운영 홈·메인 탭 정합 화면(CP-006): 가드·마이페이지 인증 안내·회원 인증 화면·운영 홈 개편·네 탭 공통 레이아웃",
+      "goal": "변경 계약 CP-006 화면 부분. 가드는 이용 정지만 계정 상태 안내, 운영 셸은 인증된 운영진 이상, 역할 관리는 슈퍼 관리자만(메뉴·주소). 가입 완료 뒤 회원 홈. 마이페이지에 인증 대기·거절 안내(AC-181). '가입 승인' → '회원 인증'(대기·거절 목록, 거절 회원 재인증, 사진). 운영 홈: 오늘 운동 민트 히어로(셔틀콕 기존 자산)·경기 및 명단 관리(2열)·회원 및 권한 관리(세로 메뉴), 역할별 메뉴(AC-183). 네 메인 탭(튜토리얼·청백전·마이페이지·운영) 공통 레이아웃(VD-089: 본문 16·상단 16·반경 10·카드 테두리+elevation.card·섹션 24·카드 간격 12·제목 18/700). Mock 같은 규칙.",
+      "screens": [],
+      "touches": [
+        "SCR-002",
+        "SCR-003",
+        "SCR-101",
+        "SCR-111",
+        "SCR-121",
+        "SCR-201",
+        "SCR-231",
+        "SCR-232"
+      ],
+      "stories": [
+        "US-001",
+        "US-002",
+        "US-003",
+        "US-019"
+      ],
+      "acs": [
+        "AC-181",
+        "AC-183"
+      ],
+      "components": {
+        "reuse": [
+          "CMP-001",
+          "CMP-022",
+          "CMP-025",
+          "CMP-026"
+        ],
+        "new": []
+      },
+      "depends_on": [
+        "B23",
+        "B22",
+        "B20"
+      ],
+      "risk_tags": [
+        "permission",
+        "security"
+      ],
+      "approval": "user",
+      "paths": {
+        "allow": [
+          "frontend/src/routes/**",
+          "frontend/src/features/auth/**",
+          "frontend/src/features/approval/**",
+          "frontend/src/features/roles/**",
+          "frontend/src/features/me/**",
+          "frontend/src/features/tutorial/tutorial.test.tsx",
+          "frontend/src/pages/OpsHomePage.tsx",
+          "frontend/src/pages/OpsHomePage.test.tsx",
+          "frontend/src/pages/ApprovalsPage.tsx",
+          "frontend/src/pages/AccountStatusPage.tsx",
+          "frontend/src/pages/MyPage.tsx",
+          "frontend/src/pages/RolesPage.tsx",
+          "frontend/src/pages/SignupPage.tsx",
+          "frontend/src/pages/TutorialHomePage.tsx",
+          "frontend/src/pages/MemberClubMatchesPage.tsx",
+          "frontend/src/features/clubmatch/ui/ClubMatchList.tsx",
+          "frontend/src/components/AppNav.tsx",
+          "frontend/src/styles/ops.css",
+          "frontend/src/styles/mypage.css",
+          "frontend/src/styles/base.css",
+          "frontend/src/styles/tutorial.css",
+          "frontend/src/styles/clubmatch.css",
+          "frontend/src/lib/mock/**",
+          "experiments/frontend-layout/check-*.mjs",
+          "README.md",
+          "CLAUDE.md"
+        ],
+        "shared": [
+          "frontend/src/lib/**"
+        ]
+      },
+      "done_criteria": [
+        "가드: 비로그인→로그인, 이용 정지→계정 상태, 인증 대기·거절→회원 화면, 회원→운영 /forbidden, 운영진→역할 관리 /forbidden",
+        "운영 홈 역할별 메뉴, 회원 인증 화면(대기·거절, 재인증, 사진), 마이페이지 인증 안내",
+        "네 탭 390에서 공통 수치(본문 16·상단 16·반경 10·섹션 24·카드 12·제목 18/700)",
+        "기존 화면 테스트 통과, test-fe·lint·typecheck·build"
+      ],
+      "test_plan": [
+        {
+          "ac": "AC-181",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-183",
+          "kind": "integration"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "B24-T1",
+          "layer": "test",
+          "title": "[AC-181]·[AC-183] 마이페이지 인증 안내·운영 홈 메뉴 테스트, 가드·회원 인증 화면 테스트",
+          "refs": [
+            "AC-181",
+            "AC-183"
+          ]
+        },
+        {
+          "id": "B24-T2",
+          "layer": "fe",
+          "title": "가드·운영 홈·회원 인증 화면·마이페이지 안내·메인 탭 공통 레이아웃·Mock",
+          "refs": [
+            "AC-181",
+            "AC-183"
+          ],
+          "depends_on": [
+            "B24-T1"
           ]
         }
       ]

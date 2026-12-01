@@ -314,12 +314,13 @@ def test_ac_069_draft_missing_and_invalid_ids_same_404(setup: dict[str, Any]) ->
 
 
 def test_pending_and_inactive_users_forbidden(make_client: Factory, db: Session) -> None:
-    for i, status in enumerate(["pending", "rejected", "inactive"]):
+    # (CP-006, AC-178) 인증 대기·거절은 조회 가능, 이용 정지만 403
+    for i, (status, code) in enumerate([("pending", 200), ("rejected", 200), ("inactive", 403)]):
         make_user(db, name=f"제한{i}", status=status, kakao_id=f"94{i}")
         c = make_client()
         kakao_login(c, f"94{i}")
         for path in (MEMBER, "/api/me/record"):
-            assert c.get(path).status_code == 403, (status, path)
+            assert c.get(path).status_code == code, (status, path)
 
 
 def test_member_cannot_use_admin_routes(setup: dict[str, Any]) -> None:

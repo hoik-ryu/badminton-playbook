@@ -31,7 +31,7 @@ backend/
     modules/<domain>/  # 도메인 기능 모듈 (확장 지점)
     modules/user/      # users·user_identities 모델, 스키마, 본인 프로필 API(/api/me/profile), 운영 CLI(최초 슈퍼 관리자)
     modules/auth/      # 카카오 OAuth·세션(auth_sessions)·권한 의존성(deps.py)·개발용 로그인
-    modules/approval/  # 가입 승인 API / modules/role/: 역할 관리 API
+    modules/approval/  # 회원 인증 API(CP-006: 인증 대기·거절 회원 대상, 거절 회원 재인증, 대상자 사진) / modules/role/: 역할 관리 API(슈퍼 관리자, 인증 회원만 운영진 지정)
     modules/roster/    # 명단(I1): member_ratings(운영진 평가 점수, 프로필과 분리)·guests(소프트 삭제 + 이름·급수·성별·점수 비식별화, U5·C안), 내용 기반 version으로 동시 수정 감지
     modules/clubmatch/ # 청백전(I3-a 확정 전·I3-b 대진 생성·I3-c 확정 이후 운영 API·I3-d 정책 P-1~P-10, I3-d4부터 api 모드 화면 연결): 4개 테이블, 모든 변경은 행 잠금 + version(U9). 계산 schedule.py는 FE schedule.ts와 골든 JSON(backend/tests/golden)으로 일치 확인
                        #   (B15–B18) 라운드·코트: courtCount 있으면 라운드 기반(0011: round_no·court_no·cancelled_at·current_round·이벤트). rounds/next·rounds/undo, games/{no}/move, leave의 cancel. 공통 라운드 검사(round_conflict·court_full), 진행 거부(round_not_started·round_locked·round_has_results·round_incomplete). 취소 경기는 복원 없음
@@ -87,7 +87,7 @@ frontend/
 - 불필요한 추상화(Repository/Service 계층 강제, DI 컨테이너, 전역 상태 라이브러리 등)를 도입하지 않습니다. 필요해지면 그때 추가합니다.
 - UI: SMAPSH는 Tailwind v4 + Radix + Lucide를 씁니다(`docs/design-profile/stack.md`). 색·크기·반경은 `tokens.css`(04 승인 토큰)만 쓰고 Tailwind 기본 팔레트는 비워 둡니다. 서비스 UI는 04 컴포넌트 규칙(둥글고 친근한 스타일), 브랜드 로고·인트로는 Brand Experience 영역(실험 범위, `docs/workflow-proposals/brand-experience-deviations.md`).
 - 인증·권한: 카카오 로그인(OAuth)과 역할 기반 접근 제어는 범위에 포함합니다(사용자 결정 2026-11-11, FR-001–003). 비밀값(카카오 키·시크릿·세션 비밀값·개발용 비밀번호)은 `backend/.env`에만 두고 코드·채팅·로그에 넣지 않습니다.
-  - 구현: `backend/app/modules/auth`(카카오 Authorization Code·state 서명 쿠키·서버 토큰 교환, 카카오 토큰 저장 안 함, httpOnly 세션 쿠키 + DB 해시). 권한은 `deps.py`의 `current_user`/`approved_user`/`admin_user`/`super_admin_user`로 서버가 판단. 상태 변경 요청은 `verify_origin`(CSRF).
+  - 구현: `backend/app/modules/auth`(카카오 Authorization Code·state 서명 쿠키·서버 토큰 교환, 카카오 토큰 저장 안 함, httpOnly 세션 쿠키 + DB 해시). 권한은 `deps.py`의 `current_user`/`member_user`/`approved_user`/`admin_user`/`super_admin_user`로 서버가 판단. (CP-006) 상태: pending=인증 대기, approved=인증, rejected=인증 거절, inactive=이용 정지 — 회원용 조회·본인 프로필은 `MemberUser`(이용 정지만 거부), 운영·역할·경기 참여 대상은 인증(approved) 필요. 상태 변경 요청은 `verify_origin`(CSRF).
   - FE `VITE_DATA_SOURCE=api`면 인증·승인·역할·본인 프로필·명단·튜토리얼 진행·청백전(운영진·회원 조회·마이페이지 전적, I3-d4)은 실제 API, 오늘 운동(session)은 I4 전까지 Mock.
   - 1–10 점수는 `member_ratings`(운영진 전용)에만 저장하고 회원 권한 응답(`/api/auth/me`, `/api/me/*`)에는 넣지 않습니다(AC-017·066). `?as=` 역할 전환은 Mock 모드 전용.
   - 개발용 운영진 ID/PW 로그인(`DEV_LOGIN_*`)은 `APP_ENV=local`·`e2e` 전용, 기본 꺼짐(사용자 결정 2026-11-12: e2e는 임시 테스트 DB 검사 통과 시에만 서버 시작).

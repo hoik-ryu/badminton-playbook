@@ -23,4 +23,9 @@ export type SignupInput = {
 }
 
 export const isAdmin = (me: Me) => me.role === 'admin' || me.role === 'superAdmin'
-export const isRestricted = (me: Me) => me.status !== 'approved'
+/** (CP-006, C-40) 이용 정지(inactive)만 서비스 이용 제한. 인증 대기·인증 거절은 회원 화면을 씀 */
+export const isRestricted = (me: Me) => me.status === 'inactive'
+/** 인증 회원(경기 참여·운영 권한의 전제) */
+export const isVerified = (me: Me) => me.status === 'approved'
+/** 운영 권한: 인증된 운영진 이상(AC-183·184) */
+export const canOperate = (me: Me) => isAdmin(me) && isVerified(me)

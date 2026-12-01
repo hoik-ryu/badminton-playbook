@@ -2,6 +2,7 @@
 
 import uuid
 from datetime import datetime
+from typing import Literal
 
 from fastapi import APIRouter, Depends, status
 from pydantic import BaseModel, Field
@@ -10,6 +11,8 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
 from app.modules.auth.deps import AdminUser, DbSession, now_utc, verify_origin
+from app.modules.avatar.models import UserAvatar
+from app.modules.avatar.service import avatar_url
 from app.modules.user.models import User
 from app.modules.user.schemas import Gender, Grade
 
@@ -18,6 +21,7 @@ router = APIRouter(
 )
 
 ALREADY_PROCESSED = "already_processed"
+UNVERIFIED = ("pending", "rejected")
 
 
 class ApplicantRead(BaseModel):
@@ -28,6 +32,9 @@ class ApplicantRead(BaseModel):
     referrer: str | None
     appliedAt: datetime  # noqa: N815 — FE 응답 형태(camelCase) 그대로
     duplicateName: bool  # noqa: N815
+    # (CP-006) 인증 대기(pending)·인증 거절(rejected), 운영진이 보는 대상자 사진(AC-182)
+    status: Literal["pending", "rejected"] = "pending"
+    avatarUrl: str | None = None  # noqa: N815
 
 
 class CountRead(BaseModel):
@@ -50,10 +57,27 @@ def pending_count(_: AdminUser, db: DbSession) -> CountRead:
 
 @router.get("")
 def list_applicants(_: AdminUser, db: DbSession) -> list[ApplicantRead]:
-    """승인 대기 신청자(신청 순서). 같은 이름·성별 회원이 명단에 있으면 표시(UXD-014)."""
+    """회원 인증 대상(CP-006): 인증 대기 → 인증 거절, 각각 가입 순서.
+
+    같은 이름·성별 회원이 명단에 있으면 표시(UXD-014).
+    """
     pending = db.scalars(
-        select(User).where(User.status == "pending").order_by(User.created_at, User.id)
+        select(User)
+        .where(User.status.in_(UNVERIFIED))
+        .order_by(User.status, User.created_at, User.id)  # 'pending' < 'rejected'
     ).all()
+    keys = (
+        {
+            uid: key
+            for uid, key in db.execute(
+                select(UserAvatar.user_id, UserAvatar.avatar_key).where(
+                    UserAvatar.user_id.in_([u.id for u in pending])
+                )
+            ).all()
+        }
+        if pending
+        else {}
+    )
     roster = {
         (name, gender)
         for name, gender in db.execute(
@@ -69,19 +93,25 @@ def list_applicants(_: AdminUser, db: DbSession) -> list[ApplicantRead]:
             referrer=u.referrer,
             appliedAt=u.created_at,
             duplicateName=(u.name, u.gender) in roster,
+            status="rejected" if u.status == "rejected" else "pending",
+            avatarUrl=avatar_url(keys.get(u.id)),
         )
         for u in pending
     ]
 
 
 def _decide(db: Session, ids: list[uuid.UUID], decision: str, actor: User) -> int:
-    """모두 승인 대기일 때만 한 번에 처리.
+    """(CP-006) 인증은 인증 대기·거절 회원만, 인증 거절은 인증 대기 회원만.
 
-    일부라도 이미 처리됐으면 아무것도 바꾸지 않음(SCR-231-ST4).
+    모두 대상일 때만 한 번에 처리.
+
+    인증된 회원·운영진·이용 정지는 대상이 아님(운영진 권한에 영향 없음, AC-180).
+    일부라도 대상이 아니면 아무것도 바꾸지 않음(SCR-231-ST4).
     """
+    allowed = UNVERIFIED if decision == "approved" else ("pending",)
     unique = list(dict.fromkeys(ids))
     targets = db.scalars(select(User).where(User.id.in_(unique)).with_for_update()).all()
-    if len(targets) != len(unique) or any(u.status != "pending" for u in targets):
+    if len(targets) != len(unique) or any(u.status not in allowed for u in targets):
         db.rollback()
         raise AppError(ALREADY_PROCESSED, "이미 처리된 신청입니다", 409)
     at = now_utc()

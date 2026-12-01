@@ -1,6 +1,7 @@
 import { Outlet, useLoaderData, useMatches } from 'react-router'
 
 import { AppNav } from '../../components/AppNav'
+import { canOperate } from '../../features/auth/types'
 import type { ShellData } from '../guards'
 
 export type RouteHandle = { hideNav?: boolean }
@@ -25,7 +26,7 @@ export function MemberShell() {
       <main className={hideNav ? 'app-main' : 'app-main has-nav'}>
         <Outlet />
       </main>
-      {!hideNav && <AppNav role={me.role} opsBadge={opsBadge} />}
+      {!hideNav && <AppNav role={canOperate(me) ? me.role : 'member'} opsBadge={opsBadge} />}
     </div>
   )
 }
@@ -38,7 +39,7 @@ export function OpsShell() {
       <main className="app-main has-nav">
         <Outlet />
       </main>
-      <AppNav role={me.role} opsBadge={opsBadge} />
+      <AppNav role={canOperate(me) ? me.role : 'member'} opsBadge={opsBadge} />
     </div>
   )
 }

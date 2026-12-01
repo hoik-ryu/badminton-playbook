@@ -14,7 +14,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
-from app.modules.auth.deps import ApprovedUser, DbSession, verify_origin
+from app.modules.auth.deps import DbSession, MemberUser, verify_origin
 from app.modules.clubmatch import display, schedule
 from app.modules.clubmatch.member_schemas import (
     MemberGame,
@@ -171,7 +171,7 @@ def _public(db: Session, match_id: str) -> ClubMatch:
 
 
 @router.get("")
-def list_public_club_matches(user: ApprovedUser, db: DbSession) -> list[PublicClubMatchItem]:
+def list_public_club_matches(user: MemberUser, db: DbSession) -> list[PublicClubMatchItem]:
     """SCR-111: 확정된 청백전 최신순(미확정은 날짜·이름도 없음, AC-069·089)."""
     matches = db.scalars(
         select(ClubMatch)
@@ -205,7 +205,7 @@ def list_public_club_matches(user: ApprovedUser, db: DbSession) -> list[PublicCl
 
 
 @router.get("/{match_id}")
-def get_public_club_match(match_id: str, user: ApprovedUser, db: DbSession) -> PublicClubMatch:
+def get_public_club_match(match_id: str, user: MemberUser, db: DbSession) -> PublicClubMatch:
     """SCR-112: 확정된 청백전 하나(대진·결과·순위·팀 승수, 나 표시)."""
     m = _public(db, match_id)
     x = _Match(db, m, user.id)
@@ -248,7 +248,7 @@ def get_public_club_match(match_id: str, user: ApprovedUser, db: DbSession) -> P
 
 
 @record_router.get("/record")
-def my_record(user: ApprovedUser, db: DbSession) -> MyRecord:
+def my_record(user: MemberUser, db: DbSession) -> MyRecord:
     """SCR-121 내 전적·랭크(본인 것만). (CP-003) 참여 횟수·최근 참여한 청백전(AC-167·168)."""
     wins, losses = club_record(db, user.id)
     games = wins + losses

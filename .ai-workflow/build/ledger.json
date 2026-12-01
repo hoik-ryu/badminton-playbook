@@ -263,6 +263,61 @@
       "decisions": [],
       "history": [],
       "digest": "d69a4a3b633f16f94d67fa12983141d0ab6ed829ec92a25cc1d3332dcf84eedd"
+    },
+    {
+      "id": "DEV-003",
+      "type": "deviation",
+      "title": "CP-005 이후 04 문서 문구 불일치(다음 UX Spec 개정 때 정합)",
+      "description": "04-ui-system.md 4곳이 CP-005 결정과 다름: 255행 하단 시트 용도의 '랭크 기준 안내'(랭크 칸 팝오버로 통합), 366행 CMP-045 랭크 없음 상태 '랭크까지 n경기'(마이페이지는 '미달성'+팝오버 'n경기 남음'), 368행 '?' 버튼 레이블 '랭크 기준 보기'(버튼 제거), 476행 CMP-057 '이니셜 아바타, 사진은 쓰지 않음'(사진·셔틀콕 기본 이미지). 04는 UX Spec 승인 해시로 잠겨 있고(tokens.test) 패키지 finalize가 그 해시를 갱신하지 않아 CP-005 안에서 고칠 수 없음. 현행 기준은 02·07(VD-076·087·088)·00(UXD-055·056) 개정 문구.",
+      "created_at": "2026-12-01T02:07:39Z",
+      "source": {
+        "kind": "manual"
+      },
+      "status": "open",
+      "blocking": false,
+      "category": null,
+      "provisional": null,
+      "related": {
+        "batches": [],
+        "acs": [],
+        "docs": [
+          "docs/design/04-ui-system.md"
+        ]
+      },
+      "rationale": "사용자 결정: 이번 문제만을 위해 UX Spec·하위 디자인 승인을 다시 진행하지 않음",
+      "classified_by": "claude",
+      "decisions": [],
+      "history": [],
+      "digest": "be4a2631b5720dbd7f2f855bb0e821b38c0d3374dadb226ef8b1a0a1a6f01772"
+    },
+    {
+      "id": "DEV-004",
+      "type": "deviation",
+      "title": "기술부채: 부하 민감 FE 테스트 2개(전체 실행 시 시간 초과)",
+      "description": "전체 FE 실행(병렬·고부하)에서만 실패하고 단독 실행은 통과: ① rounds.test.tsx '[SCR-244-ST23] [AC-150] at 200 games'(5초 제한, 단독 약 1초) — CP-004·005·006 회귀에서 반복 실패 ② StageResultPage.test.tsx 'retention policy: a deleted run …'(이동 대기 시간 초과로 결과 화면 경로에 머묾) — CP-006에서 2회. 단언은 바꾸지 않고 대기 시간·렌더 비용 정비를 별도 작업으로 처리.",
+      "created_at": "2026-12-01T04:38:56Z",
+      "source": {
+        "kind": "manual"
+      },
+      "status": "open",
+      "blocking": false,
+      "category": null,
+      "provisional": null,
+      "related": {
+        "batches": [],
+        "acs": [
+          "AC-150"
+        ],
+        "docs": [
+          "frontend/src/features/clubmatch/setup/rounds.test.tsx",
+          "frontend/src/pages/StageResultPage.test.tsx"
+        ]
+      },
+      "rationale": "사용자 결정: CP-006에 테스트 정비를 넣지 않고 별도 기술부채로 기록",
+      "classified_by": "claude",
+      "decisions": [],
+      "history": [],
+      "digest": "3885e1cfa85e1b8a4929c3cfc57d79877ecdd545bb71a40cab4a18686f96ec62"
     }
   ],
   "proposals": [],
@@ -332,6 +387,18 @@
       "event": "added",
       "id": "DEV-002",
       "note": "CP-004 finalize가 B17·B19의 기존 승인(CP-003)을 승계하지 않음 — verified로 남음"
+    },
+    {
+      "at": "2026-12-01T02:07:39Z",
+      "event": "added",
+      "id": "DEV-003",
+      "note": "CP-005 이후 04 문서 문구 불일치(다음 UX Spec 개정 때 정합)"
+    },
+    {
+      "at": "2026-12-01T04:38:56Z",
+      "event": "added",
+      "id": "DEV-004",
+      "note": "기술부채: 부하 민감 FE 테스트 2개(전체 실행 시 시간 초과)"
     }
   ]
 }

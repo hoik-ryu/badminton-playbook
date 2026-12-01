@@ -4,7 +4,7 @@
   "title": "공통 대진 편집기·선수 선택 시트·확정 요약(SCR-244·225·245) + 실제 API E2E·영향 배치 재검증",
   "kind": "ui",
   "goal": "(r7) UX Spec r10·DD r13(VD-071–076)·Preview r9를 제품 코드로 옮긴다. 기존 생성 페이지(B11)·확정 후 교체 시트(B6)를 재사용·확장하고 새 화면·라우트는 만들지 않는다. SCR-244: 대진 구성 방식(팀 구성 방식 타일 재사용), 자동 생성·직접 구성 공통 편집기(경기 추가·삭제·빈 자리·교체·개인전 맞교환), 미완성 경기(화면 상태), 0경기, 저장 중·실패·다시 시도·충돌, 확인 창(다시 생성·직접 구성 전환·삭제·이탈). SCR-225: ClubSwapSheet를 선택·교체·맞교환 공통 시트로 확장(확정 후는 교체 구역만, 기능·권한·정책 그대로). SCR-245: 실제 경기 수·수동 변경 요약. Avatar·PersonMeta를 공통 컴포넌트로 올림(CMP-057·058). 이탈 확인은 머리글 나가기·라우트 이동(useBlocker)·브라우저 뒤로 가기·새로고침/창 닫기(beforeunload) 모두(B-23). 360px 이하 카드 간격·아바타 보정(B-24). 마지막에 실제 API(APP_ENV=e2e)와 임시 PostgreSQL(scripts/test-db-temp.sh·smapsh_e2e, e2e-guard)로 편집 흐름 전체와 기존 청백전 회귀를 확인하고, 코드가 바뀐 기존 배치(B6·B10·B11·B12)만 재검증·재승인한다. 로컬 개발 DB·Neon은 쓰지 않는다. SCR-112 200% 확대 문제(B-25)는 후속 백로그로 범위 밖.",
-  "plan_revision": 17,
+  "plan_revision": 20,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -619,17 +619,18 @@
     "UI Plan(.ai-workflow/build/ui/<배치>/plan.json)을 쓰고 ui-plan-validate가 통과한 뒤 구현합니다."
   ],
   "sources": {
-    "docs/design/02-screens.md": "a9addd5bb1b7fa7671e875b840d13882b35eb5e119d378f694d3bf7493e6e78b",
+    "docs/design/02-screens.md#screens": "d8b614c690ca009dea0eab3b0a1cd94384c0b5fa09146ef5670ea704974185fa",
+    "docs/design/05-design-traceability.md#rows": "0d699333974cff52f1b3bee9637030b27a4428072ea34c56429f60ea8b525666",
+    "docs/build/implementation-plan.json#batches": "e75e161556ff53333339e424d58626da48997c6978087428a57a58d44d904c3d",
     "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
-    "docs/design/05-design-traceability.md": "83b9d71333531d33d43d9754bbe0099c7d51a72424e955ee53f25dca53bc4718",
-    "docs/design/07-design-direction.md": "71b3d0860827de0c706feda3b686559fbd40d8807a3693b88b935b4810c47941",
-    "docs/build/implementation-plan.json": "9002012aec604d5bc9a9cb3f667db42ecc1c174f0c9d9af5d998c8910ee8e415",
+    "docs/design/07-design-direction.md": "080594c9a892a000f425438c0e64f9157af5c9cca5dde6010bd2de9e673964d3",
     "docs/build/ui-map.json": "fde099e6f8fa21362c490697026178242c720827c55f5be8aab3f765cb95c630",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
   },
   "warnings": [
     "VD-087: 07에는 '승인'이지만 Design Direction 승인 기록에 없는 VD입니다(쓰지 않음, 재승인 필요)"
   ],
+  "sources_scope": "screen-v1",
   "layout": {
     "note": "승인된 02 '레이아웃'·04 '공통 패턴' 원문과 승인 토큰 중 간격·글자·브레이크포인트 토큰입니다. 엔진은 해석·보완하지 않습니다. 원문에 없는 레이아웃 규칙은 만들지 않고, 필요하면 원장(ledger)에 올립니다.",
     "screens": {},
@@ -2839,5 +2840,5 @@
     ],
     "digest": "67471af3c0470664a8ad529d966615dc5912efb6846c9836e3146930f80f7fd3"
   },
-  "digest": "d8922052571da9045b392134256a0ac4dd0c14b87b83c4716914d8a00dcdc26b"
+  "digest": "0463b22df7ebe5bd59238433f090f4c437fa2286472a36dac83f772812bc0ffa"
 }

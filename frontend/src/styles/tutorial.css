@@ -15,9 +15,7 @@
     linear-gradient(118deg, transparent 60%, color-mix(in srgb, var(--color-bg-page) 45%, transparent) 60.4%, color-mix(in srgb, var(--color-bg-page) 45%, transparent) 61.6%, transparent 62%);
 }
 .tu-shuttle { filter: drop-shadow(0 8px 10px color-mix(in srgb, var(--color-action-primary) 22%, transparent)); }
-/* VD-024 r4 개정안: 튜토리얼 목록 카드(이어서 하기·스테이지 행·진행률)의 옅은 그림자 */
-.tu-soft { box-shadow: 0 3px 10px color-mix(in srgb, var(--color-action-primary) 7%, transparent), 0 1px 2px color-mix(in srgb, var(--color-text-primary) 5%, transparent); }
-.tu-soft-lg { box-shadow: 0 6px 18px color-mix(in srgb, var(--color-action-primary) 10%, transparent), 0 1px 3px color-mix(in srgb, var(--color-text-primary) 6%, transparent); }
+/* (CP-006, VD-089) 튜토리얼 목록 카드(이어서 하기·스테이지 행·진행률)는 메인 탭 공통 .tab-card(base.css)를 씁니다(이전 민트 그림자 tu-soft·tu-soft-lg 대체) */
 
 /* SCR-102 아래 시트(VD-044) */
 .tu-sheet { box-shadow: 0 -6px 20px color-mix(in srgb, var(--color-text-primary) 8%, transparent), 0 -1px 0 color-mix(in srgb, var(--color-border-default) 60%, transparent); }

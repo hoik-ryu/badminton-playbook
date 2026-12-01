@@ -2,105 +2,276 @@
   "format": "pb-ui-review/v1",
   "batch": "B7",
   "status": "verified",
-  "run_id": "20261130-131451-b0fe95",
-  "verified_at": "2026-11-30T04:15:58Z",
+  "run_id": "20261201-160108-e547b3",
+  "verified_at": "2026-12-01T07:02:17Z",
   "code": {
-    "run_id": "20261130-131451-b0fe95",
-    "at": "2026-11-30T04:15:58Z",
+    "run_id": "20261201-160108-e547b3",
+    "at": "2026-12-01T07:02:17Z",
     "valid": true,
-    "code_tree": "d2c5c5414aa0b81e0474a3ab4f368d488d70efdda2aab4dd3611d9b5d87cf179",
-    "code_only_tree": "9ba4ea000cf265f1f877a32605ba8c4b5b2d9a5af60bfa93a55e4dbd093e286f",
-    "head": "650e152e25dfa68917987e07464fe949f623b567"
+    "code_tree": "e17ba55d4770d2ee7564e93aa3b98d60b30b225251fdd5eb9849bdf8345808db",
+    "code_only_tree": "b78badb20407f45efebb448bc241c3a87e8597e3f6fa401d02998aa6f24aa9df",
+    "head": "1369cf3bd7364fa6b4806460bd007d5732325594"
   },
-  "scope_tree": "30c451bf1a521b4509c4969d961f3f9a91537c212a9126919863c19e93a3848d",
-  "evidence_digest": "a13311c15cae87425dbd4b5d4ed0994c584cc84eb5300446684cbefa1dcb3886",
+  "scope_tree": "5cb9f506aac2155ccf18ec1a836cb8ead6c0879af73d7e760bd1bb3e41014636",
+  "evidence_digest": "7ecf1c000c9357d8b6e899552b61548190f0ac8d07be12e35a0ab4ce8775e357",
   "screens": {
     "SCR-101": {
-      "states": {},
+      "states": {
+        "SCR-101-ST1": {
+          "label": "기본",
+          "required": false,
+          "status": "verified",
+          "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
+          "sources": [
+            "test"
+          ],
+          "manual": [],
+          "browser": []
+        }
+      },
+      "acs": {
+        "AC-050": {
+          "status": "verified",
+          "level": "E2"
+        }
+      },
+      "touched": {
+        "mode": "representative",
+        "via": [
+          "layout"
+        ],
+        "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음"
+      }
+    },
+    "SCR-111": {
+      "states": {
+        "SCR-111-ST1": {
+          "label": "기본",
+          "required": false,
+          "status": "verified",
+          "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
+          "sources": [
+            "test"
+          ],
+          "manual": [],
+          "browser": []
+        }
+      },
       "acs": {},
       "touched": {
-        "mode": "unplanned",
-        "via": []
+        "mode": "representative",
+        "via": [
+          "layout"
+        ],
+        "changes": "(CP-008) 청백전 배너 AST-083 교체본·모서리 보정 예외 제거, 공통 .tab-banner 반경 10(크기·문구·배치 유지)"
+      }
+    },
+    "SCR-121": {
+      "states": {
+        "SCR-121-ST1": {
+          "label": "기본",
+          "required": false,
+          "status": "verified",
+          "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
+          "sources": [
+            "test"
+          ],
+          "manual": [],
+          "browser": []
+        }
+      },
+      "acs": {
+        "AC-050": {
+          "status": "verified",
+          "level": "E2"
+        }
+      },
+      "touched": {
+        "mode": "representative",
+        "via": [
+          "layout"
+        ],
+        "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음"
+      }
+    },
+    "SCR-211": {
+      "states": {
+        "SCR-211-ST1": {
+          "label": "기본",
+          "required": false,
+          "status": "verified",
+          "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
+          "sources": [
+            "test"
+          ],
+          "manual": [],
+          "browser": []
+        }
+      },
+      "acs": {},
+      "touched": {
+        "mode": "representative",
+        "via": [
+          "CMP-030",
+          "layout"
+        ],
+        "changes": "(CP-007) 명단 목록 카드·섹션 제목·아바타 행(VD-089), 기존 B7 하단 시트·한 열 배치 유지"
+      }
+    },
+    "SCR-231": {
+      "states": {
+        "SCR-231-ST1": {
+          "label": "기본",
+          "required": false,
+          "status": "verified",
+          "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
+          "sources": [
+            "test"
+          ],
+          "manual": [],
+          "browser": []
+        }
+      },
+      "acs": {},
+      "touched": {
+        "mode": "representative",
+        "via": [
+          "CMP-030",
+          "layout"
+        ],
+        "changes": "(CP-008) 회원 인증 목록을 카드 안 목록(VD-089)으로 — 섹션 제목·전체 선택 줄·아바타 행·상태 배지와 조작 줄 분리, 기능·권한·문구 유지"
+      }
+    },
+    "SCR-232": {
+      "states": {
+        "SCR-232-ST1": {
+          "label": "기본",
+          "required": false,
+          "status": "verified",
+          "level": "E2",
+          "scope": "touched",
+          "target": "E2|EM",
+          "sources": [
+            "test"
+          ],
+          "manual": [],
+          "browser": []
+        }
+      },
+      "acs": {},
+      "touched": {
+        "mode": "representative",
+        "via": [
+          "CMP-030",
+          "layout"
+        ],
+        "changes": "(CP-007) 역할 관리 목록 카드·섹션 제목·아바타 행(VD-089)"
       }
     },
     "SCR-112": {
       "states": {},
       "acs": {},
       "touched": {
-        "mode": "unplanned",
-        "via": []
-      }
-    },
-    "SCR-121": {
-      "states": {},
-      "acs": {},
-      "touched": {
-        "mode": "unplanned",
-        "via": []
+        "mode": "covered",
+        "via": [
+          "layout"
+        ],
+        "covered_by": "SCR-211",
+        "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음"
       }
     },
     "SCR-201": {
       "states": {},
       "acs": {},
       "touched": {
-        "mode": "unplanned",
-        "via": []
+        "mode": "covered",
+        "via": [
+          "layout"
+        ],
+        "covered_by": "SCR-211",
+        "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음"
       }
     },
     "SCR-202": {
       "states": {},
       "acs": {},
       "touched": {
-        "mode": "unplanned",
-        "via": []
+        "mode": "covered",
+        "via": [
+          "layout"
+        ],
+        "covered_by": "SCR-211",
+        "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음"
       }
     },
     "SCR-203": {
       "states": {},
       "acs": {},
       "touched": {
-        "mode": "unplanned",
-        "via": []
+        "mode": "covered",
+        "via": [
+          "layout"
+        ],
+        "covered_by": "SCR-211",
+        "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음"
       }
     },
     "SCR-205": {
       "states": {},
       "acs": {},
       "touched": {
-        "mode": "unplanned",
-        "via": []
-      }
-    },
-    "SCR-211": {
-      "states": {},
-      "acs": {},
-      "touched": {
-        "mode": "unplanned",
-        "via": []
+        "mode": "covered",
+        "via": [
+          "layout"
+        ],
+        "covered_by": "SCR-211",
+        "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음"
       }
     },
     "SCR-212": {
       "states": {},
       "acs": {},
       "touched": {
-        "mode": "unplanned",
-        "via": []
+        "mode": "covered",
+        "via": [
+          "layout"
+        ],
+        "covered_by": "SCR-211",
+        "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음"
       }
     },
     "SCR-224": {
       "states": {},
       "acs": {},
       "touched": {
-        "mode": "unplanned",
-        "via": []
+        "mode": "covered",
+        "via": [
+          "layout"
+        ],
+        "covered_by": "SCR-211",
+        "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음"
       }
     },
     "SCR-225": {
       "states": {},
       "acs": {},
       "touched": {
-        "mode": "unplanned",
-        "via": []
+        "mode": "covered",
+        "via": [
+          "layout"
+        ],
+        "covered_by": "SCR-211",
+        "changes": "B7 공통 셸: 600px 한 열(바깥 color.bg.surface·열 elevation.card, VD-021)·하단 시트·하단 탭 — 이번 패키지에서 화면 변경 없음"
       }
     }
   },
@@ -160,10 +331,17 @@
       "ok": true,
       "mode": "warn",
       "counts": {
-        "findings": 0,
+        "findings": 1,
         "excepted": 0
       },
-      "findings": []
+      "findings": [
+        {
+          "file": "frontend/src/styles/clubmatch.css",
+          "line": 3,
+          "kind": "color",
+          "value": "#087F73"
+        }
+      ]
     }
   },
   "components": {
@@ -196,55 +374,46 @@
       "export": "ListItem"
     }
   },
-  "manual": [],
+  "manual": [
+    {
+      "id": "EM-001",
+      "targets": {
+        "states": [
+          "SCR-101-ST1"
+        ],
+        "acs": [
+          "AC-050"
+        ]
+      },
+      "method": "visual",
+      "result": "passed",
+      "status_now": "revoked"
+    }
+  ],
   "feedback": [
     {
       "id": "FB-001",
       "summary": "데스크톱 600px 열이 바깥과 구분되지 않음 — Design Direction r3 VD-021(바깥 color.bg.surface, 열 그림자 elevation.card)과 코드(shells.css 바깥 흰색·그림자 없음)가 다름",
       "route": "code_fix",
-      "status": "open",
+      "status": "resolved",
       "category": "결함"
     }
   ],
   "warnings": [
-    "[touched_unplanned] SCR-101: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-112: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-121: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-201: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-202: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-203: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-205: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-211: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-212: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-224: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-225: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "프로필에 브라우저 검증 단계(report.format = \"pb-ui\")가 없습니다",
-    "[evidence_empty] 화면 증거가 하나도 없습니다(상태 증거·브라우저 결과·수동 확인 0건). 사용자가 볼 시각 근거가 없는 묶음입니다"
+    "직접 값 1건(감사 mode=warn, 차단 아님)",
+    "프로필에 브라우저 검증 단계(report.format = \"pb-ui\")가 없습니다"
   ],
-  "blockers": [
-    "[touched_unplanned] SCR-101: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-112: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-121: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-201: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-202: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-203: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-205: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-211: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-212: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-224: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "[touched_unplanned] SCR-225: touches 화면의 계획(UI Plan touched)이 없어 증거 대상을 정할 수 없습니다",
-    "해결되지 않은 수정 요청: FB-001"
-  ],
+  "blockers": [],
   "touched": {
     "rules": "touched-v1",
     "counts": {
-      "representative": 0,
-      "covered": 0,
+      "representative": 6,
+      "covered": 8,
       "exempt": 0,
-      "unplanned": 11
+      "unplanned": 0
     }
   },
-  "review_id": "772ed008e9b25363",
-  "ready": false,
-  "at": "2026-11-30T04:39:58Z"
+  "review_id": "ec8ddfa69b77e15c",
+  "ready": true,
+  "at": "2026-12-01T07:02:21Z"
 }

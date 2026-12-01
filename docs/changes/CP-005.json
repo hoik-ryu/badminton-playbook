@@ -63,7 +63,9 @@
       "B21",
       "B22"
     ],
-    "regression": []
+    "regression": [
+      "B18"
+    ]
   },
   "review": [
     "CMP-001",
@@ -194,7 +196,9 @@
     "backend/app/modules/clubmatch/record.py",
     "backend/tests/modules/test_clubmatch_member.py",
     "backend/tests/modules/test_mypage_record.py",
-    "experiments/frontend-layout/check-mypage-api.mjs"
+    "experiments/frontend-layout/check-mypage-api.mjs",
+    "SCR-226",
+    "SCR-246"
   ],
   "files": [
     "docs/planning/**",

@@ -90,15 +90,15 @@ export function MyPage() {
       {/* (CP-004) 다른 탭 화면과 같은 흰 공통 헤더(CMP-026), 제목 왼쪽 */}
       <PageHeader title="마이페이지" />
 
-      <div className="mp-body pb-6">
+      <div className="mp-body tab-body">
         {logoutFailed && (
           <div className="mb-3">
             <NoticeBox tone="danger">로그아웃하지 못했습니다. 잠시 후 다시 시도해 주세요</NoticeBox>
           </div>
         )}
-        {load.kind === 'loading' && <StateView kind="loading" rows={4} label="마이페이지를 불러오는 중" className="mp-card" />}
+        {load.kind === 'loading' && <StateView kind="loading" rows={4} label="마이페이지를 불러오는 중" className="tab-card mp-card" />}
         {load.kind === 'error' && (
-          <div className="mp-card">
+          <div className="tab-card mp-card">
             <StateView kind="error" title="정보를 불러오지 못했습니다" description="연결이 불안정합니다. 다시 시도해 주세요" action={<Button variant="secondary" fullWidth onClick={() => void refresh()}>다시 시도</Button>} />
           </div>
         )}
@@ -110,7 +110,7 @@ export function MyPage() {
               ref={editRef}
               type="button"
               aria-labelledby={['mp-name', roleLabel ? 'mp-role' : null, 'mp-meta', 'mp-edit'].filter(Boolean).join(' ')}
-              className="mp-hero-card mp-press mp-profile"
+              className="tab-banner mp-hero-card mp-press mp-profile"
               onClick={() => open('profile')}
             >
               <span className="mp-avatar" aria-hidden data-photo={load.profile.avatarUrl && load.profile.avatarUrl !== failedPhoto ? 'true' : 'false'}>
@@ -140,13 +140,23 @@ export function MyPage() {
               </span>
             </button>
 
+            {/* (CP-006, AC-181) 미인증 회원: 인증 상태와 경기 참여 제한 안내(인증 회원에게는 없음) */}
+            {data && (data.me.status === 'pending' || data.me.status === 'rejected') && (
+              <div className="mt-3" data-testid="verification-notice" data-status={data.me.status}>
+                <NoticeBox tone={data.me.status === 'rejected' ? 'warning' : 'info'}>
+                  <strong className="font-bold">{data.me.status === 'rejected' ? '회원 인증 거절' : '회원 인증 대기'}</strong>
+                  {' · '}경기 참여는 회원 인증 후 할 수 있습니다
+                </NoticeBox>
+              </div>
+            )}
+
             {/* 나의 활동(CMP-045 audience=self 자리): 참여 횟수 · 랭크 · 승률 */}
             <section className="mp-sec" aria-labelledby="mp-activity">
               <h2 id="mp-activity" className="mp-sec-h">
                 <ChartColumn aria-hidden />
                 나의 활동
               </h2>
-              <div className="mp-card mp-stats" data-cmp="CMP-045" data-audience="self">
+              <div className="tab-card mp-card mp-stats" data-cmp="CMP-045" data-audience="self">
                 {/* (CP-005) 칸마다 아이콘·항목명·핵심 수치 3줄, 보조 정보는 칸을 눌러(PC는 올리거나 포커스) 팝오버로. 랭크 기준 도움말도 랭크 칸에 통합 */}
                 <ActivityStat
                   testId="stat-matches"
@@ -217,7 +227,7 @@ export function MyPage() {
                 <ClipboardList aria-hidden />
                 나의 경기 기록
               </h2>
-              <Link to="/club-matches" className="mp-card mp-press mp-link-card">
+              <Link to="/club-matches" className="tab-card mp-card mp-press mp-link-card">
                 <span className="mp-link-icon" aria-hidden>
                   <CalendarCheck />
                 </span>
@@ -235,7 +245,7 @@ export function MyPage() {
                 <Clock aria-hidden />
                 최근 참여한 청백전
               </h2>
-              <div className="mp-card">
+              <div className="tab-card mp-card">
                 {load.record.recent.length === 0 ? (
                   <p className="mp-empty" data-cmp="CMP-027" data-variant="empty">
                     청백전 기록이 없습니다

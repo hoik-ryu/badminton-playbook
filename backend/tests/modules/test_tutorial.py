@@ -151,7 +151,7 @@ def test_only_own_records(make_client: Factory, db: Session) -> None:
 
 @pytest.mark.parametrize(
     ("role", "status", "code"),
-    [(None, None, "unauthenticated"), ("member", "pending", "account_restricted")],
+    [(None, None, "unauthenticated"), ("member", "inactive", "account_restricted")],  # (CP-006)
 )
 def test_permissions(
     make_client: Factory, db: Session, role: str | None, status: str | None, code: str

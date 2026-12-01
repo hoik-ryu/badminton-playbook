@@ -1,0 +1,94 @@
+{
+  "schema": "change-contract/v1",
+  "scale": "standard",
+  "purpose": "청백전 배너 이미지 교체(AST-082, 제품 반영 완료)를 디자인 문서·자산 등록부에 맞추고, 회원 인증(SCR-231) 목록을 명단·역할 관리와 같은 공통 카드 목록(VD-089)으로 맞춘다. 기능·권한·문구는 그대로",
+  "policy": "사용자 결정(2026-12-01) 원문 요지: 배너 — '첨부한 이미지를 그대로 사용한다' '기존 자산 ID와 참조 경로는 가능한 한 유지' '기존 이미지의 둥근 모서리를 보정하기 위한 예외 CSS는 제거' '이미지 확대 및 투명 모서리 보정 처리는 하지 않는다' '배너의 외곽 radius는 기존 공통 .tab-banner의 10px 규칙' '기존 배너의 크기, 문구, 기능 및 레이아웃은 유지' — 제품 반영은 사용자가 직접 확인함. 기존 배너 상자(1692/693) 유지를 위해 2:1 새 이미지는 cover·아래 기준(위쪽 빈 하늘 약 18% 잘림, 왜곡·좌우 여백 없음). 회원 인증 — '명단·역할 관리 페이지와 동일한 디자인 컨셉' 'Soft Mint 테마와 공통 디자인 토큰 유지' '.tab-sec-head, .tab-list, .tab-row 재사용' '회원 프로필 사진과 미등록 시 기본 셔틀콕 아바타' '인증 상태와 인증·거절 등의 조작 버튼을 명확하게 구분' '기존 회원 인증, 거절, 재인증 기능 및 권한 정책은 변경하지 않는다' '불필요한 기능이나 정보를 추가하지 않는다'(검색 등 새 기능 없음). 새 토큰·이미지 생성·디자인 시안 없음 (r2) 크기가 다른 이미지는 같은 자산 ID로 덮어쓸 수 없는 디자인 규칙에 따라 새 이미지를 후속 자산 AST-083으로 등록(AST-082 → AST-083, VD-052 참조·제품 data-asset 변경, 제품 파일 경로 유지). 사용자 선택 원문: '후속 자산 AST-083으로 등록 (Recommended)' (r3) 사용자 선택 원문: '기존 테스트에 태그 추가 (Recommended)' (r4) 새 배너 자산(AST-083) 등록이 Light 범위(이미지·자산 교체 생략)를 넘어 규모만 Standard로 조정 — 범위·파일·검증 기준 그대로, 새 문서·배치·시안 없음. 사용자 선택 원문: 'Standard로 계약 개정 (Recommended)'",
+  "ids": {
+    "add": [],
+    "modify": [],
+    "remove": []
+  },
+  "keep": [
+    "회원 인증·인증 거절·재인증 기능, API, 권한(CP-006 그대로)",
+    "회원 인증 목록 접근성 이름(회원 인증 대상·전체 선택·인증·인증 거절)과 확인 창·토스트 문구",
+    "청백전 배너 크기·문구·레이아웃·이미지 실패 시 대체 표시, 제품 이미지 경로(banner-ast082-1316.webp). 자산 AST-082 등록 기록·파일은 이전 판 이력으로 보존",
+    "로컬 회원 30명과 급수·점수"
+  ],
+  "design": {
+    "units": [
+      "SCR-111",
+      "SCR-231",
+      "VD-052",
+      "VD-089"
+    ],
+    "screens": [
+      "SCR-111",
+      "SCR-231"
+    ],
+    "files": []
+  },
+  "build": {
+    "rework": [
+      "B7"
+    ],
+    "regression": []
+  },
+  "review": [],
+  "files": [
+    "docs/design/**",
+    "design-profile/assets.json",
+    "design-profile/assets/AST-082.png",
+    "frontend/public/clubmatch/banner-ast082-1316.webp",
+    "frontend/src/styles/clubmatch.css",
+    "frontend/src/features/clubmatch/ui/ClubMatchList.tsx",
+    "frontend/src/features/clubmatch/ui/clubmatchUi.test.tsx",
+    "frontend/src/pages/ApprovalsPage.tsx",
+    "frontend/src/styles/base.css",
+    "frontend/src/features/approval/verification.test.tsx",
+    "docs/build/implementation-plan.json",
+    "docs/build/00-implementation-plan.md",
+    "design-profile/assets/AST-083.png",
+    "frontend/src/layout.test.tsx"
+  ],
+  "db_api": {
+    "migrations": [],
+    "api": {
+      "add": [],
+      "modify": [],
+      "remove": []
+    }
+  },
+  "tests": {
+    "remove": [],
+    "modify": [
+      {
+        "paths": [
+          "frontend/src/features/clubmatch/ui/clubmatchUi.test.tsx"
+        ],
+        "reason": "AST-082 교체본 파생 WebP 크기(1316×539 → 1316×658, 알파 없는 VP8) 확인으로 갱신, 모서리 보정 규칙(cm-hero-wrap·이미지 반경·contain) 확인을 공통 .tab-banner·cover 확인으로 교체(검증 수는 줄이지 않음)"
+      },
+      {
+        "paths": [
+          "frontend/src/layout.test.tsx"
+        ],
+        "reason": "B7 대표 상태 SCR-101-ST1 증거: 기존 '튜토리얼 홈(SCR-101-ST1) 한 열 셸' 테스트 이름에 [SCR-101-ST1] 태그만 추가(검사 내용 그대로). CP-007 수동 증거 EM-001이 B7 범위 변경으로 무효가 되어 자동 증거(E2)로 대체"
+      }
+    ],
+    "add": [
+      {
+        "paths": [
+          "frontend/src/features/approval/verification.test.tsx"
+        ],
+        "cases": [
+          "[SCR-231-ST1] (CP-008) card list like roster/roles"
+        ]
+      }
+    ]
+  },
+  "risky_ops": [],
+  "verification": [
+    "관련 FE 테스트(청백전 배너·회원 인증·인증 흐름)·타입·린트",
+    "실제 브라우저 390·1440(Mock): 배너 크기·반경 10·왜곡/여백 없음·4탭 통일, 회원 인증 공통 수치·카드·행·아바타·상태/버튼 구분·역할별 접근",
+    "전체 회귀는 공식 완료 조건일 때 최종 단계에서 1회(결과 재사용), 실패 시 반복 없이 원인 보고"
+  ]
+}

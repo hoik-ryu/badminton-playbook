@@ -4,7 +4,7 @@
   "title": "프로필 사진 화면(CP-005): 공통 Avatar 사진·셔틀콕, 프로필 시트 사진 선택·영역 조정·복원, 명단 회원 편집 삭제, Mock",
   "kind": "ui",
   "goal": "변경 계약 CP-005 화면 부분. CMP-057 Avatar에 src·셔틀콕 기본 이미지·실패 대체(VD-076 개정), 프로필 수정 시트 상단 원형 아바타+카메라 → 사진 선택/변경/기본 이미지로, 원형 영역 미리보기·위치·확대 조정(VD-088), 저장 때 프로필과 함께 반영·닫으면 미반영·실패 시 유지, 마이페이지 프로필 카드 아바타, 명단 회원 편집의 운영진 사진 삭제(이유 필수), 청백전 생성·교체 시트 Avatar에 사진 주소 전달, Mock 어댑터 같은 규칙.",
-  "plan_revision": 17,
+  "plan_revision": 20,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -548,17 +548,18 @@
     "UI Plan(.ai-workflow/build/ui/<배치>/plan.json)을 쓰고 ui-plan-validate가 통과한 뒤 구현합니다."
   ],
   "sources": {
-    "docs/design/02-screens.md": "a9addd5bb1b7fa7671e875b840d13882b35eb5e119d378f694d3bf7493e6e78b",
+    "docs/design/02-screens.md#screens": "31a0f165275c990a36ff08a2585aa8bc95b8dd2635025ecad10999455356a986",
+    "docs/design/05-design-traceability.md#rows": "bdbdeb2112c58567353d5ac70a83e9dedd94af81abd3631a5041becc3be9fe66",
+    "docs/build/implementation-plan.json#batches": "dad47531e8147ea639071a12504fb40c22c0fd0af20e8197092f66a8cfd6f280",
     "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
-    "docs/design/05-design-traceability.md": "83b9d71333531d33d43d9754bbe0099c7d51a72424e955ee53f25dca53bc4718",
-    "docs/design/07-design-direction.md": "71b3d0860827de0c706feda3b686559fbd40d8807a3693b88b935b4810c47941",
-    "docs/build/implementation-plan.json": "9002012aec604d5bc9a9cb3f667db42ecc1c174f0c9d9af5d998c8910ee8e415",
+    "docs/design/07-design-direction.md": "080594c9a892a000f425438c0e64f9157af5c9cca5dde6010bd2de9e673964d3",
     "docs/build/ui-map.json": "fde099e6f8fa21362c490697026178242c720827c55f5be8aab3f765cb95c630",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
   },
   "warnings": [
     "VD-087: 07에는 '승인'이지만 Design Direction 승인 기록에 없는 VD입니다(쓰지 않음, 재승인 필요)"
   ],
+  "sources_scope": "screen-v1",
   "layout": {
     "note": "승인된 02 '레이아웃'·04 '공통 패턴' 원문과 승인 토큰 중 간격·글자·브레이크포인트 토큰입니다. 엔진은 해석·보완하지 않습니다. 원문에 없는 레이아웃 규칙은 만들지 않고, 필요하면 원장(ledger)에 올립니다.",
     "screens": {},
@@ -719,7 +720,7 @@
           {
             "id": "SCR-121-ST3",
             "label": "빈 상태",
-            "behavior": "청백전 기록 없음: 전적 자리에 \"청백전 기록이 없습니다\"(AC-055), 랭크 카드는 '랭크까지 10경기'. (CP-003) 참여 횟수 0회·승률 '-'·0경기, 최근 참여한 청백전 자리에 \"청백전 기록이 없습니다\"",
+            "behavior": "청백전 기록 없음: 전적 자리에 \"청백전 기록이 없습니다\"(AC-055), 랭크 칸은 (CP-005) '미달성'(정보 창에 '10경기 남음'). (CP-003) 참여 횟수 0회·승률 '-'·0경기, 최근 참여한 청백전 자리에 \"청백전 기록이 없습니다\"",
             "defined": true
           },
           {
@@ -743,7 +744,7 @@
           {
             "id": "SCR-121-ST7",
             "label": "랭크 없음",
-            "behavior": "10경기 미만: '랭크 없음 · 랭크까지 n경기'(AC-046)",
+            "behavior": "10경기 미만: (CP-005) '미달성', 정보 창에 'n경기 남음'(AC-046)",
             "defined": true
           }
         ],
@@ -1106,7 +1107,7 @@
             "via": "CMP-021"
           }
         ],
-        "layout": "```\n┌──────────────────────┐\n│ ─── 프로필 수정  ✕ ── │\n│   (사진 원 88)         │ ← (CP-005)\n│ [사진 변경][기본 이미지로]│\n│ 이름 [김민수    ]      │\n│ 성별 [ 남 | 여 ]       │\n│ 급수 (8개 버튼, 4×2)   │\n│ [      저장      ]    │\n└──────────────────────┘\n```"
+        "layout": "```\n┌──────────────────────┐\n│ ─── 프로필 수정  ✕ ── │\n│   (사진 원 88)✎        │ ← (CP-005) 우측 하단 연필 버튼\n│                      │   → 메뉴: 사진 선택·변경 / 기본 이미지로\n│ 이름 [김민수    ]      │\n│ 성별 [ 남 | 여 ]       │\n│ 급수 (8개 버튼, 4×2)   │\n│ [      저장      ]    │\n└──────────────────────┘\n```"
       },
       "SCR-212": {
         "name": "회원·게스트 편집",
@@ -2884,7 +2885,7 @@
         ]
       }
     ],
-    "digest": "ffed67bfbe4c6dbea3d19b0440081868316e95b70f2198e8079d368b5fa55693"
+    "digest": "706946f2420c981f1c42d67af3aba603adb9e441fd92435cbeecabadf18e1c1b"
   },
-  "digest": "da5612b5236b97a52561ef469e70c18082b817fbe33f37eb3758d656b50b64f0"
+  "digest": "1446fe709ec7899453d07d3e5de7585816ec7cb6554eeaa9cddd53a9452d8fac"
 }

@@ -52,7 +52,8 @@ def test_ac_007_reject(make_client: Callable[[], TestClient], db: Session) -> No
     assert admin.post(f"/api/approvals/{applicant_id}/reject").status_code == 204
     assert applicant.get("/api/auth/me").json()["status"] == "rejected"
     applicant.post("/api/auth/logout")
-    assert kakao_login(applicant, "3002").headers["location"] == "/account-status"
+    # (CP-006, AC-007 r19) 인증 거절 회원도 회원 홈으로(경기 참여만 제한)
+    assert kakao_login(applicant, "3002").headers["location"] == "/tutorial"
 
 
 def test_already_processed_conflict(make_client: Callable[[], TestClient], db: Session) -> None:
@@ -69,7 +70,8 @@ def test_already_processed_conflict(make_client: Callable[[], TestClient], db: S
 def test_bulk_approve_is_all_or_nothing(make_client: Callable[[], TestClient], db: Session) -> None:
     ids = [signup(make_client(), f"310{i}", name=f"일괄{i}").json()["id"] for i in range(3)]
     admin = admin_client(make_client, db)
-    assert admin.post(f"/api/approvals/{ids[0]}/reject").status_code == 204
+    # (CP-006) 인증 거절 회원은 다시 인증 대상이므로, '이미 처리됨'은 인증된 회원으로 확인
+    assert admin.post(f"/api/approvals/{ids[0]}/approve").status_code == 204
     res = admin.post("/api/approvals/approve", json={"ids": ids})
     assert res.status_code == 409  # 하나라도 처리됐으면 아무것도 바꾸지 않음
     assert admin.get("/api/approvals/count").json() == {"count": 2}

@@ -48,7 +48,7 @@ describe('AC-050 한 열 최대 600px (UX Spec r2, VD-021)', () => {
     expect(shells).toMatch(/--app-column-shadow:\s*var\(--elevation-card\);/)
   })
 
-  it('[AC-050] 튜토리얼 홈(SCR-101-ST1)은 PC 폭에서도 한 열 셸과 하단 탭만 쓴다', async () => {
+  it('[SCR-101-ST1] [AC-050] 튜토리얼 홈(SCR-101-ST1)은 PC 폭에서도 한 열 셸과 하단 탭만 쓴다', async () => {
     renderAt('/tutorial', 'member')
     expect(await screen.findByRole('heading', { level: 1, name: '튜토리얼' })).toBeInTheDocument()
     const column = document.querySelector('.app-column[data-shell="member"]')

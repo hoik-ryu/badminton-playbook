@@ -1,7 +1,7 @@
-import { cn } from 'cn'
-import { Plus } from 'lucide-react'
+import { Plus, UserPlus, Users } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
+import { Avatar } from '../components/Avatar'
 import { Badge } from '../components/Badge'
 import { Button } from '../components/Button'
 import { FilterChip } from '../components/FilterChip'
@@ -68,6 +68,7 @@ export function RosterPage() {
     const scoreLabel = p.score === null ? '점수 미설정' : `${p.score}점`
     return (
       <li key={`${p.kind}:${p.id}`}>
+        {/* (CP-007, VD-089) 카드 안 목록 행: 아바타 · 이름 + '성별 · 급수' · 오른쪽 점수(미설정 배지) */}
         <button
           type="button"
           data-cmp="CMP-024"
@@ -75,21 +76,16 @@ export function RosterPage() {
           aria-label={`${p.name}, ${p.gender}, ${p.grade}, ${scoreLabel}`}
           aria-current={selected || undefined}
           onClick={() => openPerson(p)}
-          className={cn('flex h-14 w-full items-center border-b border-line bg-transparent px-4 text-left text-body', selected && 'bg-surface')}
+          className="tab-row"
         >
-          <span className="flex min-w-0 items-center whitespace-nowrap">
-            <span className="truncate font-bold text-ink">{p.name}</span>
-            <span className="text-ink-muted">&nbsp;·&nbsp;</span>
-            <span className="text-ink-muted">{p.gender}</span>
-            <span className="text-ink-muted">&nbsp;·&nbsp;</span>
-            <span className="text-ink-muted">{p.grade}</span>
-            <span className="text-ink-muted">&nbsp;·&nbsp;</span>
-            {p.score === null ? (
-              <Badge tone="warning">미설정</Badge>
-            ) : (
-              <span className="font-bold tabular-nums text-ink">{p.score}점</span>
-            )}
+          <Avatar name={p.name} src={p.kind === 'member' ? p.avatarUrl : null} size="md" />
+          <span className="tab-row-main">
+            <span className="tab-row-title text-ink">{p.name}</span>
+            <span className="tab-row-meta">
+              {p.gender} · {p.grade}
+            </span>
           </span>
+          {p.score === null ? <Badge tone="warning">미설정</Badge> : <span className="shrink-0 font-bold tabular-nums text-ink">{p.score}점</span>}
         </button>
       </li>
     )
@@ -107,7 +103,8 @@ export function RosterPage() {
           </div>
         }
       />
-      <div className="flex flex-col gap-3 px-4 pt-2 pb-3">
+      <div className="tab-body tab-sections">
+      <div className="flex flex-col gap-3">
         <NoticeBox tone="info">카카오 가입·승인으로 회원이 등록됩니다</NoticeBox>
         <TextField label="이름 검색" hideLabel type="search" placeholder="이름 검색" value={query} onChange={(e) => setQuery(e.target.value)} />
         {(unsetCount > 0 || tutorialCount > 0) && (
@@ -117,7 +114,7 @@ export function RosterPage() {
           </div>
         )}
       </div>
-      {load.kind === 'loading' && <StateView kind="loading" rows={6} label="명단을 불러오는 중" />}
+      {load.kind === 'loading' && <StateView kind="loading" rows={6} label="명단을 불러오는 중" className="p-0" />}
       {load.kind === 'error' && (
         <StateView
           kind="error"
@@ -155,31 +152,37 @@ export function RosterPage() {
       )}
       {load.kind === 'ok' && members.length + guests.length > 0 && (
         <>
-          <div aria-hidden className="hidden grid-cols-[minmax(0,1fr)_4rem_5rem_5rem] gap-3 border-y border-line px-4 py-2 text-caption font-bold text-ink-muted">
-            <span>이름</span>
-            <span>성별</span>
-            <span>급수</span>
-            <span>점수</span>
-          </div>
           {members.length > 0 && (
-            <ul aria-label="회원" className="m-0 list-none border-t border-line p-0">
-              {members.map(row)}
-            </ul>
+            <section aria-labelledby="roster-members">
+              <h2 id="roster-members" className="tab-sec-head">
+                <Users aria-hidden />
+                회원 <span className="tab-sec-count">{members.length}명</span>
+              </h2>
+              <div className="tab-card">
+                <ul aria-label="회원" className="tab-list">
+                  {members.map(row)}
+                </ul>
+              </div>
+            </section>
           )}
           {guests.length > 0 && (
-            <>
-              <div role="heading" aria-level={2} className="flex h-8 items-center bg-surface px-4 text-caption font-bold text-ink-muted">
-                게스트
+            <section aria-labelledby="roster-guests">
+              <h2 id="roster-guests" className="tab-sec-head">
+                <UserPlus aria-hidden />
+                게스트 <span className="tab-sec-count">{guests.length}명</span>
+              </h2>
+              <div className="tab-card">
+                <ul aria-label="게스트" className="tab-list">
+                  {guests.map(row)}
+                </ul>
               </div>
-              <ul aria-label="게스트" className="m-0 list-none p-0">
-                {guests.map(row)}
-              </ul>
-            </>
+            </section>
           )}
           {/* 스크롤 안전 영역(VD-020): 떠 있는 버튼 48 + 16 (탭 + 안전 영역 + 16은 셸 하단 여백) */}
           <div aria-hidden className="h-16" />
         </>
       )}
+      </div>
       {/* '게스트 추가'는 PC·모바일 모두 오른쪽 아래(UXD-026 r6, D3) */}
       {load.kind === 'ok' && (
         <Button className="app-fixed-end bottom-[calc(56px+env(safe-area-inset-bottom,0px)+16px)] z-20 shadow-card" onClick={() => open('add:guest')} data-testid="fab">

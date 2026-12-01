@@ -353,7 +353,7 @@ def test_unreleased_course_stage_is_not_served_or_saved(
 
 @pytest.mark.parametrize(
     ("role", "status", "code"),
-    [(None, None, "unauthenticated"), ("member", "pending", "account_restricted")],
+    [(None, None, "unauthenticated"), ("member", "inactive", "account_restricted")],  # (CP-006)
 )
 def test_content_api_permissions(
     make_client: Factory, db: Session, role: str | None, status: str | None, code: str

@@ -1,5 +1,7 @@
+import { ShieldCheck, Users } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 
+import { Avatar } from '../components/Avatar'
 import { Badge } from '../components/Badge'
 import { Button } from '../components/Button'
 import { ConfirmDialog } from '../components/ConfirmDialog'
@@ -55,9 +57,13 @@ export function RolesPage() {
     await refresh()
   }
 
+  // (CP-007, VD-089) 카드 안 목록 행: 아바타 · 이름(+ 역할 배지) · 오른쪽 지정/해제
   const row = (m: RoleMember) => (
-    <li key={m.id} data-member={m.id} className="flex min-h-14 items-center gap-3 border-b border-line px-4 py-2">
-      <span className="min-w-0 flex-1 truncate text-body font-bold text-ink">{m.name}</span>
+    <li key={m.id} data-member={m.id} className="tab-row">
+      <Avatar name={m.name} size="md" />
+      <span className="tab-row-main">
+        <span className="tab-row-title text-ink">{m.name}</span>
+      </span>
       {m.role !== 'member' && <Badge tone="info">{m.role === 'superAdmin' ? '슈퍼 관리자' : '운영진'}</Badge>}
       {m.role === 'admin' && (
         <Button variant="secondary" size="md" onClick={() => setPending({ member: m, toAdmin: false })}>
@@ -71,27 +77,31 @@ export function RolesPage() {
       )}
     </li>
   )
-  const group = (label: string, items: RoleMember[]) =>
+  const group = (label: string, items: RoleMember[], Icon: typeof Users) =>
     items.length > 0 && (
-      <>
-        <div role="heading" aria-level={2} className="flex h-8 items-center bg-surface px-4 text-caption font-bold text-ink-muted">
-          {label}
+      <section aria-label={`${label} 묶음`}>
+        <h2 className="tab-sec-head">
+          <Icon aria-hidden />
+          {label} <span className="tab-sec-count">{items.length}명</span>
+        </h2>
+        <div className="tab-card">
+          <ul aria-label={label} className="tab-list">
+            {items.map(row)}
+          </ul>
         </div>
-        <ul aria-label={label} className="m-0 list-none p-0">
-          {items.map(row)}
-        </ul>
-      </>
+      </section>
     )
 
   const st = load.kind === 'loading' ? 'SCR-232-ST2' : load.kind === 'error' || notice ? 'SCR-232-ST4' : list.length === 0 ? 'SCR-232-ST3' : 'SCR-232-ST1'
   return (
     <section data-scr="SCR-232" data-st={st} className="flex w-full max-w-[720px] flex-col">
       <PageHeader title="역할 관리" leading="back" backTo="/ops" />
-      <div className="flex flex-col gap-3 px-4 pt-2 pb-3">
+      <div className="tab-body tab-sections">
+      <div className="flex flex-col gap-3">
         {notice && <NoticeBox tone="danger">{notice}</NoticeBox>}
         <TextField label="이름 검색" hideLabel type="search" placeholder="이름 검색" value={query} onChange={(e) => setQuery(e.target.value)} />
       </div>
-      {load.kind === 'loading' && <StateView kind="loading" rows={5} label="회원 목록을 불러오는 중" />}
+      {load.kind === 'loading' && <StateView kind="loading" rows={5} label="회원 목록을 불러오는 중" className="p-0" />}
       {load.kind === 'error' && (
         <StateView
           kind="error"
@@ -107,10 +117,11 @@ export function RolesPage() {
       {load.kind === 'ok' && list.length === 0 && <StateView kind="empty" title={q ? `'${q}'${waGwa(q).slice(q.length)} 일치하는 회원이 없습니다` : '승인된 회원이 없습니다'} />}
       {load.kind === 'ok' && list.length > 0 && (
         <>
-          {group('슈퍼 관리자 · 운영진', staff)}
-          {group('회원', members)}
+          {group('슈퍼 관리자 · 운영진', staff, ShieldCheck)}
+          {group('회원', members, Users)}
         </>
       )}
+      </div>
       <ConfirmDialog
         open={pending !== null}
         onOpenChange={(o) => !o && setPending(null)}

@@ -56,14 +56,11 @@
 
 /* ─── SCR-111 화면(Preview r5 design-preview/src/clubmatch.css 그대로, .cm 범위) ─── */
 
-/* CMP-051 소개 배너(VD-052 r11): 통합 이미지 AST-082(원본 전체 구도 1692×693 ≈ 2.44:1, 밝은 민트) 한 장(장식 img) + HTML 글자. 이미지는 contain(상자도 같은 비율) — 왜곡·잘림 없음.
-   대결 그래픽(VS·팀 띠·월계수·셔틀)은 이미지에 있으므로 다시 만들지 않음. 글자 크기는 배너 폭 기준(cqw). 이미지가 없으면 hero.bg 바탕 + 글자만 */
-/* (VD-052 r11, Preview r7) 배너 모서리: 이미지(AST-082)의 둥근 모서리(반경 = 이미지 폭의 5.2305%, 88.5/1692)와 같게 해 투명 모서리 바깥 바탕이 비치지 않음.
-   반경을 배너 자신의 폭으로 쓰려고 바깥 감싸개를 크기 기준(container)으로 둠. 좁은 배너는 위쪽이 글자 띠라 radius.md, 이미지가 닿는 아래쪽만 이미지 반경 */
-.cm .cm-hero-wrap { container-type: inline-size; }
+/* CMP-051 소개 배너(VD-052 CP-008): 통합 이미지 AST-083(밝은 민트) 한 장(장식 img) + HTML 글자. 대결 그래픽(VS·팀 띠·월계수·셔틀)은 이미지에 있으므로 다시 만들지 않음.
+   글자 크기는 배너 폭 기준(cqw). 이미지가 없으면 hero.bg 바탕 + 글자만.
+   (CP-008) AST-082 → 후속 자산 AST-083(모서리·투명 여백 없는 직사각형 이미지, 2:1)으로 교체 → 모서리 보정 예외 제거, 외곽 반경은 공통 .tab-banner(radius.md 10px) */
 .cm .cm-hero {
   position: relative;
-  border-radius: var(--radius-md) var(--radius-md) 5.2305cqw 5.2305cqw;
   overflow: hidden;
   background: var(--color-hero-bg);
   color: var(--color-hero-text);
@@ -76,14 +73,15 @@
   margin-top: 13.2cqw;
   isolation: isolate;
 } /* 위쪽 이음(::before)은 상자 안에서만 img 위 — 글자는 그 위 */
-/* (VD-052 r11) 장식 img가 이미지 상자를 채움(object-fit: contain — 상자와 이미지 비율이 같아 왜곡·잘림 없음). CSS 배경은 축소 시 가장자리에 바탕이 섞여 쓰지 않음 */
+/* 장식 img가 이미지 상자(기존 배너 크기 유지)를 채움. (CP-008) 새 이미지(2:1)는 상자보다 높아 cover + 아래 기준 — 왜곡·좌우 여백 없이 위쪽 빈 하늘만 잘림 */
 .cm .cm-hero-img {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center bottom;
 }
 .cm .cm-hero-art::before {
   content: "";
@@ -137,10 +135,7 @@
   display: none;
 }
 @container (min-width: 560px) {
-  /* 넓은 배너: 배너 = 이미지(1692/693), 그래픽이 없는 왼쪽 아래(배너 폭 44% 안)에만 hero.bg 타원 그늘 */
-  .cm .cm-hero {
-    border-radius: 5.2305cqw;
-  } /* 넓은 배너 = 이미지 전체 → 네 모서리 모두 이미지 반경 */
+  /* 넓은 배너: 배너 = 이미지 상자(1692/693), 그래픽이 없는 왼쪽 아래(배너 폭 44% 안)에만 hero.bg 타원 그늘 */
   .cm .cm-hero-art {
     margin-top: 0;
   }
@@ -203,11 +198,9 @@
 
 /* CMP-043 목록 카드(VD-054): VD-024 r3 표현(그림자 없음), 카드 안 여백 space.3. 진행 중만 mint 테두리, 준비 중은 surface + 점선 */
 .cm .cm-card {
+  /* 테두리·반경·면·그림자는 공통 .tab-card(base.css, VD-089) */
   display: block;
   padding: var(--space-3);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-md);
-  background: var(--color-bg-page);
   color: var(--color-text-primary);
   text-decoration: none;
   line-height: 1.25;

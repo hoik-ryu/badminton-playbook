@@ -18,3 +18,34 @@ body {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
+
+/* ── (CP-006, VD-089) 메인 탭(튜토리얼·청백전·마이페이지·운영) 공통 레이아웃 — 기존 토큰만 ──
+   본문 좌우 16 · 헤더 아래 첫 콘텐츠 16 · 아래 24, 섹션 간격 24, 카드 간격 12, 배너/카드 반경 10(radius.md),
+   카드 = border.default 1 + elevation.card, 섹션 제목 title 18/700. 시트·모달·원형·배지 반경과 청백전 생성 화면은 예외(각자 규칙 유지) */
+.tab-body { display: flex; flex-direction: column; padding: var(--space-4) var(--space-4) var(--space-6); }
+.tab-sections { gap: var(--space-6); }
+.tab-cards { gap: var(--space-3); }
+.tab-banner { border-radius: var(--radius-md); }
+.tab-card { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); background: var(--color-bg-page); box-shadow: var(--elevation-card); }
+.tab-sec-title { margin: 0; font-size: var(--font-size-title); line-height: 1.3; font-weight: var(--font-weight-bold); }
+
+/* ── (CP-007, VD-089 보완) 카드 안 목록 — 운영 하위 화면 공통: 섹션 제목(민트 아이콘 + 제목 + 건수) → .tab-card 안 .tab-list 행 ──
+   행 = 아바타(또는 아이콘 타일) · 이름(굵게) + 메타 한 줄 · 오른쪽 값/배지/버튼, 높이 60 이상, 행 사이 옅은 구분선 */
+.tab-sec-head { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-3); padding: 0 var(--space-1); font-size: var(--font-size-title); line-height: 1.3; font-weight: var(--font-weight-bold); }
+.tab-sec-head svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--color-text-accent); }
+.tab-sec-count { font-size: var(--font-size-body); font-weight: 400; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.tab-list { margin: 0; padding: var(--space-1) var(--space-3); list-style: none; }
+.tab-list > li + li { border-top: 1px solid color-mix(in srgb, var(--color-border-default) 70%, transparent); }
+.tab-row { display: flex; width: 100%; align-items: center; gap: var(--space-3); min-height: 60px; padding: 10px 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; }
+button.tab-row { cursor: pointer; }
+button.tab-row:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
+.tab-row[aria-current='true'] { background: color-mix(in srgb, var(--color-accent-subtle) 45%, transparent); }
+.tab-row-main { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 2px; }
+.tab-row-title { overflow: hidden; font-size: var(--font-size-body); font-weight: var(--font-weight-bold); text-overflow: ellipsis; white-space: nowrap; }
+.tab-row-meta { font-size: var(--font-size-caption); color: var(--color-text-secondary); }
+/* (CP-008) 회원 인증(SCR-231) 행: 카드 위 '전체 선택' 줄, 행 정보(상태 배지 포함) 아래 줄에 조작 버튼을 따로 두어 상태와 조작을 구분 */
+.ap-select-all { display: flex; align-items: center; min-height: 48px; padding: 0 var(--space-3); border-bottom: 1px solid color-mix(in srgb, var(--color-border-default) 70%, transparent); }
+.ap-item { padding-bottom: var(--space-3); }
+.ap-warning { display: flex; align-items: center; gap: var(--space-1); margin: 0 0 var(--space-2); font-size: var(--font-size-caption); font-weight: var(--font-weight-bold); color: var(--color-status-warning-fg); }
+.ap-warning svg { width: 16px; height: 16px; flex-shrink: 0; }
+.ap-actions { display: flex; justify-content: flex-end; gap: var(--space-2); }

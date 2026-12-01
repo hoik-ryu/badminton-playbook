@@ -3,12 +3,12 @@ import { redirect, type LoaderFunctionArgs } from 'react-router'
 import { getPendingApprovalCount } from '../features/approval/api'
 import { clearKakaoFailures, getDevLoginEnabled, getMe, hasSignupTicket, recordKakaoFailure } from '../features/auth/api'
 import { isPersonaKey, setPersona } from '../features/auth/devPersona'
-import { isAdmin, isRestricted, type Me } from '../features/auth/types'
+import { canOperate, isRestricted, isVerified, type Me } from '../features/auth/types'
 import { dataSource } from '../lib/data/source'
 
 // 접근 규칙(01 IA 4·5장). 화면 표시용 가드이며 최종 권한 판단은 서버(NFR-005).
 // - 비로그인 → /login?next=원래 주소(로그인 뒤 돌아가며 다시 검사)
-// - 계정 제한(승인 대기·거절·비활성) → /account-status
+// - 계정 제한(CP-006: 이용 정지만, 인증 대기·거절은 회원 화면) → /account-status
 // - 회원이 /ops/* → /forbidden, 운영진이 /ops/roles → /forbidden
 // - 돌아갈 주소가 없으면 모든 역할이 /tutorial(SCR-101)
 const HOME = '/tutorial'
@@ -105,7 +105,7 @@ export type ShellData = { me: Me; opsBadge?: number }
 
 /** 운영 탭 승인 대기 배지(CMP-025 상태). 불러오지 못해도 화면은 열고 배지만 숨김(SCR-201-ST4와 같은 원칙) */
 async function withBadge(me: Me): Promise<ShellData> {
-  if (!isAdmin(me)) return { me }
+  if (!canOperate(me)) return { me }
   const opsBadge = await getPendingApprovalCount().catch(() => undefined)
   return { me, opsBadge }
 }
@@ -118,7 +118,7 @@ export async function memberLoader({ request }: LoaderFunctionArgs): Promise<She
 /** 운영 셸 /ops/* */
 export async function adminLoader({ request }: LoaderFunctionArgs): Promise<ShellData> {
   const me = await approved(request)
-  if (!isAdmin(me)) throw redirect('/forbidden')
+  if (!canOperate(me)) throw redirect('/forbidden') // (CP-006) 인증된 운영진 이상
   return withBadge(me)
 }
 
@@ -138,6 +138,6 @@ export async function legacyClubMatchLoader(args: LoaderFunctionArgs) {
 /** 역할 관리 /ops/roles */
 export async function superAdminLoader({ request }: LoaderFunctionArgs) {
   const me = await approved(request)
-  if (me.role !== 'superAdmin') throw redirect('/forbidden')
+  if (me.role !== 'superAdmin' || !isVerified(me)) throw redirect('/forbidden')
   return me
 }

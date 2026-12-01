@@ -1,0 +1,132 @@
+{
+  "format": "pb-ui-plan/v1",
+  "batch": "B24",
+  "brief_digest": "da1039106b20ad55845276047468c28a00b39525c3f14daffc0a01581b0a780f",
+  "screens": {},
+  "components": {
+    "CMP-001": {
+      "action": "reuse",
+      "part": "Button",
+      "file": "frontend/src/components/Button.tsx"
+    },
+    "CMP-022": {
+      "action": "reuse",
+      "part": "ConfirmDialog",
+      "file": "frontend/src/components/ConfirmDialog.tsx"
+    },
+    "CMP-025": {
+      "action": "reuse",
+      "part": "AppNav",
+      "file": "frontend/src/components/AppNav.tsx"
+    },
+    "CMP-026": {
+      "action": "reuse",
+      "part": "PageHeader",
+      "file": "frontend/src/components/PageHeader.tsx"
+    }
+  },
+  "notes": [],
+  "touched": {
+    "SCR-002": {
+      "changes": "(CP-006) 가입 완료 뒤 계정 상태 안내 대신 회원 홈(가드 규칙)",
+      "via": [
+        "CMP-001"
+      ],
+      "acs": {},
+      "covered_by": "SCR-231"
+    },
+    "SCR-003": {
+      "changes": "(CP-006) 계정 상태 안내는 이용 정지 계정만(가드 규칙)",
+      "via": [
+        "CMP-001"
+      ],
+      "acs": {},
+      "covered_by": "SCR-231"
+    },
+    "SCR-101": {
+      "changes": "(CP-006) 메인 탭 공통 레이아웃(VD-089): 본문 16·상단 16·카드 반경 10·공통 카드·섹션 24·카드 간격 12·제목 18/700",
+      "via": [
+        "CMP-025",
+        "CMP-026"
+      ],
+      "acs": {},
+      "covered_by": "SCR-201"
+    },
+    "SCR-111": {
+      "changes": "(CP-006) 메인 탭 공통 레이아웃(VD-089), 청백전 목록 카드 공통 카드 표현",
+      "via": [
+        "CMP-001",
+        "CMP-025",
+        "CMP-026"
+      ],
+      "acs": {},
+      "covered_by": "SCR-201"
+    },
+    "SCR-121": {
+      "changes": "(CP-006) 미인증 회원 인증 상태·경기 참여 제한 안내(AC-181), 메인 탭 공통 레이아웃(VD-089)",
+      "via": [
+        "CMP-001",
+        "CMP-025",
+        "CMP-026"
+      ],
+      "states": {
+        "SCR-121-ST1": {
+          "how": "test",
+          "ref": "frontend/src/features/me/MyPage.test.tsx [SCR-121-ST1]"
+        }
+      },
+      "acs": {
+        "AC-181": {
+          "states": [
+            "SCR-121-ST1"
+          ]
+        }
+      }
+    },
+    "SCR-201": {
+      "changes": "(CP-006) 운영 홈 개편: 오늘 운동 히어로·경기 및 명단 관리·회원 및 권한 관리, 역할별 메뉴(AC-183), 공통 레이아웃",
+      "via": [
+        "CMP-025",
+        "CMP-026"
+      ],
+      "states": {
+        "SCR-201-ST1": {
+          "how": "test",
+          "ref": "frontend/src/pages/OpsHomePage.test.tsx [SCR-201-ST1]"
+        }
+      },
+      "acs": {
+        "AC-183": {
+          "states": [
+            "SCR-201-ST1"
+          ]
+        }
+      }
+    },
+    "SCR-231": {
+      "changes": "(CP-006) 가입 승인 → 회원 인증: 인증 대기·거절 목록, 거절 회원 재인증, 대상자 사진, 문구(화면 개편은 이후)",
+      "via": [
+        "CMP-001",
+        "CMP-022",
+        "CMP-026"
+      ],
+      "states": {
+        "SCR-231-ST1": {
+          "how": "test",
+          "ref": "frontend/src/features/approval/verification.test.tsx [SCR-231-ST1]"
+        }
+      },
+      "acs": {}
+    },
+    "SCR-232": {
+      "changes": "(CP-006) 역할 관리는 인증된 슈퍼 관리자만(가드), 화면 변경 없음",
+      "via": [
+        "CMP-001",
+        "CMP-022",
+        "CMP-026"
+      ],
+      "acs": {},
+      "covered_by": "SCR-231"
+    }
+  }
+}

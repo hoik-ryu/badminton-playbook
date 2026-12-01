@@ -127,7 +127,9 @@ def kakao_callback(
     else:
         user = identity.user
         identity.last_login_at = now_utc()
-        target = "/account-status" if user.status != "approved" else (next_path or HOME)
+        target = (
+            "/account-status" if user.status == "inactive" else (next_path or HOME)
+        )  # (CP-006) 이용 정지만
         response = RedirectResponse(target, status.HTTP_302_FOUND)
         end_session(db, settings, request, response)  # 같은 브라우저의 이전 세션은 정리
         start_session(db, settings, response, user.id)

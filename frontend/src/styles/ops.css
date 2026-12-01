@@ -1,0 +1,49 @@
+/* (CP-006) SCR-201 운영 홈 — 마이페이지(VD-087·CP-004)와 같은 값: 본문 좌우 16, 섹션 사이 24, 카드(border.default · radius.sheet · elevation.card),
+   섹션 제목 title 700 + 민트 아이콘, 민트 아이콘 타일, 민트 히어로(청백전 상세·마이페이지 프로필 카드와 같은 그라데이션). 색은 04 토큰(var)만. 범위: .ops 아래 */
+
+.ops { position: relative; min-height: 100%; color: var(--color-text-primary); background: var(--color-bg-page); }
+.ops-press { display: flex; align-items: center; color: inherit; text-decoration: none; font: inherit; cursor: pointer; }
+.ops-press:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+
+/* ── 오늘 운동 히어로: 제목·안내 + 셔틀콕(기존 자산) + 진입 버튼(진한 민트) ── */
+.ops-hero { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 18px; padding: 18px 18px 16px; color: var(--color-hero-text);
+  background: linear-gradient(135deg, var(--color-hero-bg) 0%, color-mix(in srgb, var(--color-hero-bg) 45%, var(--color-bg-page)) 62%, var(--color-bg-page) 100%); }
+.ops-hero::after { content: ''; position: absolute; inset: auto -20% -55% 30%; height: 90%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent-subtle) 70%, transparent), transparent); }
+.ops-hero > * { position: relative; z-index: 1; }
+.ops-hero-top { display: flex; align-items: center; gap: 12px; }
+.ops-hero-text { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 6px; }
+.ops-hero-title { margin: 0; font-size: var(--font-size-heading); line-height: 1.25; font-weight: var(--font-weight-bold); letter-spacing: -0.01em; }
+.ops-hero-desc { margin: 0; font-size: var(--font-size-body); line-height: 1.4; color: var(--color-text-secondary); word-break: keep-all; }
+.ops-hero-art { display: grid; place-items: center; width: 80px; height: 80px; flex-shrink: 0; border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-bg-page) 80%, transparent); box-shadow: var(--elevation-card); }
+.ops-hero-art img { width: 64px; height: auto; }
+.ops-hero-cta { justify-content: center; gap: 8px; min-height: 52px; padding: 0 16px; border-radius: var(--radius-md);
+  background: var(--color-text-accent); color: var(--color-bg-page); font-size: var(--font-size-body); font-weight: var(--font-weight-bold); }
+.ops-hero-cta svg { width: 18px; height: 18px; }
+.ops-hero-cta:focus-visible { outline-offset: 3px; }
+
+/* ── 섹션: 제목 title 700 + 민트 아이콘(마이페이지 .mp-sec-h와 같음) ── */
+.ops-sec { display: flex; flex-direction: column; gap: 12px; margin-top: var(--space-6); }
+.ops-sec-h { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0 4px; font-size: var(--font-size-title); font-weight: var(--font-weight-bold); }
+.ops-sec-h svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--color-text-accent); }
+
+.ops-tile { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-accent-subtle) 65%, var(--color-bg-page)); color: var(--color-text-accent); }
+.ops-tile svg { width: 24px; height: 24px; }
+.ops-title { font-size: var(--font-size-body); font-weight: var(--font-weight-bold); line-height: 1.3; }
+.ops-desc { font-size: var(--font-size-caption); line-height: 1.35; color: var(--color-text-secondary); word-break: keep-all; }
+.ops-chev { width: 20px; height: 20px; flex-shrink: 0; color: var(--color-text-secondary); }
+
+/* 경기 및 명단 관리: 2열 카드(아이콘 타일 → 제목·화살표 → 설명) */
+.ops-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ops-grid-card { flex-direction: column; align-items: stretch; gap: 10px; height: 100%; min-height: 124px; padding: 14px; }
+.ops-grid-head { display: flex; align-items: center; gap: 4px; }
+.ops-grid-head .ops-title { flex: 1; min-width: 0; }
+
+/* 회원 및 권한 관리: 세로 메뉴 카드(행 높이 76 이상, 구분선) */
+.ops-list { margin: 0; padding: 4px 14px; list-style: none; }
+.ops-list li + li { border-top: 1px solid color-mix(in srgb, var(--color-border-default) 70%, transparent); }
+.ops-row { gap: 12px; min-height: 76px; padding: 12px 0; }
+.ops-row-text { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 2px; }
+.ops-row .ops-title { display: flex; align-items: center; gap: 8px; }

@@ -1,8 +1,8 @@
 {
-  "at": "2026-11-30T05:25:30Z",
+  "at": "2026-12-01T06:58:06Z",
   "ok": true,
-  "brief_digest": "4641a16a30d987c40eee0386189f57dac3f597f390f93ca5c55de5adbc4f5369",
-  "plan_sha256": "3ddb2f527651dc17d1f7e3dd585cd9218394fe673cabd4072767950cea5c464c",
+  "brief_digest": "b493274e3a3f87ff6fa8676609dbf81e317754ade495195ec97af312fe9645aa",
+  "plan_sha256": "c30ee45d91fcab7608b5f1d915cefe3c92709c6d44571902602399f5d25b89d9",
   "errors": [],
   "warnings": [],
   "counts": {
