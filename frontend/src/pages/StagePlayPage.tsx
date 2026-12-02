@@ -1,15 +1,27 @@
 import { Play as PlayIcon, Search, Snail } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Link, useBlocker, useNavigate, useParams } from 'react-router'
+import { Link, useBlocker, useNavigate, useParams, useSearchParams } from 'react-router'
 
 import { Button } from '../components/Button'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { PageHeader } from '../components/PageHeader'
 import { StateView } from '../components/StateView'
-import { getTutorialStage, judgeTutorialSituation, startTutorialRun, type Judgement, type TutorialStage } from '../features/tutorial/api'
+import {
+  getTutorialCourses,
+  getTutorialDevStage,
+  getTutorialDevStatus,
+  getTutorialStage,
+  judgeTutorialSituation,
+  startTutorialRun,
+  type Judgement,
+  type ScenarioStageFile,
+  type TutorialStage,
+} from '../features/tutorial/api'
 import type { Pt } from '../features/tutorial/court/cells'
 import { StadiumCourt, type CourtMetrics, type CourtMode, type Mark, type ShuttleState } from '../features/tutorial/court/StadiumCourt'
 import { Chip, Cta, Judge, Outline, Playback, Question, Steps, TopBar } from '../features/tutorial/play/parts'
+import { ScenarioGame } from '../features/tutorial/play/ScenarioGame'
+import type { Problem } from '../features/tutorial/scenario/types'
 import { judgeReason, judgeTitle, record, RECOVERY_TEXT, recoveryOf, replayText, scoreOf, wrongOf, type Recovery, type RunLedger } from '../features/tutorial/play/logic'
 
 // SCR-102 스테이지 플레이(/tutorial/stages/:stageId, 탭바 숨김) — UX Spec r5(02 SCR-102, UXD-077 r6·078–081), DD r6(VD-026–031·044·047·048), Preview r3 승인
@@ -22,7 +34,13 @@ import { judgeReason, judgeTitle, record, RECOVERY_TEXT, recoveryOf, replayText,
 //  - 진행 기록 저장은 SCR-103에서 PUT /stages/{id} {runId}. 이 화면은 결과 주소(?run=회차 ID)와 결과 요약(state.run)을 넘김
 // 규칙: 재생 중 격자·번호 숨김, 선택 대기부터 내 편 반 코트에만, 실제 칸 < 44px이면 확인 단계(ST12), 입문자는 재생 없음(ST11)
 type Phase = 'play' | 'choose' | 'moving' | 'judged' | 'replay' | 'judgeError'
-type Boot = { kind: 'loading' } | { kind: 'error'; recovery: Recovery } | { kind: 'ready'; stage: TutorialStage; runId: string }
+type Boot =
+  | { kind: 'loading' }
+  | { kind: 'error'; recovery: Recovery }
+  | { kind: 'ready'; stage: TutorialStage; runId: string }
+  // (CP-009, AC-187) 로컬 테스트 모드: 원본 파일로 기기 안에서 재생·판정(회차·진행 기록 없음)
+  | { kind: 'test'; stage: TutorialStage; file: ScenarioStageFile; from: number }
+  | { kind: 'testUnavailable'; reason: 'env' | 'format' }
 
 /** SCR-103으로 넘기는 이번 회차 요약(6단계 결과 화면이 읽음) */
 export type RunSummary = { runId: string; stageId: string; score: number; total: number; wrong: { no: number; kind: 'allow' | 'wrong' }[] }
@@ -35,12 +53,28 @@ const reduce = () => typeof window !== 'undefined' && window.matchMedia?.('(pref
 
 export function StagePlayPage() {
   const { stageId = '' } = useParams()
-  return <Boot key={stageId} stageId={stageId} />
+  const [params] = useSearchParams()
+  // (CP-009) 편집기 '실제 게임에서 테스트': ?test=1&from=문제 번호(로컬 개발 환경 전용, SCR-102-ST15)
+  const test = params.get('test') === '1'
+  const from = Math.max(1, Number(params.get('from')) || 1)
+  return <Boot key={`${stageId}-${test}-${from}`} stageId={stageId} test={test} from={from} />
 }
 
-function Boot({ stageId }: { stageId: string }) {
+/** 테스트 모드 스테이지 정보: 공개 API는 출시 전 과정을 주지 않으므로 원본 파일 + 과정 목록으로 만듦 */
+async function testStage(file: ScenarioStageFile): Promise<TutorialStage> {
+  const courses = await getTutorialCourses().catch(() => null)
+  const c = courses?.courses.find((x) => x.id === file.course)
+  return {
+    id: file.id, course: file.course, courseName: c?.name ?? file.course, no: file.no, version: file.version, title: file.title, minutes: file.minutes,
+    thumbnail: file.thumbnail, guided: c?.guided ?? false, grid: c?.grid ?? { id: 'grid-2x3', cols: 2, rows: 3 }, passRule: { numerator: 7, denominator: 10 },
+    situations: [], format: 'scenario-v1',
+  }
+}
+
+function Boot({ stageId, test, from }: { stageId: string; test: boolean; from: number }) {
   const [boot, setBoot] = useState<Boot>({ kind: 'loading' })
   const [slowStart, setSlowStart] = useState(false)
+  const [restarts, setRestarts] = useState(0)
   const booting = useRef(false)
 
   const load = useCallback(async () => {
@@ -48,6 +82,13 @@ function Boot({ stageId }: { stageId: string }) {
     booting.current = true
     setBoot({ kind: 'loading' })
     try {
+      if (test) {
+        if (!(await getTutorialDevStatus())) return setBoot({ kind: 'testUnavailable', reason: 'env' })
+        const file = await getTutorialDevStage(stageId)
+        if (file.format !== 'scenario-v1') return setBoot({ kind: 'testUnavailable', reason: 'format' })
+        setBoot({ kind: 'test', stage: await testStage(file), file, from })
+        return
+      }
       const stage = await getTutorialStage(stageId)
       const run = await startTutorialRun(stageId)
       setBoot({ kind: 'ready', stage, runId: run.runId })
@@ -56,7 +97,7 @@ function Boot({ stageId }: { stageId: string }) {
     } finally {
       booting.current = false
     }
-  }, [stageId])
+  }, [stageId, test, from])
   useEffect(() => {
     void load()
   }, [load])
@@ -67,7 +108,27 @@ function Boot({ stageId }: { stageId: string }) {
     return () => window.clearTimeout(t)
   }, [boot.kind])
 
+  if (boot.kind === 'ready' && boot.stage.format === 'scenario-v1' && boot.stage.scenario)
+    return <ScenarioGame key={boot.runId} stage={boot.stage} source={{ kind: 'run', runId: boot.runId, problems: boot.stage.scenario.problems }} onRestart={() => void load()} />
   if (boot.kind === 'ready') return <Game key={boot.runId} stage={boot.stage} runId={boot.runId} onRestart={() => void load()} />
+  if (boot.kind === 'test')
+    return <ScenarioGame key={`t-${restarts}`} stage={boot.stage} source={{ kind: 'test', problems: boot.file.problems.map((p) => ({ scenarioId: '', ...p }) as Problem), from: boot.from }} onRestart={() => setRestarts((n) => n + 1)} />
+  if (boot.kind === 'testUnavailable')
+    return (
+      <section data-scr="SCR-102" data-st="SCR-102-ST15" className="flex flex-1 flex-col bg-page">
+        <PageHeader title="튜토리얼" leading="back" backTo="/tutorial" />
+        <StateView
+          kind="error"
+          title={boot.reason === 'env' ? '테스트 모드를 쓸 수 없어요' : '테스트 모드는 시나리오 형식만 지원해요'}
+          description={boot.reason === 'env' ? '로컬 개발 서버(운영진 로그인)에서만 열 수 있어요. 기록은 저장되지 않아요.' : '이 스테이지는 기존 형식이라 일반 플레이로 확인해 주세요.'}
+          action={
+            <Button asChild variant="secondary" fullWidth>
+              <Link to="/tutorial">튜토리얼 홈으로</Link>
+            </Button>
+          }
+        />
+      </section>
+    )
   if (boot.kind === 'error' && boot.recovery === 'notFound') return <NotAvailable />
   return (
     <section data-scr="SCR-102" data-st={boot.kind === 'loading' ? 'SCR-102-ST2' : 'SCR-102-ST4'} className="flex flex-1 flex-col bg-page">

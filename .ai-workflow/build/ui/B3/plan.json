@@ -1,0 +1,517 @@
+{
+  "format": "pb-ui-plan/v1",
+  "batch": "B3",
+  "brief_digest": "76b951c6ed701aa4c4a06d27e91899bd74c88812886d641cb3c5ca642236e339",
+  "screens": {
+    "SCR-102": {
+      "tree": [
+        {
+          "part": "StagePlayPage",
+          "local": true,
+          "file": "frontend/src/pages/StagePlayPage.tsx",
+          "children": [
+            {
+              "part": "PageHeader",
+              "cmp": "CMP-026"
+            },
+            {
+              "part": "StateView",
+              "cmp": "CMP-027"
+            },
+            {
+              "part": "Button",
+              "cmp": "CMP-001"
+            },
+            {
+              "part": "ConfirmDialog",
+              "cmp": "CMP-022"
+            },
+            {
+              "part": "StadiumCourt",
+              "cmp": "CMP-046"
+            },
+            {
+              "part": "ScenarioGame",
+              "local": true,
+              "file": "frontend/src/features/tutorial/play/ScenarioGame.tsx",
+              "children": [
+                {
+                  "part": "StadiumCourt",
+                  "cmp": "CMP-046"
+                },
+                {
+                  "part": "ConfirmDialog",
+                  "cmp": "CMP-022"
+                },
+                {
+                  "part": "Button",
+                  "cmp": "CMP-001"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "states": {
+        "SCR-102-ST1": {
+          "how": "test",
+          "ref": "frontend/src/pages/StagePlayPage.test.tsx [SCR-102-ST1]; frontend/src/features/tutorial/play/ScenarioGame.test.tsx 시나리오 선택 대기"
+        },
+        "SCR-102-ST2": {
+          "how": "test",
+          "ref": "frontend/src/pages/StagePlayPage.test.tsx 로딩(ST2)"
+        },
+        "SCR-102-ST4": {
+          "how": "test",
+          "ref": "frontend/src/pages/StagePlayPage.test.tsx 오류·회복(ST4)"
+        },
+        "SCR-102-ST5": {
+          "how": "test",
+          "ref": "frontend/src/pages/StagePlayPage.test.tsx 준비 중 스테이지(ST5)"
+        },
+        "SCR-102-ST7": {
+          "how": "test",
+          "ref": "frontend/src/pages/StagePlayPage.test.tsx 정답; frontend/src/features/tutorial/play/ScenarioGame.test.tsx [SCR-102-ST13][SCR-102-ST14] 정답 + 대형 점선 원"
+        },
+        "SCR-102-ST8": {
+          "how": "test",
+          "ref": "frontend/src/pages/StagePlayPage.test.tsx 허용; frontend/src/features/tutorial/play/ScenarioGame.test.tsx normal mode 근접 정답"
+        },
+        "SCR-102-ST9": {
+          "how": "test",
+          "ref": "frontend/src/pages/StagePlayPage.test.tsx 오답; frontend/src/features/tutorial/play/ScenarioGame.test.tsx [SCR-102-ST10] 오답"
+        },
+        "SCR-102-ST10": {
+          "how": "test",
+          "ref": "frontend/src/pages/StagePlayPage.test.tsx 정답 움직임; frontend/src/features/tutorial/play/ScenarioGame.test.tsx [SCR-102-ST10]"
+        },
+        "SCR-102-ST11": {
+          "how": "test",
+          "ref": "frontend/src/pages/StagePlayPage.test.tsx 입문자 안내형(ST11)"
+        },
+        "SCR-102-ST12": {
+          "how": "test",
+          "ref": "frontend/src/pages/StagePlayPage.test.tsx 확인 단계(ST12)"
+        },
+        "SCR-102-ST13": {
+          "how": "test",
+          "ref": "frontend/src/features/tutorial/play/ScenarioGame.test.tsx [SCR-102-ST13] 시나리오 재생(엔진 시각별 위치, 질문 시점 정지)"
+        },
+        "SCR-102-ST14": {
+          "how": "test",
+          "ref": "frontend/src/features/tutorial/play/ScenarioGame.test.tsx [SCR-102-ST14] 대형 정리·연속 문제 상태 승계"
+        },
+        "SCR-102-ST15": {
+          "how": "query",
+          "ref": "/tutorial/stages/<id>?test=1&from=<n> — frontend/src/features/tutorial/play/ScenarioGame.test.tsx [SCR-102-ST15]"
+        }
+      },
+      "interactions": [
+        {
+          "action": "번호 칸 터치(단일 터치)",
+          "trigger": "click polygon.sc-hit",
+          "result": "칸 강조 → 확정 → 내 캐릭터 이동·파트너 자동 이동·셔틀 → ST7/ST8/ST9",
+          "to_state": "SCR-102-ST7",
+          "acs": [
+            "AC-090",
+            "AC-091",
+            "AC-114",
+            "AC-115"
+          ]
+        },
+        {
+          "action": "번호 칸 터치(확인 단계)",
+          "trigger": "click polygon.sc-hit(칸 < 44px)",
+          "result": "ST12 칸 강조(판정 없음). 다른 칸을 누르면 강조 이동",
+          "to_state": "SCR-102-ST12",
+          "acs": [
+            "AC-115"
+          ]
+        },
+        {
+          "action": "'이 칸으로 이동'(확인 단계)",
+          "trigger": "Cta '이 칸으로 이동'",
+          "result": "확정 → 이동·판정(한 번)",
+          "to_state": "SCR-102-ST7",
+          "acs": [
+            "AC-115"
+          ]
+        },
+        {
+          "action": "'다음 상황'",
+          "trigger": "Cta '다음 상황'·'결과 보기'(시나리오: ST14 재생 뒤)",
+          "result": "다음 상황 재생, 마지막이면 SCR-103",
+          "to_state": "SCR-103",
+          "acs": []
+        },
+        {
+          "action": "'다시 도전'",
+          "trigger": "Judge onRetry",
+          "result": "같은 상황 처음부터, 상단에 '재도전 · 0점' 표시",
+          "to_state": "SCR-102-ST1",
+          "acs": [
+            "AC-092"
+          ]
+        },
+        {
+          "action": "'올바른 움직임 보기' / '최선 위치 보기'",
+          "trigger": "Outline 버튼",
+          "result": "ST10 정답 칸까지 동선 화살표와 정답 애니메이션",
+          "to_state": "SCR-102-ST10",
+          "acs": []
+        },
+        {
+          "action": "'다시 보기' / '느리게 보기(0.5배속)'",
+          "trigger": "Chip 버튼",
+          "result": "정답 애니메이션 재생(0.5배속은 토글)",
+          "to_state": "SCR-102-ST10",
+          "acs": []
+        },
+        {
+          "action": "'나가기'",
+          "trigger": "TopBar 나가기 → ConfirmDialog",
+          "result": "확인 창 \"지금 나가면 이번 진행은 저장되지 않습니다\" → SCR-101",
+          "to_state": "SCR-101",
+          "acs": []
+        },
+        {
+          "action": "브라우저 뒤로 가기",
+          "trigger": "useBlocker",
+          "result": "'나가기'와 같은 확인 창. 취소하면 그대로 계속",
+          "to_state": "SCR-101",
+          "acs": []
+        },
+        {
+          "action": "새로고침·창 닫기·인앱 브라우저 닫기",
+          "trigger": "beforeunload",
+          "result": "브라우저 기본 경고(지원하는 브라우저만, 문구 변경 불가) 후 진행 폐기. 다시 열면 스테이지 처음(ST2)부터",
+          "to_state": "SCR-102-ST2",
+          "acs": []
+        }
+      ],
+      "data": [
+        {
+          "name": "stage",
+          "source": "api",
+          "contract": "GET /api/me/tutorial/stages/{id}",
+          "task": "B3-T3"
+        },
+        {
+          "name": "judge",
+          "source": "api",
+          "contract": "POST /api/me/tutorial/runs/{runId}/judge",
+          "task": "B3-T3"
+        },
+        {
+          "name": "testContent",
+          "source": "api",
+          "contract": "GET /api/me/tutorial/dev/content",
+          "task": "B3-T3"
+        },
+        {
+          "name": "mockStage",
+          "source": "mock",
+          "contract": "mock/server.ts getStage·judge·devStage",
+          "task": "B3-T3",
+          "mock_file": "frontend/src/features/tutorial/mock/server.ts"
+        }
+      ],
+      "acs": {
+        "AC-090": {
+          "states": [
+            "SCR-102-ST1",
+            "SCR-102-ST12",
+            "SCR-102-ST7"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-091": {
+          "states": [
+            "SCR-102-ST10",
+            "SCR-102-ST7",
+            "SCR-102-ST8",
+            "SCR-102-ST9"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-092": {
+          "states": [
+            "SCR-102-ST7"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-095": {
+          "states": [
+            "SCR-102-ST2"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-111": {
+          "states": [
+            "SCR-102-ST1",
+            "SCR-102-ST11"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-112": {
+          "states": [
+            "SCR-102-ST11",
+            "SCR-102-ST7",
+            "SCR-102-ST9"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-113": {
+          "states": [
+            "SCR-102-ST9"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-114": {
+          "states": [
+            "SCR-102-ST7"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-115": {
+          "states": [
+            "SCR-102-ST1",
+            "SCR-102-ST12"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-116": {
+          "states": [
+            "SCR-102-ST1"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-119": {
+          "states": [
+            "SCR-102-ST5"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-185": {
+          "states": [
+            "SCR-102-ST13",
+            "SCR-102-ST14",
+            "SCR-102-ST7",
+            "SCR-102-ST8",
+            "SCR-102-ST9"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-187": {
+          "states": [
+            "SCR-102-ST15"
+          ],
+          "tests": [
+            "unit"
+          ]
+        }
+      }
+    },
+    "SCR-103": {
+      "tree": [
+        {
+          "part": "StageResultPage",
+          "local": true,
+          "file": "frontend/src/pages/StageResultPage.tsx",
+          "children": [
+            {
+              "part": "ConfirmDialog",
+              "cmp": "CMP-022"
+            },
+            {
+              "part": "StadiumCourt",
+              "cmp": "CMP-046"
+            },
+            {
+              "part": "Bar",
+              "cmp": "CMP-049"
+            },
+            {
+              "part": "ListItem",
+              "cmp": "CMP-030"
+            },
+            {
+              "part": "Button",
+              "cmp": "CMP-001"
+            },
+            {
+              "part": "NoticeBox",
+              "cmp": "CMP-023"
+            },
+            {
+              "part": "PageHeader",
+              "cmp": "CMP-026"
+            }
+          ]
+        }
+      ],
+      "states": {
+        "SCR-103-ST1": {
+          "how": "test",
+          "ref": "frontend/src/pages/StageResultPage.test.tsx SCR-103-ST1"
+        },
+        "SCR-103-ST2": {
+          "how": "test",
+          "ref": "frontend/src/pages/StageResultPage.test.tsx SCR-103-ST2"
+        },
+        "SCR-103-ST4": {
+          "how": "test",
+          "ref": "frontend/src/pages/StageResultPage.test.tsx SCR-103-ST4"
+        },
+        "SCR-103-ST7": {
+          "how": "test",
+          "ref": "frontend/src/pages/StageResultPage.test.tsx SCR-103-ST7"
+        }
+      },
+      "interactions": [
+        {
+          "action": "화면 진입",
+          "trigger": "route",
+          "result": "이번 결과(점수, 상황 수)를 새 스테이지 ID의 회원×스테이지 기록에 한 번의 원자적 갱신으로 저장(아래 '저장 규칙')",
+          "to_state": "SCR-103-ST2",
+          "acs": [
+            "AC-094"
+          ]
+        },
+        {
+          "action": "'다시 저장'(ST4)",
+          "trigger": "click",
+          "result": "같은 결과로 저장을 다시 요청. 저장 중에는 비활성",
+          "to_state": "SCR-103-ST1",
+          "acs": [
+            "AC-094"
+          ]
+        },
+        {
+          "action": "틀린 상황 누르기",
+          "trigger": "click",
+          "result": "그 상황의 정답 칸·동선과 정답 움직임을 이 화면 안에서 재생(다시 보기·0.5배속)",
+          "to_state": "SCR-103-ST1",
+          "acs": []
+        },
+        {
+          "action": "'다음 스테이지'",
+          "trigger": "click",
+          "result": "(r3) 같은 과정의 다음 스테이지 SCR-102. 과정의 마지막이면 다음 과정의 첫 스테이지. 초급 3단계 뒤에는 버튼 대신 '목록으로'",
+          "to_state": "SCR-102",
+          "acs": []
+        },
+        {
+          "action": "'다시 하기'",
+          "trigger": "click",
+          "result": "같은 스테이지 SCR-102",
+          "to_state": "SCR-102",
+          "acs": []
+        },
+        {
+          "action": "'목록'",
+          "trigger": "click",
+          "result": "SCR-101(진행률·'이어서 하기' 갱신)",
+          "to_state": "SCR-101",
+          "acs": []
+        }
+      ],
+      "data": [
+        {
+          "name": "save",
+          "source": "api",
+          "contract": "PUT /api/me/tutorial/stages/{id}",
+          "task": "B3-T3"
+        },
+        {
+          "name": "review",
+          "source": "api",
+          "contract": "GET /api/me/tutorial/runs/{runId}",
+          "task": "B3-T3"
+        }
+      ],
+      "acs": {
+        "AC-092": {
+          "states": [
+            "SCR-103-ST1",
+            "SCR-103-ST7"
+          ],
+          "tests": [
+            "unit"
+          ]
+        }
+      }
+    }
+  },
+  "components": {
+    "CMP-001": {
+      "action": "reuse",
+      "part": "Button",
+      "file": "frontend/src/components/Button.tsx"
+    },
+    "CMP-022": {
+      "action": "reuse",
+      "part": "ConfirmDialog",
+      "file": "frontend/src/components/ConfirmDialog.tsx"
+    },
+    "CMP-023": {
+      "action": "reuse",
+      "part": "NoticeBox",
+      "file": "frontend/src/components/NoticeBox.tsx"
+    },
+    "CMP-026": {
+      "action": "reuse",
+      "part": "PageHeader",
+      "file": "frontend/src/components/PageHeader.tsx"
+    },
+    "CMP-027": {
+      "action": "reuse",
+      "part": "StateView",
+      "file": "frontend/src/components/StateView.tsx"
+    },
+    "CMP-030": {
+      "action": "reuse",
+      "part": "ListItem",
+      "file": "frontend/src/components/ListItem.tsx"
+    },
+    "CMP-046": {
+      "action": "reuse",
+      "part": "StadiumCourt",
+      "file": "frontend/src/features/tutorial/court/StadiumCourt.tsx"
+    },
+    "CMP-049": {
+      "action": "reuse",
+      "part": "Bar",
+      "file": "frontend/src/pages/StageResultPage.tsx"
+    }
+  },
+  "notes": [
+    "(CP-009) SCR-102 시나리오 형식(ST13 재생·ST14 대형 정리·ST15 테스트 모드)은 ScenarioGame이 같은 CMP-046 경기장(rings·instant 추가)과 기존 플레이 부품(play/parts)으로 그림. 새 공통 CMP·토큰 없음.",
+    "SCR-103: 시나리오 형식 틀린 문제는 scenarioReview(제목·질문·정답 칸·해설)를 글로 보여 줌(기존 형식은 경기장 재생 그대로).",
+    "CMP-046(StadiumCourt)·CMP-049(Bar)는 기존 튜토리얼 구현을 대응표에 기존 부품으로 등록(사용자 확인 2026-12-02). SCR-103 틀린 상황 목록은 CMP-030 행 모양을 따름."
+  ]
+}

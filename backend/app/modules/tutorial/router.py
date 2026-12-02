@@ -43,15 +43,18 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
 from app.modules.auth.deps import DbSession, MemberUser, now_utc, verify_origin
+from app.modules.tutorial import scenario as sc
 from app.modules.tutorial.content import (
+    AnyStage,
     Situation,
-    StageContent,
     cell_center,
     content_hash,
     get_content,
+    item_count,
 )
 from app.modules.tutorial.models import TutorialProgress, TutorialRun
 from app.modules.tutorial.registry import CourseInfo, Registry, StageInfo, get_registry
+from app.modules.tutorial.scenario import ScenarioStage
 from app.modules.tutorial.schemas import (
     CompleteBody,
     CoursePassCount,
@@ -67,6 +70,9 @@ from app.modules.tutorial.schemas import (
     RunResultRead,
     RunReviewRead,
     RunStartRead,
+    ScenarioJudgeRead,
+    ScenarioRunReviewRead,
+    ScenarioStageRead,
     ShuttleRead,
     SituationRead,
     StageRead,
@@ -122,7 +128,7 @@ def courses(_: MemberUser) -> CoursesRead:
         stages: list[CourseStageRead] = []
         if c.released:
             for sid in registry.course_stage_ids(c.id):
-                st: StageContent = content[sid]
+                st = content[sid]
                 stages.append(
                     CourseStageRead(
                         id=sid,
@@ -131,7 +137,7 @@ def courses(_: MemberUser) -> CoursesRead:
                         title=st.title,
                         minutes=st.minutes,
                         thumbnail=st.thumbnail,
-                        situations=len(st.situations),
+                        situations=item_count(st),
                     )
                 )
         out.append(
@@ -151,12 +157,14 @@ def courses(_: MemberUser) -> CoursesRead:
 
 
 @router.get("/stages/{stage_id}")
-def stage(stage_id: str, _: MemberUser) -> StageRead:
+def stage(stage_id: str, _: MemberUser) -> ScenarioStageRead | StageRead:
     """SCR-102 한 스테이지의 공개 콘텐츠. 판정 데이터는 서버에만 둠(D-T2)."""
     info = _released_stage_or_404(stage_id)
     registry = get_registry()
     course = registry.course(info.course)
-    st = get_content()[stage_id]
+    st: AnyStage = get_content()[stage_id]
+    if isinstance(st, ScenarioStage):
+        return _scenario_stage_read(st, course, registry)
     return StageRead(
         id=st.id,
         course=course.id,
@@ -233,9 +241,51 @@ def _aware(dt: datetime) -> datetime:
     return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
 
 
-def _stage_content(stage_id: str) -> StageContent:
+def _scenario_stage_read(
+    st: ScenarioStage, course: CourseInfo, registry: Registry
+) -> ScenarioStageRead:
+    """(CP-009) 시나리오 형식 공개 조회: 문제마다 재생에 필요한 것만(판정 데이터 없음, AC-117).
+    situations는 기존 목록 화면·결과 화면과 맞추기 위한 요약(번호·설명·질문)입니다."""
+    first = next((p for p in st.problems if (p.get("link") or {}).get("mode") != "continued"), None)
+    init = (first or {}).get("initial") or {}
+    start = StartRead(
+        me=sc.to_court(init.get("me")),
+        partner=sc.to_court(init.get("partner")),
+        opponents=[sc.to_court(init.get("oppA")), sc.to_court(init.get("oppB"))],
+    )
+    return ScenarioStageRead(
+        id=st.id,
+        course=course.id,
+        courseName=course.name,
+        no=st.no,
+        version=st.version,
+        title=st.title,
+        minutes=st.minutes,
+        thumbnail=st.thumbnail,
+        guided=course.guided,
+        grid=_grid(course),
+        passRule=_pass_rule(registry),
+        situations=[
+            SituationRead(
+                no=i,
+                description=str(p.get("situation") or p.get("title") or ""),
+                question=str(p.get("prompt") or ""),
+                start=start,
+                shuttle=None,
+            )
+            for i, p in enumerate(st.problems, 1)
+        ],
+        scenario={
+            "rallies": st.rallies,
+            "problems": [sc.public_problem(p) for p in st.problems],
+        },
+    )
+
+
+def _stage_content(stage_id: str) -> AnyStage:
     _released_stage_or_404(stage_id)
-    return get_content()[stage_id]
+    st: AnyStage = get_content()[stage_id]
+    return st
 
 
 def _verdict_of(s: Situation, cell: int) -> Verdict:
@@ -276,7 +326,7 @@ def _locked_run(db: Session, run_id: uuid.UUID, user_id: uuid.UUID) -> TutorialR
     return run
 
 
-def _check_content(run: TutorialRun) -> StageContent:
+def _check_content(run: TutorialRun) -> AnyStage:
     st = _stage_content(run.stage_id)
     if content_hash(st) != run.content_hash:
         raise AppError(
@@ -319,18 +369,20 @@ def start_run(stage_id: str, user: MemberUser, db: DbSession) -> RunStartRead:
         user_id=user.id,
         stage_id=stage_id,
         content_hash=content_hash(st),
-        first_verdicts="-" * len(st.situations),
+        first_verdicts="-" * item_count(st),
         expires_at=now + RUN_TTL,
     )
     db.add(run)
     db.commit()
     return RunStartRead(
-        runId=run.id, stageId=stage_id, situations=len(st.situations), expiresAt=run.expires_at
+        runId=run.id, stageId=stage_id, situations=item_count(st), expiresAt=run.expires_at
     )
 
 
 @router.post("/runs/{run_id}/judge")
-def judge(run_id: uuid.UUID, body: JudgeBody, user: MemberUser, db: DbSession) -> JudgeRead:
+def judge(
+    run_id: uuid.UUID, body: JudgeBody, user: MemberUser, db: DbSession
+) -> ScenarioJudgeRead | JudgeRead:
     run = _locked_run(db, run_id, user.id)
     if run.completed_at is not None:
         raise AppError("run_completed", "이미 결과를 저장한 회차입니다", 409)
@@ -338,27 +390,17 @@ def judge(run_id: uuid.UUID, body: JudgeBody, user: MemberUser, db: DbSession) -
         raise AppError("run_expired", "회차 시간이 지났습니다. 처음부터 다시 해 주세요", 410)
     st = _check_content(run)
     course = get_registry().course(st.course)
-    n = len(st.situations)
+    n = item_count(st)
     if not 1 <= body.situation <= n:
         raise AppError("invalid_situation", "상황 번호가 올바르지 않습니다", 422)
+    idx = body.situation - 1
+    if isinstance(st, ScenarioStage):
+        return _judge_scenario(db, run, st, idx, body)
     if not 1 <= body.cell <= course.cells:
         raise AppError("invalid_cell", "칸 번호가 올바르지 않습니다", 422)
-    idx = body.situation - 1
     s = st.situations[idx]
     verdict = _verdict_of(s, body.cell)
-    verdicts = list(run.first_verdicts)
-    if verdicts[idx] == "-":
-        # 첫 판정은 상황 순서대로만(앞 상황을 건너뛸 수 없음)
-        if "-" in verdicts[:idx]:
-            raise AppError(
-                "out_of_order",
-                "앞 상황부터 차례로 진행해 주세요",
-                409,
-                {"next": verdicts.index("-") + 1},
-            )
-        verdicts[idx] = _CHAR[verdict]
-        run.first_verdicts = "".join(verdicts)
-    # 이미 첫 판정이 있으면(재도전·재전송) 기록은 그대로 — 점수는 첫 판정으로만 정해짐
+    verdicts = _record_first(run, idx, verdict)
     db.commit()
     first = _CODE[verdicts[idx]]
     return JudgeRead(
@@ -378,8 +420,67 @@ def judge(run_id: uuid.UUID, body: JudgeBody, user: MemberUser, db: DbSession) -
     )
 
 
+def _record_first(run: TutorialRun, idx: int, verdict: Verdict) -> list[str]:
+    """첫 판정만 기록(상황 순서대로). 이미 있으면 그대로 — 점수는 첫 판정으로만 정해짐."""
+    verdicts = list(run.first_verdicts)
+    if verdicts[idx] == "-":
+        # 첫 판정은 상황 순서대로만(앞 상황을 건너뛸 수 없음)
+        if "-" in verdicts[:idx]:
+            raise AppError(
+                "out_of_order",
+                "앞 상황부터 차례로 진행해 주세요",
+                409,
+                {"next": verdicts.index("-") + 1},
+            )
+        verdicts[idx] = _CHAR[verdict]
+        run.first_verdicts = "".join(verdicts)
+    return verdicts
+
+
+def _scenario_move(p: dict[str, Any], zone: int) -> MoveRead:
+    me = sc.target_of(p, zone)
+    return MoveRead(cell=zone, me=sc.to_court(me), partnerCell=0, partner=[0.0, 0.0])
+
+
+def _judge_scenario(
+    db: Session, run: TutorialRun, st: ScenarioStage, idx: int, body: JudgeBody
+) -> ScenarioJudgeRead:
+    """(CP-009) 시나리오 형식 판정: 칸별 판정(정답 1개 이상·근접=허용). 점수·순서 규칙은 같음."""
+    p = st.problems[idx]
+    g = int(p["grids"]["answer"])
+    if not 1 <= body.cell <= g:
+        raise AppError("invalid_cell", "칸 번호가 올바르지 않습니다", 422)
+    v = sc.verdict_of(p, body.cell)
+    verdict: Verdict = "allow" if v == "near" else v
+    verdicts = _record_first(run, idx, verdict)
+    db.commit()
+    first = _CODE[verdicts[idx]]
+    rv = sc.reveal(p, body.cell)
+    correct = rv["correct"]
+    best = correct[0] if correct else body.cell
+    best_fb = sc.reveal(p, best)["feedback"]
+    return ScenarioJudgeRead(
+        situation=body.situation,
+        verdict=verdict,
+        firstVerdict=first,
+        points=1 if first == "correct" else 0,
+        answer=best,
+        allow=rv["near"],
+        landing=None,
+        landingCell=None,
+        move=_scenario_move(p, body.cell),
+        correctMove=_scenario_move(p, best),
+        reason=rv["feedback"],
+        correctReason=best_fb,
+        judged=sum(1 for x in verdicts if x != "-"),
+        scenario=rv,
+    )
+
+
 @router.get("/runs/{run_id}")
-def run_review(run_id: uuid.UUID, user: MemberUser, db: DbSession) -> RunReviewRead:
+def run_review(
+    run_id: uuid.UUID, user: MemberUser, db: DbSession
+) -> ScenarioRunReviewRead | RunReviewRead:
     """완료된 본인 회차만. 틀린 상황의 정답 칸·동선·해설은 판정 때 이미 공개한 것과 같음(D-T2)."""
     run = db.scalars(select(TutorialRun).where(TutorialRun.id == run_id)).one_or_none()
     if run is None or run.user_id != user.id:
@@ -389,6 +490,29 @@ def run_review(run_id: uuid.UUID, user: MemberUser, db: DbSession) -> RunReviewR
     if run.completed_at is None:
         raise AppError("run_incomplete", "아직 결과를 저장하지 않은 회차입니다", 409)
     st = _check_content(run)
+    if isinstance(st, ScenarioStage):
+        items = []
+        for i, (p, ch) in enumerate(zip(st.problems, run.first_verdicts, strict=True), 1):
+            if ch == "c":
+                continue
+            correct = sc.zones_of(p, "correct")
+            items.append(
+                {
+                    "no": i,
+                    "kind": "allow" if ch == "a" else "wrong",
+                    "title": p.get("title") or "",
+                    "prompt": p.get("prompt") or "",
+                    "correct": correct,
+                    "correctReason": sc.reveal(p, correct[0])["feedback"] if correct else "",
+                }
+            )
+        return ScenarioRunReviewRead(
+            runId=run.id,
+            stageId=run.stage_id,
+            run=_run_result(run),
+            review=[],
+            scenarioReview=items,
+        )
     course = get_registry().course(st.course)
     review = []
     for s, ch in zip(st.situations, run.first_verdicts, strict=True):
@@ -486,3 +610,9 @@ def passed_counts(db: Session, user_id: object) -> list[CoursePassCount]:
             )
         )
     return out
+
+
+# (CP-009) 로컬 전용 콘텐츠 관리 API(/api/me/tutorial/dev/…, APP_ENV=local + 운영진, AC-186)
+from app.modules.tutorial.dev import router as dev_router  # noqa: E402
+
+router.include_router(dev_router)

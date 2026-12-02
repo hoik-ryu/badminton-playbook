@@ -4,7 +4,7 @@
   "title": "청백전 생성 UI 라운드 확장(SCR-241·244·245·225) — 코트 수·라운드 수·라운드별 편집·확정 요약",
   "kind": "ui",
   "goal": "(r10) UX Spec r11·DD r14(VD-077–082·086)·Preview r10을 제품 코드로 옮긴다. 기존 생성 페이지(B11·B14)를 확장하고 새 화면·라우트는 만들지 않는다. SCR-241 코트 수 스테퍼(CMP-006 stepper 변형)·변경 확인·라운드 정보 없는 준비 중 안내, SCR-244 라운드 수 스테퍼·미리보기 세 줄·라운드 구역(CMP-059, 접기·휴식자)·카드 머리 '코트 m · n경기'·'코트 m에 경기 추가'·'라운드 추가'·라운드 이동 시트·k = 0·200 상한·라운드 정리 토스트, SCR-225 같은 라운드 출전자 선택 불가, SCR-245 코트·라운드 요약·라운드별 대진 보기·라운드 검증·1라운드 시작 안내. 기존 자동 생성·직접 구성·즉시 저장·미완성·실패·충돌 보호 그대로. 실제 API(B15)로 저장. Preview r10 승인 조정 3건(팀전 머리글 휴식 합계, 진행 카드 배치, 조사)을 따른다. (r12) SCR-241·244·245를 소유합니다(B11에서 이동). 세 화면의 기존 상태 증거(B11·B14 테스트)와 새 라운드 상태 증거를 함께 책임집니다. 구현 범위·AC는 r11과 같습니다.",
-  "plan_revision": 20,
+  "plan_revision": 21,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -2368,7 +2368,7 @@
     "docs/build/implementation-plan.json#batches": "0a168e8a98c89d1e56ce62dab06db277e7819b97bd66a7d78929adff5d1ea818",
     "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
     "docs/design/07-design-direction.md": "080594c9a892a000f425438c0e64f9157af5c9cca5dde6010bd2de9e673964d3",
-    "docs/build/ui-map.json": "fde099e6f8fa21362c490697026178242c720827c55f5be8aab3f765cb95c630",
+    "docs/build/ui-map.json": "e52d92019d867c0073d3088b062653d7afe051ba7d9a18448529c402723378b3",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
   },
   "warnings": [
@@ -3095,5 +3095,5 @@
     ],
     "digest": "ed7b06bfb53f1ce1c207aca8002ee1b1aabbae37a01b6bac6387a8e69d876094"
   },
-  "digest": "7ae74196d44714f57da6bd6fef90ee1cc3c40be8bff2a76db2ccbaaa58907bb0"
+  "digest": "cc751aafe6f67eef8c269ee7b44946e50bd3b93b868fc870f59c636e40f9efcb"
 }

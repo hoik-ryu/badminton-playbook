@@ -1,7 +1,8 @@
 import { api, ApiError } from '../../lib/api'
 import { featureSource, mockDelay } from '../../lib/data/source'
 import { updateDb, type MockDb, type MockStageProgress } from '../../lib/mock/db'
-import { courseStageIds, MOCK_REGISTRY, MOCK_STAGE_META, releasedCourses, type CoursePassCount } from './mockRegistry'
+import { courseStageIds, MOCK_REGISTRY, releasedCourses, type CoursePassCount } from './mockRegistry'
+import type { Formation, GameEvent, Problem as ScenarioProblem, Pt as NPt, State as ScenarioState } from './scenario/types'
 import { mergeProgress, type StageProgress } from './progress'
 
 // 튜토리얼 진행 기록(SCR-101·103, FR-026, C-23, AC-094, NFR-006). 본인 것만.
@@ -34,7 +35,7 @@ export type TutorialCourse = {
 }
 export type TutorialCourses = { courses: TutorialCourse[]; passRule: { numerator: number; denominator: number } }
 
-function mockCourses(): TutorialCourses {
+function mockCourses(meta: Record<string, { title: string; minutes: number; thumbnail: string | null }>): TutorialCourses {
   const courses = [...MOCK_REGISTRY.courses]
     .sort((a, b) => a.order - b.order)
     .map((c) => {
@@ -43,7 +44,7 @@ function mockCourses(): TutorialCourses {
         ? MOCK_REGISTRY.stages
             .filter((st) => st.course === c.id)
             .sort((a, b) => a.no - b.no)
-            .map((st) => ({ id: st.id, no: st.no, version: Number(/-v(\d+)$/.exec(st.id)![1]), ...MOCK_STAGE_META[st.id]!, situations: st.situations }))
+            .map((st) => ({ id: st.id, no: st.no, version: Number(/-v(\d+)$/.exec(st.id)![1]), ...meta[st.id]!, situations: st.situations }))
         : []
       return { ...c, grid: { id: c.grid, cols: Number(cols), rows: Number(rows) }, stages }
     })
@@ -60,7 +61,7 @@ export async function getTutorialCourses(): Promise<TutorialCourses> {
     return f
   })
   if (fail) throw new ApiError(503, { code: 'tutorial_courses_failed', message: '튜토리얼 목록을 불러오지 못했습니다' })
-  return mockCourses()
+  return mockCourses((await mockServer()).stageMeta())
 }
 
 const fail = (code: string, message: string) => new ApiError(503, { code, message })
@@ -113,7 +114,14 @@ export type ReviewSituation = {
   correctReason: string
 }
 /** 완료된 본인 회차(SCR-103 새로고침 복구·틀린 상황 다시 보기). 틀린 상황만 정답 데이터 포함 */
-export type RunReview = { runId: string; stageId: string; run: RunResult; review: ReviewSituation[] }
+export type RunReview = {
+  runId: string
+  stageId: string
+  run: RunResult
+  review: ReviewSituation[]
+  /** (CP-009) 시나리오 형식: 틀린 문제의 제목·질문·정답 칸·정답 피드백 */
+  scenarioReview?: { no: number; kind: 'allow' | 'wrong'; title: string; prompt: string; correct: number[]; correctReason: string }[]
+}
 
 /** 회차 완료 = 진행 기록 저장(SCR-103 진입·'다시 저장'). 요청은 {runId}만, 같은 요청은 같은 결과(멱등, 두 번 반영되지 않음) */
 export async function completeTutorialRun(meId: string, stageId: string, runId: string): Promise<StageSave> {
@@ -165,6 +173,33 @@ export type TutorialSituation = {
   /** 재생 연출: 상대가 치는 지점과 선택 대기 중 멈추는 지점(입문자는 null). 떨어지는 지점은 판정 뒤에만 */
   shuttle: { from: Pt; stop: Pt } | null
 }
+/** (CP-009) 시나리오 형식 공개 문제(판정 데이터 없음 — 연속 문제의 initial은 null, 이전 문제 판정 뒤 공개) */
+export type PublicProblem = Pick<ScenarioProblem, 'id' | 'title' | 'situation' | 'prompt' | 'goal' | 'hint' | 'link' | 'grids' | 'initial' | 'events' | 'askAt' | 'choiceMoveMs' | 'finalMoveMs'>
+/** (CP-009) 판정 뒤 공개: 고른 칸 피드백·목표점·대형, 정답·근접 칸, 후속 이벤트, 대표 최종 대형 */
+export type ScenarioReveal = {
+  zone: number
+  verdict: 'correct' | 'near' | 'wrong'
+  feedback: string
+  target: NPt | null
+  formation: Formation
+  correct: number[]
+  near: number[]
+  afterEvents: GameEvent[]
+  final: ScenarioState | null
+}
+/** (CP-009) 시나리오 형식 스테이지 파일 그대로(로컬 테스트 모드·편집기 — 판정 데이터 포함, 로컬 전용) */
+export type ScenarioStageFile = {
+  id: string
+  course: string
+  no: number
+  version: number
+  title: string
+  minutes: number
+  thumbnail: string | null
+  format: 'scenario-v1'
+  rallies: { id: string; title: string; kind?: string; problemIds: string[] }[]
+  problems: (Omit<ScenarioProblem, 'scenarioId'> & { scenarioId?: string })[]
+}
 export type TutorialStage = {
   id: string
   course: string
@@ -178,6 +213,9 @@ export type TutorialStage = {
   grid: TutorialGrid
   passRule: { numerator: number; denominator: number }
   situations: TutorialSituation[]
+  /** (CP-009) 시나리오 형식이면 'scenario-v1'과 공개 문제 목록 */
+  format?: 'scenario-v1'
+  scenario?: { rallies: ScenarioStageFile['rallies']; problems: PublicProblem[] }
 }
 export type RunStart = { runId: string; stageId: string; situations: number; expiresAt: string }
 export type Verdict = 'correct' | 'allow' | 'wrong'
@@ -199,11 +237,14 @@ export type Judgement = {
   reason: string
   correctReason: string
   judged: number
+  /** (CP-009) 시나리오 형식 판정 뒤 공개 */
+  scenario?: ScenarioReveal
 }
 
 // Mock 판정 서버는 정답 데이터를 담고 있어 mock 빌드에서만 불러옴(api 빌드에서는 빌드 상수 비교로 코드·파일이 빠짐)
-const mockServer = () =>
-  import.meta.env.VITE_DATA_SOURCE === 'mock' ? import('./mock/server') : Promise.reject(new ApiError(0, { code: 'network_error', message: 'Mock 서버 없음' }))
+// (CP-009) 모듈을 읽을 때 미리 불러 둠 — 목록(스테이지 정보)도 Mock 서버를 거치므로 첫 호출이 늦어지지 않게
+const mockServerP = import.meta.env.VITE_DATA_SOURCE === 'mock' ? import('./mock/server') : null
+const mockServer = () => mockServerP ?? Promise.reject(new ApiError(0, { code: 'network_error', message: 'Mock 서버 없음' }))
 
 export async function getTutorialStage(stageId: string): Promise<TutorialStage> {
   if (dataSource === 'api') return api.get<TutorialStage>(`/api/me/tutorial/stages/${encodeURIComponent(stageId)}`)
@@ -223,3 +264,30 @@ export async function judgeTutorialSituation(runId: string, situation: number, c
   await mockDelay(null, 250)
   return (await mockServer()).judge(runId, situation, cell)
 }
+
+// ── (CP-009) 로컬 개발 전용(APP_ENV=local + 운영진): 테스트 모드·콘텐츠 원본 ──
+
+/** 로컬 개발 서버면 true(운영·e2e는 404 → false). Mock 모드는 개발 환경이라 true */
+export async function getTutorialDevStatus(): Promise<boolean> {
+  if (dataSource !== 'api') return true
+  try {
+    await api.get('/api/me/tutorial/dev/status')
+    return true
+  } catch {
+    return false
+  }
+}
+
+/** 로컬 테스트 모드: 스테이지 원본(판정 데이터 포함)을 읽어 기기 안에서 같은 엔진으로 판정(회차·진행 기록 없음, AC-187) */
+export async function getTutorialDevStage(stageId: string): Promise<ScenarioStageFile | TutorialStageFileLegacy> {
+  if (dataSource === 'api') {
+    const all = await api.get<{ stages: Record<string, ScenarioStageFile | TutorialStageFileLegacy> }>('/api/me/tutorial/dev/content')
+    const st = all.stages[stageId]
+    if (!st) throw new ApiError(404, { code: 'stage_not_found', message: '준비 중인 스테이지입니다' })
+    return st
+  }
+  await mockDelay(null)
+  return (await mockServer()).devStage(stageId)
+}
+/** 기존 형식 스테이지 파일(테스트 모드에서는 일반 흐름을 쓰므로 모양만 표시) */
+export type TutorialStageFileLegacy = { id: string; format?: undefined; situations: unknown[] }

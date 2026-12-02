@@ -7,7 +7,7 @@
 
 import uuid
 from datetime import datetime
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -198,3 +198,25 @@ class RunReviewRead(BaseModel):
     stageId: str  # noqa: N815
     run: RunResultRead
     review: list[ReviewSituationRead]  # 틀린 상황만(첫 판정 기준)
+
+
+# ── (CP-009) 시나리오 형식 응답: 기존 응답 모양은 그대로 두고 필드만 더한 하위 형식 ──
+
+
+class ScenarioStageRead(StageRead):
+    """시나리오 형식 공개 조회: scenario에 공개 문제 목록(판정 데이터 없음, AC-117)."""
+
+    format: Literal["scenario-v1"] = "scenario-v1"
+    scenario: dict[str, Any]
+
+
+class ScenarioJudgeRead(JudgeRead):
+    """판정 뒤 공개: 고른 칸 피드백·목표점·대형·정답/근접 칸·후속 이벤트·대표 최종 대형."""
+
+    scenario: dict[str, Any]
+
+
+class ScenarioRunReviewRead(RunReviewRead):
+    """틀린 문제의 제목·질문·정답 칸·정답 피드백(코트 다시 보기 없음)."""
+
+    scenarioReview: list[dict[str, Any]]  # noqa: N815

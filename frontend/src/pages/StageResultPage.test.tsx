@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { setPersona } from '../features/auth/devPersona'
 import * as tutorialApi from '../features/tutorial/api'
-import starter2 from '../features/tutorial/mock/content/starter-2-v1.json'
+import starter2 from '../../../backend/app/modules/tutorial/content/starter-2-v1.json'
 import { ApiError } from '../lib/api'
 import { readDb, updateDb } from '../lib/mock/db'
 import { routes } from '../routes/router'
@@ -193,7 +193,7 @@ describe('SCR-103 stage result (product, server save)', () => {
 
   it('last stage (초급 3단계) passed → "목록으로" instead of 다음 스테이지', async () => {
     const { runId } = await tutorialApi.startTutorialRun('basic-3-v1')
-    const b3 = (await import('../features/tutorial/mock/content/basic-3-v1.json')).default as Content
+    const b3 = (await import('../../../backend/app/modules/tutorial/content/basic-3-v1.json')).default as Content
     for (let n = 1; n <= 5; n++) await tutorialApi.judgeTutorialSituation(runId, n, b3.situations[n - 1]!.answer)
     renderResult({ runId, stageId: 'basic-3-v1', score: 5, total: 5, wrong: [] })
     await saved()

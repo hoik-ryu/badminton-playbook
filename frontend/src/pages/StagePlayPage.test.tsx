@@ -4,9 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { setPersona } from '../features/auth/devPersona'
 import * as tutorialApi from '../features/tutorial/api'
-import intro1 from '../features/tutorial/mock/content/intro-1-v1.json'
-import basic1 from '../features/tutorial/mock/content/basic-1-v1.json'
-import starter2 from '../features/tutorial/mock/content/starter-2-v1.json'
+import intro1 from '../../../backend/app/modules/tutorial/content/intro-1-v1.json'
+import basic1 from '../../../backend/app/modules/tutorial/content/basic-1-v1.json'
+import starter2 from '../../../backend/app/modules/tutorial/content/starter-2-v1.json'
 import { expireRun } from '../features/tutorial/mock/server'
 import { ApiError } from '../lib/api'
 import { routes } from '../routes/router'
@@ -53,7 +53,7 @@ const sheet = () => screen.getByTestId('bottom-sheet')
 const scoreText = () => scr().querySelector('header')!.textContent!
 
 describe('SCR-102 stadium game (product, server judging)', () => {
-  it('AC-090·091·092: first-try correct +1, wrong → answer replay → retry correct 0점, allow 0점; result summary goes to SCR-103', async () => {
+  it('[AC-090] [AC-091] [AC-092] [AC-111] [SCR-102-ST1] [SCR-102-ST7] [SCR-102-ST8] [SCR-102-ST9] [SCR-102-ST10] first-try correct +1, wrong → answer replay → retry correct 0점, allow 0점; result summary goes to SCR-103', async () => {
     const judge = vi.spyOn(tutorialApi, 'judgeTutorialSituation')
     const { seen } = renderAt('/tutorial/stages/starter-2-v1')
     await phase('choose')
@@ -136,7 +136,7 @@ describe('SCR-102 stadium game (product, server judging)', () => {
     await waitFor(() => expect(seen.some((l) => l.pathname.endsWith('/result'))).toBe(true))
   })
 
-  it('AC-112 / ST11: guided course has no playback or shuttle; 정답·오답 only', async () => {
+  it('[AC-112] [SCR-102-ST11] guided course has no playback or shuttle; 정답·오답 only', async () => {
     renderAt('/tutorial/stages/intro-1-v1')
     await phase('choose')
     expect(scr()).toHaveAttribute('data-st', 'SCR-102-ST11')
@@ -153,7 +153,7 @@ describe('SCR-102 stadium game (product, server judging)', () => {
     expect(scoreText()).toContain('0점')
   })
 
-  it('AC-115 / ST12: small cells → choose first, change, then confirm once with the last pick (9칸)', async () => {
+  it('[AC-115] [SCR-102-ST12] small cells → choose first, change, then confirm once with the last pick (9칸)', async () => {
     boxSize = { width: 360, height: 180 } // 칸이 44px보다 작음 → 확인 단계
     const judge = vi.spyOn(tutorialApi, 'judgeTutorialSituation')
     renderAt('/tutorial/stages/basic-1-v1')
@@ -172,7 +172,7 @@ describe('SCR-102 stadium game (product, server judging)', () => {
     expect(judge.mock.calls[0]!.slice(1)).toEqual([1, answerOf(basic1, 1)])
   })
 
-  it('duplicate input during a pending judge sends one request; inputs are locked while judging', async () => {
+  it('[AC-115] duplicate input during a pending judge sends one request; inputs are locked while judging', async () => {
     let release!: () => void
     const real = tutorialApi.judgeTutorialSituation
     const judge = vi.spyOn(tutorialApi, 'judgeTutorialSituation').mockImplementation(async (...a) => {
@@ -193,7 +193,7 @@ describe('SCR-102 stadium game (product, server judging)', () => {
     expect(scoreText()).toContain('1점')
   })
 
-  it('network error while judging → safe resend of the same choice; score comes only from the server', async () => {
+  it('[SCR-102-ST4] network error while judging → safe resend of the same choice; score comes only from the server', async () => {
     const real = tutorialApi.judgeTutorialSituation
     const judge = vi
       .spyOn(tutorialApi, 'judgeTutorialSituation')
@@ -253,7 +253,7 @@ describe('SCR-102 stadium game (product, server judging)', () => {
     expect(seen.length).toBeGreaterThan(0)
   })
 
-  it('ST4: content or run-start failure → message and retry', async () => {
+  it('[SCR-102-ST4] content or run-start failure → message and retry', async () => {
     const realStage = tutorialApi.getTutorialStage
     vi.spyOn(tutorialApi, 'getTutorialStage').mockRejectedValueOnce(new ApiError(0, { code: 'network_error', message: 'x' })).mockImplementation(realStage)
     const realRun = tutorialApi.startTutorialRun
@@ -274,7 +274,7 @@ describe('SCR-102 stadium game (product, server judging)', () => {
     expect(screen.getByRole('link', { name: '다시 로그인' })).toHaveAttribute('href', '/login?next=%2Ftutorial%2Fstages%2Fstarter-2-v1')
   })
 
-  it.each(['beginner-1', 'mid-1-v1', 'nope'])('AC-119 / ST5: %s → "준비 중인 스테이지입니다"', async (id) => {
+  it.each(['beginner-1', 'mid-1-v1', 'nope'])('[AC-119] [SCR-102-ST5] %s → "준비 중인 스테이지입니다"', async (id) => {
     renderAt(`/tutorial/stages/${id}`)
     expect(await screen.findByText('준비 중인 스테이지입니다')).toBeInTheDocument()
     expect(scr()).toHaveAttribute('data-st', 'SCR-102-ST5')

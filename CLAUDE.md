@@ -39,7 +39,9 @@ backend/
                        #   (B13) 확정 전 공통 편집(C-35): POST /{id}/games/manual · DELETE /{id}/games/{no}?version= · POST /{id}/games/{no}/exchange(개인전) · DELETE /{id}/games?version=, 항상 막는 규칙 _check_lineup(확정 때도), 확정 전 같은 대진은 허용·표시(_mark_draft_repeats), 0경기면 total_games 기준값 유지
                        #   member.py·member_schemas.py: 회원 조회·/api/me/record(운영진 스키마와 분리된 허용 목록, 키는 청백전 범위 p:<참가자 id>; (CP-003) matchesPlayed·recent 활동 요약). record.py: 전적·랭크 계산 + club_activity(종료된 청백전 참가 수·최근 3개)
     modules/avatar/    # (CP-005) 프로필 사진: user_avatars(256px WebP bytea·무작위 키)·user_avatar_events(감사), service.py(Pillow 검증·변환·키 일괄 조회), GET /api/avatars/{key}(승인 세션·승인 소유자만, private no-cache+ETag). 저장은 PUT /api/me/profile의 avatar 지시(한 트랜잭션), 운영진 삭제는 DELETE /api/roster/members/{id}/avatar {reason}. 본문 상한 MAX_REQUEST_BODY_BYTES(main.py BodySizeLimit)
-    modules/tutorial/  # 튜토리얼 진행(I2): tutorial_progress, 스테이지 레지스트리(stage_registry.json: 과정 intro·starter·basic·mid·high + 스테이지 `<과정>-<순번>-v<버전>`, ASM-033 — 프런트 Mock 사본 features/tutorial/mockRegistry.ts와 일치 필수), 원자적 upsert, 서버 콘텐츠 content/<stage_id>.json + content.py(검사, AC-117 — 판정 데이터는 공개 API에 넣지 않음), GET /courses·/stages/{id}, 서버 판정 회차 tutorial_runs(첫 판정만 임시 보관, 0010 — 로컬 Compose DB만 적용)·POST /stages/{id}/runs·/runs/{id}/judge·PUT /stages/{id} {runId}·GET /runs/{id}(완료된 본인 회차). 계획은 docs/workflow-proposals/tutorial-mvp-implementation-plan.md
+    modules/tutorial/  # 튜토리얼 진행(I2): tutorial_progress, 스테이지 레지스트리(stage_registry.json: 과정 intro·starter·basic·mid·high + 스테이지 `<과정>-<순번>-v<버전>`, ASM-033 — (CP-009) 프런트 Mock은 사본 없이 이 파일·content/*.json을 직접 읽음), 원자적 upsert, 서버 콘텐츠 content/<stage_id>.json + content.py(검사, AC-117 — 판정 데이터는 공개 API에 넣지 않음), GET /courses·/stages/{id}, 서버 판정 회차 tutorial_runs(첫 판정만 임시 보관, 0010 — 로컬 Compose DB만 적용)·POST /stages/{id}/runs·/runs/{id}/judge·PUT /stages/{id} {runId}·GET /runs/{id}(완료된 본인 회차). 계획은 docs/workflow-proposals/tutorial-mvp-implementation-plan.md
+                       #   (CP-009) 시나리오 형식 스테이지(format 'scenario-v1', scenario.py — 문제 최대 16개, 공개 API는 정답·피드백·후속·최종 대형 없음, 판정 뒤 공개). 콘텐츠는 파일 mtime 기준 다시 읽음(재시작 불필요)
+                       #   dev.py: 로컬 전용 콘텐츠 관리 API /api/me/tutorial/dev/*(APP_ENV=local + 운영진, 그 밖에는 404) — 검사 → .tmp/tutorial-content-backups/ 백업 → 원자적 쓰기 → 등록부 맞춤, baseHash 충돌 409, 백업 복원
     models.py          # Alembic autogenerate용 모델 import 모음
   alembic/versions/    # 마이그레이션 (0001 = 빈 baseline)
   tests/
@@ -53,7 +55,8 @@ frontend/
     features/intro/    # 시네마틱 인트로(최초 방문 1회 정책)
     features/clubmatch/setup/ # 청백전 단계형 생성 페이지(SCR-241–246): 단계 규칙 steps.ts, 저장 훅 useSetup.ts, 단계 화면 *Step.tsx. 페이지 pages/ClubMatchSetupPage.tsx, 라우트 /club-matches/new·/club-matches/:id/setup/:step
                               #   (B14) 대진 설정 = 공통 편집기(GamesStep, 미완성 경기는 useSetup gamesUi), 후보 판정 pick.ts, 시트 ../ClubSwapSheet.tsx(PickSheet, 확정 후 교체와 공용). 공통 Avatar·PersonMeta는 components/
-    features/tutorial/ # 게임형 튜토리얼: court/(경기장 StadiumCourt·원근 변환·칸), play/(SCR-102 부품·진행 규칙), progress.ts(저장 규칙), mock/(Mock 판정 서버·서버 콘텐츠 사본, mock 빌드 전용), api.ts
+    features/tutorial/ # 게임형 튜토리얼: court/(경기장 StadiumCourt·원근 변환·칸), play/(SCR-102 부품·진행 규칙), progress.ts(저장 규칙), mock/(Mock 판정 서버 — 서버 콘텐츠 파일을 직접 읽음, mock 빌드 전용), api.ts
+                       #   (CP-009) scenario/(편집기와 공유하는 시나리오 엔진·영역·타입 — tools/scenario-editor가 @scenario로 import), play/ScenarioGame.tsx(실제 경기장 재생, ?test=1&from=n 로컬 테스트 모드 — 기록 저장 안 함)
     pages/             # 라우트에 연결되는 페이지 컴포넌트
     routes/router.tsx  # 라우트 정의 (확장 지점)
     routes/guards.ts   # 접근 규칙 loader(비로그인·계정 제한·역할)

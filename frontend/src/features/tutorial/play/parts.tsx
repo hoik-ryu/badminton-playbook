@@ -3,10 +3,11 @@
 import { ArrowRight, Check, ChevronRight, Play, Search, Waves, X } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 
-// 상단 바(CMP-026 close): 경기장 위 어두운 띠 + 흰 글자. 상황 진행 n/5·점수, 재도전 표시
+// 플레이 전용 상단 바(Preview의 close 헤더 모양): 경기장 위 어두운 띠 + 흰 글자. 상황 진행 n/5·점수, 재도전 표시.
+// 공통 헤더 CMP-026(PageHeader)과 모양이 달라 별도 부품으로 둠(사용자 결정 2026-12-02 — CMP-026 표지 없음, data-part로 식별)
 export function TopBar({ course, step, goal, index, total = 5, score, retry, onExit }: { course: string; step: number; goal: string; index: number; total?: number; score: number; retry?: boolean; onExit?: () => void }) {
   return (
-    <header data-cmp="CMP-026" data-variant="close" className="relative z-[1] flex items-center gap-1.5 pr-3 pl-1 text-on-strong">
+    <header data-part="play-topbar" className="relative z-[1] flex items-center gap-1.5 pr-3 pl-1 text-on-strong">
       <button type="button" onClick={onExit} className="flex h-11 shrink-0 items-center gap-0.5 rounded-md px-2 text-caption font-bold">
         <X aria-hidden className="size-5" />
         나가기

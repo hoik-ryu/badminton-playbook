@@ -38,7 +38,7 @@ const reduce = () => typeof window !== 'undefined' && window.matchMedia?.('(pref
 export type CourtMetrics = { scale: number; minCellW: number; minCellH: number }
 
 export function StadiumCourt({
-  cols, rows = 3, mode, label, me, partner, opponents, shuttle, marks = [], ring, routes, onCell, onSkip, selected, slow, flyMs = 1100, onMetrics, interactive = true,
+  cols, rows = 3, mode, label, me, partner, opponents, shuttle, marks = [], ring, rings, routes, onCell, onSkip, selected, slow, flyMs = 1100, onMetrics, interactive = true, instant = false,
 }: {
   /** 내 편 반 코트 분할(열 × 행, 서버 grid) */
   cols: number
@@ -51,6 +51,8 @@ export function StadiumCourt({
   shuttle?: ShuttleState
   marks?: Mark[]
   ring?: Pt
+  /** (CP-009) 대응·권장 대형 위치(점선 원 여러 개, SCR-102-ST14) */
+  rings?: Pt[]
   routes?: { from: Pt; to: Pt; partner?: boolean }[]
   onCell?: (no: number) => void
   onSkip?: () => void
@@ -61,6 +63,8 @@ export function StadiumCourt({
   onMetrics?: (m: CourtMetrics) => void
   /** 정적 보기에서도 칸 누름 영역(선택 대기)을 그릴지 */
   interactive?: boolean
+  /** (CP-009) 시나리오 재생: 위치를 프레임마다 직접 받으므로 CSS 이동 효과·셔틀 자체 비행을 끔(엔진이 시각별 위치를 계산) */
+  instant?: boolean
 }) {
   const boxRef = useRef<HTMLDivElement>(null)
   const [fit, setFit] = useState({ s: 0, left: 0, top: 0, bh: 0 })
@@ -146,7 +150,7 @@ export function StadiumCourt({
   })()
 
   return (
-    <div ref={boxRef} className="sc-box" onClick={mode === 'playing' ? onSkip : undefined} data-cmp="CMP-046" data-mode={mode} data-grid={gridOn ? `grid-${cols}x${rows}` : 'none'} data-slow={slow ? 'true' : undefined}>
+    <div ref={boxRef} className="sc-box" onClick={mode === 'playing' ? onSkip : undefined} data-cmp="CMP-046" data-mode={mode} data-grid={gridOn ? `grid-${cols}x${rows}` : 'none'} data-slow={slow ? 'true' : undefined} data-instant={instant ? 'true' : undefined}>
       <div className="sc-stage" style={{ width: STADIUM.w * fit.s, height: STADIUM.h * fit.s, left: fit.left, top: fit.top, visibility: fit.s ? 'visible' : 'hidden' }} role={mode === 'choose' ? 'group' : 'img'} aria-label={label}>
         <img className="sc-bg" src={`${BASE}${STADIUM.src}`} alt="" aria-hidden draggable={false} />
         {/* 학습 격자·강조·판정·방향·동선(원근 변환된 SVG, 이미지 좌표계) */}
@@ -178,6 +182,7 @@ export function StadiumCourt({
             )
           })}
           {ring && (() => { const p = project(ring), u = unitScale(ring); return <ellipse className="sc-ring" cx={p[0]} cy={p[1]} rx={3.5 * u.h} ry={3.5 * u.v} /> })()}
+          {rings?.map((r, i) => { const p = project(r), u = unitScale(r); return <ellipse key={`f${i}`} className="sc-ring sc-ring-f" data-testid="formation-ring" cx={p[0]} cy={p[1]} rx={3.5 * u.h} ry={3.5 * u.v} /> })}
           {routes?.map((r, i) => (
             <g key={i} className={`sc-rt${r.partner ? ' sc-rt-p' : ''}`}>
               <line className="sc-rt-under" {...line(r.from, r.to)} />
@@ -194,7 +199,7 @@ export function StadiumCourt({
         {opponents.map((p, i) => <Player key={`o${i}`} id={i === 0 ? 'oppF' : 'oppM'} at={p} />)}
         <Player id="partner" at={partner} bubble={choosing ? undefined : '파트너'} />
         <Player id="me" at={me} bubble={choosing ? undefined : '나'} self />
-        {shuttle && <Shuttle target={shuttle} ms={flyMs} />}
+        {shuttle && <Shuttle target={shuttle} ms={instant ? 0 : flyMs} />}
         {/* "이 영역으로 이동" 안내(선택 칸 주변, 번호와 겹치지 않게) */}
         {gridOn && goAt && <span className={`sc-go${goAt.compact ? ' sc-go-sm' : ''}`} data-on={choosing ? 'true' : 'false'} aria-hidden style={{ left: pctX(goAt.x), top: pctY(goAt.y) }}>이 영역으로 이동</span>}
         {/* 칸 누름 영역(맨 위, 칸 전체가 누름 대상) */}
@@ -237,7 +242,7 @@ function Shuttle({ target, ms }: { target: ShuttleState; ms: number }) {
   const from = useRef<ShuttleState>(target)
   useEffect(() => {
     const a = from.current, b = target
-    if (reduce() || (a.at[0] === b.at[0] && a.at[1] === b.at[1] && a.h === b.h)) { setCur(b); from.current = b; return }
+    if (reduce() || ms <= 0 || (a.at[0] === b.at[0] && a.at[1] === b.at[1] && a.h === b.h)) { setCur(b); from.current = b; return }
     const t0 = performance.now(), peak = Math.max(a.h, b.h) + 6
     let raf = 0
     const tick = (t: number) => {

@@ -11,6 +11,7 @@ import {
   type ProgressMap,
   type ReviewSituation,
   type RunResult,
+  type RunReview,
   type StageSave,
   type TutorialCourses,
 } from '../features/tutorial/api'
@@ -50,6 +51,8 @@ function Result({ stageId, runId }: { stageId: string; runId: string }) {
   const [courses, setCourses] = useState<Load<TutorialCourses>>({ kind: 'loading' })
   const [progress, setProgress] = useState<Load<ProgressMap>>({ kind: 'loading' })
   const [review, setReview] = useState<Load<ReviewSituation[]>>({ kind: 'loading' })
+  // (CP-009) 시나리오 형식: 틀린 문제의 제목·질문·정답 칸·정답 해설(경기장 재생 대신 글로 복습)
+  const [scenarioReview, setScenarioReview] = useState<RunReview['scenarioReview']>(undefined)
   const saving = useRef(false)
   const prevChecked = useRef(false)
 
@@ -85,7 +88,9 @@ function Result({ stageId, runId }: { stageId: string; runId: string }) {
   const loadReview = useCallback(async () => {
     setReview({ kind: 'loading' })
     try {
-      setReview({ kind: 'ok', value: (await getTutorialRun(runId)).review })
+      const r = await getTutorialRun(runId)
+      setScenarioReview(r.scenarioReview)
+      setReview({ kind: 'ok', value: r.review })
     } catch {
       setReview({ kind: 'error' })
     }
@@ -187,7 +192,7 @@ function Result({ stageId, runId }: { stageId: string; runId: string }) {
               </section>
             )}
             {run.wrong.length > 0 && (
-              <WrongList wrong={run.wrong} review={review} cols={meta?.course.grid.cols ?? 2} rows={meta?.course.grid.rows ?? 3} saved={saved} onReload={() => void loadReview()} />
+              <WrongList wrong={run.wrong} review={review} scenario={scenarioReview} cols={meta?.course.grid.cols ?? 2} rows={meta?.course.grid.rows ?? 3} saved={saved} onReload={() => void loadReview()} />
             )}
           </>
         )}
@@ -286,7 +291,7 @@ function SaveError({ recovery, stageId, runId, onRetry, inline = false }: { reco
   )
 }
 
-function WrongList({ wrong, review, cols, rows, saved, onReload }: { wrong: RunResult['wrong']; review: Load<ReviewSituation[]>; cols: number; rows: number; saved: boolean; onReload: () => void }) {
+function WrongList({ wrong, review, scenario, cols, rows, saved, onReload }: { wrong: RunResult['wrong']; review: Load<ReviewSituation[]>; scenario?: RunReview['scenarioReview']; cols: number; rows: number; saved: boolean; onReload: () => void }) {
   const [open, setOpen] = useState<number | null>(null)
   return (
     <section data-testid="wrong" aria-label="틀린 상황" className="tu-divider border-t pt-3">
@@ -294,6 +299,7 @@ function WrongList({ wrong, review, cols, rows, saved, onReload }: { wrong: RunR
       <ul className="m-0 list-none p-0">
         {wrong.map((w) => {
           const item = review.kind === 'ok' ? review.value.find((r) => r.no === w.no) : undefined
+          const sItem = scenario?.find((r) => r.no === w.no)
           return (
             <li key={w.no}>
               <button
@@ -312,7 +318,15 @@ function WrongList({ wrong, review, cols, rows, saved, onReload }: { wrong: RunR
                 </span>
               </button>
               {open === w.no &&
-                (item ? (
+                (sItem ? (
+                  <div data-testid="scenario-review" className="grid gap-1 border-b border-line/40 py-2">
+                    <p className="m-0 text-body font-bold">{sItem.title}</p>
+                    <p className="m-0 text-caption text-ink-muted">{sItem.prompt}</p>
+                    <p className="m-0 text-caption">
+                      <b className="text-success-fg">정답 {sItem.correct.join('·')}번 칸</b> {sItem.correctReason}
+                    </p>
+                  </div>
+                ) : item ? (
                   <InlineReplay item={item} cols={cols} rows={rows} />
                 ) : review.kind === 'error' ? (
                   <p role="alert" className="m-0 flex items-center justify-between gap-2 py-2 text-caption text-danger-fg">

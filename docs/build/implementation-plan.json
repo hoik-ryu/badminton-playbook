@@ -530,7 +530,7 @@
       "id": "B3",
       "title": "튜토리얼 플레이·결과 — 기존 구현 확인",
       "kind": "ui",
-      "goal": "SCR-102·103의 기존 구현과 AC 증거를 E2로 올린다(코드 변경은 테스트만)",
+      "goal": "SCR-102·103의 기존 구현과 AC 증거를 E2로 올린다(코드 변경은 테스트만) (CP-009) 튜토리얼 콘텐츠 로컬 편집기 연동: 시나리오 형식(scenario-v1)을 기존 형식과 병행(서버 검사·판정·공개 응답 분리), 로컬 전용 저장 API(검증·백업·지문 충돌·재시작 없는 반영), 공통 재생 엔진으로 실제 원근 경기장 재생·연속 승계, 진행 기록 없는 로컬 테스트 모드, Mock이 서버 원본을 직접 읽음, 편집기(tools/scenario-editor) 저장·실제 게임 테스트 연결.",
       "screens": [
         "SCR-102",
         "SCR-103"
@@ -548,7 +548,11 @@
         "AC-115",
         "AC-116",
         "AC-117",
-        "AC-119"
+        "AC-119",
+        "AC-185",
+        "AC-186",
+        "AC-187",
+        "AC-188"
       ],
       "stories": [
         "US-024"
@@ -598,22 +602,84 @@
           "depends_on": [
             "B3-T1"
           ]
+        },
+        {
+          "id": "B3-T3",
+          "layer": "be",
+          "title": "(CP-009) 콘텐츠 두 형식 지원(scenario-v1 검사·판정·공개 응답에서 판정 데이터 제외), 파일 변경 감지 캐시, 로컬 전용 저장·삭제·목록 API(APP_ENV=local, 백업·원자적 쓰기·지문 충돌·레지스트리 갱신)",
+          "refs": [
+            "AC-185",
+            "AC-186",
+            "AC-117"
+          ]
+        },
+        {
+          "id": "B3-T4",
+          "layer": "fe",
+          "title": "(CP-009) 공통 재생 엔진(정규화 좌표·분할·이벤트·질문 정지·승계)을 frontend/src/features/tutorial/scenario로 두고 편집기와 같이 사용, Mock이 서버 원본 콘텐츠를 직접 읽음",
+          "refs": [
+            "AC-185",
+            "AC-116"
+          ],
+          "depends_on": [
+            "B3-T3"
+          ]
+        },
+        {
+          "id": "B3-T5",
+          "layer": "fe",
+          "title": "(CP-009) 시나리오 형식 스테이지 재생(원근 경기장 좌표 변환·높이·원근 크기, 6/9분할, 판정·피드백·대형·최종 대형·연속 승계)과 로컬 테스트 모드(잠금 무시·기록 저장 안 함)",
+          "refs": [
+            "AC-185",
+            "AC-187"
+          ],
+          "depends_on": [
+            "B3-T4"
+          ]
+        },
+        {
+          "id": "B3-T6",
+          "layer": "fe",
+          "title": "(CP-009) 편집기 제품 저장(스테이지 단위, 결과·실패 원인 표시)·실제 게임에서 테스트 연결",
+          "refs": [
+            "AC-188",
+            "AC-186"
+          ],
+          "depends_on": [
+            "B3-T5"
+          ]
         }
       ],
       "paths": {
         "allow": [
           "frontend/src/features/tutorial/engine/*.test.ts",
-          "frontend/src/features/tutorial/content/*.test.ts"
+          "frontend/src/features/tutorial/content/*.test.ts",
+          "backend/app/modules/tutorial/**",
+          "backend/tests/modules/test_tutorial*.py",
+          "frontend/src/features/tutorial/**",
+          "frontend/src/pages/StagePlayPage.tsx",
+          "frontend/src/pages/StagePlayPage.test.tsx",
+          "frontend/src/pages/StageResultPage.tsx",
+          "frontend/src/pages/StageResultPage.test.tsx",
+          "frontend/src/styles/tutorial.css",
+          "frontend/vite.config.ts",
+          "frontend/tsconfig.app.json",
+          "tools/scenario-editor/**"
         ],
         "shared": []
       },
-      "risk_tags": [],
+      "risk_tags": [
+        "data_loss",
+        "permission",
+        "security"
+      ],
       "approval": "auto",
       "done_criteria": [
         "현재(adopt, 검증 아님) E1 4개·E0 1개 / E2 0개 → 목표 E2(위험 AC는 E3, 프로필 evidence)",
         "test-fe·test-be·lint·typecheck·build 통과(test-db는 Docker 없으면 not_run, 통과로 세지 않음)",
         "배치 AC 전부 목표 증거 수준 충족(adopt-register로 imported 등록 후 verify)",
-        "(r4) 튜토리얼 r7 AC-111–117·119(기존 구현, 서버 판정 포함)를 같은 방식으로 E2 확인"
+        "(r4) 튜토리얼 r7 AC-111–117·119(기존 구현, 서버 판정 포함)를 같은 방식으로 E2 확인",
+        "(CP-009) AC-185–188 E2(태그 테스트), 실제 브라우저 전체 흐름(편집기 저장 → 실제 게임 재현) 확인"
       ],
       "test_plan": [
         {
@@ -666,6 +732,22 @@
         },
         {
           "ac": "AC-119",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-185",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-186",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-187",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-188",
           "kind": "integration"
         }
       ]

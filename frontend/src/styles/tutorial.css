@@ -77,6 +77,8 @@
 .sc-mv { transition: left var(--sc-move, 600ms) ease-in-out, top var(--sc-move, 600ms) ease-in-out, width var(--sc-move, 600ms) ease-in-out, height var(--sc-move, 600ms) ease-in-out; }
 .sc-box[data-slow='true'] { --sc-move: 1200ms; }
 @media (prefers-reduced-motion: reduce) { .sc-mv { transition: none !important; } }
+/* (CP-009) 시나리오 재생: 엔진이 프레임마다 위치를 주므로 CSS 이동 효과 없음 */
+.sc-box[data-instant='true'] .sc-mv { transition: none; }
 .sc-pl { z-index: 2; pointer-events: none; user-select: none; }
 .sc-shadow { z-index: 1; border-radius: 50%; background: color-mix(in srgb, var(--color-text-primary) 28%, transparent); }
 .sc-shadow-me { background: color-mix(in srgb, var(--color-court-line) 55%, transparent); box-shadow: 0 0 0 2px var(--color-court-line); }

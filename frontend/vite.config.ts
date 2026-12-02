@@ -1,7 +1,7 @@
 /// <reference types="vitest/config" />
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig, loadEnv, searchForWorkspaceRoot } from 'vite'
 
 // /api·/health 는 백엔드로 프록시합니다(같은 출처 → httpOnly 세션 쿠키가 그대로 동작).
 // 카카오 Redirect URI(http://localhost:5173/api/auth/kakao/callback)도 이 프록시를 거쳐 FastAPI로 갑니다.
@@ -18,6 +18,8 @@ export default defineConfig(({ mode }) => {
         '/api': { target },
         '/health': { target },
       },
+      // (CP-009) Mock 모드가 서버 튜토리얼 원본(등록부·콘텐츠)을 사본 없이 직접 읽음 — 그 폴더만 읽기 허용
+      fs: { allow: [searchForWorkspaceRoot(process.cwd()), '../backend/app/modules/tutorial'] },
     },
     test: {
       environment: 'jsdom',

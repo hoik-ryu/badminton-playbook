@@ -30,7 +30,7 @@ stages:
 
   planning:
     status: approved   # locked | not_started | in_progress | awaiting_approval | approved | outdated
-    revision: 19
+    revision: 20
     based_on_discovery_revision: 6
     artifacts:
       - docs/planning/02-prd.md
@@ -43,13 +43,13 @@ stages:
       at: null
       hashes: {}
     approved:
-      revision: 19
-      at: "2026-12-01T04:41:12Z"
+      revision: 20
+      at: "2026-12-02T02:10:20Z"
       hashes:
-        docs/planning/02-prd.md: f16d9af5718681faac830db63c86bae6b63a4e7e670ca9e471cd11338135d057
-        docs/planning/03-user-stories.md: 5931dc6f75738ab0eb9001d7bb3c54f7e9580225126ecc94712ee9c41c4adbc1
-        docs/planning/04-user-flows.md: adf80f3455deeed81f8ea5bd0c2fe6a31dddd134d1b1bb39fb6a3bebf9daa77c
-        docs/planning/05-acceptance-criteria.md: cf6ce9bd0483dc4aaac6db338890828b4e16678e08490f5d819acf0a951e7cfc
+        docs/planning/02-prd.md: b760fe2437164748a5aefbd94dcb18c100447111f7d68e94c86c929e9c493102
+        docs/planning/03-user-stories.md: e2d806b0ee01b56bf07163e2fde4aa3940485aada026979b661961c9e71777ad
+        docs/planning/04-user-flows.md: f969f5d0115a583c7a2e4b742aa055635042de385bc473409f07f2d6c7b84019
+        docs/planning/05-acceptance-criteria.md: 1756396171c528aa5e48b3720ca41fa81b5e802b27c6a8189a18372843e0e1c0
 
   design:
     status: not_started   # locked | not_started  (Milestone 2 이후. planning 승인으로만 잠금 해제)
@@ -130,4 +130,7 @@ history:
   - { at: "2026-12-01T04:41:12Z", stage: planning, event: reopened, revision: 18, note: "T9 재개: [CP-006 최종 통합 승인 2026-12-01T04:41:12Z · 묶음 8e17c573e84b] 사용자 선택(질문 답변 원문): \"CP-006 최종 통합 승인 (Recommended)\" (패키지 기획 개정 반영을 위한 재개). r18 승인(2026-12-01T02:05:15Z) 무효화, 이전 승인 해시 02=7bdbdb9c… 03=a1cbc1c0… 04=5a83e105… 05=b980c5a5…. design locked. 승인 후 변경된 파일: 02-prd.md, 03-user-stories.md, 04-user-flows.md, 05-acceptance-criteria.md", src: engine }
   - { at: "2026-12-01T04:41:12Z", stage: planning, event: submitted, revision: 19, note: "CP-006 최종 통합 승인 묶음의 기획 r19 제출. FR 24·US 24·FLOW 8·AC 180, 추적성 미해결 1건. 제출 해시 02=f16d9af5… 03=5931dc6f… 04=adf80f34… 05=cf6ce9bd…", src: engine }
   - { at: "2026-12-01T04:41:12Z", stage: planning, event: approved, revision: 19, note: "[CP-006 최종 통합 승인 2026-12-01T04:41:12Z · 묶음 8e17c573e84b] 사용자 선택(질문 답변 원문): \"CP-006 최종 통합 승인 (Recommended)\". 제출 스냅샷(r19, 2026-12-01T04:41:12Z)과 일치 확인", src: engine }
+  - { at: "2026-12-02T02:10:20Z", stage: planning, event: reopened, revision: 19, note: "T9 재개: [CP-009 최종 통합 승인 2026-12-02T02:10:20Z · 묶음 82c357ae27e5] CP-009 최종 승인 (Recommended) (패키지 기획 개정 반영을 위한 재개). r19 승인(2026-12-01T04:41:12Z) 무효화, 이전 승인 해시 02=f16d9af5… 03=5931dc6f… 04=adf80f34… 05=cf6ce9bd…. design locked. 승인 후 변경된 파일: 02-prd.md, 03-user-stories.md, 04-user-flows.md, 05-acceptance-criteria.md", src: engine }
+  - { at: "2026-12-02T02:10:20Z", stage: planning, event: submitted, revision: 20, note: "CP-009 최종 통합 승인 묶음의 기획 r20 제출. FR 24·US 24·FLOW 8·AC 184, 추적성 미해결 1건. 제출 해시 02=b760fe24… 03=e2d806b0… 04=f969f5d0… 05=17563961…", src: engine }
+  - { at: "2026-12-02T02:10:20Z", stage: planning, event: approved, revision: 20, note: "[CP-009 최종 통합 승인 2026-12-02T02:10:20Z · 묶음 82c357ae27e5] CP-009 최종 승인 (Recommended). 제출 스냅샷(r20, 2026-12-02T02:10:20Z)과 일치 확인", src: engine }
   # - { at: "", stage: discovery, event: started | submitted | changes_requested | approved | reopened | outdated | generated, revision: 0, note: "" }

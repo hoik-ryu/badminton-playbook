@@ -15,13 +15,21 @@
 
 import hashlib
 import json
-from functools import lru_cache
+import threading
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any, cast
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.modules.tutorial import registry as registry_module
 from app.modules.tutorial.registry import Registry, get_registry
+from app.modules.tutorial.scenario import (
+    SCENARIO_FORMAT,
+    ScenarioStage,
+    scenario_hash,
+    validate_scenario,
+)
 
 CONTENT_DIR = Path(__file__).with_name("content")
 
@@ -95,8 +103,24 @@ def cell_center(cell: int, cols: int, rows: int = 3) -> list[float]:
     return [round(w * c + w / 2, 2), round(NET_Y + h * r + h / 2, 2)]
 
 
-def content_hash(stage: StageContent) -> str:
+AnyStage = StageContent | ScenarioStage  # (CP-009) 두 형식 병행(ASM-034 r20)
+
+
+def item_count(stage: AnyStage) -> int:
+    """상황(기존 형식) 또는 문제(시나리오 형식) 수."""
+    return len(stage.problems) if isinstance(stage, ScenarioStage) else len(stage.situations)
+
+
+def parse_stage(raw: dict[str, Any]) -> AnyStage:
+    if raw.get("format") == SCENARIO_FORMAT:
+        return ScenarioStage.model_validate(raw)
+    return StageContent.model_validate(raw)
+
+
+def content_hash(stage: AnyStage) -> str:
     """콘텐츠 지문(회차 중 콘텐츠가 바뀌었는지 감지). 같은 내용이면 같은 값."""
+    if isinstance(stage, ScenarioStage):
+        return scenario_hash(stage)
     canonical = json.dumps(stage.model_dump(mode="json", by_alias=True), sort_keys=True)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
 
@@ -109,7 +133,7 @@ def _my_half(p: list[float]) -> bool:
     return 0 <= p[0] <= COURT_W and NET_Y <= p[1] <= COURT_L
 
 
-def validate_content(registry: Registry, stages: dict[str, StageContent]) -> list[str]:
+def validate_content(registry: Registry, stages: Mapping[str, AnyStage]) -> list[str]:
     """AC-117 + 좌표·번호 정합성. 문제 목록(비어 있으면 통과)."""
     errors: list[str] = []
     if set(stages) != set(registry.stages):
@@ -125,6 +149,9 @@ def validate_content(registry: Registry, stages: dict[str, StageContent]) -> lis
         n_cells = course.cells
         if (st.id, st.course, st.no, st.version) != (reg.id, reg.course, reg.no, reg.version):
             e(f"{sid}: id/course/no/version must match registry ({reg})")
+        if isinstance(st, ScenarioStage):  # (CP-009) 시나리오 형식 검사(AC-117 r20)
+            errors.extend(validate_scenario(st, reg.situations))
+            continue
         if len(st.situations) != reg.situations:
             e(f"{sid}: {len(st.situations)} situations, registry says {reg.situations}")
         if [s.no for s in st.situations] != list(range(1, len(st.situations) + 1)):
@@ -184,10 +211,10 @@ def validate_content(registry: Registry, stages: dict[str, StageContent]) -> lis
     return errors
 
 
-def load_stage_files(content_dir: Path) -> dict[str, StageContent]:
-    out: dict[str, StageContent] = {}
+def load_stage_files(content_dir: Path) -> dict[str, AnyStage]:
+    out: dict[str, AnyStage] = {}
     for f in sorted(content_dir.glob("*.json")):
-        st = StageContent.model_validate(json.loads(f.read_text(encoding="utf-8")))
+        st = parse_stage(json.loads(f.read_text(encoding="utf-8")))
         if f.stem != st.id:
             raise ValueError(f"{f.name}: file name must be <stage id>.json")
         if st.id in out:
@@ -196,11 +223,37 @@ def load_stage_files(content_dir: Path) -> dict[str, StageContent]:
     return out
 
 
-@lru_cache
+_CACHE: dict[str, Any] = {}
+_LOCK = threading.Lock()
+
+
+def content_signature() -> tuple[tuple[str, int, int], ...]:
+    """(CP-009) 등록부·콘텐츠 파일 이름·수정 시각·크기. 바뀌면 다시 읽음(AC-186)."""
+    files = [registry_module.REGISTRY_PATH, *sorted(CONTENT_DIR.glob("*.json"))]
+    out = []
+    for f in files:
+        st = f.stat()
+        out.append((str(f), st.st_mtime_ns, st.st_size))
+    return tuple(out)
+
+
+def get_stages() -> dict[str, AnyStage]:
+    """서버 콘텐츠(검사 통과): id → StageContent | ScenarioStage. 형식·정합성 오류면 ValueError.
+    파일이 바뀌면 다음 호출에서 다시 읽고 검사합니다(로컬 편집기 저장 반영, AC-186). 로컬 저장 API는
+    쓰기 전에 같은 검사를 하므로 잘못된 파일이 쓰이지 않습니다."""
+    sig = content_signature()
+    with _LOCK:
+        if _CACHE.get("sig") == sig:
+            return _CACHE["stages"]  # type: ignore[no-any-return]
+        stages = load_stage_files(CONTENT_DIR)
+        errors = validate_content(get_registry(), stages)
+        if errors:
+            raise ValueError("tutorial content invalid:\n" + "\n".join(errors))
+        _CACHE.update(sig=sig, stages=stages)
+        return stages
+
+
 def get_content() -> dict[str, StageContent]:
-    """서버 콘텐츠(검사 통과한 것만). 형식·정합성 오류면 ValueError(잘못된 콘텐츠로 판정 안 함)."""
-    stages = load_stage_files(CONTENT_DIR)
-    errors = validate_content(get_registry(), stages)
-    if errors:
-        raise ValueError("tutorial content invalid:\n" + "\n".join(errors))
-    return stages
+    """기존 호출부 호환용 이름(get_stages와 같은 값). (CP-009) 값에는 시나리오 형식(ScenarioStage)도
+    들어 있으므로 형식에 따라 다르게 다루는 곳은 isinstance로 확인합니다(router.py)."""
+    return cast("dict[str, StageContent]", get_stages())

@@ -8,7 +8,6 @@
 import json
 import re
 from dataclasses import dataclass
-from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -117,6 +116,15 @@ def load_registry(raw: dict[str, Any]) -> Registry:
     return Registry(courses, stages, int(raw["passNumerator"]), int(raw["passDenominator"]))
 
 
-@lru_cache
+_CACHE: dict[str, Any] = {}
+
+
 def get_registry() -> Registry:
-    return load_registry(json.loads(REGISTRY_PATH.read_text(encoding="utf-8")))
+    """(CP-009) 등록부 파일이 바뀌면 다시 읽음(로컬 편집기 저장을 재시작 없이 반영, AC-186)."""
+    st = REGISTRY_PATH.stat()
+    sig = (str(REGISTRY_PATH), st.st_mtime_ns, st.st_size)
+    if _CACHE.get("sig") != sig:
+        _CACHE.update(
+            sig=sig, reg=load_registry(json.loads(REGISTRY_PATH.read_text(encoding="utf-8")))
+        )
+    return _CACHE["reg"]  # type: ignore[no-any-return]
