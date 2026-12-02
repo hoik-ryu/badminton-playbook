@@ -1,0 +1,9 @@
+{
+  // 배포 빌드 전용 타입 검사(pnpm build): 테스트 파일은 빼고 앱 코드만. 테스트는 저장소 밖 경로(backend 콘텐츠 JSON)를
+  // 읽으므로 frontend/만 올리는 배포 빌드에서 빠지면 실패할 수 있음. 테스트 코드 타입 검사는 그대로
+  // `pnpm typecheck`(tsc -b, tsconfig.app.json — 테스트 포함)와 make check·CI에서 함
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": { "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.build.tsbuildinfo", "noEmit": true },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/test/**"]
+}

@@ -13,7 +13,13 @@ class Base(DeclarativeBase):
 
 @lru_cache
 def get_engine() -> Engine:
-    return create_engine(get_settings().database_url, pool_pre_ping=True)
+    settings = get_settings()
+    if settings.vercel:
+        # 서버리스: 인스턴스마다 작은 풀(Neon 권장 1–2), 오래 쉰 연결은 다시 열기
+        return create_engine(
+            settings.database_url, pool_pre_ping=True, pool_size=1, max_overflow=1, pool_recycle=300
+        )
+    return create_engine(settings.database_url, pool_pre_ping=True)
 
 
 @lru_cache

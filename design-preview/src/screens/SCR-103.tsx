@@ -16,10 +16,26 @@ type Data = {
   stateId: string; course: string; step: number; goal: string; score: number; best: number; bestNew: boolean
   passed: boolean; saving?: boolean; saveError?: boolean; wrong: Wrong[]; prog?: { course: [number, number]; overall: [number, number] }
   next?: string; retry: string; list: string; stageKey?: string
+  /** (CP-011) 교육 과정: 문제 수·통과 점수·문제별 결과(문제 정답 여부와 세부 판정을 구분, AC-208) */
+  total?: number; need?: number; unit?: string; details?: Detail[]
 }
+type Detail = { no: number; title: string; kind: 'correct' | 'near' | 'wrong'; note?: string; checkpoints?: boolean[] }
+const LESSON: Detail[] = [
+  { no: 1, title: '기술 판별 · 스매시', kind: 'correct' },
+  { no: 2, title: '궤적 고르기 · 드롭', kind: 'correct' },
+  { no: 3, title: '복식 서브 규칙(여러 개)', kind: 'near', note: '고른 답은 맞았지만 1개를 빠뜨림 · 다시 골라 정답 확인' },
+  { no: 4, title: '대형 고르기', kind: 'correct' },
+  { no: 5, title: '서브 판정(서버+위치)', kind: 'correct' },
+  { no: 6, title: '선수 고르기', kind: 'correct' },
+  { no: 7, title: '서브 후 3구(순서)', kind: 'wrong', note: '3단계 중 2단계 맞음', checkpoints: [true, false, true] },
+  { no: 8, title: '규칙 · 한 게임 점수', kind: 'correct' },
+]
 
 export function Scr103({ stateId }: { stateId: string }) {
   if (stateId === 'SCR-103-FLOW') return <FlowResultView />
+  if (stateId === 'SCR-103-ST8') {
+    return <View d={{ stateId, course: '초보', step: 2, goal: '기술 이해', score: 6, best: 6, bestNew: true, passed: true, wrong: [], prog: { course: [2, 6], overall: [5, 12] }, next: '#SCR-102/SCR-102-ST16/mobile', retry: '#SCR-102/SCR-102-ST16/mobile', list: '#SCR-101/SCR-101-ST1/mobile', total: 8, need: 6, unit: '장', details: LESSON }} />
+  }
   const failed = stateId === 'SCR-103-ST7'
   const d = failed ? R.fail : R.pass
   return (
@@ -73,19 +89,19 @@ function View({ d }: { d: Data }) {
         <main className="flex flex-1 flex-col px-5">
           <section data-testid="score" className="grid justify-items-center gap-2 pt-2 pb-[18px] text-center">
             <p className="text-caption font-bold text-ink-accent">
-              {d.course} · {d.step}단계 {d.goal}
+              {d.course} · {d.step}{d.unit ?? '단계'} {d.goal}
             </p>
             <p className="flex items-baseline gap-1.5 tabular-nums">
               <b className="text-display leading-tight">{d.score}</b>
-              <span className="text-title font-bold text-ink-muted">/ 5</span>
+              <span className="text-title font-bold text-ink-muted">/ {d.total ?? 5}</span>
             </p>
             {d.passed ? <Pill tone="success" icon={<Check aria-hidden className="size-4" />}>통과</Pill> : <Pill tone="warning" icon={<RotateCcw aria-hidden className="size-4" />}>미통과</Pill>}
-            <p className="text-caption text-ink-muted">통과 기준: 5개 중 4개(70%)</p>
-            {!d.passed && <p className="text-body font-bold text-warning-fg">통과까지 {4 - d.score}점 남았어요</p>}
+            <p className="text-caption text-ink-muted">통과 기준: {d.total ?? 5}개 중 {d.need ?? 4}개(70%) · 첫 시도 정답만 점수</p>
+            {!d.passed && <p className="text-body font-bold text-warning-fg">통과까지 {(d.need ?? 4) - d.score}점 남았어요</p>}
           </section>
           <section data-testid="best" className={`flex items-center justify-center gap-2 py-3 ${divider}`}>
             <span className="text-caption font-bold text-ink-muted">최고 점수</span>
-            <b className="tabular-nums">{d.best} / 5</b>
+            <b className="tabular-nums">{d.best} / {d.total ?? 5}</b>
             {d.bestNew && <span className="inline-flex h-6 items-center rounded-full bg-mint-subtle px-2.5 text-caption font-bold text-ink-accent">최고 점수 갱신</span>}
           </section>
           {d.saveError && (
@@ -99,6 +115,33 @@ function View({ d }: { d: Data }) {
             <section data-testid="progress" className={`grid gap-2.5 py-3.5 ${divider}`}>
               <Bar label={`${d.course} 진행`} v={d.prog.course} scope="course" />
               <Bar label="전체 진행" v={d.prog.overall} scope="overall" />
+            </section>
+          )}
+          {d.details && (
+            <section data-testid="details" className={`pt-3 pb-2 ${divider}`}>
+              <p className="pb-1.5 text-caption font-bold text-ink-muted">문제별 결과 · 정답 {d.details.filter((x) => x.kind === 'correct').length}/{d.details.length}</p>
+              <ul className="grid gap-1">
+                {d.details.map((x) => (
+                  <li key={x.no} className="grid gap-0.5 rounded-md px-1 py-1.5" data-kind={x.kind}>
+                    <span className="flex items-center gap-2">
+                      <span className="w-5 text-caption font-bold text-ink-muted tabular-nums">{x.no}</span>
+                      <span className="min-w-0 flex-1 truncate text-body font-bold">{x.title}</span>
+                      <span className={`shrink-0 rounded-full px-2 py-0.5 text-caption font-bold ${x.kind === 'correct' ? 'bg-success-bg text-success-fg' : x.kind === 'near' ? 'bg-warning-bg text-warning-fg' : 'bg-danger-bg text-danger-fg'}`}>
+                        {x.kind === 'correct' ? '정답 · 1점' : x.kind === 'near' ? '거의 맞음 · 0점' : '오답 · 0점'}
+                      </span>
+                    </span>
+                    {(x.note || x.checkpoints) && (
+                      <span className="flex items-center gap-1.5 pl-7 text-caption text-ink-muted">
+                        {x.checkpoints?.map((ok, i) => (
+                          <span key={i} aria-label={`${i + 1}단계 ${ok ? '맞음' : '틀림'}`} className={`grid size-5 place-items-center rounded-full text-on-strong ${ok ? 'bg-success-fg' : 'bg-danger-fg'}`}>{ok ? <Check className="size-3" strokeWidth={3.2} /> : <span className="text-[11px] font-extrabold">{i + 1}</span>}</span>
+                        ))}
+                        {x.note}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <p className="pt-1 text-caption text-ink-muted">문제 점수와 세부 판정(빠뜨림·단계별 결과)은 따로 기록돼요.</p>
             </section>
           )}
           {d.wrong.length > 0 && (

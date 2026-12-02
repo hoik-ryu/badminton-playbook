@@ -28,6 +28,7 @@ class CourseInfo:
     rows: int
     description: str | None = None  # SCR-101 과정 카드 설명(Preview r3 승인 문구)
     icon: str | None = None  # 과정 장식 자산 ID(DD r6 VD-046, AST-035–037)
+    hidden: bool = False  # (CP-011, C-43) 콘텐츠 없는 과정은 목록에서 숨김(등록부 데이터)
 
     @property
     def cells(self) -> int:
@@ -89,6 +90,7 @@ def load_registry(raw: dict[str, Any]) -> Registry:
                 int(g.group(2)),
                 c.get("description"),
                 c.get("icon"),
+                bool(c.get("hidden", False)),
             )
         )
     courses = tuple(sorted(parsed, key=lambda c: c.order))
@@ -120,7 +122,13 @@ _CACHE: dict[str, Any] = {}
 
 
 def get_registry() -> Registry:
-    """(CP-009) 등록부 파일이 바뀌면 다시 읽음(로컬 편집기 저장을 재시작 없이 반영, AC-186)."""
+    """(CP-010) 원본은 DB 공개 버전(source.sync가 요청마다 맞춤).
+    아직 읽지 않았거나 DB에 공개 버전이 없으면 초기값 파일(아래, 파일이 바뀌면 다시 읽음)."""
+    from app.modules.tutorial import source
+
+    loaded = source.loaded()
+    if loaded:
+        return loaded["registry"]  # type: ignore[no-any-return]
     st = REGISTRY_PATH.stat()
     sig = (str(REGISTRY_PATH), st.st_mtime_ns, st.st_size)
     if _CACHE.get("sig") != sig:

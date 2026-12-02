@@ -4,7 +4,7 @@
   "title": "프로필 사진 화면(CP-005): 공통 Avatar 사진·셔틀콕, 프로필 시트 사진 선택·영역 조정·복원, 명단 회원 편집 삭제, Mock",
   "kind": "ui",
   "goal": "변경 계약 CP-005 화면 부분. CMP-057 Avatar에 src·셔틀콕 기본 이미지·실패 대체(VD-076 개정), 프로필 수정 시트 상단 원형 아바타+카메라 → 사진 선택/변경/기본 이미지로, 원형 영역 미리보기·위치·확대 조정(VD-088), 저장 때 프로필과 함께 반영·닫으면 미반영·실패 시 유지, 마이페이지 프로필 카드 아바타, 명단 회원 편집의 운영진 사진 삭제(이유 필수), 청백전 생성·교체 시트 Avatar에 사진 주소 전달, Mock 어댑터 같은 규칙.",
-  "plan_revision": 21,
+  "plan_revision": 23,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -551,9 +551,9 @@
     "docs/design/02-screens.md#screens": "31a0f165275c990a36ff08a2585aa8bc95b8dd2635025ecad10999455356a986",
     "docs/design/05-design-traceability.md#rows": "bdbdeb2112c58567353d5ac70a83e9dedd94af81abd3631a5041becc3be9fe66",
     "docs/build/implementation-plan.json#batches": "dad47531e8147ea639071a12504fb40c22c0fd0af20e8197092f66a8cfd6f280",
-    "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
+    "docs/design/04-ui-system.md": "433f0da12bec72406a68e9b9622b14bc8f6ad5949b59cf02ee1fe937acd3b50c",
     "docs/design/07-design-direction.md": "080594c9a892a000f425438c0e64f9157af5c9cca5dde6010bd2de9e673964d3",
-    "docs/build/ui-map.json": "e52d92019d867c0073d3088b062653d7afe051ba7d9a18448529c402723378b3",
+    "docs/build/ui-map.json": "30d16a45840a0aa9a74f2ae40f000490d09c42f1c45ae16a53744e15c33b430e",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
   },
   "warnings": [
@@ -2887,5 +2887,5 @@
     ],
     "digest": "706946f2420c981f1c42d67af3aba603adb9e441fd92435cbeecabadf18e1c1b"
   },
-  "digest": "f4cfc7b8d08fbb24dbf322565ddc784b0744ef8536bd22601dedbe8fac4a07e9"
+  "digest": "83cc568b9631aff7aae7794447c58ff5259a8da9b6f6043ce3570ae6a272c5a0"
 }

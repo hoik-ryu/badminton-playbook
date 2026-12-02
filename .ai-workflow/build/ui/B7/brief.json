@@ -4,7 +4,7 @@
   "title": "UX Spec r2·Design Direction r2 레이아웃 정합(B-04)",
   "kind": "ui",
   "goal": "FE를 승인 명세에 맞춘다: 시트 PC·모바일 공통 하단(CMP-021 presentation=bottom), PC 옆 패널·넓은 배치·왼쪽 메뉴 제거, h1 22px, 카드 그림자 제거·메뉴 목록 Flat, FE 토큰 600px. 새 부품·토큰 없음. (CP-007) 명단(SCR-211)·역할 관리(SCR-232) 목록을 공통 레이아웃·운영 홈 표현(카드 묶음·민트 아이콘 섹션 제목·아바타 행)으로 맞춤, 목록 카드 행 공통 클래스. (CP-008) 청백전 배너(SCR-111) AST-082 교체본 반영·모서리 보정 예외 제거(공통 .tab-banner), 회원 인증(SCR-231) 목록을 같은 카드 안 목록 표현(상태 배지와 조작 버튼 분리)으로 맞춤.",
-  "plan_revision": 21,
+  "plan_revision": 23,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -445,9 +445,9 @@
     "docs/design/02-screens.md#screens": "d5ee49cda4b2d8df4097522abd13e9439dd6ce0f9e00faf6b408bb1005bc1f34",
     "docs/design/05-design-traceability.md#rows": "0b5f44d6b1246433fc64ba064b5eaaba6e58cb86ccaf01681ca85f456f99808a",
     "docs/build/implementation-plan.json#batches": "799a8d4836f76691e95873f90d937e7322c9770d6a60e1192ff47a22d740774a",
-    "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
+    "docs/design/04-ui-system.md": "433f0da12bec72406a68e9b9622b14bc8f6ad5949b59cf02ee1fe937acd3b50c",
     "docs/design/07-design-direction.md": "080594c9a892a000f425438c0e64f9157af5c9cca5dde6010bd2de9e673964d3",
-    "docs/build/ui-map.json": "e52d92019d867c0073d3088b062653d7afe051ba7d9a18448529c402723378b3",
+    "docs/build/ui-map.json": "30d16a45840a0aa9a74f2ae40f000490d09c42f1c45ae16a53744e15c33b430e",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
   },
   "warnings": [
@@ -4232,5 +4232,5 @@
     ],
     "digest": "3abcc4a5f7a54c31ccc990150d2ec2f52193ee46f0d4b07ce7ddb7a37494e0f6"
   },
-  "digest": "f07977570509c0d8773a4a037762aa70ff73c4fa4988730e32404ed11994b8aa"
+  "digest": "4f727941b71d8e5733c36b2aac11393b3872e7a2248e59b34320cce3a2d9308c"
 }

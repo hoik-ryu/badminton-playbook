@@ -191,6 +191,9 @@ def test_nfr_006_no_per_situation_data(make_client: Factory, db: Session) -> Non
         "passed",
         "best",
         "first_passed_at",
+        # (CP-010, C-42) 결과가 나온 콘텐츠 버전(개인 정보·선택 기록 아님)
+        "best_version",
+        "first_passed_version",
         "updated_at",
     }
     # 회차 표에도 고른 칸 번호 열은 없음 — 첫 판정(c/a/w/-)만 임시 보관(사용자 결정 2026-11-20)
@@ -199,6 +202,7 @@ def test_nfr_006_no_per_situation_data(make_client: Factory, db: Session) -> Non
         "user_id",
         "stage_id",
         "content_hash",
+        "content_version",  # (CP-010) 회차를 시작한 공개 콘텐츠 버전
         "first_verdicts",
         "created_at",
         "expires_at",

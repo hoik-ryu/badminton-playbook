@@ -36,9 +36,13 @@ const BASE = import.meta.env.BASE_URL
 const reduce = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 export type CourtMetrics = { scale: number; minCellW: number; minCellH: number }
+export type CourtHighlight = { rect: [number, number, number, number]; tone: 'mint' | 'blue' | 'warn' | 'danger'; label?: string; dashed?: boolean }
+export type PickId = 'me' | 'partner' | 'opp0' | 'opp1'
+const PICK_LABEL: Record<PickId, string> = { me: '나', partner: '파트너', opp0: '상대 A', opp1: '상대 B' }
 
 export function StadiumCourt({
   cols, rows = 3, mode, label, me, partner, opponents, shuttle, marks = [], ring, rings, routes, onCell, onSkip, selected, slow, flyMs = 1100, onMetrics, interactive = true, instant = false,
+  highlights, path, pickPlayers, hideGrid = false,
 }: {
   /** 내 편 반 코트 분할(열 × 행, 서버 grid) */
   cols: number
@@ -65,10 +69,18 @@ export function StadiumCourt({
   interactive?: boolean
   /** (CP-009) 시나리오 재생: 위치를 프레임마다 직접 받으므로 CSS 이동 효과·셔틀 자체 비행을 끔(엔진이 시각별 위치를 계산) */
   instant?: boolean
+  /** (CP-011, AC-207) 코트 강조: 코트 단위 사각형(x0,y0,x1,y1) + 색조·이름표·점선(유효 범위) */
+  highlights?: CourtHighlight[]
+  /** (CP-011, AC-198) 셔틀 궤적선(코트 단위 점, 바닥 투영) */
+  path?: Pt[]
+  /** (CP-011, AC-202·203) 선수 고르기: 누를 수 있는 선수(점선 원), 선택·판정 표시 */
+  pickPlayers?: { ids: PickId[]; selected?: string; marks?: Partial<Record<PickId, 'correct' | 'wrong'>>; onPick?: (id: PickId) => void }
+  /** (CP-011) 교육 단계: 선택 대기가 아니어도 번호 격자를 숨김 */
+  hideGrid?: boolean
 }) {
   const boxRef = useRef<HTMLDivElement>(null)
   const [fit, setFit] = useState({ s: 0, left: 0, top: 0, bh: 0 })
-  const gridOn = mode !== 'playing'
+  const gridOn = mode !== 'playing' && !hideGrid
   const cs = cells(cols, rows)
 
   // 이미지 비율 그대로(왜곡 없음): focus 범위(상대 머리 ~ 가까운 엔드라인)가 상자에 들어오도록 맞추고, 벽·바닥 여분은 잘림
@@ -168,6 +180,18 @@ export function StadiumCourt({
             </g>
           )}
           {gridOn && !choosing && numEls}
+          {highlights?.map((h, i) => {
+            const [x0, y0, x1, y1] = h.rect
+            const mid: Pt = [(x0 + x1) / 2, (y0 + y1) / 2]
+            const c = project(mid), u = unitScale(mid)
+            return (
+              <g key={`hl${i}`} className={`sc-hl sc-hl-${h.tone}${h.dashed ? ' sc-hl-dash' : ''}`} data-testid="court-highlight">
+                <polygon points={poly(x0, y0, x1, y1)} />
+                {h.label && <text x={c[0]} y={c[1]} fontSize={3.4 * u.h} textAnchor="middle" dominantBaseline="central" className="sc-hl-label">{h.label}</text>}
+              </g>
+            )
+          })}
+          {path && path.length > 1 && <polyline className="sc-path" data-testid="shot-path" points={path.map((q) => project(q).join(',')).join(' ')} />}
           {marks.map((m) => {
             const c = byNo[m.cell]
             if (!c) return null
@@ -200,6 +224,16 @@ export function StadiumCourt({
         <Player id="partner" at={partner} bubble={choosing ? undefined : '파트너'} />
         <Player id="me" at={me} bubble={choosing ? undefined : '나'} self />
         {shuttle && <Shuttle target={shuttle} ms={instant ? 0 : flyMs} />}
+        {pickPlayers?.ids.map((id) => {
+          const at = id === 'me' ? me : id === 'partner' ? partner : opponents[id === 'opp0' ? 0 : 1]!
+          const [fx, fy] = project(at), hPx = PLAYER_UNITS * unitScale(at).h
+          const mk = pickPlayers.marks?.[id]
+          return (
+            <button key={id} type="button" className={`sc-pick${pickPlayers.selected === id ? ' sc-pick-on' : ''}${mk ? ` sc-pick-${mk}` : ''}`} aria-label={PICK_LABEL[id]}
+              aria-pressed={pickPlayers.selected === id} disabled={!pickPlayers.onPick} onClick={(e) => { e.stopPropagation(); pickPlayers.onPick?.(id) }} data-pick={id}
+              style={{ left: pctX(fx - hPx * 0.42), top: pctY(fy - hPx * 1.05), width: pctX(hPx * 0.84), height: pctY(hPx * 1.12) }} />
+          )
+        })}
         {/* "이 영역으로 이동" 안내(선택 칸 주변, 번호와 겹치지 않게) */}
         {gridOn && goAt && <span className={`sc-go${goAt.compact ? ' sc-go-sm' : ''}`} data-on={choosing ? 'true' : 'false'} aria-hidden style={{ left: pctX(goAt.x), top: pctY(goAt.y) }}>이 영역으로 이동</span>}
         {/* 칸 누름 영역(맨 위, 칸 전체가 누름 대상) */}

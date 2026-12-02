@@ -39,9 +39,11 @@ backend/
                        #   (B13) 확정 전 공통 편집(C-35): POST /{id}/games/manual · DELETE /{id}/games/{no}?version= · POST /{id}/games/{no}/exchange(개인전) · DELETE /{id}/games?version=, 항상 막는 규칙 _check_lineup(확정 때도), 확정 전 같은 대진은 허용·표시(_mark_draft_repeats), 0경기면 total_games 기준값 유지
                        #   member.py·member_schemas.py: 회원 조회·/api/me/record(운영진 스키마와 분리된 허용 목록, 키는 청백전 범위 p:<참가자 id>; (CP-003) matchesPlayed·recent 활동 요약). record.py: 전적·랭크 계산 + club_activity(종료된 청백전 참가 수·최근 3개)
     modules/avatar/    # (CP-005) 프로필 사진: user_avatars(256px WebP bytea·무작위 키)·user_avatar_events(감사), service.py(Pillow 검증·변환·키 일괄 조회), GET /api/avatars/{key}(승인 세션·승인 소유자만, private no-cache+ETag). 저장은 PUT /api/me/profile의 avatar 지시(한 트랜잭션), 운영진 삭제는 DELETE /api/roster/members/{id}/avatar {reason}. 본문 상한 MAX_REQUEST_BODY_BYTES(main.py BodySizeLimit)
+    modules/studio/    # (CP-010) 튜토리얼 콘텐츠 Studio API /api/studio/*: 소유자 전용(deps.py — SCENARIO_EDITOR_OWNER_USER_ID와 users.id가 같고 approved, 역할 무관, 그 밖·설정 없음 404), service.py(초안 저장 검사·기준 버전/초안 지문 409·공개·이력·복원·미리보기, 새 스테이지는 등록부 초안 자동 항목)
     modules/tutorial/  # 튜토리얼 진행(I2): tutorial_progress, 스테이지 레지스트리(stage_registry.json: 과정 intro·starter·basic·mid·high + 스테이지 `<과정>-<순번>-v<버전>`, ASM-033 — (CP-009) 프런트 Mock은 사본 없이 이 파일·content/*.json을 직접 읽음), 원자적 upsert, 서버 콘텐츠 content/<stage_id>.json + content.py(검사, AC-117 — 판정 데이터는 공개 API에 넣지 않음), GET /courses·/stages/{id}, 서버 판정 회차 tutorial_runs(첫 판정만 임시 보관, 0010 — 로컬 Compose DB만 적용)·POST /stages/{id}/runs·/runs/{id}/judge·PUT /stages/{id} {runId}·GET /runs/{id}(완료된 본인 회차). 계획은 docs/workflow-proposals/tutorial-mvp-implementation-plan.md
-                       #   (CP-009) 시나리오 형식 스테이지(format 'scenario-v1', scenario.py — 문제 최대 16개, 공개 API는 정답·피드백·후속·최종 대형 없음, 판정 뒤 공개). 콘텐츠는 파일 mtime 기준 다시 읽음(재시작 불필요)
-                       #   dev.py: 로컬 전용 콘텐츠 관리 API /api/me/tutorial/dev/*(APP_ENV=local + 운영진, 그 밖에는 404) — 검사 → .tmp/tutorial-content-backups/ 백업 → 원자적 쓰기 → 등록부 맞춤, baseHash 충돌 409, 백업 복원
+                       #   (CP-009) 시나리오 형식 스테이지(format 'scenario-v1', scenario.py — 문제 최대 16개, 공개 API는 정답·피드백·후속·최종 대형 없음, 판정 뒤 공개). (CP-010) 원본은 아래 DB 공개 버전
+                       #   (CP-010) 콘텐츠 원본 = DB tutorial_contents(키 'registry'·스테이지 ID별 초안·공개·지난 공개 이력, 0013). source.py가 요청마다 공개 버전 도장을 확인해 바뀌었을 때만 다시 읽음(재시작·재배포 없이 반영). DB에 공개 버전이 없으면(새 DB·단위 테스트) stage_registry.json·content/*.json 초기값. 회차·진행 기록에 콘텐츠 버전(content_version·best_version·first_passed_version), 진행 중 새 버전은 409 content_changed
+                       #   (CP-011) 단계형 교육 스테이지(format 'scenario-v2', scenario_v2.py): 설명·시연·비교·문제·동작·학습 완료 단계 + 단계 동작(배치·자동 이동·자동 타격·셔틀·점수·랠리 결과·서브 위치·대기), 문제 유형 10종 서버 판정(복수 빠뜨림=근접·순서 지점별, 복식 서브 규칙 계산), 공개 응답에 정답·해설·문제 안 기술 이름 없음. 프런트 judge.ts와 골든 JSON(tests/golden/lesson_*.json) 일치. 등록부 과정 hidden(목록에서 숨김), Studio 새 ID 초안은 같은 과정·순번 자리를 교체
     models.py          # Alembic autogenerate용 모델 import 모음
   alembic/versions/    # 마이그레이션 (0001 = 빈 baseline)
   tests/
@@ -56,7 +58,8 @@ frontend/
     features/clubmatch/setup/ # 청백전 단계형 생성 페이지(SCR-241–246): 단계 규칙 steps.ts, 저장 훅 useSetup.ts, 단계 화면 *Step.tsx. 페이지 pages/ClubMatchSetupPage.tsx, 라우트 /club-matches/new·/club-matches/:id/setup/:step
                               #   (B14) 대진 설정 = 공통 편집기(GamesStep, 미완성 경기는 useSetup gamesUi), 후보 판정 pick.ts, 시트 ../ClubSwapSheet.tsx(PickSheet, 확정 후 교체와 공용). 공통 Avatar·PersonMeta는 components/
     features/tutorial/ # 게임형 튜토리얼: court/(경기장 StadiumCourt·원근 변환·칸), play/(SCR-102 부품·진행 규칙), progress.ts(저장 규칙), mock/(Mock 판정 서버 — 서버 콘텐츠 파일을 직접 읽음, mock 빌드 전용), api.ts
-                       #   (CP-009) scenario/(편집기와 공유하는 시나리오 엔진·영역·타입 — tools/scenario-editor가 @scenario로 import), play/ScenarioGame.tsx(실제 경기장 재생, ?test=1&from=n 로컬 테스트 모드 — 기록 저장 안 함)
+                       #   (CP-011) lesson/(단계형 엔진: types·shots(기술 궤적 프리셋, 같은 값으로 경기장·옆·위 시점)·serve(복식 서브 규칙)·areas(코트 강조·대형 프리셋)·scene(단계 장면·승계)·judge, LessonGame(SCR-102-ST16–ST28), ui/(CMP-061–066)). Studio 단계 편집기는 features/studio/lesson(미리보기 = LessonGame 그대로)
+                       #   (CP-009) scenario/(Studio와 공유하는 시나리오 엔진·영역·타입), play/ScenarioGame.tsx(실제 경기장 재생, ?test=1&from=n = Studio 초안 미리보기 — 소유자만, 기록 저장 안 함)
     pages/             # 라우트에 연결되는 페이지 컴포넌트
     routes/router.tsx  # 라우트 정의 (확장 지점)
     routes/guards.ts   # 접근 규칙 loader(비로그인·계정 제한·역할)
@@ -73,7 +76,7 @@ frontend/
 | `make dev`                     | DB 기동 → `alembic upgrade head` → 전체 서비스 실행        |
 | `make migrate`                 | 마이그레이션 적용                                          |
 | `make migration m="..."`       | 모델 변경 기반 autogenerate 리비전 생성                    |
-| `make users` / `make super-admin id=<UUID>` | 사용자 목록 / 최초 슈퍼 관리자 지정(CLI, 서버 접근자만) |
+| `make users` / `make super-admin id=<UUID>` | 사용자 목록 / 최초 슈퍼 관리자 지정(CLI, 서버 접근자만). (CP-010) Studio 소유자는 `SCENARIO_EDITOR_OWNER_USER_ID`(backend/.env)에 `make users` 첫 열 ID |
 | `make test`                    | BE/FE 단위 테스트 (DB 불필요)                              |
 | `make test-db`                 | 실제 PostgreSQL 연동 테스트 (`pytest -m db`, Docker). 호스트 실행은 `TEST_DATABASE_URL` 필수(원본 DB 차단) |
 | `sh scripts/test-db-temp.sh`   | Docker 없이 임시 PostgreSQL 테스트 DB(기본 55433 `smapsh_test`)를 새로 만들어 마이그레이션 + `pytest -m db` (product-build `test-db` 단계) |

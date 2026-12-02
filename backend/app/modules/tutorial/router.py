@@ -44,6 +44,8 @@ from sqlalchemy.orm import Session
 from app.core.errors import AppError
 from app.modules.auth.deps import DbSession, MemberUser, now_utc, verify_origin
 from app.modules.tutorial import scenario as sc
+from app.modules.tutorial import scenario_v2 as l2
+from app.modules.tutorial import source
 from app.modules.tutorial.content import (
     AnyStage,
     Situation,
@@ -55,6 +57,7 @@ from app.modules.tutorial.content import (
 from app.modules.tutorial.models import TutorialProgress, TutorialRun
 from app.modules.tutorial.registry import CourseInfo, Registry, StageInfo, get_registry
 from app.modules.tutorial.scenario import ScenarioStage
+from app.modules.tutorial.scenario_v2 import LessonStage
 from app.modules.tutorial.schemas import (
     CompleteBody,
     CoursePassCount,
@@ -64,6 +67,9 @@ from app.modules.tutorial.schemas import (
     GridRead,
     JudgeBody,
     JudgeRead,
+    LessonJudgeRead,
+    LessonRunReviewRead,
+    LessonStageRead,
     MoveRead,
     PassRule,
     ReviewSituationRead,
@@ -83,7 +89,10 @@ from app.modules.tutorial.schemas import (
 )
 
 router = APIRouter(
-    prefix="/api/me/tutorial", tags=["tutorial"], dependencies=[Depends(verify_origin)]
+    prefix="/api/me/tutorial",
+    tags=["tutorial"],
+    # (CP-010) 요청마다 DB 공개 버전을 맞춤(바뀌었을 때만 다시 읽음, AC-190)
+    dependencies=[Depends(verify_origin), Depends(source.sync_dep)],
 )
 
 
@@ -97,6 +106,15 @@ RUN_TTL = timedelta(hours=2)  # 한 스테이지 약 2–4분(C-27 예상 시간
 RUN_RETENTION = timedelta(days=1)  # 만료 뒤 이만큼 지나면 회차 시작 때 지움(무기한 누적 방지)
 _CODE: dict[str, Verdict] = {"c": "correct", "a": "allow", "w": "wrong"}
 _CHAR: dict[Verdict, str] = {v: k for k, v in _CODE.items()}
+
+
+def _open(ch: str) -> bool:
+    """아직 첫 판정이 끝나지 않은 문제: '-' 또는 (CP-011) 순서 문제 진행 중(맞힌 지점 수 숫자)."""
+    return ch == "-" or ch.isdigit()
+
+
+def _first_open(verdicts: str) -> int | None:
+    return next((i for i, ch in enumerate(verdicts) if _open(ch)), None)
 
 
 def _read(row: TutorialProgress) -> StageProgressRead:
@@ -125,6 +143,8 @@ def courses(_: MemberUser) -> CoursesRead:
     content = get_content()
     out = []
     for c in registry.courses:
+        if c.hidden:  # (CP-011, C-43) 콘텐츠 없는 과정은 목록에서 숨김
+            continue
         stages: list[CourseStageRead] = []
         if c.released:
             for sid in registry.course_stage_ids(c.id):
@@ -157,7 +177,7 @@ def courses(_: MemberUser) -> CoursesRead:
 
 
 @router.get("/stages/{stage_id}")
-def stage(stage_id: str, _: MemberUser) -> ScenarioStageRead | StageRead:
+def stage(stage_id: str, _: MemberUser) -> LessonStageRead | ScenarioStageRead | StageRead:
     """SCR-102 한 스테이지의 공개 콘텐츠. 판정 데이터는 서버에만 둠(D-T2)."""
     info = _released_stage_or_404(stage_id)
     registry = get_registry()
@@ -165,6 +185,8 @@ def stage(stage_id: str, _: MemberUser) -> ScenarioStageRead | StageRead:
     st: AnyStage = get_content()[stage_id]
     if isinstance(st, ScenarioStage):
         return _scenario_stage_read(st, course, registry)
+    if isinstance(st, LessonStage):
+        return _lesson_stage_read(st, course, registry)
     return StageRead(
         id=st.id,
         course=course.id,
@@ -211,6 +233,18 @@ def _merge_set(excluded: Any, greatest: Any) -> dict[str, Any]:
         "first_passed_at": func.coalesce(
             TutorialProgress.first_passed_at,
             case((excluded.passed, excluded.first_passed_at), else_=None),
+        ),
+        # (CP-010, C-42) 결과가 나온 콘텐츠 버전: 최고 점수를 넘을 때·처음 통과할 때만 기록
+        "best_version": case(
+            (excluded.best > TutorialProgress.best, excluded.best_version),
+            else_=TutorialProgress.best_version,
+        ),
+        "first_passed_version": case(
+            (
+                TutorialProgress.first_passed_at.is_(None) & excluded.passed,
+                excluded.first_passed_version,
+            ),
+            else_=TutorialProgress.first_passed_version,
         ),
         "updated_at": func.now(),
     }
@@ -282,6 +316,42 @@ def _scenario_stage_read(
     )
 
 
+def _lesson_stage_read(st: LessonStage, course: CourseInfo, registry: Registry) -> LessonStageRead:
+    """(CP-011) 단계형 공개 조회: 문제 단계의 정답·해설·기술 이름 없음(AC-212).
+    situations는 채점 문제 요약."""
+    pl = st.initial.get("players") or {}
+    start = StartRead(
+        me=sc.to_court(pl.get("me")),
+        partner=sc.to_court(pl.get("partner")),
+        opponents=[sc.to_court(pl.get("oppA")), sc.to_court(pl.get("oppB"))],
+    )
+    qs = [st.steps[i] for i in l2.questions(st)]
+    return LessonStageRead(
+        id=st.id,
+        course=course.id,
+        courseName=course.name,
+        no=st.no,
+        version=st.version,
+        title=st.title,
+        minutes=st.minutes,
+        thumbnail=st.thumbnail,
+        guided=course.guided,
+        grid=_grid(course),
+        passRule=_pass_rule(registry),
+        situations=[
+            SituationRead(
+                no=i,
+                description=str(s.get("title") or ""),
+                question=str((s.get("q") or {}).get("prompt") or ""),
+                start=start,
+                shuttle=None,
+            )
+            for i, s in enumerate(qs, 1)
+        ],
+        lesson=l2.public_lesson(st),
+    )
+
+
 def _stage_content(stage_id: str) -> AnyStage:
     _released_stage_or_404(stage_id)
     st: AnyStage = get_content()[stage_id]
@@ -330,13 +400,13 @@ def _check_content(run: TutorialRun) -> AnyStage:
     st = _stage_content(run.stage_id)
     if content_hash(st) != run.content_hash:
         raise AppError(
-            "content_changed", "스테이지 내용이 바뀌었습니다. 처음부터 다시 해 주세요", 409
+            "content_changed", "콘텐츠가 새 버전으로 바뀌었어요. 처음부터 다시 해 주세요", 409
         )
     return st
 
 
 def _run_result(run: TutorialRun) -> RunResultRead:
-    verdicts = [_CODE[ch] for ch in run.first_verdicts]
+    verdicts = [_CODE.get(ch, "wrong") for ch in run.first_verdicts]
     score = verdicts.count("correct")
     return RunResultRead(
         score=score,
@@ -369,6 +439,7 @@ def start_run(stage_id: str, user: MemberUser, db: DbSession) -> RunStartRead:
         user_id=user.id,
         stage_id=stage_id,
         content_hash=content_hash(st),
+        content_version=source.published_version(stage_id),
         first_verdicts="-" * item_count(st),
         expires_at=now + RUN_TTL,
     )
@@ -382,7 +453,7 @@ def start_run(stage_id: str, user: MemberUser, db: DbSession) -> RunStartRead:
 @router.post("/runs/{run_id}/judge")
 def judge(
     run_id: uuid.UUID, body: JudgeBody, user: MemberUser, db: DbSession
-) -> ScenarioJudgeRead | JudgeRead:
+) -> LessonJudgeRead | ScenarioJudgeRead | JudgeRead:
     run = _locked_run(db, run_id, user.id)
     if run.completed_at is not None:
         raise AppError("run_completed", "이미 결과를 저장한 회차입니다", 409)
@@ -394,6 +465,10 @@ def judge(
     if not 1 <= body.situation <= n:
         raise AppError("invalid_situation", "상황 번호가 올바르지 않습니다", 422)
     idx = body.situation - 1
+    if isinstance(st, LessonStage):
+        return _judge_lesson(db, run, st, idx, body)
+    if body.cell is None:
+        raise AppError("invalid_cell", "칸 번호가 올바르지 않습니다", 422)
     if isinstance(st, ScenarioStage):
         return _judge_scenario(db, run, st, idx, body)
     if not 1 <= body.cell <= course.cells:
@@ -425,12 +500,13 @@ def _record_first(run: TutorialRun, idx: int, verdict: Verdict) -> list[str]:
     verdicts = list(run.first_verdicts)
     if verdicts[idx] == "-":
         # 첫 판정은 상황 순서대로만(앞 상황을 건너뛸 수 없음)
-        if "-" in verdicts[:idx]:
+        nxt = _first_open("".join(verdicts[:idx]))
+        if nxt is not None:
             raise AppError(
                 "out_of_order",
                 "앞 상황부터 차례로 진행해 주세요",
                 409,
-                {"next": verdicts.index("-") + 1},
+                {"next": nxt + 1},
             )
         verdicts[idx] = _CHAR[verdict]
         run.first_verdicts = "".join(verdicts)
@@ -448,6 +524,7 @@ def _judge_scenario(
     """(CP-009) 시나리오 형식 판정: 칸별 판정(정답 1개 이상·근접=허용). 점수·순서 규칙은 같음."""
     p = st.problems[idx]
     g = int(p["grids"]["answer"])
+    assert body.cell is not None
     if not 1 <= body.cell <= g:
         raise AppError("invalid_cell", "칸 번호가 올바르지 않습니다", 422)
     v = sc.verdict_of(p, body.cell)
@@ -477,10 +554,75 @@ def _judge_scenario(
     )
 
 
+_LESSON_CHAR: dict[str, Verdict] = {"correct": "correct", "near": "allow", "wrong": "wrong"}
+
+
+def _judge_lesson(
+    db: Session, run: TutorialRun, st: LessonStage, idx: int, body: JudgeBody
+) -> LessonJudgeRead:
+    """(CP-011) 단계형 판정(C-45): 형태별 판정은 scenario_v2.judge(프런트 judge.ts와 같은 규칙).
+    점수는 첫 판정만 — 순서 문제는 지점마다 판정하고 모든 지점을 처음에 맞혔을 때만 1점
+    (진행 중 = 맞힌 지점 수)."""
+    if body.answer is None:
+        raise AppError("invalid_answer", "응답이 올바르지 않습니다", 422)
+    step_index = l2.questions(st)[idx]
+    q = st.steps[step_index].get("q") or {}
+    ans = body.answer.model_dump(exclude_none=True)
+    qt = q.get("qtype")
+    if qt == "position" and not 1 <= int(ans.get("zone") or 0) <= int(q.get("grid") or 0):
+        raise AppError("invalid_cell", "칸 번호가 올바르지 않습니다", 422)
+    verdicts = list(run.first_verdicts)
+    cur = verdicts[idx]
+    if qt == "sequence":
+        n = len(q.get("checkpoints") or [])
+        k = ans.get("checkpoint")
+        if not isinstance(k, int) or not 0 <= k < n:
+            raise AppError("invalid_checkpoint", "확인 지점이 올바르지 않습니다", 422)
+        done = 0 if cur == "-" else int(cur) if cur.isdigit() else None
+        if done is not None:
+            nxt = _first_open("".join(verdicts[:idx]))
+            if nxt is not None:
+                raise AppError(
+                    "out_of_order", "앞 상황부터 차례로 진행해 주세요", 409, {"next": nxt + 1}
+                )
+            if k != done:
+                raise AppError(
+                    "out_of_order",
+                    "앞 확인 지점부터 차례로 진행해 주세요",
+                    409,
+                    {"next": idx + 1, "checkpoint": done},
+                )
+            first = [True] * done
+        else:
+            first = [cur == "c"] * k
+        rv = l2.judge(st, step_index, ans, first)
+        if done is not None:
+            cp = rv["checkpoint"] or {}
+            verdicts[idx] = (
+                "w" if cp.get("verdict") != "correct" else "c" if cp.get("last") else str(done + 1)
+            )
+            run.first_verdicts = "".join(verdicts)
+        shown: Verdict = _LESSON_CHAR[(rv["checkpoint"] or {}).get("verdict") or rv["verdict"]]
+    else:
+        rv = l2.judge(st, step_index, ans)
+        shown = _LESSON_CHAR[rv["verdict"]]
+        verdicts = _record_first(run, idx, shown)
+    db.commit()
+    ch = run.first_verdicts[idx]
+    return LessonJudgeRead(
+        situation=body.situation,
+        verdict=shown,
+        firstVerdict=_CODE.get(ch),
+        points=1 if ch == "c" else 0,
+        judged=sum(1 for x in run.first_verdicts if not _open(x)),
+        lesson=rv,
+    )
+
+
 @router.get("/runs/{run_id}")
 def run_review(
     run_id: uuid.UUID, user: MemberUser, db: DbSession
-) -> ScenarioRunReviewRead | RunReviewRead:
+) -> LessonRunReviewRead | ScenarioRunReviewRead | RunReviewRead:
     """완료된 본인 회차만. 틀린 상황의 정답 칸·동선·해설은 판정 때 이미 공개한 것과 같음(D-T2)."""
     run = db.scalars(select(TutorialRun).where(TutorialRun.id == run_id)).one_or_none()
     if run is None or run.user_id != user.id:
@@ -490,6 +632,31 @@ def run_review(
     if run.completed_at is None:
         raise AppError("run_incomplete", "아직 결과를 저장하지 않은 회차입니다", 409)
     st = _check_content(run)
+    if isinstance(st, LessonStage):
+        lesson_items = []
+        for no, (si, ch) in enumerate(zip(l2.questions(st), run.first_verdicts, strict=True), 1):
+            if ch == "c":
+                continue
+            step = st.steps[si]
+            q = step.get("q") or {}
+            lesson_items.append(
+                {
+                    "no": no,
+                    "kind": "allow" if ch == "a" else "wrong",
+                    "title": step.get("title") or "",
+                    "prompt": q.get("prompt") or "",
+                    "answer": l2.answer_labels(st, si),
+                    "correctReason": (q.get("feedback") or {}).get("correct") or "",
+                    "reviewStepId": q.get("reviewStepId"),
+                }
+            )
+        return LessonRunReviewRead(
+            runId=run.id,
+            stageId=run.stage_id,
+            run=_run_result(run),
+            review=[],
+            lessonReview=lesson_items,
+        )
     if isinstance(st, ScenarioStage):
         items = []
         for i, (p, ch) in enumerate(zip(st.problems, run.first_verdicts, strict=True), 1):
@@ -555,12 +722,13 @@ def save_stage_result(
         if _aware(run.expires_at) <= now_utc():
             raise AppError("run_expired", "회차 시간이 지났습니다. 처음부터 다시 해 주세요", 410)
         _check_content(run)
-        if "-" in run.first_verdicts:
+        nxt = _first_open(run.first_verdicts)
+        if nxt is not None:
             raise AppError(
                 "run_incomplete",
                 "아직 판정하지 않은 상황이 있습니다",
                 409,
-                {"next": run.first_verdicts.index("-") + 1},
+                {"next": nxt + 1},
             )
         result = _run_result(run)
         _upsert(
@@ -571,6 +739,8 @@ def save_stage_result(
                 "passed": result.passed,
                 "best": result.score,
                 "first_passed_at": now_utc() if result.passed else None,
+                "best_version": run.content_version,
+                "first_passed_version": run.content_version if result.passed else None,
             },
         )
         run.completed_at = now_utc()
@@ -590,6 +760,7 @@ def passed_counts(db: Session, user_id: object) -> list[CoursePassCount]:
 
     레지스트리의 현재 스테이지만 셉니다 — 개편 전 스테이지 기록은 들어가지 않습니다(AC-118).
     """
+    source.sync(db)  # (CP-010) 명단 API에서도 같은 공개 버전 기준
     registry = get_registry()
     passed_ids = set(
         db.scalars(
@@ -610,9 +781,3 @@ def passed_counts(db: Session, user_id: object) -> list[CoursePassCount]:
             )
         )
     return out
-
-
-# (CP-009) 로컬 전용 콘텐츠 관리 API(/api/me/tutorial/dev/…, APP_ENV=local + 운영진, AC-186)
-from app.modules.tutorial.dev import router as dev_router  # noqa: E402
-
-router.include_router(dev_router)

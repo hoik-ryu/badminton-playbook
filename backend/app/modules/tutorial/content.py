@@ -30,6 +30,13 @@ from app.modules.tutorial.scenario import (
     scenario_hash,
     validate_scenario,
 )
+from app.modules.tutorial.scenario_v2 import (
+    LESSON_FORMAT,
+    LessonStage,
+    lesson_hash,
+    questions,
+    validate_lesson,
+)
 
 CONTENT_DIR = Path(__file__).with_name("content")
 
@@ -103,17 +110,21 @@ def cell_center(cell: int, cols: int, rows: int = 3) -> list[float]:
     return [round(w * c + w / 2, 2), round(NET_Y + h * r + h / 2, 2)]
 
 
-AnyStage = StageContent | ScenarioStage  # (CP-009) 두 형식 병행(ASM-034 r20)
+AnyStage = StageContent | ScenarioStage | LessonStage  # (CP-009) 형식 병행, (CP-011) 단계형 추가
 
 
 def item_count(stage: AnyStage) -> int:
     """상황(기존 형식) 또는 문제(시나리오 형식) 수."""
+    if isinstance(stage, LessonStage):  # (CP-011) 채점 문제 단계 수
+        return len(questions(stage))
     return len(stage.problems) if isinstance(stage, ScenarioStage) else len(stage.situations)
 
 
 def parse_stage(raw: dict[str, Any]) -> AnyStage:
     if raw.get("format") == SCENARIO_FORMAT:
         return ScenarioStage.model_validate(raw)
+    if raw.get("format") == LESSON_FORMAT:
+        return LessonStage.model_validate(raw)
     return StageContent.model_validate(raw)
 
 
@@ -121,6 +132,8 @@ def content_hash(stage: AnyStage) -> str:
     """콘텐츠 지문(회차 중 콘텐츠가 바뀌었는지 감지). 같은 내용이면 같은 값."""
     if isinstance(stage, ScenarioStage):
         return scenario_hash(stage)
+    if isinstance(stage, LessonStage):
+        return lesson_hash(stage)
     canonical = json.dumps(stage.model_dump(mode="json", by_alias=True), sort_keys=True)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
 
@@ -151,6 +164,9 @@ def validate_content(registry: Registry, stages: Mapping[str, AnyStage]) -> list
             e(f"{sid}: id/course/no/version must match registry ({reg})")
         if isinstance(st, ScenarioStage):  # (CP-009) 시나리오 형식 검사(AC-117 r20)
             errors.extend(validate_scenario(st, reg.situations))
+            continue
+        if isinstance(st, LessonStage):  # (CP-011) 단계형 검사(AC-117 r22)
+            errors.extend(validate_lesson(st, reg.situations))
             continue
         if len(st.situations) != reg.situations:
             e(f"{sid}: {len(st.situations)} situations, registry says {reg.situations}")
@@ -241,6 +257,11 @@ def get_stages() -> dict[str, AnyStage]:
     """서버 콘텐츠(검사 통과): id → StageContent | ScenarioStage. 형식·정합성 오류면 ValueError.
     파일이 바뀌면 다음 호출에서 다시 읽고 검사합니다(로컬 편집기 저장 반영, AC-186). 로컬 저장 API는
     쓰기 전에 같은 검사를 하므로 잘못된 파일이 쓰이지 않습니다."""
+    from app.modules.tutorial import source
+
+    loaded = source.loaded()
+    if loaded:  # (CP-010) DB 공개 버전(source.sync)
+        return loaded["stages"]  # type: ignore[no-any-return]
     sig = content_signature()
     with _LOCK:
         if _CACHE.get("sig") == sig:

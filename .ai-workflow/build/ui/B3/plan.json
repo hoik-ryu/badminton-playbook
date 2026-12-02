@@ -1,7 +1,7 @@
 {
   "format": "pb-ui-plan/v1",
   "batch": "B3",
-  "brief_digest": "76b951c6ed701aa4c4a06d27e91899bd74c88812886d641cb3c5ca642236e339",
+  "brief_digest": "e4ec707396f3b1280982e8aed1c96ae6ed8d59ccc11091fd84f69c8069aafe91",
   "screens": {
     "SCR-102": {
       "tree": [
@@ -48,6 +48,49 @@
                   "cmp": "CMP-001"
                 }
               ]
+            },
+            {
+              "part": "LessonGame",
+              "local": true,
+              "file": "frontend/src/features/tutorial/lesson/LessonGame.tsx",
+              "children": [
+                {
+                  "part": "StadiumCourt",
+                  "cmp": "CMP-046"
+                },
+                {
+                  "part": "PlaybackBar",
+                  "cmp": "CMP-061"
+                },
+                {
+                  "part": "SideView",
+                  "cmp": "CMP-062"
+                },
+                {
+                  "part": "ChoiceList",
+                  "cmp": "CMP-063"
+                },
+                {
+                  "part": "Scoreboard",
+                  "cmp": "CMP-064"
+                },
+                {
+                  "part": "CompareView",
+                  "cmp": "CMP-065"
+                },
+                {
+                  "part": "LessonCard",
+                  "cmp": "CMP-066"
+                },
+                {
+                  "part": "Button",
+                  "cmp": "CMP-001"
+                },
+                {
+                  "part": "ConfirmDialog",
+                  "cmp": "CMP-022"
+                }
+              ]
             }
           ]
         }
@@ -63,7 +106,7 @@
         },
         "SCR-102-ST4": {
           "how": "test",
-          "ref": "frontend/src/pages/StagePlayPage.test.tsx 오류·회복(ST4)"
+          "ref": "frontend/src/pages/StagePlayPage.test.tsx 오류·회복(ST4); features/tutorial/play/ScenarioGame.test.tsx [AC-193] 새 버전 안내"
         },
         "SCR-102-ST5": {
           "how": "test",
@@ -103,7 +146,59 @@
         },
         "SCR-102-ST15": {
           "how": "query",
-          "ref": "/tutorial/stages/<id>?test=1&from=<n> — frontend/src/features/tutorial/play/ScenarioGame.test.tsx [SCR-102-ST15]"
+          "ref": "/tutorial/stages/<id>?test=1&from=<n>(Studio 초안 미리보기, 소유자만) — features/tutorial/play/ScenarioGame.test.tsx [SCR-102-ST15]"
+        },
+        "SCR-102-ST16": {
+          "how": "test",
+          "ref": "frontend/src/features/tutorial/lesson/LessonGame.test.tsx [SCR-102-ST16] 설명"
+        },
+        "SCR-102-ST17": {
+          "how": "test",
+          "ref": "frontend/src/features/tutorial/lesson/LessonGame.test.tsx [SCR-102-ST17] 기술 시연(시점 전환·재생 막대)"
+        },
+        "SCR-102-ST18": {
+          "how": "test",
+          "ref": "frontend/src/features/tutorial/lesson/LessonGame.test.tsx [SCR-102-ST18] 기술 비교"
+        },
+        "SCR-102-ST19": {
+          "how": "test",
+          "ref": "frontend/src/features/tutorial/lesson/LessonGame.test.tsx [SCR-102-ST19] 기술 판별"
+        },
+        "SCR-102-ST20": {
+          "how": "test",
+          "ref": "frontend/src/features/tutorial/lesson/LessonGame.test.tsx [SCR-102-ST20] 궤적 카드"
+        },
+        "SCR-102-ST21": {
+          "how": "test",
+          "ref": "frontend/src/features/tutorial/lesson/LessonGame.test.tsx [SCR-102-ST21] 여러 개 고르기(빠뜨림·오답 구분)"
+        },
+        "SCR-102-ST22": {
+          "how": "test",
+          "ref": "frontend/src/features/tutorial/lesson/LessonGame.test.tsx [SCR-102-ST22] IN/OUT·범위 강조"
+        },
+        "SCR-102-ST23": {
+          "how": "test",
+          "ref": "frontend/src/features/tutorial/lesson/LessonGame.test.tsx [SCR-102-ST23] 서브 판정(점수판·서버·위치)"
+        },
+        "SCR-102-ST24": {
+          "how": "test",
+          "ref": "frontend/src/features/tutorial/lesson/LessonGame.test.tsx [SCR-102-ST24] 선수 고르기"
+        },
+        "SCR-102-ST25": {
+          "how": "test",
+          "ref": "frontend/src/features/tutorial/lesson/LessonGame.test.tsx [SCR-102-ST25] 순서대로 판단"
+        },
+        "SCR-102-ST26": {
+          "how": "test",
+          "ref": "frontend/src/features/tutorial/lesson/LessonGame.test.tsx [SCR-102-ST26] 코트 없는 규칙 문제"
+        },
+        "SCR-102-ST27": {
+          "how": "test",
+          "ref": "frontend/src/features/tutorial/lesson/LessonGame.test.tsx [SCR-102-ST27] 학습 완료"
+        },
+        "SCR-102-ST28": {
+          "how": "test",
+          "ref": "frontend/src/features/tutorial/lesson/LessonGame.test.tsx [SCR-102-ST28] 대형 카드"
         }
       },
       "interactions": [
@@ -187,6 +282,74 @@
           "result": "브라우저 기본 경고(지원하는 브라우저만, 문구 변경 불가) 후 진행 폐기. 다시 열면 스테이지 처음(ST2)부터",
           "to_state": "SCR-102-ST2",
           "acs": []
+        },
+        {
+          "action": "(CP-011) '다음'·'이전'(설명·시연·비교 단계)",
+          "trigger": "click",
+          "result": "판정 없이 단계 이동, 재생이 끝나도 자동으로 넘어가지 않음",
+          "to_state": "SCR-102-ST17",
+          "acs": [
+            "AC-196",
+            "AC-197"
+          ]
+        },
+        {
+          "action": "(CP-011) 시점 탭·재생 막대",
+          "trigger": "click",
+          "result": "경기장·옆에서·위+옆 전환, 재생·정지·처음부터·0.5배·궤적선",
+          "to_state": "SCR-102-ST17",
+          "acs": [
+            "AC-197",
+            "AC-198"
+          ]
+        },
+        {
+          "action": "(CP-011) 보기 누르기(하나 고르기)",
+          "trigger": "click",
+          "result": "서버 판정·해설, 판정 전 정답·기술 이름 없음",
+          "to_state": "SCR-102-ST20",
+          "acs": [
+            "AC-200",
+            "AC-201",
+            "AC-212"
+          ]
+        },
+        {
+          "action": "(CP-011) '선택 완료'(여러 개)",
+          "trigger": "click",
+          "result": "빠뜨림 = 거의 맞음(0점·다시 고르기), 정답 아닌 보기 = 오답",
+          "to_state": "SCR-102-ST21",
+          "acs": [
+            "AC-200"
+          ]
+        },
+        {
+          "action": "(CP-011) 코트 위 선수·서버 누르기",
+          "trigger": "click",
+          "result": "선수 판정, 서브는 서버·위치 판정 후 서브 시연",
+          "to_state": "SCR-102-ST23",
+          "acs": [
+            "AC-202",
+            "AC-203"
+          ]
+        },
+        {
+          "action": "(CP-011) 확인 지점 답하기",
+          "trigger": "click",
+          "result": "지점별 판정·해설 후 다음 지점, 전 지점 첫 시도 정답만 1점",
+          "to_state": "SCR-102-ST25",
+          "acs": [
+            "AC-205"
+          ]
+        },
+        {
+          "action": "(CP-011) '설명 다시 보기'(오답)",
+          "trigger": "click",
+          "result": "연결된 설명·시연 단계로 갔다가 같은 문제로 돌아옴",
+          "to_state": "SCR-102-ST16",
+          "acs": [
+            "AC-206"
+          ]
         }
       ],
       "data": [
@@ -203,17 +366,17 @@
           "task": "B3-T3"
         },
         {
-          "name": "testContent",
-          "source": "api",
-          "contract": "GET /api/me/tutorial/dev/content",
-          "task": "B3-T3"
-        },
-        {
           "name": "mockStage",
           "source": "mock",
           "contract": "mock/server.ts getStage·judge·devStage",
           "task": "B3-T3",
           "mock_file": "frontend/src/features/tutorial/mock/server.ts"
+        },
+        {
+          "name": "studioPreview",
+          "source": "api",
+          "contract": "GET /api/studio/preview/{stage_id}",
+          "task": "B3-T9"
         }
       ],
       "acs": {
@@ -333,6 +496,157 @@
           "tests": [
             "unit"
           ]
+        },
+        "AC-193": {
+          "states": [
+            "SCR-102-ST4"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-196": {
+          "states": [
+            "SCR-102-ST16"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-197": {
+          "states": [
+            "SCR-102-ST17"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-198": {
+          "states": [
+            "SCR-102-ST17",
+            "SCR-102-ST20"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-199": {
+          "states": [
+            "SCR-102-ST18",
+            "SCR-102-ST28"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-200": {
+          "states": [
+            "SCR-102-ST19",
+            "SCR-102-ST21",
+            "SCR-102-ST22",
+            "SCR-102-ST26"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-201": {
+          "states": [
+            "SCR-102-ST20"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-202": {
+          "states": [
+            "SCR-102-ST24"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-203": {
+          "states": [
+            "SCR-102-ST23"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-204": {
+          "states": [
+            "SCR-102-ST19"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-205": {
+          "states": [
+            "SCR-102-ST25"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-206": {
+          "states": [
+            "SCR-102-ST27",
+            "SCR-102-ST20"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-207": {
+          "states": [
+            "SCR-102-ST22",
+            "SCR-102-ST23",
+            "SCR-102-ST28"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-208": {
+          "states": [
+            "SCR-102-ST16",
+            "SCR-102-ST20",
+            "SCR-102-ST21",
+            "SCR-102-ST26"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-211": {
+          "states": [
+            "SCR-102-ST16",
+            "SCR-102-ST17",
+            "SCR-102-ST18",
+            "SCR-102-ST19",
+            "SCR-102-ST20",
+            "SCR-102-ST21",
+            "SCR-102-ST22",
+            "SCR-102-ST23",
+            "SCR-102-ST24",
+            "SCR-102-ST25",
+            "SCR-102-ST26",
+            "SCR-102-ST27",
+            "SCR-102-ST28"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-212": {
+          "states": [
+            "SCR-102-ST20"
+          ],
+          "tests": [
+            "unit"
+          ]
         }
       }
     },
@@ -390,6 +704,10 @@
         "SCR-103-ST7": {
           "how": "test",
           "ref": "frontend/src/pages/StageResultPage.test.tsx SCR-103-ST7"
+        },
+        "SCR-103-ST8": {
+          "how": "test",
+          "ref": "frontend/src/pages/StageResultPage.test.tsx [SCR-103-ST8] 문제별·세부 판정"
         }
       },
       "interactions": [
@@ -463,6 +781,30 @@
           "tests": [
             "unit"
           ]
+        },
+        "AC-200": {
+          "states": [
+            "SCR-103-ST8"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-205": {
+          "states": [
+            "SCR-103-ST8"
+          ],
+          "tests": [
+            "unit"
+          ]
+        },
+        "AC-211": {
+          "states": [
+            "SCR-103-ST8"
+          ],
+          "tests": [
+            "unit"
+          ]
         }
       }
     }
@@ -507,11 +849,43 @@
       "action": "reuse",
       "part": "Bar",
       "file": "frontend/src/pages/StageResultPage.tsx"
+    },
+    "CMP-061": {
+      "action": "reuse",
+      "part": "PlaybackBar",
+      "file": "frontend/src/features/tutorial/lesson/ui/views.tsx"
+    },
+    "CMP-062": {
+      "action": "reuse",
+      "part": "SideView",
+      "file": "frontend/src/features/tutorial/lesson/ui/views.tsx"
+    },
+    "CMP-063": {
+      "action": "reuse",
+      "part": "ChoiceList",
+      "file": "frontend/src/features/tutorial/lesson/ui/views.tsx"
+    },
+    "CMP-064": {
+      "action": "reuse",
+      "part": "Scoreboard",
+      "file": "frontend/src/features/tutorial/lesson/ui/views.tsx"
+    },
+    "CMP-065": {
+      "action": "reuse",
+      "part": "CompareView",
+      "file": "frontend/src/features/tutorial/lesson/ui/views.tsx"
+    },
+    "CMP-066": {
+      "action": "reuse",
+      "part": "LessonCard",
+      "file": "frontend/src/features/tutorial/lesson/ui/views.tsx"
     }
   },
   "notes": [
     "(CP-009) SCR-102 시나리오 형식(ST13 재생·ST14 대형 정리·ST15 테스트 모드)은 ScenarioGame이 같은 CMP-046 경기장(rings·instant 추가)과 기존 플레이 부품(play/parts)으로 그림. 새 공통 CMP·토큰 없음.",
     "SCR-103: 시나리오 형식 틀린 문제는 scenarioReview(제목·질문·정답 칸·해설)를 글로 보여 줌(기존 형식은 경기장 재생 그대로).",
-    "CMP-046(StadiumCourt)·CMP-049(Bar)는 기존 튜토리얼 구현을 대응표에 기존 부품으로 등록(사용자 확인 2026-12-02). SCR-103 틀린 상황 목록은 CMP-030 행 모양을 따름."
+    "CMP-046(StadiumCourt)·CMP-049(Bar)는 기존 튜토리얼 구현을 대응표에 기존 부품으로 등록(사용자 확인 2026-12-02). SCR-103 틀린 상황 목록은 CMP-030 행 모양을 따름.",
+    "(CP-010) Studio(/studio/scenarios)는 UX Spec 화면 목록 밖의 소유자 전용 내부 도구(사용자 결정, C-41)라 이 Plan의 screens에 없음. SCR-102는 ST4(새 버전 안내)·ST15(Studio 초안 미리보기) 문구만 바뀜.",
+    "(CP-011) 단계형 교육 스테이지(scenario-v2)는 LessonGame이 그림: 같은 CMP-046 경기장(highlights·path·pickPlayers 추가)과 새 교육 부품 CMP-061–066(lesson/ui/views.tsx). 디자인 기준은 승인 대기 중인 동작 프리뷰(SCR-102-ST16–ST28·SCR-103-ST8, 사용자 확인 2026-12-02, 시각 참고만). Studio 단계 편집기는 UX Spec 화면 목록 밖(C-41)."
   ]
 }

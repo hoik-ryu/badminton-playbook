@@ -4,7 +4,7 @@
   "title": "회원 인증·운영 홈·메인 탭 정합 화면(CP-006): 가드·마이페이지 인증 안내·회원 인증 화면·운영 홈 개편·네 탭 공통 레이아웃",
   "kind": "ui",
   "goal": "변경 계약 CP-006 화면 부분. 가드는 이용 정지만 계정 상태 안내, 운영 셸은 인증된 운영진 이상, 역할 관리는 슈퍼 관리자만(메뉴·주소). 가입 완료 뒤 회원 홈. 마이페이지에 인증 대기·거절 안내(AC-181). '가입 승인' → '회원 인증'(대기·거절 목록, 거절 회원 재인증, 사진). 운영 홈: 오늘 운동 민트 히어로(셔틀콕 기존 자산)·경기 및 명단 관리(2열)·회원 및 권한 관리(세로 메뉴), 역할별 메뉴(AC-183). 네 메인 탭(튜토리얼·청백전·마이페이지·운영) 공통 레이아웃(VD-089: 본문 16·상단 16·반경 10·카드 테두리+elevation.card·섹션 24·카드 간격 12·제목 18/700). Mock 같은 규칙.",
-  "plan_revision": 21,
+  "plan_revision": 23,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -579,9 +579,9 @@
     "docs/design/02-screens.md#screens": "cefdcf8d431bdbd41f59aae6b63d822737c080824cd0de0e6140b5bef533a59f",
     "docs/design/05-design-traceability.md#rows": "8e11535515c8f5675d9a0abc8891c5c219fe19b7b3f440bdcb0932ebf96c8a8f",
     "docs/build/implementation-plan.json#batches": "c1d74368a050cf51044837ed2de1864f9daa77920d155b1ae82e736bef8ffd1e",
-    "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
+    "docs/design/04-ui-system.md": "433f0da12bec72406a68e9b9622b14bc8f6ad5949b59cf02ee1fe937acd3b50c",
     "docs/design/07-design-direction.md": "080594c9a892a000f425438c0e64f9157af5c9cca5dde6010bd2de9e673964d3",
-    "docs/build/ui-map.json": "e52d92019d867c0073d3088b062653d7afe051ba7d9a18448529c402723378b3",
+    "docs/build/ui-map.json": "30d16a45840a0aa9a74f2ae40f000490d09c42f1c45ae16a53744e15c33b430e",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
   },
   "warnings": [
@@ -2555,5 +2555,5 @@
     ],
     "digest": "573cc17ea9e4db4490b0c77c62807ffb7b1f4302d8827df5e9d75d2850c10fbf"
   },
-  "digest": "5f6eb623f0d78c5f8bdb86ef6d580fff64c6318d5906fc4ffdd8e0ff65c634cf"
+  "digest": "05aae78104c83b0a0a154bea946e98251be1c393163213dea0415e750ec694a3"
 }

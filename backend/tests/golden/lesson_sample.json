@@ -1,0 +1,1026 @@
+{
+ "id": "sample-1-v2",
+ "course": "starter",
+ "no": 9,
+ "version": 2,
+ "title": "예시 단계형 스테이지",
+ "minutes": 5,
+ "thumbnail": null,
+ "format": "scenario-v2",
+ "initial": {
+  "players": {
+   "me": {
+    "x": 0.62,
+    "y": 0.74
+   },
+   "partner": {
+    "x": 0.38,
+    "y": 0.78
+   },
+   "oppA": {
+    "x": 0.38,
+    "y": 0.26
+   },
+   "oppB": {
+    "x": 0.62,
+    "y": 0.22
+   }
+  },
+  "shuttle": {
+   "x": 0.5,
+   "y": 0.5,
+   "h": 0,
+   "status": "down"
+  },
+  "score": null
+ },
+ "steps": [
+  {
+   "id": "s-explain",
+   "kind": "explain",
+   "title": "드롭 알아보기",
+   "view": "none",
+   "actions": [],
+   "highlights": [],
+   "kicker": "기술 알아보기",
+   "body": "높은 곳에서 네트 앞으로 살짝 떨어뜨리는 기술",
+   "points": [
+    {
+     "k": "치는 곳",
+     "v": "머리 위 높은 타점"
+    },
+    {
+     "k": "떨어지는 곳",
+     "v": "상대 전위"
+    }
+   ],
+   "figure": {
+    "technique": "drop",
+    "from": {
+     "x": 0.5,
+     "y": 0.92
+    },
+    "to": {
+     "x": 0.5,
+     "y": 0.39
+    },
+    "traj": {
+     "h0": 2.7,
+     "h1": 0,
+     "cf": 0.55,
+     "ch": 4.7,
+     "ms": 1150,
+     "ease": "out"
+    }
+   }
+  },
+  {
+   "id": "s-demo",
+   "kind": "demo",
+   "title": "드롭 시연",
+   "view": "stadium",
+   "actions": [
+    {
+     "t": "move",
+     "player": "me",
+     "to": {
+      "x": 0.55,
+      "y": 0.9
+     },
+     "ms": 600
+    },
+    {
+     "t": "shot",
+     "hitter": "me",
+     "shot": {
+      "technique": "drop",
+      "from": {
+       "x": 0.55,
+       "y": 0.92
+      },
+      "to": {
+       "x": 0.55,
+       "y": 0.39
+      },
+      "traj": {
+       "h0": 2.7,
+       "h1": 0,
+       "cf": 0.55,
+       "ch": 4.7,
+       "ms": 1150,
+       "ease": "out"
+      }
+     },
+     "after": "grounded"
+    }
+   ],
+   "highlights": [],
+   "views": [
+    "stadium",
+    "side",
+    "both"
+   ],
+   "caption": "높은 타점 → 네트 앞",
+   "showPath": true
+  },
+  {
+   "id": "s-compare",
+   "kind": "compare",
+   "title": "드롭과 하이클리어",
+   "view": "side",
+   "actions": [],
+   "highlights": [],
+   "compare": {
+    "mode": "overlay",
+    "items": [
+     {
+      "label": "드롭",
+      "shot": {
+       "technique": "drop",
+       "from": {
+        "x": 0.5,
+        "y": 0.92
+       },
+       "to": {
+        "x": 0.5,
+        "y": 0.39
+       },
+       "traj": {
+        "h0": 2.7,
+        "h1": 0,
+        "cf": 0.55,
+        "ch": 4.7,
+        "ms": 1150,
+        "ease": "out"
+       }
+      }
+     },
+     {
+      "label": "하이클리어",
+      "shot": {
+       "technique": "clear",
+       "from": {
+        "x": 0.5,
+        "y": 0.93
+       },
+       "to": {
+        "x": 0.5,
+        "y": 0.04
+       },
+       "traj": {
+        "h0": 2.7,
+        "h1": 0,
+        "cf": 0.5,
+        "ch": 12.5,
+        "ms": 1700,
+        "ease": "out"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "q-tech",
+   "kind": "question",
+   "title": "기술 판별",
+   "view": "stadium",
+   "actions": [
+    {
+     "t": "shot",
+     "hitter": "oppA",
+     "shot": {
+      "technique": "smash",
+      "from": {
+       "x": 0.6,
+       "y": 0.1
+      },
+      "to": {
+       "x": 0.6,
+       "y": 0.84
+      },
+      "traj": {
+       "h0": 3.1,
+       "h1": 0,
+       "cf": 0.175,
+       "ch": 3.25,
+       "ms": 450,
+       "ease": "linear"
+      }
+     },
+     "after": "grounded"
+    }
+   ],
+   "highlights": [],
+   "q": {
+    "qtype": "technique",
+    "prompt": "상대가 친 기술은 무엇일까요?",
+    "display": "grid",
+    "choices": [
+     {
+      "id": "drop",
+      "label": "드롭",
+      "media": "text"
+     },
+     {
+      "id": "smash",
+      "label": "스매시",
+      "media": "text"
+     },
+     {
+      "id": "clear",
+      "label": "하이클리어",
+      "media": "text"
+     },
+     {
+      "id": "drive",
+      "label": "드라이브",
+      "media": "text"
+     }
+    ],
+    "answer": [
+     "smash"
+    ],
+    "retry": true,
+    "reviewStepId": "s-demo",
+    "feedback": {
+     "correct": "가장 빠르고 아래로 꽂히는 스매시예요.",
+     "wrong": "높은 곳에서 아래로 빠르게 꽂혔어요.",
+     "near": ""
+    },
+    "after": []
+   }
+  },
+  {
+   "id": "q-cards",
+   "kind": "question",
+   "title": "궤적 카드",
+   "view": "none",
+   "actions": [],
+   "highlights": [],
+   "q": {
+    "qtype": "single",
+    "prompt": "드롭의 궤적은 어느 것일까요?",
+    "display": "cards",
+    "choices": [
+     {
+      "id": "A",
+      "label": "",
+      "media": "trajectory",
+      "shot": {
+       "technique": "clear",
+       "from": {
+        "x": 0.5,
+        "y": 0.93
+       },
+       "to": {
+        "x": 0.5,
+        "y": 0.04
+       },
+       "traj": {
+        "h0": 2.7,
+        "h1": 0,
+        "cf": 0.5,
+        "ch": 12.5,
+        "ms": 1700,
+        "ease": "out"
+       }
+      }
+     },
+     {
+      "id": "B",
+      "label": "",
+      "media": "trajectory",
+      "shot": {
+       "technique": "smash",
+       "from": {
+        "x": 0.5,
+        "y": 0.9
+       },
+       "to": {
+        "x": 0.5,
+        "y": 0.16
+       },
+       "traj": {
+        "h0": 3.1,
+        "h1": 0,
+        "cf": 0.175,
+        "ch": 3.25,
+        "ms": 450,
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "C",
+      "label": "",
+      "media": "trajectory",
+      "shot": {
+       "technique": "drop",
+       "from": {
+        "x": 0.5,
+        "y": 0.92
+       },
+       "to": {
+        "x": 0.5,
+        "y": 0.39
+       },
+       "traj": {
+        "h0": 2.7,
+        "h1": 0,
+        "cf": 0.55,
+        "ch": 4.7,
+        "ms": 1150,
+        "ease": "out"
+       }
+      },
+      "feedback": "네트 앞으로 떨어지는 드롭이에요."
+     },
+     {
+      "id": "D",
+      "label": "",
+      "media": "trajectory",
+      "shot": {
+       "technique": "drive",
+       "from": {
+        "x": 0.5,
+        "y": 0.72
+       },
+       "to": {
+        "x": 0.5,
+        "y": 0.2
+       },
+       "traj": {
+        "h0": 1.35,
+        "h1": 0.6,
+        "cf": 0.5,
+        "ch": 2.1,
+        "ms": 650,
+        "ease": "linear"
+       }
+      }
+     }
+    ],
+    "answer": [
+     "C"
+    ],
+    "retry": true,
+    "reviewStepId": "s-explain",
+    "feedback": {
+     "correct": "네트를 살짝 넘어 앞에 떨어져요.",
+     "wrong": "드롭은 네트 앞에 떨어져요.",
+     "near": ""
+    },
+    "after": []
+   }
+  },
+  {
+   "id": "q-multi",
+   "kind": "question",
+   "title": "후위 기술",
+   "view": "none",
+   "actions": [],
+   "highlights": [],
+   "q": {
+    "qtype": "multi",
+    "prompt": "후위의 높은 타점에서 쓸 수 있는 기술을 모두 고르세요",
+    "display": "list",
+    "choices": [
+     {
+      "id": "clear",
+      "label": "하이클리어",
+      "media": "text"
+     },
+     {
+      "id": "drop",
+      "label": "드롭",
+      "media": "text"
+     },
+     {
+      "id": "smash",
+      "label": "스매시",
+      "media": "text"
+     },
+     {
+      "id": "hairpin",
+      "label": "헤어핀",
+      "media": "text",
+      "feedback": "헤어핀은 네트 앞 낮은 타점 기술이에요."
+     }
+    ],
+    "answer": [
+     "clear",
+     "drop",
+     "smash"
+    ],
+    "retry": true,
+    "reviewStepId": null,
+    "feedback": {
+     "correct": "세 가지 모두 맞혔어요.",
+     "wrong": "정답이 아닌 보기를 골랐어요.",
+     "near": "빠진 정답이 있어요."
+    },
+    "after": []
+   }
+  },
+  {
+   "id": "q-inout",
+   "kind": "question",
+   "title": "라인 판정",
+   "view": "stadium",
+   "actions": [
+    {
+     "t": "shot",
+     "hitter": "oppA",
+     "shot": {
+      "technique": "drive",
+      "from": {
+       "x": 0.3,
+       "y": 0.2
+      },
+      "to": {
+       "x": 1.0,
+       "y": 0.8
+      },
+      "traj": {
+       "h0": 1.35,
+       "h1": 0.6,
+       "cf": 0.5,
+       "ch": 2.1,
+       "ms": 650,
+       "ease": "linear"
+      }
+     },
+     "after": "grounded"
+    }
+   ],
+   "highlights": [
+    {
+     "area": "our_rally_doubles",
+     "tone": "mint",
+     "dashed": true
+    }
+   ],
+   "q": {
+    "qtype": "inout",
+    "prompt": "복식 랠리 중 옆줄 위에 떨어졌어요",
+    "display": "big",
+    "choices": [
+     {
+      "id": "in",
+      "label": "IN",
+      "media": "text"
+     },
+     {
+      "id": "out",
+      "label": "OUT",
+      "media": "text"
+     }
+    ],
+    "answer": [
+     "in"
+    ],
+    "retry": true,
+    "reviewStepId": null,
+    "feedback": {
+     "correct": "라인에 닿으면 IN이에요.",
+     "wrong": "라인 위는 IN이에요.",
+     "near": ""
+    },
+    "after": []
+   }
+  },
+  {
+   "id": "q-rule",
+   "kind": "question",
+   "title": "네트 접촉",
+   "view": "none",
+   "actions": [],
+   "highlights": [],
+   "q": {
+    "qtype": "rule",
+    "prompt": "랠리 중 라켓이 네트에 닿았어요",
+    "display": "big",
+    "choices": [
+     {
+      "id": "ok",
+      "label": "정상",
+      "media": "text"
+     },
+     {
+      "id": "foul",
+      "label": "반칙",
+      "media": "text"
+     }
+    ],
+    "answer": [
+     "foul"
+    ],
+    "retry": true,
+    "reviewStepId": null,
+    "feedback": {
+     "correct": "라켓·몸이 네트에 닿으면 반칙이에요.",
+     "wrong": "네트에 닿으면 반칙이에요.",
+     "near": ""
+    },
+    "after": []
+   }
+  },
+  {
+   "id": "s-score",
+   "kind": "action",
+   "title": "점수 설정",
+   "view": "stadium",
+   "actions": [
+    {
+     "t": "score",
+     "score": {
+      "us": 0,
+      "them": 0,
+      "serving": "us",
+      "usRight": "me",
+      "themRight": "oppA"
+     }
+    },
+    {
+     "t": "servePos",
+     "ms": 500
+    },
+    {
+     "t": "rally",
+     "winner": "us"
+    }
+   ],
+   "highlights": [],
+   "scoreboard": true
+  },
+  {
+   "id": "q-serve",
+   "kind": "question",
+   "title": "서브 판단",
+   "view": "stadium",
+   "actions": [],
+   "highlights": [],
+   "q": {
+    "qtype": "serve",
+    "prompt": "다음 서브는 누가, 어디서?",
+    "display": "court",
+    "choices": [],
+    "answer": [],
+    "retry": true,
+    "reviewStepId": null,
+    "feedback": {
+     "correct": "같은 서버가 좌우를 바꿔요.",
+     "wrong": "서브팀이 이기면 같은 서버가 바꿔 서요.",
+     "near": ""
+    },
+    "after": [
+     {
+      "t": "servePos",
+      "ms": 500
+     }
+    ],
+    "serveAsk": "both"
+   },
+   "scoreboard": true
+  },
+  {
+   "id": "q-serve-list",
+   "kind": "question",
+   "title": "서브 판단(보기)",
+   "view": "stadium",
+   "actions": [
+    {
+     "t": "score",
+     "score": {
+      "us": 1,
+      "them": 2,
+      "serving": "them",
+      "usRight": "me",
+      "themRight": "oppA"
+     }
+    },
+    {
+     "t": "rally",
+     "winner": "us"
+    }
+   ],
+   "highlights": [],
+   "q": {
+    "qtype": "serve",
+    "prompt": "상대 서브 중 우리가 이겼어요. 다음 서버는?",
+    "display": "list",
+    "choices": [
+     {
+      "id": "me:left",
+      "label": "나 · 왼쪽",
+      "media": "text"
+     },
+     {
+      "id": "me:right",
+      "label": "나 · 오른쪽",
+      "media": "text"
+     },
+     {
+      "id": "partner:left",
+      "label": "파트너 · 왼쪽",
+      "media": "text"
+     },
+     {
+      "id": "partner:right",
+      "label": "파트너 · 오른쪽",
+      "media": "text"
+     }
+    ],
+    "answer": [],
+    "retry": true,
+    "reviewStepId": null,
+    "feedback": {
+     "correct": "서브권을 가져오면 위치는 그대로예요.",
+     "wrong": "점수 짝·홀로 서버가 정해져요.",
+     "near": ""
+    },
+    "after": [],
+    "serveAsk": "both"
+   },
+   "scoreboard": true
+  },
+  {
+   "id": "q-player",
+   "kind": "question",
+   "title": "선수 고르기",
+   "view": "stadium",
+   "actions": [
+    {
+     "t": "setup",
+     "players": {
+      "me": {
+       "x": 0.75,
+       "y": 0.76
+      },
+      "partner": {
+       "x": 0.25,
+       "y": 0.76
+      }
+     },
+     "ms": 600
+    },
+    {
+     "t": "shot",
+     "hitter": "oppA",
+     "shot": {
+      "technique": "clear",
+      "from": {
+       "x": 0.6,
+       "y": 0.18
+      },
+      "to": {
+       "x": 0.2,
+       "y": 0.93
+      },
+      "traj": {
+       "h0": 2.7,
+       "h1": 0,
+       "cf": 0.5,
+       "ch": 12.5,
+       "ms": 1700,
+       "ease": "out"
+      }
+     },
+     "after": "grounded"
+    }
+   ],
+   "highlights": [],
+   "q": {
+    "qtype": "player",
+    "prompt": "왼쪽 뒤로 오는 공, 누가 받을까요?",
+    "display": "court",
+    "choices": [],
+    "answer": [
+     "partner"
+    ],
+    "retry": true,
+    "reviewStepId": null,
+    "feedback": {
+     "correct": "왼쪽은 파트너 담당이에요.",
+     "wrong": "좌우 대형은 자기 쪽을 맡아요.",
+     "near": ""
+    },
+    "after": [],
+    "players": [
+     "me",
+     "partner"
+    ]
+   }
+  },
+  {
+   "id": "q-pos",
+   "kind": "question",
+   "title": "위치 고르기",
+   "view": "stadium",
+   "actions": [],
+   "highlights": [],
+   "q": {
+    "qtype": "position",
+    "prompt": "파트너가 스매시할 때 나는 어디로?",
+    "display": "court",
+    "choices": [],
+    "answer": [],
+    "retry": true,
+    "reviewStepId": null,
+    "feedback": {
+     "correct": "전위를 맡아요.",
+     "wrong": "앞을 비우면 안 돼요.",
+     "near": "조금 더 앞으로."
+    },
+    "after": [],
+    "grid": 6,
+    "zones": {
+     "1": {
+      "verdict": "correct",
+      "feedback": "좋아요, 전위예요."
+     },
+     "2": {
+      "verdict": "correct",
+      "feedback": "좋아요, 전위예요."
+     },
+     "3": {
+      "verdict": "near",
+      "feedback": "조금 더 앞으로."
+     },
+     "4": {
+      "verdict": "near",
+      "feedback": "조금 더 앞으로."
+     },
+     "5": {
+      "verdict": "wrong",
+      "feedback": "뒤는 파트너 자리예요."
+     },
+     "6": {
+      "verdict": "wrong",
+      "feedback": "뒤는 파트너 자리예요."
+     }
+    }
+   }
+  },
+  {
+   "id": "q-form",
+   "kind": "question",
+   "title": "대형 고르기",
+   "view": "none",
+   "actions": [],
+   "highlights": [],
+   "q": {
+    "qtype": "formation",
+    "prompt": "상대가 스매시할 때 우리 대형은?",
+    "display": "cards",
+    "choices": [
+     {
+      "id": "attack",
+      "label": "앞뒤",
+      "media": "formation",
+      "formation": {
+       "me": {
+        "x": 0.5,
+        "y": 0.62
+       },
+       "partner": {
+        "x": 0.5,
+        "y": 0.86
+       }
+      }
+     },
+     {
+      "id": "defense",
+      "label": "좌우",
+      "media": "formation",
+      "formation": {
+       "me": {
+        "x": 0.75,
+        "y": 0.76
+       },
+       "partner": {
+        "x": 0.25,
+        "y": 0.76
+       }
+      }
+     }
+    ],
+    "answer": [
+     "defense"
+    ],
+    "retry": true,
+    "reviewStepId": null,
+    "feedback": {
+     "correct": "수비는 좌우로 나눠요.",
+     "wrong": "앞뒤는 공격할 때예요.",
+     "near": ""
+    },
+    "after": []
+   }
+  },
+  {
+   "id": "q-seq",
+   "kind": "question",
+   "title": "서브 후 3구",
+   "view": "stadium",
+   "actions": [],
+   "highlights": [],
+   "q": {
+    "qtype": "sequence",
+    "prompt": "순서대로 판단해 보세요",
+    "display": "list",
+    "choices": [],
+    "answer": [],
+    "retry": true,
+    "reviewStepId": null,
+    "feedback": {
+     "correct": "모든 단계를 맞혔어요.",
+     "wrong": "다시 확인해 보세요.",
+     "near": ""
+    },
+    "after": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "prompt": "숏서브를 넣은 뒤 나는?",
+      "actions": [
+       {
+        "t": "shot",
+        "hitter": "me",
+        "shot": {
+         "technique": "short_serve",
+         "from": {
+          "x": 0.7,
+          "y": 0.66
+         },
+         "to": {
+          "x": 0.7,
+          "y": 0.33
+         },
+         "traj": {
+          "h0": 1.1,
+          "h1": 0,
+          "cf": 0.875,
+          "ch": 2.7,
+          "ms": 1000,
+          "ease": "out"
+         }
+        },
+        "after": "receivable"
+       }
+      ],
+      "choices": [
+       {
+        "id": "front",
+        "label": "앞으로",
+        "media": "text"
+       },
+       {
+        "id": "back",
+        "label": "뒤로",
+        "media": "text"
+       }
+      ],
+      "answer": [
+       "front"
+      ],
+      "feedback": {
+       "correct": "네트 앞을 지켜요.",
+       "wrong": "서버는 앞을 지켜요."
+      }
+     },
+     {
+      "id": "c2",
+      "prompt": "상대가 리프트로 올렸어요. 대형은?",
+      "actions": [
+       {
+        "t": "shot",
+        "hitter": "oppA",
+        "shot": {
+         "technique": "lift",
+         "from": {
+          "x": 0.6,
+          "y": 0.45
+         },
+         "to": {
+          "x": 0.6,
+          "y": 0.95
+         },
+         "traj": {
+          "h0": 0.5,
+          "h1": 0,
+          "cf": 0.38,
+          "ch": 10.5,
+          "ms": 1500,
+          "ease": "out"
+         }
+        },
+        "after": "receivable"
+       }
+      ],
+      "choices": [
+       {
+        "id": "attack",
+        "label": "앞뒤(공격)",
+        "media": "text"
+       },
+       {
+        "id": "defense",
+        "label": "좌우(수비)",
+        "media": "text"
+       }
+      ],
+      "answer": [
+       "attack"
+      ],
+      "feedback": {
+       "correct": "높은 공은 공격 기회예요.",
+       "wrong": "높은 공이 오면 공격이에요."
+      }
+     },
+     {
+      "id": "c3",
+      "prompt": "파트너가 스매시했어요. 나는?",
+      "actions": [],
+      "choices": [
+       {
+        "id": "net",
+        "label": "네트 앞 준비",
+        "media": "text"
+       },
+       {
+        "id": "side",
+        "label": "옆으로 빠짐",
+        "media": "text"
+       }
+      ],
+      "answer": [
+       "net"
+      ],
+      "feedback": {
+       "correct": "짧은 리턴을 마무리해요.",
+       "wrong": "앞에서 마무리해요."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s-summary",
+   "kind": "summary",
+   "title": "정리",
+   "view": "none",
+   "actions": [],
+   "highlights": [],
+   "summary": [
+    {
+     "title": "드롭",
+     "text": "네트 앞으로",
+     "shot": {
+      "technique": "drop",
+      "from": {
+       "x": 0.5,
+       "y": 0.92
+      },
+      "to": {
+       "x": 0.5,
+       "y": 0.39
+      },
+      "traj": {
+       "h0": 2.7,
+       "h1": 0,
+       "cf": 0.55,
+       "ch": 4.7,
+       "ms": 1150,
+       "ease": "out"
+      }
+     }
+    },
+    {
+     "title": "스매시",
+     "text": "아래로 빠르게",
+     "shot": {
+      "technique": "smash",
+      "from": {
+       "x": 0.5,
+       "y": 0.9
+      },
+      "to": {
+       "x": 0.5,
+       "y": 0.16
+      },
+      "traj": {
+       "h0": 3.1,
+       "h1": 0,
+       "cf": 0.175,
+       "ch": 3.25,
+       "ms": 450,
+       "ease": "linear"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

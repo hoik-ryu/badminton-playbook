@@ -3,8 +3,8 @@
   "batch": "B3",
   "title": "튜토리얼 플레이·결과 — 기존 구현 확인",
   "kind": "ui",
-  "goal": "SCR-102·103의 기존 구현과 AC 증거를 E2로 올린다(코드 변경은 테스트만) (CP-009) 튜토리얼 콘텐츠 로컬 편집기 연동: 시나리오 형식(scenario-v1)을 기존 형식과 병행(서버 검사·판정·공개 응답 분리), 로컬 전용 저장 API(검증·백업·지문 충돌·재시작 없는 반영), 공통 재생 엔진으로 실제 원근 경기장 재생·연속 승계, 진행 기록 없는 로컬 테스트 모드, Mock이 서버 원본을 직접 읽음, 편집기(tools/scenario-editor) 저장·실제 게임 테스트 연결.",
-  "plan_revision": 21,
+  "goal": "SCR-102·103의 기존 구현과 AC 증거를 E2로 올린다(코드 변경은 테스트만) (CP-009) 튜토리얼 콘텐츠 로컬 편집기 연동: 시나리오 형식(scenario-v1)을 기존 형식과 병행(서버 검사·판정·공개 응답 분리), 로컬 전용 저장 API(검증·백업·지문 충돌·재시작 없는 반영), 공통 재생 엔진으로 실제 원근 경기장 재생·연속 승계, 진행 기록 없는 로컬 테스트 모드, Mock이 서버 원본을 직접 읽음, 편집기(tools/scenario-editor) 저장·실제 게임 테스트 연결. (CP-010) Studio 제품 통합: 튜토리얼 콘텐츠 원본을 PostgreSQL 버전 관리 콘텐츠(tutorial_contents: 초안·공개·이력)로 옮기고(기존 파일은 공개 버전 1로 무손실 이전), 회원 응답·판정은 공개 버전만, 회차·진행 기록에 콘텐츠 버전, 진행 중 새 버전은 409 안내. 소유자 전용 Studio API(SCENARIO_EDITOR_OWNER_USER_ID, 그 외 404)와 /studio/scenarios(지연 로딩, 독립 스타일, 메뉴 없음)로 편집기 이전, Studio 초안 미리보기(기록 없음). 로컬 파일 저장 API·tools/scenario-editor 삭제. (CP-011) 단계형 교육 시나리오(scenario-v2): 설명·시연·비교·문제·해설·복습·학습 완료와 배치·자동 이동·자동 타격·셔틀·점수·서브권·대기를 단계로 자유 조합, 문제 유형 10종(위치·선수·단일·복수·기술·대형·IN/OUT·규칙·서브·순차)과 서버 판정(복수 누락=근접·오답 구분, 순차 지점별), 기술 궤적 프리셋과 경기장·옆·위+옆 시점·재생 막대·비교·궤적 카드, 점수판·복식 서브 규칙, 코트 강조·대형 프리셋, 결과 화면 세부 판정, Studio 단계 편집기(만든 그대로 실제 게임에서 동작), 6챕터 42문제 DB 초안(공개·철회 없음).",
+  "plan_revision": 23,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -36,6 +36,22 @@
         "AC-119",
         "AC-185",
         "AC-187",
+        "AC-196",
+        "AC-197",
+        "AC-198",
+        "AC-199",
+        "AC-200",
+        "AC-201",
+        "AC-202",
+        "AC-203",
+        "AC-204",
+        "AC-205",
+        "AC-206",
+        "AC-207",
+        "AC-208",
+        "AC-209",
+        "AC-211",
+        "AC-212",
         "FLOW-006-S2",
         "FLOW-006-S3",
         "FLOW-006-S3a",
@@ -83,7 +99,7 @@
         {
           "id": "SCR-102-ST4",
           "label": "오류",
-          "behavior": "콘텐츠를 불러오지 못함: 블록 오류 + '다시 시도'·'튜토리얼 홈으로'. 플레이 도중에는 네트워크를 쓰지 않음",
+          "behavior": "콘텐츠를 불러오지 못함: 블록 오류 + '다시 시도'·'튜토리얼 홈으로'. 플레이 도중에는 네트워크를 쓰지 않음. (CP-010) 플레이 중 공개 콘텐츠가 새 버전으로 바뀌면 판정 대신 '콘텐츠가 새 버전으로 바뀌었어요. 처음부터 다시 해 주세요' + '처음부터 다시 하기'(점수·기록 없음, AC-193)",
           "defined": true,
           "required": true
         },
@@ -160,7 +176,98 @@
         {
           "id": "SCR-102-ST15",
           "label": "테스트 모드",
-          "behavior": "(CP-009 신규, 로컬 개발 환경 전용) 편집기 '실제 게임에서 테스트'로 연 플레이: 상단에 '테스트 모드 · 기록 저장 안 함' 배지, 지정한 문제부터 시작, 결과 화면에서 진행 기록을 저장하지 않음",
+          "behavior": "(CP-009 신규, 로컬 개발 환경 전용) 편집기 '실제 게임에서 테스트'로 연 플레이: 상단에 '테스트 모드 · 기록 저장 안 함' 배지, 지정한 문제부터 시작, 결과 화면에서 진행 기록을 저장하지 않음. (CP-010) 환경 대신 소유자 계정 전용 Studio 초안 미리보기로 바뀜: Studio의 '실제 게임에서 테스트'로 열고, 저장한 초안(없으면 공개 버전)을 재생, 배지·기록 없음은 그대로, 소유자가 아니면 404(AC-187)",
+          "defined": true,
+          "required": true
+        },
+        {
+          "id": "SCR-102-ST16",
+          "label": "설명",
+          "behavior": "(CP-011 신규) 설명 카드(CMP-066): 무엇을 배우는지, 그림(옆 시점 궤적 등)과 핵심 항목(치는 곳·궤적·떨어지는 곳·언제). 판정 없음, '이전'·다음 단계 버튼(AC-196)",
+          "defined": true,
+          "required": true
+        },
+        {
+          "id": "SCR-102-ST17",
+          "label": "기술 시연",
+          "behavior": "(CP-011 신규) 경기장·옆에서·위+옆 시점 탭(CMP-062)과 재생 막대(CMP-061). 기술 이름·비행 시간·네트 위 높이 한 줄. 재생이 끝나면 멈춘 채 기다림(자동 진행 없음, AC-197·198)",
+          "defined": true,
+          "required": true
+        },
+        {
+          "id": "SCR-102-ST18",
+          "label": "기술 비교",
+          "behavior": "(CP-011 신규) 비교 묶음 칩(예: 드롭 vs 하이클리어) → 같은 옆 시점에 겹쳐 재생(색 + 범례) + 숫자 비교 표(네트 위 높이·걸리는 시간·떨어지는 곳, CMP-065, AC-199)",
+          "defined": true,
+          "required": true
+        },
+        {
+          "id": "SCR-102-ST19",
+          "label": "기술 판별 문제",
+          "behavior": "(CP-011 신규) 경기장에서 상대 타격 반복 재생(궤적선 표시) + 글 보기 2열(기술 이름), 누르면 판정(AC-200·204)",
+          "defined": true,
+          "required": true
+        },
+        {
+          "id": "SCR-102-ST20",
+          "label": "궤적 카드 문제",
+          "behavior": "(CP-011 신규) 코트 없이 카드 2×2(CMP-063 `trajectory`): 카드마다 옆 시점 궤적이 같은 시계로 반복 재생, 판정 전 기술 이름 숨김. 고르면 판정, 정답 카드 표시·기술 이름 공개(AC-201)",
+          "defined": true,
+          "required": true
+        },
+        {
+          "id": "SCR-102-ST21",
+          "label": "여러 개 고르기",
+          "behavior": "(CP-011 신규) 체크 보기 + '선택 완료(n개)'. 빠뜨림만 있으면 '빠진 정답이 있어요 · 0점' + '다시 고르기'(보기 표시 없음), 정답이 아닌 보기를 고르면 '정답이 아닌 보기를 골랐어요 · 0점' + 보기별 표시(AC-200)",
+          "defined": true,
+          "required": true
+        },
+        {
+          "id": "SCR-102-ST22",
+          "label": "IN/OUT 문제",
+          "behavior": "(CP-011 신규) 경기장에 떨어진 곳(링 + 주의 강조) + 큰 버튼 IN/OUT. 판정 뒤 랠리·서비스 유효 범위 강조(CMP-046 `highlights`, AC-200·207)",
+          "defined": true,
+          "required": true
+        },
+        {
+          "id": "SCR-102-ST23",
+          "label": "서브 판정 문제",
+          "behavior": "(CP-011 신규) 점수판(CMP-064: 우리·상대 점수, 서브권, 직전 랠리 한 줄) + ① 코트에서 서버 누르기 → ② 왼쪽/오른쪽. 형태(서버만·위치만·둘 다)에 따라 ①·② 중 필요한 것만. 판정 뒤 서비스 코트 강조, 정답이면 서버 이동 → 대각선 서브 시연(AC-203)",
+          "defined": true,
+          "required": true
+        },
+        {
+          "id": "SCR-102-ST24",
+          "label": "선수 고르기 문제",
+          "behavior": "(CP-011 신규) 누를 수 있는 선수에 점선 원(맥동), 누르면 판정 + 담당 영역 강조(AC-202)",
+          "defined": true,
+          "required": true
+        },
+        {
+          "id": "SCR-102-ST25",
+          "label": "순서대로 판단",
+          "behavior": "(CP-011 신규) 확인 지점 목록(번호·지금·맞음·틀림)과 지점마다 보기, 답하면 그 지점의 정답 여부·해설을 바로 보여 주고 다음 지점으로. 마지막에 '모든 단계 정답 · 1점' 또는 '세부 a/b 맞음 · 문제 0점'(AC-205)",
+          "defined": true,
+          "required": true
+        },
+        {
+          "id": "SCR-102-ST26",
+          "label": "코트 없는 규칙 문제",
+          "behavior": "(CP-011 신규) 밝은 바탕의 질문 카드 + 글 보기, 누르면 판정(AC-208)",
+          "defined": true,
+          "required": true
+        },
+        {
+          "id": "SCR-102-ST27",
+          "label": "학습 완료·복습",
+          "behavior": "(CP-011 신규) 장 완료 표시, 첫 시도 정답 수·통과 기준, '오늘 배운 것'(기술별 작은 옆 시점 + 한 줄), '복습하기'·'결과 보기'(AC-206)",
+          "defined": true,
+          "required": true
+        },
+        {
+          "id": "SCR-102-ST28",
+          "label": "대형 카드 문제",
+          "behavior": "(CP-011 신규) 카드 2×2(CMP-063 `formation`): 위 평면 코트에서 기본 자리 → 각 대형으로 이동하는 전환, 고르면 판정·대형 이름 공개(AC-207)",
           "defined": true,
           "required": true
         }
@@ -236,6 +343,60 @@
           "refs": [
             "FR-006"
           ]
+        },
+        {
+          "action": "(CP-011) '다음'·'이전'(설명·시연·비교 단계)",
+          "result": "판정 없이 단계 이동, 재생이 끝나도 자동으로 넘어가지 않음",
+          "refs": [
+            "AC-196",
+            "AC-197"
+          ]
+        },
+        {
+          "action": "(CP-011) 시점 탭·재생 막대",
+          "result": "경기장·옆에서·위+옆 전환, 재생·정지·처음부터·0.5배·궤적선(같은 타격 데이터)",
+          "refs": [
+            "AC-197",
+            "AC-198"
+          ]
+        },
+        {
+          "action": "(CP-011) 보기 누르기(하나 고르기)",
+          "result": "서버 판정·해설(판정 전 정답·기술 이름 없음), 정답 보기 표시",
+          "refs": [
+            "AC-200",
+            "AC-201",
+            "AC-212"
+          ]
+        },
+        {
+          "action": "(CP-011) '선택 완료'(여러 개)",
+          "result": "빠뜨림 = 거의 맞음(0점·다시 고르기), 정답 아닌 보기 = 오답",
+          "refs": [
+            "AC-200"
+          ]
+        },
+        {
+          "action": "(CP-011) 코트 위 선수·서버 누르기",
+          "result": "선수 판정, 서브는 서버·위치 판정 뒤 서비스 코트 이동·대각선 서브 시연",
+          "refs": [
+            "AC-202",
+            "AC-203"
+          ]
+        },
+        {
+          "action": "(CP-011) 확인 지점 답하기",
+          "result": "지점별 판정·해설 뒤 다음 지점, 모든 지점 첫 시도 정답일 때만 1점",
+          "refs": [
+            "AC-205"
+          ]
+        },
+        {
+          "action": "(CP-011) '설명 다시 보기'(오답)",
+          "result": "연결된 설명·시연 단계로 갔다가 같은 문제로 돌아옴",
+          "refs": [
+            "AC-206"
+          ]
         }
       ],
       "inputs": [],
@@ -270,7 +431,13 @@
         "CMP-022",
         "CMP-026",
         "CMP-027",
-        "CMP-046"
+        "CMP-046",
+        "CMP-061",
+        "CMP-062",
+        "CMP-063",
+        "CMP-064",
+        "CMP-065",
+        "CMP-066"
       ],
       "acs": [
         {
@@ -392,7 +559,7 @@
             "SCR-102-ST8",
             "SCR-102-ST9"
           ],
-          "target_level": null
+          "target_level": "E2"
         },
         {
           "id": "AC-187",
@@ -400,6 +567,164 @@
           "priority": "Must",
           "states": [
             "SCR-102-ST15"
+          ],
+          "target_level": "E2"
+        },
+        {
+          "id": "AC-193",
+          "title": "학습 기록은 그대로 두고, 새 기록에는 콘텐츠 버전을 남기며, 진행 중 회차는 새 버전을 안내한다 *(r21 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-102-ST4"
+          ],
+          "target_level": "E3"
+        },
+        {
+          "id": "AC-196",
+          "title": "설명 단계는 판정 없이 읽고 다음으로 넘어간다 *(r22 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-102-ST16"
+          ],
+          "target_level": null
+        },
+        {
+          "id": "AC-197",
+          "title": "시연 단계는 기술·선수 애니메이션을 조작하며 볼 수 있다 *(r22 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-102-ST17"
+          ],
+          "target_level": null
+        },
+        {
+          "id": "AC-198",
+          "title": "같은 타격 데이터로 위·옆·두 시점 함께를 그린다 *(r22 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-102-ST17",
+            "SCR-102-ST20"
+          ],
+          "target_level": null
+        },
+        {
+          "id": "AC-199",
+          "title": "비교 단계는 기술·대형을 나란히 또는 순서대로 보여 준다 *(r22 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-102-ST18",
+            "SCR-102-ST28"
+          ],
+          "target_level": null
+        },
+        {
+          "id": "AC-200",
+          "title": "선택형 문제를 서버가 판정하고 유형별 해설을 보여 준다 *(r22 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-102-ST19",
+            "SCR-102-ST21",
+            "SCR-102-ST22",
+            "SCR-102-ST26"
+          ],
+          "target_level": null
+        },
+        {
+          "id": "AC-201",
+          "title": "궤적 카드 보기는 카드 안에서 궤적이 움직이고 고르면 판정된다 *(r22 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-102-ST20"
+          ],
+          "target_level": null
+        },
+        {
+          "id": "AC-202",
+          "title": "선수 선택 문제는 코트 위 선수를 눌러 답한다 *(r22 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-102-ST24"
+          ],
+          "target_level": null
+        },
+        {
+          "id": "AC-203",
+          "title": "서브 판단 문제는 점수와 직전 랠리로 서버·서비스 위치를 고른다 *(r22 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-102-ST23"
+          ],
+          "target_level": null
+        },
+        {
+          "id": "AC-204",
+          "title": "자동 이동·자동 타격 뒤 멈춰서 문제를 낸다 *(r22 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-102-ST19"
+          ],
+          "target_level": null
+        },
+        {
+          "id": "AC-205",
+          "title": "순차 판단은 한 랠리의 확인 지점마다 따로 판정·해설한다 *(r22 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-102-ST25"
+          ],
+          "target_level": null
+        },
+        {
+          "id": "AC-206",
+          "title": "오답이면 관련 설명·시연을 다시 보고, 학습 완료에서 정리한다 *(r22 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-102-ST20",
+            "SCR-102-ST27"
+          ],
+          "target_level": null
+        },
+        {
+          "id": "AC-207",
+          "title": "코트 강조와 대형 프리셋·전환을 보여 준다 *(r22 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-102-ST22",
+            "SCR-102-ST23",
+            "SCR-102-ST28"
+          ],
+          "target_level": null
+        },
+        {
+          "id": "AC-208",
+          "title": "코트가 필요 없는 문제는 코트 없이 보인다 *(r22 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-102-ST16",
+            "SCR-102-ST20",
+            "SCR-102-ST21",
+            "SCR-102-ST26"
+          ],
+          "target_level": null
+        },
+        {
+          "id": "AC-211",
+          "title": "모바일에서 설명·코트·옆 시점·보기가 편하게 보인다 *(r22 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-102-ST16",
+            "SCR-102-ST17",
+            "SCR-102-ST18",
+            "SCR-102-ST19",
+            "SCR-102-ST20",
+            "SCR-102-ST21",
+            "SCR-102-ST22",
+            "SCR-102-ST23",
+            "SCR-102-ST24",
+            "SCR-102-ST25",
+            "SCR-102-ST26",
+            "SCR-102-ST27",
+            "SCR-102-ST28"
           ],
           "target_level": null
         }
@@ -540,7 +865,20 @@
           "SCR-102-ST9",
           "SCR-102-ST10",
           "SCR-102-ST11",
-          "SCR-102-ST12"
+          "SCR-102-ST12",
+          "SCR-102-ST16",
+          "SCR-102-ST17",
+          "SCR-102-ST18",
+          "SCR-102-ST19",
+          "SCR-102-ST20",
+          "SCR-102-ST21",
+          "SCR-102-ST22",
+          "SCR-102-ST23",
+          "SCR-102-ST24",
+          "SCR-102-ST25",
+          "SCR-102-ST26",
+          "SCR-102-ST27",
+          "SCR-102-ST28"
         ],
         "use": "visual_reference_only"
       }
@@ -555,6 +893,8 @@
         "AC-092",
         "AC-094",
         "AC-120",
+        "AC-200",
+        "AC-205",
         "FLOW-006-S6",
         "FLOW-006-S6a",
         "US-024",
@@ -616,6 +956,13 @@
           "id": "SCR-103-ST7",
           "label": "미통과",
           "behavior": "\"통과까지 n점 남았어요\", '다시 하기' 강조(FLOW-006-S6a)",
+          "defined": true,
+          "required": true
+        },
+        {
+          "id": "SCR-103-ST8",
+          "label": "교육 과정 결과",
+          "behavior": "(CP-011 신규) 점수 'n / 문제 수', 통과 기준 '문제 수 중 m개(70%) · 첫 시도 정답만 점수', '문제별 결과' 목록: 문제마다 '정답 · 1점'·'거의 맞음 · 0점'(빠뜨림)·'오답 · 0점'과 세부 판정(순서 문제의 지점별 맞음·틀림, 빠뜨림 한 줄). 문제 점수와 세부 판정을 구분해 보여 줌(AC-200·205)",
           "defined": true,
           "required": true
         }
@@ -718,6 +1065,33 @@
             "SCR-103-ST7"
           ],
           "target_level": "E2"
+        },
+        {
+          "id": "AC-200",
+          "title": "선택형 문제를 서버가 판정하고 유형별 해설을 보여 준다 *(r22 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-103-ST8"
+          ],
+          "target_level": null
+        },
+        {
+          "id": "AC-205",
+          "title": "순차 판단은 한 랠리의 확인 지점마다 따로 판정·해설한다 *(r22 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-103-ST8"
+          ],
+          "target_level": null
+        },
+        {
+          "id": "AC-211",
+          "title": "모바일에서 설명·코트·옆 시점·보기가 편하게 보인다 *(r22 신규)*",
+          "priority": "Must",
+          "states": [
+            "SCR-103-ST8"
+          ],
+          "target_level": null
         }
       ],
       "vd": [
@@ -888,7 +1262,8 @@
           "SCR-103-ST1",
           "SCR-103-ST2",
           "SCR-103-ST4",
-          "SCR-103-ST7"
+          "SCR-103-ST7",
+          "SCR-103-ST8"
         ],
         "use": "visual_reference_only"
       }
@@ -1023,6 +1398,102 @@
         "path": "frontend/src/pages/StageResultPage.tsx",
         "note": "두 부품 기존 부품으로 등록 (Recommended)"
       }
+    },
+    "CMP-061": {
+      "name": "PlaybackBar *(CP-011 신규)*",
+      "purpose": "교육 단계의 재생 조작. 시연·비교·문제 앞 재생에서 씀",
+      "variants": "",
+      "states": "재생 중 / 정지 / 끝남(정지 버튼이 재생으로, 누르면 처음부터). 끝나도 다음 단계로 자동으로 넘어가지 않음(AC-197)",
+      "used_in": "SCR-102",
+      "a11y": "버튼마다 `aria-label`('재생'·'일시 정지'·'재생 속도 0.5배'…), 상태 버튼은 `aria-pressed`. 누름 영역 44px 이상. `prefers-reduced-motion`이면 끝 장면을 바로 보여 줌",
+      "role": "reuse_mapped",
+      "mapping": {
+        "source": "built",
+        "export": "PlaybackBar",
+        "registered_at": "2026-12-02T07:21:56Z",
+        "path": "frontend/src/features/tutorial/lesson/ui/views.tsx",
+        "built_by": "B3"
+      }
+    },
+    "CMP-062": {
+      "name": "TrajectoryView *(CP-011 신규)*",
+      "purpose": "같은 타격 데이터(출발·도착·타점 높이·조절점·비행 시간)로 셔틀 궤적을 그리는 시점 묶음",
+      "variants": "`view=stadium`(CMP-046 원근 경기장 + `path`) / `view=side`(거리 × 높이 실제 비율: 바닥·서비스 라인 눈금·네트 1.55m·'우리 편'·'상대 편', 지나온 궤적 실선 + 전체 궤적 점선, 출발점 원·낙하점 X, 셔틀 모양과 바닥 그림자) / `view=both`(가로로 눕힌 평면 코트 + 옆 시점을 같은 거리축으로 위아래) / `compact`(카드·목록용, 글자 없음). 시점 전환은 둥근 탭 '경기장·옆에서·위+옆'",
+      "states": "재생 중(셔틀 이동), 끝남(낙하점 X), 궤적선 숨김",
+      "used_in": "SCR-102(ST16·17·18·20·27)",
+      "a11y": "`role=\"img\"`와 '옆에서 본 셔틀 궤적' 레이블. 기술 이름·숫자는 그림 밖 글자로 함께 제공(색만으로 구분하지 않음)",
+      "role": "reuse_mapped",
+      "mapping": {
+        "source": "built",
+        "export": "SideView",
+        "registered_at": "2026-12-02T07:21:56Z",
+        "path": "frontend/src/features/tutorial/lesson/ui/views.tsx",
+        "built_by": "B3"
+      }
+    },
+    "CMP-063": {
+      "name": "ChoiceSet *(CP-011 신규)*",
+      "purpose": "교육 문제의 보기",
+      "variants": "`single`(글 보기, 1열·2열) / `multi`(체크 보기 + '선택 완료(n개)') / `trajectory`(카드 2×2, 카드 안 CMP-062 `compact` 반복 재생, 판정 전 기술 이름 숨김) / `formation`(카드 2×2, 평면 코트에서 기본 자리 → 대형 전환) / `big`(큰 두 버튼: IN/OUT·정상/폴트·왼쪽/오른쪽)",
+      "states": "기본 / 선택됨(`color.action.primary` 테두리·`color.accent.subtle` 면) / 판정 뒤: 정답(성공 색 테두리 + 체크), 오답(위험 색 + X), 빠뜨린 정답(경고 색 점선 + 체크) — 색 + 아이콘 + 선 모양 / 비활성(판정 뒤 바꿀 수 없음)",
+      "used_in": "SCR-102",
+      "a11y": "하나 고르기 `radiogroup`·`radio`, 여러 개 `group`·`checkbox`, 판정 표시는 '정답'·'오답'·'빠뜨린 정답' 레이블",
+      "role": "reuse_mapped",
+      "mapping": {
+        "source": "built",
+        "export": "ChoiceList",
+        "registered_at": "2026-12-02T07:21:56Z",
+        "path": "frontend/src/features/tutorial/lesson/ui/views.tsx",
+        "built_by": "B3"
+      }
+    },
+    "CMP-064": {
+      "name": "Scoreboard *(CP-011 신규)*",
+      "purpose": "서브·점수 단계와 서브 판정 문제의 점수판: 우리 팀·상대 팀 점수, 서브권(점), 직전 랠리 한 줄",
+      "variants": "",
+      "states": "서브권 팀 칸은 밝은 면, 다른 팀은 반투명. 점수 변경 시 숫자만 바뀜",
+      "used_in": "SCR-102(ST23, 점수·서브 교대 단계)",
+      "a11y": "점수는 글자, 서브권은 '서브권' 레이블",
+      "role": "reuse_mapped",
+      "mapping": {
+        "source": "built",
+        "export": "Scoreboard",
+        "registered_at": "2026-12-02T07:21:56Z",
+        "path": "frontend/src/features/tutorial/lesson/ui/views.tsx",
+        "built_by": "B3"
+      }
+    },
+    "CMP-065": {
+      "name": "CompareView *(CP-011 신규)*",
+      "purpose": "기술 비교 단계: 같은 옆 시점에 두 기술(이상)을 색으로 겹쳐 재생 + 비교 표(네트 위 높이·걸리는 시간·떨어지는 곳). 비교 묶음은 칩으로 전환",
+      "variants": "",
+      "states": "",
+      "used_in": "SCR-102(ST18)",
+      "a11y": "표는 `table`, 각 행 앞 색 점 + 기술 이름 글자",
+      "role": "reuse_mapped",
+      "mapping": {
+        "source": "built",
+        "export": "CompareView",
+        "registered_at": "2026-12-02T07:21:57Z",
+        "path": "frontend/src/features/tutorial/lesson/ui/views.tsx",
+        "built_by": "B3"
+      }
+    },
+    "CMP-066": {
+      "name": "LessonCard *(CP-011 신규)*",
+      "purpose": "설명 단계 카드: 작은 머리말(무엇을 배우는지)·제목·그림 영역(CMP-062 등)·항목 목록(이름·설명 2열)",
+      "variants": "",
+      "states": "",
+      "used_in": "SCR-102(ST16)",
+      "a11y": "`article`, 제목 `h2`, 항목은 `dl`",
+      "role": "reuse_mapped",
+      "mapping": {
+        "source": "built",
+        "export": "LessonCard",
+        "registered_at": "2026-12-02T07:21:57Z",
+        "path": "frontend/src/features/tutorial/lesson/ui/views.tsx",
+        "built_by": "B3"
+      }
     }
   },
   "tokens": {
@@ -1150,6 +1621,72 @@
           "AC-186",
           "AC-117"
         ]
+      },
+      {
+        "id": "B3-T7",
+        "layer": "db",
+        "title": "(CP-010) tutorial_contents 테이블(키·버전·상태·본문 JSON·지문·작성자·시각)과 회차·진행 기록 콘텐츠 버전 열, 기존 등록부·스테이지 파일을 공개 버전 1로 이전(downgrade 포함)",
+        "refs": [
+          "AC-194",
+          "AC-193"
+        ],
+        "depends_on": [
+          "B3-T6"
+        ]
+      },
+      {
+        "id": "B3-T8",
+        "layer": "be",
+        "title": "(CP-010) 콘텐츠 원본을 DB 공개 버전으로 전환(캐시·재시작 없는 반영), 회차·진행 기록 콘텐츠 버전, 진행 중 공개 버전 변경 409(content_changed)",
+        "refs": [
+          "AC-190",
+          "AC-193",
+          "AC-117"
+        ],
+        "depends_on": [
+          "B3-T7"
+        ]
+      },
+      {
+        "id": "B3-T9",
+        "layer": "api",
+        "title": "(CP-010) Studio API(/api/studio/*): 소유자 전용 의존성(SCENARIO_EDITOR_OWNER_USER_ID, 그 외·미설정 404), 콘텐츠 조회·초안 저장(검사·기준 버전 409·중복 요청)·초안 삭제·공개·이력·복원·미리보기",
+        "refs": [
+          "AC-189",
+          "AC-186",
+          "AC-187",
+          "AC-191",
+          "AC-192"
+        ],
+        "depends_on": [
+          "B3-T8"
+        ]
+      },
+      {
+        "id": "B3-T14",
+        "layer": "be",
+        "title": "(CP-011) scenario-v2 서버: 형식·정합성 검사(AC-117 확장), 공개 응답에서 정답·해설·보기별 판정·문제 안 기술 이름 제거, 유형별 판정(복수 누락=근접·오답, 서브 규칙 계산, 순차 지점별·전 지점 첫 시도 정답만 1점), 판정 뒤 공개, 파이썬 판정과 골든 JSON 일치",
+        "refs": [
+          "AC-200",
+          "AC-203",
+          "AC-205",
+          "AC-212",
+          "AC-117"
+        ],
+        "depends_on": [
+          "B3-T13"
+        ]
+      },
+      {
+        "id": "B3-T17",
+        "layer": "be",
+        "title": "(CP-011) 교육 과정 콘텐츠: 6챕터 42문제와 학습 단계를 v2 스테이지 초안으로, 등록부 초안(과정 이름 왕초보·초보, 콘텐츠 없는 과정 숨김, 새 스테이지 ID) — 로컬 DB Studio 초안만(공개·철회 없음)",
+        "refs": [
+          "AC-210"
+        ],
+        "depends_on": [
+          "B3-T16"
+        ]
       }
     ],
     "providers": [
@@ -1180,7 +1717,31 @@
     "AC-185",
     "AC-186",
     "AC-187",
-    "AC-188"
+    "AC-188",
+    "AC-189",
+    "AC-190",
+    "AC-191",
+    "AC-192",
+    "AC-193",
+    "AC-194",
+    "AC-195",
+    "AC-196",
+    "AC-197",
+    "AC-198",
+    "AC-199",
+    "AC-200",
+    "AC-201",
+    "AC-202",
+    "AC-203",
+    "AC-204",
+    "AC-205",
+    "AC-206",
+    "AC-207",
+    "AC-208",
+    "AC-209",
+    "AC-210",
+    "AC-211",
+    "AC-212"
   ],
   "test_plan": [
     {
@@ -1250,6 +1811,102 @@
     {
       "ac": "AC-188",
       "kind": "integration"
+    },
+    {
+      "ac": "AC-189",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-190",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-191",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-192",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-193",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-194",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-195",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-196",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-197",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-198",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-199",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-200",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-201",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-202",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-203",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-204",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-205",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-206",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-207",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-208",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-209",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-210",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-211",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-212",
+      "kind": "integration"
     }
   ],
   "paths": {
@@ -1266,7 +1923,22 @@
       "frontend/src/styles/tutorial.css",
       "frontend/vite.config.ts",
       "frontend/tsconfig.app.json",
-      "tools/scenario-editor/**"
+      "tools/scenario-editor/**",
+      "backend/app/modules/studio/**",
+      "backend/app/core/config.py",
+      "backend/app/api/router.py",
+      "backend/app/models.py",
+      "backend/alembic/versions/**",
+      "backend/.env.example",
+      "backend/tests/modules/test_studio*.py",
+      "frontend/src/features/studio/**",
+      "frontend/src/pages/StudioPage.tsx",
+      "frontend/src/routes/router.tsx",
+      "frontend/src/routes/guards.ts",
+      "frontend/src/vite-env.d.ts",
+      "Makefile",
+      "backend/tests/golden/**",
+      "frontend/public/game/**"
     ],
     "shared": []
   },
@@ -1282,12 +1954,12 @@
     "UI Plan(.ai-workflow/build/ui/<배치>/plan.json)을 쓰고 ui-plan-validate가 통과한 뒤 구현합니다."
   ],
   "sources": {
-    "docs/design/02-screens.md#screens": "7d21b053f4105a027ac625a411e0ac1e95ee99ea7141debe96c70b8067a1e2de",
-    "docs/design/05-design-traceability.md#rows": "6a36063cd9963bd1d916556d1827e4824a2d012701d9c1ba55dc46be9da74d14",
-    "docs/build/implementation-plan.json#batches": "0e9ccb3c8d4764c291e7fd8ee701257a78b62d4cc4fd58f3b94a0df7afb1dab3",
-    "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
+    "docs/design/02-screens.md#screens": "66d15517acf895539c0d5dd8ce8ec0043a24f03503b2c1d4f0e8887bd3605e8c",
+    "docs/design/05-design-traceability.md#rows": "243b33a32c149f021b16f09ac818311a5a198249f1a863b67fba0e7c3e60f1d5",
+    "docs/build/implementation-plan.json#batches": "e69cffea689dcd4f46ca6c088b8bb374bbd6ce0229dfc2f22aad5aca1d56f292",
+    "docs/design/04-ui-system.md": "433f0da12bec72406a68e9b9622b14bc8f6ad5949b59cf02ee1fe937acd3b50c",
     "docs/design/07-design-direction.md": "080594c9a892a000f425438c0e64f9157af5c9cca5dde6010bd2de9e673964d3",
-    "docs/build/ui-map.json": "e52d92019d867c0073d3088b062653d7afe051ba7d9a18448529c402723378b3",
+    "docs/build/ui-map.json": "30d16a45840a0aa9a74f2ae40f000490d09c42f1c45ae16a53744e15c33b430e",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
   },
   "warnings": [
@@ -1641,5 +2313,5 @@
       "note": "탐색 선택은 출처 기록입니다. 구현 근거는 승인된 VD·테마·자산뿐이며 후보(theme.candidate·vd-candidates)는 쓰지 않습니다."
     }
   },
-  "digest": "76b951c6ed701aa4c4a06d27e91899bd74c88812886d641cb3c5ca642236e339"
+  "digest": "e4ec707396f3b1280982e8aed1c96ae6ed8d59ccc11091fd84f69c8069aafe91"
 }

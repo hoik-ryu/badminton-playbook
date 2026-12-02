@@ -20,7 +20,10 @@ type Stage = { status: string; approved?: Approval | null; last_approved?: Appro
 // 가장 최근 승인 기록: 승인 상태면 approved, 정식 재개(reopen) 중이면 엔진이 보관한 직전 승인(last_approved).
 // 재개 중에도 기준은 '승인된 기록'뿐이며, 승인 기록이 하나도 없거나 해시가 다르면 실패합니다.
 const latestApproval = (s: Stage) => s.approved ?? s.last_approved ?? null
-const design = JSON.parse(read('.ai-workflow/design.json')) as { stages: Record<string, Stage> }
+type FileChange = { before?: string | null; after?: string | null }
+type ChangeRequest = { package?: string | null; status?: string; submitted?: { stages?: Record<string, { files?: Record<string, FileChange> }> } }
+type Amendment = { stages?: Record<string, { files?: Record<string, FileChange> }> }
+const design = JSON.parse(read('.ai-workflow/design.json')) as { stages: Record<string, Stage>; changes?: { items?: Record<string, ChangeRequest>; chain?: Amendment[] } }
 const theme = JSON.parse(read('docs/design-profile/theme.json')) as { version: string; tokens: Record<string, string> }
 const product = declared(read('frontend/src/styles/tokens.css'))
 
@@ -43,7 +46,20 @@ describe('승인 테마 계약(Design Direction r9 · Preview r6)', () => {
   it('04 문서는 UX Spec 가장 최근 승인 해시와 같다', () => {
     const ux = latestApproval(design.stages.ux_spec!)
     expect(ux, 'UX Spec 승인 기록').not.toBeNull()
-    expect(ux?.hashes['docs/design/04-ui-system.md']).toBe(sha256('docs/design/04-ui-system.md'))
+    const F = 'docs/design/04-ui-system.md'
+    const now = sha256(F)
+    // (CP-011) 변경 패키지의 디자인 변경은 최종 승인 뒤 승인 패치(changes.chain, AMD)로 기록됩니다 — 단계 승인 해시에 패치를 차례로 적용한 값이 유효 기준.
+    // 최종 승인 전에는 같은 패키지에서 제출·검증된 변경(승인 대기, 변경 전 = 유효 기준, 변경 후 = 지금 파일)만 허용 — 기록 없는 손 편집은 실패
+    let approved = ux?.hashes[F]
+    for (const amd of design.changes?.chain ?? []) {
+      const f = amd.stages?.ux_spec?.files?.[F]
+      if (f && f.before === approved && f.after) approved = f.after
+    }
+    const pending = Object.values(design.changes?.items ?? {}).some((cr) => {
+      const f = cr.submitted?.stages?.ux_spec?.files?.[F]
+      return !!cr.package && cr.status === 'awaiting_confirmation' && f?.before === approved && f?.after === now
+    })
+    expect(pending || approved === now, '04가 승인 해시와 다르고, 같은 내용으로 제출된 패키지 디자인 변경도 없음').toBe(true)
   })
 
   it('제품 tokens.css의 값은 테마 값과 모두 같다', () => {

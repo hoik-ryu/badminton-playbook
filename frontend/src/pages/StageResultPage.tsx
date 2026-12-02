@@ -21,6 +21,7 @@ import { ApiError } from '../lib/api'
 import { passScore } from '../features/tutorial/progress'
 import type { ShellData } from '../routes/guards'
 import type { RunSummary } from './StagePlayPage'
+import type { LessonDetail } from '../features/tutorial/lesson/LessonGame'
 
 // SCR-103 스테이지 결과(/tutorial/stages/:stageId/result?run=회차 ID, 탭바 숨김) — UX Spec r5(02 SCR-103), DD r6(VD-037·045·047·048), Preview r3 승인
 // 셸 VD-045(V05-B 밴드·구획형): 가운데 점수 → 통과 표시·기준 → 구획(최고 점수 · 진행률 · 틀린 상황) → 아래 고정 버튼
@@ -53,6 +54,8 @@ function Result({ stageId, runId }: { stageId: string; runId: string }) {
   const [review, setReview] = useState<Load<ReviewSituation[]>>({ kind: 'loading' })
   // (CP-009) 시나리오 형식: 틀린 문제의 제목·질문·정답 칸·정답 해설(경기장 재생 대신 글로 복습)
   const [scenarioReview, setScenarioReview] = useState<RunReview['scenarioReview']>(undefined)
+  // (CP-011) 단계형: 틀린 문제의 정답·해설(새로고침 복구용 — 세부 판정은 플레이 화면이 넘긴 값만)
+  const [lessonReview, setLessonReview] = useState<RunReview['lessonReview']>(undefined)
   const saving = useRef(false)
   const prevChecked = useRef(false)
 
@@ -90,6 +93,7 @@ function Result({ stageId, runId }: { stageId: string; runId: string }) {
     try {
       const r = await getTutorialRun(runId)
       setScenarioReview(r.scenarioReview)
+      setLessonReview(r.lessonReview)
       setReview({ kind: 'ok', value: r.review })
     } catch {
       setReview({ kind: 'error' })
@@ -120,7 +124,8 @@ function Result({ stageId, runId }: { stageId: string; runId: string }) {
   // 다음 스테이지: 같은 과정의 다음, 마지막이면 다음 과정의 첫 스테이지, 초급 3단계 뒤에는 없음(02 SCR-103)
   const next = here >= 0 ? all[here + 1] : undefined
   const passed = run?.passed ?? false
-  const st = !run ? 'SCR-103-ST2' : save.kind === 'error' ? 'SCR-103-ST4' : save.kind === 'saving' ? 'SCR-103-ST2' : passed ? 'SCR-103-ST1' : 'SCR-103-ST7'
+  const lessonRun = !!fresh?.details || !!lessonReview
+  const st = !run ? 'SCR-103-ST2' : save.kind === 'error' ? 'SCR-103-ST4' : save.kind === 'saving' ? 'SCR-103-ST2' : lessonRun ? 'SCR-103-ST8' : passed ? 'SCR-103-ST1' : 'SCR-103-ST7'
   const bestNew = saved && prevBest !== null && save.value.run.score > prevBest
 
   return (
@@ -171,7 +176,7 @@ function Result({ stageId, runId }: { stageId: string; runId: string }) {
                 </Pill>
               )}
               <p className="m-0 text-caption text-ink-muted">
-                통과 기준: {run.total}개 중 {passScore(run.total)}개(70%)
+                통과 기준: {run.total}개 중 {passScore(run.total)}개(70%){lessonRun ? ' · 첫 시도 정답만 점수' : ''}
               </p>
               {!passed && <p className="m-0 text-body font-bold text-warning-fg">통과까지 {passScore(run.total) - run.score}점 남았어요</p>}
             </section>
@@ -191,7 +196,8 @@ function Result({ stageId, runId }: { stageId: string; runId: string }) {
                 <Bar label="전체 진행" scope="overall" v={[all.filter((x) => progress.value[x.stage.id]?.passed).length, all.length]} />
               </section>
             )}
-            {run.wrong.length > 0 && (
+            {lessonRun && <LessonDetails total={run.total} details={fresh?.details} review={lessonReview} />}
+            {run.wrong.length > 0 && !lessonRun && (
               <WrongList wrong={run.wrong} review={review} scenario={scenarioReview} cols={meta?.course.grid.cols ?? 2} rows={meta?.course.grid.rows ?? 3} saved={saved} onReload={() => void loadReview()} />
             )}
           </>
@@ -422,5 +428,47 @@ function Bar({ label, v, scope }: { label: string; v: [number, number]; scope: '
         {v[0]} / {v[1]}
       </span>
     </div>
+  )
+}
+
+// (CP-011, SCR-103-ST8, AC-200·205) 문제별 결과: 문제 점수(정답 1점·거의 맞음 0점·오답 0점)와 세부 판정(순서 문제 지점별·빠뜨림)을 따로.
+// 세부 판정은 이번 플레이가 넘긴 값(저장하지 않음, C-23). 새로고침이면 서버 복습(틀린 문제의 정답·해설)만 보여 줌
+function LessonDetails({ total, details, review }: { total: number; details?: LessonDetail[]; review?: RunReview['lessonReview'] }) {
+  const byNo = new Map((review ?? []).map((r) => [r.no, r]))
+  const rows: LessonDetail[] = details ?? (review ?? []).map((r) => ({ no: r.no, title: r.title, kind: r.kind === 'allow' ? ('near' as const) : ('wrong' as const) }))
+  const ok = details ? details.filter((d) => d.kind === 'correct').length : total - (review?.length ?? 0)
+  return (
+    <section data-testid="details" aria-label="문제별 결과" className="tu-divider border-t pt-3 pb-2">
+      <p className="m-0 pb-1.5 text-caption font-bold text-ink-muted">문제별 결과 · 정답 {ok}/{total}</p>
+      <ul className="m-0 grid list-none gap-1 p-0">
+        {rows.map((d) => {
+          const r = byNo.get(d.no)
+          return (
+            <li key={d.no} className="grid gap-0.5 rounded-md px-1 py-1.5" data-kind={d.kind}>
+              <span className="flex items-center gap-2">
+                <span className="w-5 text-caption font-bold text-ink-muted tabular-nums">{d.no}</span>
+                <span className="min-w-0 flex-1 truncate text-body font-bold">{d.title}</span>
+                <span className={`shrink-0 rounded-full px-2 py-0.5 text-caption font-bold ${d.kind === 'correct' ? 'bg-success-bg text-success-fg' : d.kind === 'near' ? 'bg-warning-bg text-warning-fg' : 'bg-danger-bg text-danger-fg'}`}>
+                  {d.kind === 'correct' ? '정답 · 1점' : d.kind === 'near' ? '거의 맞음 · 0점' : '오답 · 0점'}
+                </span>
+              </span>
+              {d.checkpoints && (
+                <span className="flex items-center gap-1.5 pl-7 text-caption text-ink-muted" data-testid="detail-checkpoints">
+                  {d.checkpoints.map((c, i) => (
+                    <span key={i} aria-label={`${i + 1}단계 ${c ? '맞음' : '틀림'}`} className={`grid size-5 place-items-center rounded-full text-on-strong ${c ? 'bg-success-fg' : 'bg-danger-fg'}`}>
+                      {c ? <Check aria-hidden className="size-3" strokeWidth={3.2} /> : <span className="text-[11px] font-extrabold">{i + 1}</span>}
+                    </span>
+                  ))}
+                  {d.checkpoints.filter(Boolean).length}/{d.checkpoints.length}단계 맞음
+                </span>
+              )}
+              {d.kind === 'near' && !d.checkpoints && <span className="pl-7 text-caption text-ink-muted">고른 답은 맞았지만 빠뜨린 정답이 있었어요</span>}
+              {r && r.answer.length > 0 && <span className="pl-7 text-caption text-ink-muted">정답: {r.answer.join(', ')} · {r.correctReason}</span>}
+            </li>
+          )
+        })}
+      </ul>
+      <p className="m-0 pt-1 text-caption text-ink-muted">문제 점수와 세부 판정(빠뜨림·단계별 결과)은 따로 표시돼요.</p>
+    </section>
   )
 }

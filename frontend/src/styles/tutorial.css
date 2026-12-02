@@ -98,3 +98,22 @@
 .pl-step-next { color: var(--color-bg-page); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-bg-page) 70%, transparent); }
 .pl-step-line { background: color-mix(in srgb, var(--color-bg-page) 38%, transparent); }
 .pl-cta { box-shadow: 0 6px 14px color-mix(in srgb, var(--color-action-primary) 30%, transparent); }
+
+/* (CP-011, AC-207·198·202) 교육 단계: 코트 강조(이미지 좌표 단위 — 선 굵기 px 아님)·궤적선·선수 고르기 */
+.sc-hl polygon { fill-opacity: 0.5; stroke-width: 6; stroke-linejoin: round; }
+.sc-hl-dash polygon { stroke-dasharray: 22 14; fill-opacity: 0.22; }
+.sc-hl-mint polygon { fill: var(--color-accent-mint); stroke: var(--color-bg-page); }
+.sc-hl-blue polygon { fill: var(--color-team-blue-bg); stroke: var(--color-team-blue-fg); }
+.sc-hl-warn polygon { fill: var(--color-status-warning-bg); stroke: var(--color-status-warning-fg); }
+.sc-hl-danger polygon { fill: var(--color-status-danger-bg); stroke: var(--color-status-danger-fg); }
+.sc-hl-label { fill: var(--color-bg-page); font-weight: 800; paint-order: stroke; stroke: var(--color-text-primary); stroke-width: 6; stroke-opacity: 0.55; }
+.sc-path { fill: none; stroke: var(--color-bg-page); stroke-width: 5; stroke-dasharray: 14 10; stroke-linecap: round; opacity: 0.9; }
+.sc-pick { position: absolute; z-index: 3; border-radius: 9999px; border: 2px dashed color-mix(in srgb, var(--color-bg-page) 85%, transparent); background: color-mix(in srgb, var(--color-accent-mint) 18%, transparent); animation: sc-pick-pulse 1.6s ease-in-out infinite; }
+.sc-pick:disabled { animation: none; cursor: default; }
+.sc-pick-on { border-style: solid; border-color: var(--color-bg-page); background: color-mix(in srgb, var(--color-accent-mint) 45%, transparent); animation: none; }
+.sc-pick-correct { border-style: solid; border-color: var(--color-status-success-fg); background: color-mix(in srgb, var(--color-status-success-bg) 55%, transparent); }
+.sc-pick-wrong { border-style: solid; border-color: var(--color-status-danger-fg); background: color-mix(in srgb, var(--color-status-danger-bg) 55%, transparent); }
+.sc-pick:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
+@keyframes sc-pick-pulse { 50% { background: color-mix(in srgb, var(--color-accent-mint) 34%, transparent); } }
+.lv-dot { transition: transform 700ms cubic-bezier(.3,.7,.3,1); }
+@media (prefers-reduced-motion: reduce) { .sc-pick { animation: none; } .lv-dot { transition: none; } }

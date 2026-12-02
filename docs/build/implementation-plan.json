@@ -530,7 +530,7 @@
       "id": "B3",
       "title": "튜토리얼 플레이·결과 — 기존 구현 확인",
       "kind": "ui",
-      "goal": "SCR-102·103의 기존 구현과 AC 증거를 E2로 올린다(코드 변경은 테스트만) (CP-009) 튜토리얼 콘텐츠 로컬 편집기 연동: 시나리오 형식(scenario-v1)을 기존 형식과 병행(서버 검사·판정·공개 응답 분리), 로컬 전용 저장 API(검증·백업·지문 충돌·재시작 없는 반영), 공통 재생 엔진으로 실제 원근 경기장 재생·연속 승계, 진행 기록 없는 로컬 테스트 모드, Mock이 서버 원본을 직접 읽음, 편집기(tools/scenario-editor) 저장·실제 게임 테스트 연결.",
+      "goal": "SCR-102·103의 기존 구현과 AC 증거를 E2로 올린다(코드 변경은 테스트만) (CP-009) 튜토리얼 콘텐츠 로컬 편집기 연동: 시나리오 형식(scenario-v1)을 기존 형식과 병행(서버 검사·판정·공개 응답 분리), 로컬 전용 저장 API(검증·백업·지문 충돌·재시작 없는 반영), 공통 재생 엔진으로 실제 원근 경기장 재생·연속 승계, 진행 기록 없는 로컬 테스트 모드, Mock이 서버 원본을 직접 읽음, 편집기(tools/scenario-editor) 저장·실제 게임 테스트 연결. (CP-010) Studio 제품 통합: 튜토리얼 콘텐츠 원본을 PostgreSQL 버전 관리 콘텐츠(tutorial_contents: 초안·공개·이력)로 옮기고(기존 파일은 공개 버전 1로 무손실 이전), 회원 응답·판정은 공개 버전만, 회차·진행 기록에 콘텐츠 버전, 진행 중 새 버전은 409 안내. 소유자 전용 Studio API(SCENARIO_EDITOR_OWNER_USER_ID, 그 외 404)와 /studio/scenarios(지연 로딩, 독립 스타일, 메뉴 없음)로 편집기 이전, Studio 초안 미리보기(기록 없음). 로컬 파일 저장 API·tools/scenario-editor 삭제. (CP-011) 단계형 교육 시나리오(scenario-v2): 설명·시연·비교·문제·해설·복습·학습 완료와 배치·자동 이동·자동 타격·셔틀·점수·서브권·대기를 단계로 자유 조합, 문제 유형 10종(위치·선수·단일·복수·기술·대형·IN/OUT·규칙·서브·순차)과 서버 판정(복수 누락=근접·오답 구분, 순차 지점별), 기술 궤적 프리셋과 경기장·옆·위+옆 시점·재생 막대·비교·궤적 카드, 점수판·복식 서브 규칙, 코트 강조·대형 프리셋, 결과 화면 세부 판정, Studio 단계 편집기(만든 그대로 실제 게임에서 동작), 6챕터 42문제 DB 초안(공개·철회 없음).",
       "screens": [
         "SCR-102",
         "SCR-103"
@@ -552,7 +552,31 @@
         "AC-185",
         "AC-186",
         "AC-187",
-        "AC-188"
+        "AC-188",
+        "AC-189",
+        "AC-190",
+        "AC-191",
+        "AC-192",
+        "AC-193",
+        "AC-194",
+        "AC-195",
+        "AC-196",
+        "AC-197",
+        "AC-198",
+        "AC-199",
+        "AC-200",
+        "AC-201",
+        "AC-202",
+        "AC-203",
+        "AC-204",
+        "AC-205",
+        "AC-206",
+        "AC-207",
+        "AC-208",
+        "AC-209",
+        "AC-210",
+        "AC-211",
+        "AC-212"
       ],
       "stories": [
         "US-024"
@@ -564,9 +588,17 @@
           "CMP-023",
           "CMP-026",
           "CMP-027",
-          "CMP-030"
+          "CMP-030",
+          "CMP-046"
         ],
-        "new": []
+        "new": [
+          "CMP-061",
+          "CMP-062",
+          "CMP-063",
+          "CMP-064",
+          "CMP-065",
+          "CMP-066"
+        ]
       },
       "depends_on": [
         "B0"
@@ -648,6 +680,188 @@
           "depends_on": [
             "B3-T5"
           ]
+        },
+        {
+          "id": "B3-T7",
+          "layer": "db",
+          "title": "(CP-010) tutorial_contents 테이블(키·버전·상태·본문 JSON·지문·작성자·시각)과 회차·진행 기록 콘텐츠 버전 열, 기존 등록부·스테이지 파일을 공개 버전 1로 이전(downgrade 포함)",
+          "refs": [
+            "AC-194",
+            "AC-193"
+          ],
+          "depends_on": [
+            "B3-T6"
+          ]
+        },
+        {
+          "id": "B3-T8",
+          "layer": "be",
+          "title": "(CP-010) 콘텐츠 원본을 DB 공개 버전으로 전환(캐시·재시작 없는 반영), 회차·진행 기록 콘텐츠 버전, 진행 중 공개 버전 변경 409(content_changed)",
+          "refs": [
+            "AC-190",
+            "AC-193",
+            "AC-117"
+          ],
+          "depends_on": [
+            "B3-T7"
+          ]
+        },
+        {
+          "id": "B3-T9",
+          "layer": "api",
+          "title": "(CP-010) Studio API(/api/studio/*): 소유자 전용 의존성(SCENARIO_EDITOR_OWNER_USER_ID, 그 외·미설정 404), 콘텐츠 조회·초안 저장(검사·기준 버전 409·중복 요청)·초안 삭제·공개·이력·복원·미리보기",
+          "refs": [
+            "AC-189",
+            "AC-186",
+            "AC-187",
+            "AC-191",
+            "AC-192"
+          ],
+          "depends_on": [
+            "B3-T8"
+          ]
+        },
+        {
+          "id": "B3-T10",
+          "layer": "fe",
+          "title": "(CP-010) /studio/scenarios 지연 로딩 라우트·소유자 확인(그 외 404 화면)·편집기 이전(features/studio, 독립 스타일 범위), Studio API 연동(초안·공개·이력·복원), JSON·기존 편집기 초안 가져오기",
+          "refs": [
+            "AC-188",
+            "AC-189",
+            "AC-194",
+            "AC-195"
+          ],
+          "depends_on": [
+            "B3-T9"
+          ]
+        },
+        {
+          "id": "B3-T11",
+          "layer": "fe",
+          "title": "(CP-010) 실제 게임 테스트를 Studio 초안 미리보기로 전환(소유자만, 기록 없음), 진행 중 새 버전 안내(SCR-102-ST4)",
+          "refs": [
+            "AC-187",
+            "AC-193"
+          ],
+          "depends_on": [
+            "B3-T10"
+          ]
+        },
+        {
+          "id": "B3-T12",
+          "layer": "fe",
+          "title": "(CP-010) 호환 검증 뒤 tools/scenario-editor·로컬 파일 저장 API(dev.py) 삭제, 문서·명령 정리",
+          "refs": [
+            "AC-195",
+            "AC-188"
+          ],
+          "depends_on": [
+            "B3-T11"
+          ]
+        },
+        {
+          "id": "B3-T13",
+          "layer": "fe",
+          "title": "(CP-011) 교육 단계 엔진(frontend/src/features/tutorial/lesson): scenario-v2 타입, 기술 궤적 프리셋(같은 데이터로 경기장·옆·위 시점), 복식 서브 규칙, 코트 강조·대형 프리셋, 단계 장면 계산(배치·자동 이동·자동 타격·셔틀·점수·서브권·대기, 단계 간 승계), 공통 재생 엔진의 기술 궤적 확장, 판정 함수와 골든 JSON",
+          "refs": [
+            "AC-198",
+            "AC-203",
+            "AC-204",
+            "AC-207",
+            "AC-200",
+            "AC-205"
+          ],
+          "depends_on": [
+            "B3-T12"
+          ]
+        },
+        {
+          "id": "B3-T14",
+          "layer": "be",
+          "title": "(CP-011) scenario-v2 서버: 형식·정합성 검사(AC-117 확장), 공개 응답에서 정답·해설·보기별 판정·문제 안 기술 이름 제거, 유형별 판정(복수 누락=근접·오답, 서브 규칙 계산, 순차 지점별·전 지점 첫 시도 정답만 1점), 판정 뒤 공개, 파이썬 판정과 골든 JSON 일치",
+          "refs": [
+            "AC-200",
+            "AC-203",
+            "AC-205",
+            "AC-212",
+            "AC-117"
+          ],
+          "depends_on": [
+            "B3-T13"
+          ]
+        },
+        {
+          "id": "B3-T15",
+          "layer": "fe",
+          "title": "(CP-011) 게임 화면: 단계형 플레이(SCR-102-ST16–ST28 — 설명·시연·비교·문제 유형별 보기·판정·해설·복습·학습 완료, 재생 막대·시점 전환·코트 없는 단계)와 결과 화면 문제별·세부 판정(SCR-103-ST8), 경기장 코트 강조·궤적선·선수 고르기",
+          "refs": [
+            "AC-196",
+            "AC-197",
+            "AC-198",
+            "AC-199",
+            "AC-200",
+            "AC-201",
+            "AC-202",
+            "AC-203",
+            "AC-204",
+            "AC-205",
+            "AC-206",
+            "AC-207",
+            "AC-208",
+            "AC-211"
+          ],
+          "depends_on": [
+            "B3-T14"
+          ]
+        },
+        {
+          "id": "B3-T16",
+          "layer": "fe",
+          "title": "(CP-011) Studio 단계 편집기: v2 스테이지·단계 추가·삭제·복제·순서, 단계·문제 유형별 속성(불필요 항목 숨김), 기술·대형·강조 프리셋, 시점 선택, 단계 미리보기·여기서부터 재생, 초안 저장·실제 게임 테스트(같은 엔진·같은 부품)",
+          "refs": [
+            "AC-209"
+          ],
+          "depends_on": [
+            "B3-T15"
+          ]
+        },
+        {
+          "id": "B3-T17",
+          "layer": "be",
+          "title": "(CP-011) 교육 과정 콘텐츠: 6챕터 42문제와 학습 단계를 v2 스테이지 초안으로, 등록부 초안(과정 이름 왕초보·초보, 콘텐츠 없는 과정 숨김, 새 스테이지 ID) — 로컬 DB Studio 초안만(공개·철회 없음)",
+          "refs": [
+            "AC-210"
+          ],
+          "depends_on": [
+            "B3-T16"
+          ]
+        },
+        {
+          "id": "B3-T18",
+          "layer": "test",
+          "title": "(CP-011) AC-196–212 태그 테스트·모바일 실측·실제 브라우저(Studio 제작 → 실제 게임 미리보기 → 판정·해설) 확인",
+          "refs": [
+            "AC-196",
+            "AC-197",
+            "AC-198",
+            "AC-199",
+            "AC-200",
+            "AC-201",
+            "AC-202",
+            "AC-203",
+            "AC-204",
+            "AC-205",
+            "AC-206",
+            "AC-207",
+            "AC-208",
+            "AC-209",
+            "AC-210",
+            "AC-211",
+            "AC-212"
+          ],
+          "depends_on": [
+            "B3-T17"
+          ]
         }
       ],
       "paths": {
@@ -664,14 +878,30 @@
           "frontend/src/styles/tutorial.css",
           "frontend/vite.config.ts",
           "frontend/tsconfig.app.json",
-          "tools/scenario-editor/**"
+          "tools/scenario-editor/**",
+          "backend/app/modules/studio/**",
+          "backend/app/core/config.py",
+          "backend/app/api/router.py",
+          "backend/app/models.py",
+          "backend/alembic/versions/**",
+          "backend/.env.example",
+          "backend/tests/modules/test_studio*.py",
+          "frontend/src/features/studio/**",
+          "frontend/src/pages/StudioPage.tsx",
+          "frontend/src/routes/router.tsx",
+          "frontend/src/routes/guards.ts",
+          "frontend/src/vite-env.d.ts",
+          "Makefile",
+          "backend/tests/golden/**",
+          "frontend/public/game/**"
         ],
         "shared": []
       },
       "risk_tags": [
         "data_loss",
         "permission",
-        "security"
+        "security",
+        "schema_migration"
       ],
       "approval": "auto",
       "done_criteria": [
@@ -679,7 +909,9 @@
         "test-fe·test-be·lint·typecheck·build 통과(test-db는 Docker 없으면 not_run, 통과로 세지 않음)",
         "배치 AC 전부 목표 증거 수준 충족(adopt-register로 imported 등록 후 verify)",
         "(r4) 튜토리얼 r7 AC-111–117·119(기존 구현, 서버 판정 포함)를 같은 방식으로 E2 확인",
-        "(CP-009) AC-185–188 E2(태그 테스트), 실제 브라우저 전체 흐름(편집기 저장 → 실제 게임 재현) 확인"
+        "(CP-009) AC-185–188 E2(태그 테스트), 실제 브라우저 전체 흐름(편집기 저장 → 실제 게임 재현) 확인",
+        "(CP-010) AC-186–195 E2(태그 테스트), 마이그레이션 upgrade·downgrade(임시 PostgreSQL), 실제 브라우저(별도 서버 없이 Studio 편집 → 초안 → 미리보기 → 공개 → 회원 반영 → 복원, 다른 계정 404)",
+        "(CP-011) AC-196–212 E2(태그 테스트), 판정 골든 JSON(FE·BE 일치), 모바일 360–430px 실측, 실제 브라우저(Studio 단계 제작 → 실제 게임 미리보기 → 판정·해설), 42문제 초안 존재·회원 응답 무변경"
       ],
       "test_plan": [
         {
@@ -748,6 +980,102 @@
         },
         {
           "ac": "AC-188",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-189",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-190",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-191",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-192",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-193",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-194",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-195",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-196",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-197",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-198",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-199",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-200",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-201",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-202",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-203",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-204",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-205",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-206",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-207",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-208",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-209",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-210",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-211",
+          "kind": "integration"
+        },
+        {
+          "ac": "AC-212",
           "kind": "integration"
         }
       ]

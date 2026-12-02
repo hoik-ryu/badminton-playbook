@@ -1,16 +1,21 @@
 import uuid
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import (
+    JSON,
     Boolean,
     CheckConstraint,
     DateTime,
     ForeignKey,
     Index,
+    Integer,
     SmallInteger,
     String,
     func,
+    text,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base
@@ -34,6 +39,10 @@ class TutorialProgress(Base):
     passed: Mapped[bool] = mapped_column(Boolean, default=False)
     best: Mapped[int] = mapped_column(SmallInteger, default=0)
     first_passed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # (CP-010, C-42) 결과가 나온 콘텐츠 버전(최고 점수·최초 통과).
+    # 이전 기록은 null(버전 미상, 추정 안 함)
+    best_version: Mapped[int | None] = mapped_column(Integer)
+    first_passed_version: Mapped[int | None] = mapped_column(Integer)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
@@ -61,7 +70,58 @@ class TutorialRun(Base):
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     stage_id: Mapped[str] = mapped_column(String(32))  # 콘텐츠 버전은 ID에 포함(-v1, C-28)
     content_hash: Mapped[str] = mapped_column(String(16))  # 회차 중 콘텐츠 변경 감지
+    # (CP-010) 회차를 시작한 공개 콘텐츠 버전(DB 원본이 없던 때의 회차·초기값 파일이면 null)
+    content_version: Mapped[int | None] = mapped_column(Integer)
     first_verdicts: Mapped[str] = mapped_column(String(16))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+CONTENT_JSON = JSON().with_variant(JSONB(), "postgresql")
+
+
+class TutorialContent(Base):
+    """(CP-010, C-42) 튜토리얼 콘텐츠 원본 — 키(등록부 'registry' 또는 스테이지 ID)별 버전.
+
+    state: draft(키마다 최대 1개, 소유자만) · published(키마다 1개, 회원 응답·판정)
+    · archived(지난 공개 이력).
+    공개 버전 번호는 키마다 1부터 오름. 초안은 version 없음(base_version = 편집을 시작한 공개 버전).
+    복원은 지난 버전 본문으로 새 버전을 공개(이력 유지).
+    """
+
+    __tablename__ = "tutorial_contents"
+    __table_args__ = (
+        CheckConstraint(
+            "state IN ('draft', 'published', 'archived')", name="ck_tutorial_contents_state"
+        ),
+        Index("uq_tutorial_contents_key_version", "key", "version", unique=True),
+        Index(
+            "uq_tutorial_contents_one_draft",
+            "key",
+            unique=True,
+            postgresql_where=text("state = 'draft'"),
+            sqlite_where=text("state = 'draft'"),
+        ),
+        Index(
+            "uq_tutorial_contents_one_published",
+            "key",
+            unique=True,
+            postgresql_where=text("state = 'published'"),
+            sqlite_where=text("state = 'published'"),
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    key: Mapped[str] = mapped_column(String(32))
+    version: Mapped[int | None] = mapped_column(Integer)
+    state: Mapped[str] = mapped_column(String(10))
+    body: Mapped[dict[str, Any]] = mapped_column(CONTENT_JSON)
+    content_hash: Mapped[str] = mapped_column(String(16))
+    base_version: Mapped[int | None] = mapped_column(Integer)
+    author_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { setPersona } from '../../auth/devPersona'
 import { routes } from '../../../routes/router'
+import { ApiError } from '../../../lib/api'
 import * as tutorialApi from '../api'
 import type { TutorialStage } from '../api'
 import type { Problem, State } from '../scenario/types'
@@ -155,6 +156,24 @@ describe('SCR-102 scenario game', () => {
     expect(router.state.location.state).toMatchObject({ run: { runId: 'run-1', score: 0, total: 1, wrong: [{ no: 1, kind: 'allow' }] } })
   })
 
+  it('[AC-193] [SCR-102-ST4] a new content version during play → notice and restart, no score', async () => {
+    const restart = vi.fn()
+    vi.spyOn(tutorialApi, 'judgeTutorialSituation').mockRejectedValue(new ApiError(409, { code: 'content_changed', message: '콘텐츠가 새 버전으로 바뀌었어요. 처음부터 다시 해 주세요' }))
+    const { scenarioId: _a, answers: _b, recommended: _c, afterEvents: _d, final: _e, branches: _f, ...pub1 } = p1
+    const router = createMemoryRouter(
+      [{ path: '/tutorial/stages/:stageId', element: <ScenarioGame stage={stage} source={{ kind: 'run', runId: 'run-9', problems: [pub1] }} onRestart={restart} /> }],
+      { initialEntries: [`/tutorial/stages/${stage.id}`] },
+    )
+    render(<RouterProvider router={router} />)
+    await st('SCR-102-ST1')
+    pick(5)
+    await st('SCR-102-ST4')
+    expect(screen.getByRole('alert')).toHaveTextContent('콘텐츠가 새 버전으로 바뀌었어요. 처음부터 다시 해 주세요.')
+    expect(scr().querySelector('header')!.textContent).toContain('0점')
+    fireEvent.click(screen.getByRole('button', { name: '처음부터 다시 하기' }))
+    expect(restart).toHaveBeenCalled()
+  })
+
   it('[AC-095] [SCR-102-ST2] stage loading shows ST2 and, after 3 seconds, "준비 중입니다…" without a blank screen', async () => {
     vi.spyOn(tutorialApi, 'getTutorialStage').mockImplementation(() => new Promise(() => {}))
     setPersona('member')
@@ -169,7 +188,7 @@ describe('SCR-102 scenario game', () => {
     const { unmount } = render(<RouterProvider router={r1} />)
     await waitFor(() => expect(screen.getByText('테스트 모드는 시나리오 형식만 지원해요')).toBeInTheDocument())
     unmount()
-    vi.spyOn(tutorialApi, 'getTutorialDevStatus').mockResolvedValue(false)
+    vi.spyOn(tutorialApi, 'getStudioPreview').mockResolvedValue(null) // 소유자가 아님(404)
     const r2 = createMemoryRouter(routes, { initialEntries: ['/tutorial/stages/starter-2-v1?test=1'] })
     render(<RouterProvider router={r2} />)
     await waitFor(() => expect(screen.getByText('테스트 모드를 쓸 수 없어요')).toBeInTheDocument())

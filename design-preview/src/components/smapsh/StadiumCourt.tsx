@@ -35,7 +35,7 @@ const reduce = () => typeof window !== 'undefined' && window.matchMedia?.('(pref
 export type CourtMetrics = { scale: number; minCellW: number; minCellH: number }
 
 export function StadiumCourt({
-  grid, mode, label, me, partner, opponents, shuttle, marks = [], ring, routes, onCell, onSkip, selected, slow, flyMs = 1100, onMetrics, interactive = true,
+  grid, mode, label, me, partner, opponents, shuttle, marks = [], ring, routes, onCell, onSkip, selected, slow, flyMs = 1100, onMetrics, interactive = true, highlights, path, pickPlayers,
 }: {
   grid: Grid
   mode: CourtMode
@@ -56,6 +56,12 @@ export function StadiumCourt({
   onMetrics?: (m: CourtMetrics) => void
   /** 정적 보기에서도 칸 누름 영역(선택 대기)을 그릴지 */
   interactive?: boolean
+  /** (CP-011) 코트 강조: 코트 단위 사각형(x0,y0,x1,y1)과 색조·이름(서비스·랠리 유효 범위, 영역, 라인) */
+  highlights?: { rect: [number, number, number, number]; tone: 'mint' | 'warn' | 'danger' | 'blue'; label?: string; dashed?: boolean }[]
+  /** (CP-011) 셔틀 궤적선(코트 단위 점 목록, 바닥 투영) */
+  path?: Pt[]
+  /** (CP-011) 선수 선택 문제: 누를 수 있는 선수와 선택 처리 */
+  pickPlayers?: { ids: ('me' | 'partner' | 'opp0' | 'opp1')[]; selected?: string; onPick: (id: string) => void }
 }) {
   const boxRef = useRef<HTMLDivElement>(null)
   const [fit, setFit] = useState({ s: 0, left: 0, top: 0, bh: 0 })
@@ -201,6 +207,17 @@ export function StadiumCourt({
               ])}
             </g>
           )}
+          {highlights?.map((h, i) => {
+            const [x0, y0, x1, y1] = h.rect
+            const c = project([(x0 + x1) / 2, (y0 + y1) / 2]), u = unitScale([(x0 + x1) / 2, (y0 + y1) / 2])
+            return (
+              <g key={`hl${i}`} className={`sc-hl sc-hl-${h.tone}${h.dashed ? ' sc-hl-dash' : ''}`} data-testid="court-highlight">
+                <polygon points={poly(x0, y0, x1, y1)} />
+                {h.label && <text x={c[0]} y={c[1]} fontSize={3.4 * u.h} textAnchor="middle" dominantBaseline="central" className="sc-hl-label">{h.label}</text>}
+              </g>
+            )
+          })}
+          {path && path.length > 1 && <polyline className="sc-path" points={path.map((q) => project(q).join(',')).join(' ')} />}
           {marks.map((m) => {
             const c = byNo[m.cell]
             const Icon = m.kind === 'ok' ? Check : m.kind === 'allow' ? Waves : m.kind === 'bad' ? XIcon : null
@@ -232,6 +249,15 @@ export function StadiumCourt({
         <Player id="partner" at={partner} bubble={choosing ? undefined : '파트너'} />
         <Player id="me" at={me} bubble={choosing ? undefined : '나'} self />
         {shuttle && <Shuttle target={shuttle} ms={flyMs} />}
+        {pickPlayers?.ids.map((id) => {
+          const at = id === 'me' ? me : id === 'partner' ? partner : opponents[id === 'opp0' ? 0 : 1]
+          const [fx, fy] = project(at), hPx = PLAYER_UNITS * unitScale(at).h
+          return (
+            <button key={id} type="button" className={`sc-pick${pickPlayers.selected === id ? ' sc-pick-on' : ''}`} aria-label={id === 'me' ? '나' : id === 'partner' ? '파트너' : '상대'}
+              aria-pressed={pickPlayers.selected === id} onClick={() => pickPlayers.onPick(id)}
+              style={{ left: pctX(fx - hPx * 0.42), top: pctY(fy - hPx * 1.05), width: pctX(hPx * 0.84), height: pctY(hPx * 1.12) }} />
+          )
+        })}
         {/* "이 영역으로 이동" 안내(선택 칸 주변, 번호와 겹치지 않게) */}
         {gridOn && goAt && <span className={`sc-go${goAt.compact ? ' sc-go-sm' : ''}`} data-on={choosing ? 'true' : 'false'} aria-hidden style={{ left: pctX(goAt.x), top: pctY(goAt.y) }}>이 영역으로 이동</span>}
         {/* 칸 누름 영역(맨 위, 칸 전체가 누름 대상) */}
@@ -274,7 +300,7 @@ function Shuttle({ target, ms }: { target: ShuttleState; ms: number }) {
   const from = useRef<ShuttleState>(target)
   useEffect(() => {
     const a = from.current, b = target
-    if (reduce() || (a.at[0] === b.at[0] && a.at[1] === b.at[1] && a.h === b.h)) { setCur(b); from.current = b; return }
+    if (ms <= 0 || reduce() || (a.at[0] === b.at[0] && a.at[1] === b.at[1] && a.h === b.h)) { setCur(b); from.current = b; return }
     const t0 = performance.now(), peak = Math.max(a.h, b.h) + 6
     let raf = 0
     const tick = (t: number) => {

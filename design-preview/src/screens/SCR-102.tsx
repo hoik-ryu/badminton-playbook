@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { COLUMN } from '../components/smapsh/Layout'
 import { StadiumCourt, type CourtMetrics, type ShuttleState } from '../components/smapsh/StadiumCourt'
 import { cells, type CourtMode, type Grid, type Mark } from '../components/smapsh/TutorialCourt'
+import { LessonScreen } from './SCR-102-lesson'
 import { situation as S } from '../mock/tutorial'
 import { setResult, stageByKey, type FlowResult } from '../mock/tutorialFlow'
 
@@ -18,6 +19,7 @@ const OPPONENTS: [number, number][] = [[18, 26], [43, 38]]
 const H_HIT = 22, H_STOP = 9
 
 export function Scr102({ stateId }: { stateId: string }) {
+  if (/^SCR-102-ST(1[6-9]|2\d)$/.test(stateId)) return <LessonScreen stateId={stateId} />
   if (stateId.startsWith('SCR-102-FLOW-')) return <Flow key={stateId} stageKey={stateId.slice('SCR-102-FLOW-'.length)} />
   const v = VIEWS[stateId] ?? VIEWS['SCR-102-ST1']
   const sh: ShuttleState | undefined = v.shuttle && { at: v.shuttle, h: v.mode === 'choose' ? H_STOP : v.mode === 'playing' ? 16 : 0 }

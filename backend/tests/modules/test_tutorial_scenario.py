@@ -1,28 +1,27 @@
-"""(CP-009) 튜토리얼 시나리오 형식·로컬 전용 콘텐츠 저장(PRD r20 AC-117 보강·AC-185·AC-186).
+"""(CP-009) 튜토리얼 시나리오 형식(PRD r20 AC-117 보강·AC-185), (CP-010) 콘텐츠는 DB 공개 버전.
 
-- 실제 콘텐츠 파일은 건드리지 않습니다: 등록부·content를 임시 폴더로 복사해 그 경로로 바꿔 끼움.
+- 실제 콘텐츠 파일은 건드리지 않습니다: 테스트 DB에 초기값을 공개 버전 1로 넣고
+  Studio 작업으로 바꿉니다.
 - AC-117(r20): 시나리오 형식 검사(정답 1개 이상·모든 칸 판정·질문 시점·좌표·연결·최종 대형·문제 수)
 - AC-185: 공개 조회에 판정 데이터 없음(연속 문제 시작 상태도 숨김),
   서버 판정(근접 = 허용)·판정 뒤 공개
-- AC-186: APP_ENV=local + 운영진만, 검사 실패·지문 불일치면 쓰지 않음, 백업·원자적 쓰기,
-  재시작 없이 반영, 새 스테이지·삭제·백업 복원
+- (CP-010) 로컬 파일 저장 API(AC-186 r20) 테스트는 Studio 테스트(test_studio.py)로 옮김
 """
 
 import copy
 import json
-import shutil
 from collections.abc import Callable, Iterator
-from pathlib import Path
 from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
-from pydantic import SecretStr
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.modules.tutorial import content as content_module
-from app.modules.tutorial import dev as dev_module
-from app.modules.tutorial import registry as registry_module
+from app.modules.studio import service
+from app.modules.tutorial import source
+from app.modules.tutorial.content import CONTENT_DIR
+from app.modules.tutorial.models import TutorialContent
 from app.modules.tutorial.scenario import ScenarioStage, validate_scenario
 from tests.modules.authkit import kakao_login, make_user
 
@@ -211,17 +210,33 @@ def test_ac_117_scenario_format_is_validated(
     )
 
 
-@pytest.fixture
-def sandbox(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
-    """등록부·콘텐츠를 임시 폴더로 복사해 바꿔 끼움(실제 파일 보호)."""
-    content = tmp_path / "content"
-    shutil.copytree(content_module.CONTENT_DIR, content, ignore=shutil.ignore_patterns("*.md"))
-    reg = tmp_path / "stage_registry.json"
-    shutil.copy(registry_module.REGISTRY_PATH, reg)
-    monkeypatch.setattr(content_module, "CONTENT_DIR", content)
-    monkeypatch.setattr(registry_module, "REGISTRY_PATH", reg)
-    monkeypatch.setattr(dev_module, "BACKUP_DIR", tmp_path / "backups")
-    yield tmp_path
+@pytest.fixture(autouse=True)
+def _fresh_source() -> Iterator[None]:
+    source.reset()
+    yield
+    source.reset()
+
+
+def publish_stage(db: Session, body: dict[str, Any]) -> None:
+    """Studio와 같은 경로로 스테이지를 공개(초기값을 공개 버전 1로 넣은 뒤 초안 저장 → 공개)."""
+    service._ensure_seeded(db, service._rows(db, lock=True))
+    db.commit()
+    author = make_user(db, name="Studio", role="member").id
+    pub = db.scalar(
+        select(TutorialContent).where(
+            TutorialContent.key == body["id"], TutorialContent.state == "published"
+        )
+    )
+    r = service.save_draft(db, body["id"], body, pub.version if pub else None, None, author)
+    hashes = {body["id"]: r["hash"]}
+    reg = db.scalar(
+        select(TutorialContent).where(
+            TutorialContent.key == "registry", TutorialContent.state == "draft"
+        )
+    )
+    if reg is not None:
+        hashes["registry"] = reg.content_hash
+    service.publish(db, list(hashes), hashes, author)
 
 
 def login(make_client: Factory, db: Session, kid: str, role: str = "member") -> TestClient:
@@ -231,108 +246,12 @@ def login(make_client: Factory, db: Session, kid: str, role: str = "member") -> 
     return c
 
 
-def put(c: TestClient, stage: dict[str, Any], base: str | None) -> Any:
-    return c.put(f"{BASE}/dev/content/{stage['id']}", json={"stage": stage, "baseHash": base})
-
-
-E2E = {"app_env": "e2e", "session_secret": SecretStr("s" * 40)}
-
-
-@pytest.mark.parametrize("settings_patch", [E2E])
-@ac("AC-186")
-def test_ac_186_dev_api_absent_outside_local(
-    ac_tag: str, make_client: Factory, db: Session, sandbox: Path
-) -> None:
-    """[AC-186] 로컬 개발 환경(APP_ENV=local)이 아니면 콘텐츠 관리 API가 없음(404)."""
-    admin = login(make_client, db, "9501", "admin")
-    assert admin.get(f"{BASE}/dev/status").status_code == 404
-    assert put(admin, scenario_stage(), None).status_code == 404
-
-
-@ac("AC-186")
-def test_ac_186_dev_api_is_admin_only(
-    ac_tag: str, make_client: Factory, db: Session, sandbox: Path
-) -> None:
-    """[AC-186] 콘텐츠 관리 API는 운영진만."""
-    member = login(make_client, db, "9502")
-    assert member.get(f"{BASE}/dev/status").status_code == 403
-    admin = login(make_client, db, "9503", "admin")
-    assert admin.get(f"{BASE}/dev/status").json()["enabled"] is True
-
-
-@ac("AC-186", "AC-188")
-def test_ac_186_save_validates_backs_up_and_reflects_without_restart(
-    ac_tag: str, make_client: Factory, db: Session, sandbox: Path
-) -> None:
-    """[AC-186] [AC-188] 검사·백업 뒤 재시작 없이 반영, 지문이 다르면 409."""
-    admin = login(make_client, db, "9504", "admin")
-    before = admin.get(f"{BASE}/dev/content").json()
-    assert set(before["stages"]) >= {SID} and before["hashes"][SID]
-    original = (sandbox / "content" / f"{SID}.json").read_bytes()
-    # 검사 실패 → 쓰지 않음
-    bad = scenario_stage()
-    for z in bad["problems"][0]["answers"]["9"].values():
-        z["verdict"] = "wrong"
-    r = put(admin, bad, before["hashes"][SID])
-    assert r.status_code == 422 and r.json()["error"]["code"] == "content_invalid"
-    assert "at least one correct zone" in json.dumps(r.json()["error"]["details"])
-    assert (sandbox / "content" / f"{SID}.json").read_bytes() == original
-    # 지문 불일치 → 409
-    assert put(admin, scenario_stage(), "0" * 16).status_code == 409
-    # 정상 저장
-    r = put(admin, scenario_stage(), before["hashes"][SID])
-    assert r.status_code == 200, r.text
-    saved = r.json()
-    assert (sandbox / "backups" / saved["backup"] / f"{SID}.json").read_bytes() == original
-    reg = json.loads((sandbox / "stage_registry.json").read_text())
-    assert next(s for s in reg["stages"] if s["id"] == SID)["situations"] == 2
-    assert json.loads((sandbox / "content" / f"{SID}.json").read_text())["format"] == "scenario-v1"
-    # 재시작 없이 다음 요청부터 새 콘텐츠
-    member = login(make_client, db, "9505")
-    stage = member.get(f"{BASE}/stages/{SID}").json()
-    assert stage["format"] == "scenario-v1" and len(stage["situations"]) == 2
-    courses = member.get(f"{BASE}/courses").json()
-    starter = next(c for c in courses["courses"] if c["id"] == "starter")
-    assert next(s for s in starter["stages"] if s["id"] == SID)["situations"] == 2
-    # 다시 저장할 때는 새 지문이 필요
-    assert put(admin, scenario_stage(), before["hashes"][SID]).status_code == 409
-    assert put(admin, scenario_stage(), saved["hash"]).status_code == 200
-
-
-@ac("AC-188", "AC-186")
-def test_ac_186_new_stage_delete_and_restore(
-    ac_tag: str, make_client: Factory, db: Session, sandbox: Path
-) -> None:
-    """[AC-188] [AC-186] 같은 원본으로 새 스테이지 추가·삭제·백업 복원."""
-    admin = login(make_client, db, "9506", "admin")
-    new = scenario_stage("starter-4-v1", "starter", 4)
-    r = put(admin, new, None)
-    assert r.status_code == 200, r.text
-    reg = json.loads((sandbox / "stage_registry.json").read_text())
-    ids = [s["id"] for s in reg["stages"]]
-    assert ids.index("starter-4-v1") == ids.index("starter-3-v1") + 1  # 과정 안 순서 유지
-    assert (
-        put(admin, scenario_stage("starter-4-v1", "starter", 4), None).status_code == 409
-    )  # 이미 있음
-    d = admin.delete(f"{BASE}/dev/content/starter-4-v1", params={"baseHash": r.json()["hash"]})
-    assert d.status_code == 200
-    assert not (sandbox / "content" / "starter-4-v1.json").exists()
-    assert "starter-4-v1" not in (sandbox / "stage_registry.json").read_text()
-    backup = d.json()["backup"]
-    assert any(b["name"] == backup for b in admin.get(f"{BASE}/dev/backups").json())
-    res = admin.post(f"{BASE}/dev/backups/{backup}/restore", json={"stageId": "starter-4-v1"})
-    assert res.status_code == 200, res.text
-    assert (sandbox / "content" / "starter-4-v1.json").exists()
-
-
 @ac("AC-185", "AC-117")
 def test_ac_185_public_payload_hides_judging_data_and_judge_reveals(
-    ac_tag: str, make_client: Factory, db: Session, sandbox: Path
+    ac_tag: str, make_client: Factory, db: Session
 ) -> None:
     """[AC-185] [AC-117] 공개 응답에는 판정 데이터가 없고, 판정 뒤에만 공개."""
-    admin = login(make_client, db, "9507", "admin")
-    base = admin.get(f"{BASE}/dev/content").json()["hashes"][SID]
-    assert put(admin, scenario_stage(), base).status_code == 200
+    publish_stage(db, scenario_stage())
     m = login(make_client, db, "9508")
     stage = m.get(f"{BASE}/stages/{SID}").json()
     problems = stage["scenario"]["problems"]
@@ -363,30 +282,17 @@ def test_ac_185_public_payload_hides_judging_data_and_judge_reveals(
     ]
 
 
-@ac("AC-186")
-def test_ac_186_registry_rewrite_keeps_original_formatting(
-    ac_tag: str,
-) -> None:
-    """[AC-186] 저장 때 등록부를 다시 써도 기존 표기(한 줄 항목·중괄호 안 공백) 유지."""
-    from app.modules.tutorial import dev
-    from app.modules.tutorial.registry import REGISTRY_PATH
-
-    text = REGISTRY_PATH.read_text(encoding="utf-8")
-    assert dev._dump_registry(json.loads(text)) == text
-
-
 @ac("AC-113", "AC-114")
 def test_ac_113_ac_114_landing_cell_is_judged_apart_from_answer_and_partner_moves(
-    ac_tag: str, make_client: Factory, db: Session, sandbox: Path
+    ac_tag: str, make_client: Factory, db: Session
 ) -> None:
     """[AC-113] 떨어지는 칸을 골라도 정답이 아니면 오답. [AC-114] 파트너는 데이터대로 이동."""
-    f = sandbox / "content" / f"{SID}.json"
-    raw = json.loads(f.read_text(encoding="utf-8"))
+    raw = json.loads((CONTENT_DIR / f"{SID}.json").read_text(encoding="utf-8"))
     s1 = raw["situations"][0]
     assert s1["answer"] == 6 and 3 not in s1["allow"]
     s1["shuttle"]["landing"] = [15.25, 100.5]  # 3번 칸 중심(2×3)
     s1["shuttle"]["landingCell"] = 3
-    f.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
+    publish_stage(db, raw)
     member = login(make_client, db, "9511")
     run = member.post(f"{BASE}/stages/{SID}/runs").json()["runId"]
     j = member.post(f"{BASE}/runs/{run}/judge", json={"situation": 1, "cell": 3}).json()

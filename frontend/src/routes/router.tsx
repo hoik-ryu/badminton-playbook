@@ -16,6 +16,7 @@ import { MemberClubMatchesPage } from '../pages/MemberClubMatchesPage'
 import { MyPage } from '../pages/MyPage'
 import { SessionPage } from '../pages/SessionPage'
 import { StagePlayPage } from '../pages/StagePlayPage'
+import { StudioPage } from '../pages/StudioPage'
 import { StageResultPage } from '../pages/StageResultPage'
 import { SignupPage } from '../pages/SignupPage'
 import { TutorialHomePage } from '../pages/TutorialHomePage'
@@ -89,6 +90,8 @@ export const routes: RouteObject[] = [
           { path: 'roles', loader: superAdminLoader, element: <RolesPage /> },
         ],
       },
+      // (CP-010) 튜토리얼 콘텐츠 Studio — 소유자 전용 PC 내부 도구(서비스 화면·메뉴 아님, 그 밖의 계정은 404 화면)
+      { path: 'studio/scenarios', element: <StudioPage /> },
       // 개발용(서비스 화면 아님)
       { path: 'dev/health', element: <DevHealthPage /> },
       {

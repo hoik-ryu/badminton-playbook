@@ -4,7 +4,7 @@
   "title": "상세·진행 최소 변경(SCR-112·226·225·121) + 개인전·팀전 전체 E2E·영향 배치 재검증",
   "kind": "ui",
   "goal": "(r10) UX Spec r11·DD r14(VD-079·080·083·084·085·086)·Preview r10((r11) UX Spec r12·DD r15·Preview r11: 취소 경기 복원 제거)의 상세·진행 최소 변경을 구현한다. 라운드 기반 확정 청백전의 운영진 화면: 진행 라운드 카드(CMP-060, 처리 a/b·다음 라운드 시작·시작 취소), 라운드 구역(live, 지난 라운드 접힘·진행 라운드로 스크롤), 카드 '코트 m · n경기', 시작 전 라운드 결과 잠금, 지난 라운드 승패 바꾸기만, 취소 경기 카드(복원 없음), 종료 조건. SCR-226 중도 귀가(라운드 표시·그 라운드 미출전 후보·대체 불가 '이 경기 취소' 체크). 회원 화면은 '취소' 배지와 다음 경기 제외만, 집계는 서버 값. 라운드 정보 없는 기존 청백전은 기존 화면 그대로. 상세·결과 화면의 전면 디자인 개선은 범위 밖. 마지막에 실제 API·임시 PostgreSQL로 개인전·팀전 전체 E2E와 기존 기능 회귀를 확인하고, 이번 코드 변경으로 stale이 된 기존 배치만 재검증·재승인한다.",
-  "plan_revision": 21,
+  "plan_revision": 23,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -731,9 +731,9 @@
     "docs/design/02-screens.md#screens": "ec1321cc387b5341f4abe5e9afcee2014162e26c3d92db9d0e242a66203a6c22",
     "docs/design/05-design-traceability.md#rows": "00ec4de777c20b39f34c788638e18eda751a74cc76035bac6dce937ab007abb8",
     "docs/build/implementation-plan.json#batches": "08b018b3b106668d4b465d6a129c3f5d5ada3c3f7f8be10fea98620502593662",
-    "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
+    "docs/design/04-ui-system.md": "433f0da12bec72406a68e9b9622b14bc8f6ad5949b59cf02ee1fe937acd3b50c",
     "docs/design/07-design-direction.md": "080594c9a892a000f425438c0e64f9157af5c9cca5dde6010bd2de9e673964d3",
-    "docs/build/ui-map.json": "e52d92019d867c0073d3088b062653d7afe051ba7d9a18448529c402723378b3",
+    "docs/build/ui-map.json": "30d16a45840a0aa9a74f2ae40f000490d09c42f1c45ae16a53744e15c33b430e",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
   },
   "warnings": [
@@ -2312,5 +2312,5 @@
     ],
     "digest": "210d780597444f92006ae7b3f713626de18438c93e8ce94428c405aff8f747db"
   },
-  "digest": "1dc90ca4e9e26a479dd0169804af9627a026c16f5a63384cef49a85d16712376"
+  "digest": "37d7b5da9384886d9ec352ed60fed291d14bcd9ea2d830bcf7e25cf6c092212a"
 }

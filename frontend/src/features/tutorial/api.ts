@@ -4,6 +4,7 @@ import { updateDb, type MockDb, type MockStageProgress } from '../../lib/mock/db
 import { courseStageIds, MOCK_REGISTRY, releasedCourses, type CoursePassCount } from './mockRegistry'
 import type { Formation, GameEvent, Problem as ScenarioProblem, Pt as NPt, State as ScenarioState } from './scenario/types'
 import { mergeProgress, type StageProgress } from './progress'
+import type { LessonAnswer, LessonReveal, LessonStage, Step as LessonStep } from './lesson/types'
 
 // 튜토리얼 진행 기록(SCR-101·103, FR-026, C-23, AC-094, NFR-006). 본인 것만.
 // - 저장 항목은 회원 × 스테이지마다 통과 여부·최고 점수·최초 통과 시각 3개뿐. 상황별 선택 기록·틀린 상황은 저장하지 않음
@@ -121,6 +122,8 @@ export type RunReview = {
   review: ReviewSituation[]
   /** (CP-009) 시나리오 형식: 틀린 문제의 제목·질문·정답 칸·정답 피드백 */
   scenarioReview?: { no: number; kind: 'allow' | 'wrong'; title: string; prompt: string; correct: number[]; correctReason: string }[]
+  /** (CP-011) 단계형: 틀린 문제의 제목·질문·정답 글자·정답 해설·복습 단계 */
+  lessonReview?: { no: number; kind: 'allow' | 'wrong'; title: string; prompt: string; answer: string[]; correctReason: string; reviewStepId: string | null }[]
 }
 
 /** 회차 완료 = 진행 기록 저장(SCR-103 진입·'다시 저장'). 요청은 {runId}만, 같은 요청은 같은 결과(멱등, 두 번 반영되지 않음) */
@@ -213,10 +216,13 @@ export type TutorialStage = {
   grid: TutorialGrid
   passRule: { numerator: number; denominator: number }
   situations: TutorialSituation[]
-  /** (CP-009) 시나리오 형식이면 'scenario-v1'과 공개 문제 목록 */
-  format?: 'scenario-v1'
+  /** (CP-009) 시나리오 형식이면 'scenario-v1'과 공개 문제 목록, (CP-011) 단계형이면 'scenario-v2'와 공개 단계 */
+  format?: 'scenario-v1' | 'scenario-v2'
   scenario?: { rallies: ScenarioStageFile['rallies']; problems: PublicProblem[] }
+  lesson?: { initial: LessonStage['initial']; steps: LessonStep[] }
 }
+/** (CP-011) 단계형 판정 결과: verdict·firstVerdict는 기존 표기(근접 = allow), 순서 문제 중간 지점은 firstVerdict 없음 */
+export type LessonJudgement = { situation: number; verdict: Verdict; firstVerdict: Verdict | null; points: number; judged: number; lesson: LessonReveal }
 export type RunStart = { runId: string; stageId: string; situations: number; expiresAt: string }
 export type Verdict = 'correct' | 'allow' | 'wrong'
 export type Move = { cell: number; me: Pt; partnerCell: number; partner: Pt }
@@ -265,29 +271,34 @@ export async function judgeTutorialSituation(runId: string, situation: number, c
   return (await mockServer()).judge(runId, situation, cell)
 }
 
-// ── (CP-009) 로컬 개발 전용(APP_ENV=local + 운영진): 테스트 모드·콘텐츠 원본 ──
-
-/** 로컬 개발 서버면 true(운영·e2e는 404 → false). Mock 모드는 개발 환경이라 true */
-export async function getTutorialDevStatus(): Promise<boolean> {
-  if (dataSource !== 'api') return true
-  try {
-    await api.get('/api/me/tutorial/dev/status')
-    return true
-  } catch {
-    return false
-  }
+/** (CP-011) 단계형 문제 판정(서버). 응답은 저장하지 않음(NFR-006). 같은 응답을 다시 보내도 점수는 첫 판정 그대로 */
+export async function judgeLessonQuestion(runId: string, situation: number, answer: LessonAnswer): Promise<LessonJudgement> {
+  if (dataSource === 'api') return api.post<LessonJudgement>(`/api/me/tutorial/runs/${encodeURIComponent(runId)}/judge`, { situation, answer })
+  // Mock 등록부에는 단계형 스테이지가 없음(콘텐츠는 Studio DB 전용)
+  throw new ApiError(404, { code: 'stage_not_found', message: '준비 중인 스테이지입니다' })
 }
 
-/** 로컬 테스트 모드: 스테이지 원본(판정 데이터 포함)을 읽어 기기 안에서 같은 엔진으로 판정(회차·진행 기록 없음, AC-187) */
-export async function getTutorialDevStage(stageId: string): Promise<ScenarioStageFile | TutorialStageFileLegacy> {
+// ── (CP-010) 테스트 모드 = Studio 초안 미리보기(소유자 전용, AC-187). 회차·진행 기록 없음 ──
+
+export type StudioPreview = {
+  stage: ScenarioStageFile | TutorialStageFileLegacy | LessonStage
+  course: { id: string; name: string; guided: boolean; grid: string } | null
+  source: 'draft' | 'published'
+}
+/** 소유자 미리보기: 초안(없으면 공개본) 스테이지 원본(판정 데이터 포함 — 소유자에게만). 소유자가 아니면 404 → null */
+export async function getStudioPreview(stageId: string): Promise<StudioPreview | null> {
   if (dataSource === 'api') {
-    const all = await api.get<{ stages: Record<string, ScenarioStageFile | TutorialStageFileLegacy> }>('/api/me/tutorial/dev/content')
-    const st = all.stages[stageId]
-    if (!st) throw new ApiError(404, { code: 'stage_not_found', message: '준비 중인 스테이지입니다' })
-    return st
+    try {
+      return await api.get<StudioPreview>(`/api/studio/preview/${encodeURIComponent(stageId)}`)
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 404) return null
+      throw e
+    }
   }
   await mockDelay(null)
-  return (await mockServer()).devStage(stageId)
+  const stage = (await mockServer()).devStage(stageId)
+  const c = MOCK_REGISTRY.courses.find((x) => x.id === (stage as { course?: string }).course)
+  return { stage, course: c ? { id: c.id, name: c.name, guided: c.guided, grid: c.grid } : null, source: 'published' }
 }
 /** 기존 형식 스테이지 파일(테스트 모드에서는 일반 흐름을 쓰므로 모양만 표시) */
 export type TutorialStageFileLegacy = { id: string; format?: undefined; situations: unknown[] }

@@ -4,7 +4,7 @@
   "title": "마이페이지 카드형 개편과 활동 요약(CP-003): 참여 횟수·최근 참여한 청백전·역할 배지(SCR-121)",
   "kind": "ui",
   "goal": "변경 계약 CP-003(기획 r17 FR-019·FLOW-007-S1·AC-167·AC-168·AC-169, UXD-054·057, VD-087)을 구현한다. GET /api/me/record 응답에 matchesPlayed(종료된 청백전 중 본인이 회원 참가자인 수)와 recent(같은 기준 날짜 최신순 최대 3개: id·이름·날짜·본인 승·패, 취소·미기록 경기 제외)를 더한다. 기존 rank·gamesToRank·games·wins·losses·rate 계산(C-07·C-17)은 그대로 쓰고 새 랭크 산정은 없다. 본인 것만, 1–10 점수·다른 회원 정보 없음. FE Mock 어댑터도 같은 규칙. 화면: 승인된 Preview(SCR-121, VD-087)대로 히어로(브랜드 로고·제목·셔틀콕 AST-046) → 프로필 카드(이름·성별·급수, 운영진·슈퍼 관리자 역할 배지, 누르면 프로필 수정 시트) → 활동 요약(참여 횟수·랭크·승률 + 경기·승·패) → 청백전 기록 카드(→ 청백전 탭) → 최근 참여한 청백전(→ 상세) → 로그아웃. ST2 로딩·ST3 기록 없음·ST4 오류(로그아웃 항상)·ST7 랭크 없음 유지. DB 스키마·마이그레이션 없음.",
-  "plan_revision": 21,
+  "plan_revision": 23,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -317,9 +317,9 @@
     "docs/design/02-screens.md#screens": "ebba6dd8d1e832bf8e9035b646a1a48437c6378170f375cebdf941132ccf6c98",
     "docs/design/05-design-traceability.md#rows": "2ae92d17db81b82cf34cb919efe49158049d382147a513ad77b4359b77e6bd97",
     "docs/build/implementation-plan.json#batches": "17f32a97408109b3945f09520c74339ec6beaf8211b876f64ea5fa190be33675",
-    "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
+    "docs/design/04-ui-system.md": "433f0da12bec72406a68e9b9622b14bc8f6ad5949b59cf02ee1fe937acd3b50c",
     "docs/design/07-design-direction.md": "080594c9a892a000f425438c0e64f9157af5c9cca5dde6010bd2de9e673964d3",
-    "docs/build/ui-map.json": "e52d92019d867c0073d3088b062653d7afe051ba7d9a18448529c402723378b3",
+    "docs/build/ui-map.json": "30d16a45840a0aa9a74f2ae40f000490d09c42f1c45ae16a53744e15c33b430e",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
   },
   "warnings": [
@@ -885,5 +885,5 @@
     ],
     "digest": "2fce958a369d8b280a4533f7186d2f90276933d8e679284c330a46607be1796c"
   },
-  "digest": "0c56df194ce33a865a4c973d6123604a1d4a4582e3f7de51523269770ad31c0a"
+  "digest": "94dd1f931980dc1843f1ee02e4d7173c6588a25cd5365a562997b38078fdad38"
 }

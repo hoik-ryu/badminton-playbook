@@ -1,0 +1,349 @@
+{
+  "schema": "change-contract/v1",
+  "scale": "standard",
+  "scale_reason": "새 데이터 모델(콘텐츠 버전)·API·소유자 전용 권한과 편집기 이전이 있지만, 재생 엔진·검증·실제 경기장 연동·편집기 UI는 CP-009 구현을 재사용하고 디자인은 기존 SCR-102 상태 문구만 바꿈",
+  "purpose": "튜토리얼 시나리오 편집기를 별도 개발 서버(tools/scenario-editor) 없이 SMAPSH 프런트엔드의 소유자 전용 내부 도구 Studio(/studio/scenarios, PC 전용)로 통합하고, 튜토리얼 콘텐츠 원본을 파일에서 PostgreSQL로 옮겨 초안 저장·실제 경기장 미리보기·명시적 공개·버전 이력과 복원을 같은 배포 환경(한 저장소·한 Vercel 프로젝트·기존 FastAPI·PostgreSQL)에서 제공한다",
+  "policy": "사용자 결정(2026-12-02) 원문: 'SMAPSH와 시나리오 편집기를 별도 서비스로 배포하지 않는다' · '경로는 /studio/scenarios를 우선 검토한다' · '플랫폼 소유자 개인 전용 콘텐츠 제작 도구' · '오직 지정된 본인 계정만 접근 가능' · '기존 RBAC의 Role 상속이나 관리자 권한으로 접근을 허용하지 않는다' · 'SCENARIO_EDITOR_OWNER_USER_ID' · '스테이지 ID는 유지하고 콘텐츠 버전을 별도로 관리한다' · '권한 없는 계정의 Studio 접근은 404로 처리한다' · 'Studio는 PC 전용 화면이므로 기존 모바일 레이아웃 규칙의 예외를 허용한다. Soft Mint 브랜드 컨셉은 유지하고, 기존 제품과 CSS 충돌이 발생하지 않도록 독립적인 스타일을 허용한다' · '기존 tools/scenario-editor는 제품 내부 Studio로 이전하고 기능 및 데이터 호환성 검증을 완료한 후 삭제한다' · 'PostgreSQL을 콘텐츠의 단일 원본으로 사용한다' · '작성 중인 콘텐츠는 일반 사용자에게 노출되지 않아야 한다' · '이번 작업에서 실제 운영 배포나 운영 DB 마이그레이션을 실행하지 않는다'. 규칙: (1) 접근 = 기존 세션의 로그인 사용자 users.id가 백엔드 환경변수 SCENARIO_EDITOR_OWNER_USER_ID(UUID)와 같고 계정이 인증(approved) 상태일 때만; 역할·super_admin 우회 없음, 미설정·형식 오류면 전원 차단, 거부는 화면·API 모두 404, 역할 관리로 부여 불가, 서비스 메뉴에 진입점 없음. (2) Studio는 회원·운영 서비스 화면이 아닌 소유자 전용 내부 도구로 UX Spec 화면 목록 밖에 두고(PC 전용·독립 스타일, 제품 토큰·CSS와 충돌 없게 범위 한정), 지연 로딩으로 모바일 서비스 번들에 영향 없음. (3) 콘텐츠는 키(등록부·스테이지 ID)별 버전(초안 1개·공개 1개·보관 이력)으로 저장하고, 공개 응답·판정은 공개 버전만, 초안은 소유자 미리보기만(회차·진행 기록 없음). 저장은 서버 검사(기존 AC-117 검사 재사용) 통과 시에만, 기준 버전 불일치는 409(동시 수정 보호), 실패해도 공개 버전 불변. 복원은 이전 버전을 새 버전으로 다시 공개(이력 유지). (4) 스테이지 ID 고정 + 콘텐츠 버전: C-28의 '콘텐츠가 바뀌면 새 스테이지 ID'를 '같은 ID에 새 콘텐츠 버전'으로 바꾸되, 기존 학습 기록은 삭제·초기화하지 않고(통과 여부·최고 점수 유지), 이후 기록에는 결과가 나온 콘텐츠 버전을 함께 저장(기존 기록은 버전 미상 null, 추정하지 않음). 진행 중 회차는 시작 때 콘텐츠 지문을 기억해 공개 버전이 바뀌면 판정·저장을 409로 막고 '새 버전으로 바뀌어 처음부터' 안내(점수·기록 생성 없음). (5) 기존 등록부·8개 스테이지 파일은 마이그레이션 때 공개 버전 1로 무손실 이전하고, 파일은 새 환경·테스트 초기값(seed)으로만 남김. JSON 가져오기·내보내기와 기존 편집기 초안(브라우저 저장) 가져오기 호환 유지. (6) 로컬 전용 파일 저장 API(/api/me/tutorial/dev/*)와 별도 편집기 서버(55200)는 Studio API로 대체 후 삭제. 운영 배포·운영 DB 마이그레이션·운영 환경변수 설정은 사용자가 함.",
+  "ids": {
+    "add": [
+      "FR-027",
+      "C-41",
+      "C-42",
+      "AC-189",
+      "AC-190",
+      "AC-191",
+      "AC-192",
+      "AC-193",
+      "AC-194",
+      "AC-195"
+    ],
+    "modify": [
+      "C-22",
+      "C-28",
+      "ASM-034",
+      "NFR-005",
+      "AC-186",
+      "AC-187",
+      "AC-188"
+    ],
+    "remove": []
+  },
+  "keep": [
+    "튜토리얼 재생 엔진·시나리오 형식(scenario-v1)·기존 형식 병행, 서버 판정과 판정 데이터 비공개(AC-117)",
+    "실제 원근 경기장 재생(ScenarioGame·StadiumCourt)과 SCR-102·103 화면 구성",
+    "편집기 기능 전부(과정·스테이지·랠리·문제 관리, 배치·타구·이동, 정답·피드백·대형, 연속 랠리, 편집기 미리보기, 검증, JSON 가져오기·내보내기)",
+    "튜토리얼 진행 기록(tutorial_progress)의 통과 여부·최고 점수·최초 통과 시각 값(삭제·초기화 없음)",
+    "기존 8개 스테이지 내용과 스테이지 ID",
+    "청백전·마이페이지·운영·회원 기능과 화면, 기존 역할 관리",
+    "로컬 회원 30명과 급수·점수, 기존 학습 기록",
+    "한 저장소·한 Vercel 프로젝트(vercel.json web·api 서비스) 배포 구조"
+  ],
+  "design": {
+    "units": [
+      "SCR-102"
+    ],
+    "screens": [
+      "SCR-102"
+    ],
+    "files": [],
+    "path": "preview",
+    "path_reason": "SCR-102 기존 상태 문구만 바꿈(ST15 테스트 모드 → Studio 초안 미리보기, ST4 콘텐츠 새 버전 안내), 기존 부품·토큰 재사용, 프리뷰 화면 수정 없음. 구현 프로필에 브라우저 실측 단계가 없어 direct 불가(기본 preview, CP-009와 같은 방식). Studio는 사용자 결정(PC 전용·독립 스타일)에 따라 UX Spec 화면 목록 밖의 소유자 전용 내부 도구"
+  },
+  "build": {
+    "rework": [
+      "B3"
+    ],
+    "regression": []
+  },
+  "files": [
+    "docs/planning/**",
+    "docs/design/**",
+    "docs/build/implementation-plan.json",
+    "docs/build/00-implementation-plan.md",
+    "docs/build/ui-map.json",
+    "backend/app/modules/studio/**",
+    "backend/app/modules/tutorial/**",
+    "backend/app/core/config.py",
+    "backend/app/api/router.py",
+    "backend/app/models.py",
+    "backend/alembic/versions/**",
+    "backend/.env.example",
+    "backend/tests/modules/test_studio*.py",
+    "backend/tests/modules/test_tutorial*.py",
+    "frontend/src/features/studio/**",
+    "frontend/src/features/tutorial/**",
+    "frontend/src/pages/StudioPage.tsx",
+    "frontend/src/pages/StagePlayPage.tsx",
+    "frontend/src/pages/StagePlayPage.test.tsx",
+    "frontend/src/pages/StageResultPage.tsx",
+    "frontend/src/routes/router.tsx",
+    "frontend/src/routes/guards.ts",
+    "frontend/src/vite-env.d.ts",
+    "frontend/vite.config.ts",
+    "frontend/tsconfig.app.json",
+    "tools/scenario-editor/**",
+    "Makefile",
+    "CLAUDE.md",
+    "README.md"
+  ],
+  "db_api": {
+    "migrations": [
+      "tutorial_contents 테이블(키·버전·상태 초안/공개/보관·본문 JSON·지문·작성자·시각) 추가와 기존 등록부·8개 스테이지 파일을 공개 버전 1로 이전",
+      "tutorial_progress·tutorial_runs에 콘텐츠 버전 열 추가(기존 행은 null)",
+      "backend/alembic/versions/20261202_0013_add_tutorial_contents.py"
+    ],
+    "api": {
+      "add": [
+        "GET /api/studio/access",
+        "GET /api/studio/content",
+        "PUT /api/studio/content/{key}/draft",
+        "DELETE /api/studio/content/{key}/draft",
+        "POST /api/studio/content/{key}/publish",
+        "GET /api/studio/content/{key}/versions",
+        "POST /api/studio/content/{key}/versions/{version}/restore",
+        "GET /api/studio/preview/{stage_id}"
+      ],
+      "modify": [
+        "GET /api/me/tutorial/courses",
+        "GET /api/me/tutorial/stages/{id}",
+        "POST /api/me/tutorial/stages/{id}/runs",
+        "POST /api/me/tutorial/runs/{id}/judge",
+        "PUT /api/me/tutorial/stages/{id}",
+        "GET /api/me/tutorial/runs/{id}"
+      ],
+      "remove": [
+        "GET /api/me/tutorial/dev/status",
+        "GET /api/me/tutorial/dev/content",
+        "PUT /api/me/tutorial/dev/content/{stage_id}",
+        "DELETE /api/me/tutorial/dev/content/{stage_id}",
+        "GET /api/me/tutorial/dev/backups",
+        "POST /api/me/tutorial/dev/backups/{name}/restore"
+      ]
+    }
+  },
+  "tests": {
+    "remove": [],
+    "modify": [
+      {
+        "paths": [
+          "backend/tests/modules/test_tutorial_scenario.py"
+        ],
+        "reason": "로컬 파일 저장 API(AC-186 r20) 테스트를 Studio API 테스트(test_studio*.py)로 옮기고, 콘텐츠 원본이 DB가 되어 임시 파일 대신 DB 공개 버전을 쓰도록 준비 코드 변경(형식 검사·판정·공개 응답 검사는 그대로)"
+      },
+      {
+        "paths": [
+          "backend/tests/modules/test_tutorial.py",
+          "backend/tests/modules/test_tutorial_content.py",
+          "backend/tests/modules/test_tutorial_runs.py"
+        ],
+        "reason": "콘텐츠를 파일 대신 DB 공개 버전에서 읽으므로 테스트 준비(초기 콘텐츠 적재)만 변경, 검사 내용 유지"
+      },
+      {
+        "paths": [
+          "frontend/src/features/tutorial/play/ScenarioGame.test.tsx",
+          "frontend/src/pages/StagePlayPage.test.tsx"
+        ],
+        "reason": "테스트 모드 진입이 로컬 개발용 API에서 Studio 미리보기 API로 바뀜(검사 내용 유지)"
+      },
+      {
+        "paths": [
+          "tools/scenario-editor/src/engine/engine.test.ts",
+          "tools/scenario-editor/src/product/save.test.ts",
+          "tools/scenario-editor/src/product/sync.test.ts"
+        ],
+        "reason": "편집기 단위 테스트를 frontend/src/features/studio의 같은 이름 파일로 옮김(검사 내용 유지, 저장 경로만 Studio API, 원본 파일 경로·테스트 환경만 조정)"
+      },
+      {
+        "paths": [
+          "tools/scenario-editor/e2e/browser-check.mjs"
+        ],
+        "reason": "별도 편집기 서버(55200) 전용 브라우저 점검 스크립트 — 서버를 없애 실행할 수 없음. 같은 흐름은 Studio 실제 브라우저 검증(19/19, 같은 프런트에서 편집 → 초안 → 미리보기 → 공개 → 회원 반영 → 이력·되돌리기 → 빼기, 다른 계정 404)과 기존 편집기 데이터 호환 검증(44/44)으로 대체"
+      }
+    ],
+    "add": []
+  },
+  "risky_ops": [
+    "security",
+    "permission",
+    "data_loss",
+    "schema_migration"
+  ],
+  "verification": [
+    "백엔드: 소유자 접근 성공·일반 회원·운영진·다른 super_admin·정지 계정 404·환경변수 미설정/형식 오류 전원 404(API 직접 호출 포함), 초안 저장 검사·409 충돌·실패 시 공개본 불변, 공개 즉시 반영(재시작 없음)·초안 비노출, 버전 이력·복원, 진행 중 회차 새 버전 409, 기록의 콘텐츠 버전, 파일 → DB 무손실 이전(내용·지문 비교)",
+    "마이그레이션: 임시 PostgreSQL에서 upgrade·downgrade·재upgrade, 기존 진행 기록 값 불변",
+    "프런트: /studio/scenarios 소유자만(그 외 404 화면), 서비스 메뉴 미노출, 지연 로딩(일반 번들에 Studio 코드 없음), 편집기 기존 테스트 이전 후 통과, Studio 초안 미리보기(기록 없음)",
+    "실제 브라우저: 별도 편집기 서버 없이 한 프런트에서 Studio 편집 → 초안 저장 → 실제 경기장 미리보기 → 공개 → 회원 화면 반영 → 이전 버전 복원, 다른 계정 404",
+    "통합 빌드: 프런트 단일 빌드(Studio 포함)·백엔드, 별도 서버 없이 실행",
+    "전체 회귀는 공식 완료 조건일 때 최종 단계에서 1회(결과 재사용), 실패 시 반복 없이 원인 보고"
+  ],
+  "execution": {
+    "skip": [
+      {
+        "item": "exploration",
+        "reason": "새 디자인 방향 탐색 아님(기존 편집기 UI 이전·Soft Mint 유지)"
+      }
+    ],
+    "reuse": [
+      "CP-009 재생 엔진·검증·실제 경기장 연동(ScenarioGame)",
+      "편집기 UI·모델·검증·입출력(tools/scenario-editor/src)",
+      "기존 튜토리얼 판정·회차·진행 API 형식"
+    ]
+  },
+  "review": [
+    "CMP-001",
+    "CMP-002",
+    "CMP-003",
+    "CMP-004",
+    "CMP-005",
+    "CMP-006",
+    "CMP-007",
+    "CMP-021",
+    "CMP-022",
+    "CMP-023",
+    "CMP-024",
+    "CMP-025",
+    "CMP-026",
+    "CMP-027",
+    "CMP-028",
+    "CMP-029",
+    "CMP-030",
+    "CMP-041",
+    "CMP-042",
+    "CMP-043",
+    "CMP-044",
+    "CMP-045",
+    "CMP-046",
+    "CMP-047",
+    "CMP-048",
+    "CMP-049",
+    "CMP-050",
+    "CMP-051",
+    "CMP-052",
+    "CMP-053",
+    "CMP-054",
+    "CMP-057",
+    "CMP-058",
+    "CMP-059",
+    "CMP-060",
+    "SCR-001",
+    "SCR-003",
+    "SCR-004",
+    "SCR-005",
+    "SCR-101",
+    "SCR-103",
+    "SCR-111",
+    "SCR-112",
+    "SCR-121",
+    "SCR-122",
+    "SCR-201",
+    "SCR-202",
+    "SCR-203",
+    "SCR-204",
+    "SCR-205",
+    "SCR-211",
+    "SCR-212",
+    "SCR-214",
+    "SCR-224",
+    "SCR-225",
+    "SCR-226",
+    "SCR-231",
+    "SCR-232",
+    "SCR-241",
+    "SCR-242",
+    "SCR-243",
+    "SCR-244",
+    "SCR-245",
+    "SCR-246",
+    "UXD-003",
+    "UXD-022",
+    "UXD-045",
+    "UXD-049",
+    "UXD-057",
+    "UXD-058",
+    "UXD-060",
+    "UXD-061",
+    "UXD-063",
+    "UXD-073",
+    "UXD-076",
+    "UXD-077",
+    "UXD-078",
+    "UXD-079",
+    "UXD-084",
+    "UXD-085",
+    "UXD-086",
+    "UXD-094",
+    "UXD-100",
+    "UXD-114",
+    "VD-019",
+    "VD-020",
+    "VD-026",
+    "VD-027",
+    "VD-028",
+    "VD-029",
+    "VD-030",
+    "VD-031",
+    "VD-032",
+    "VD-033",
+    "VD-034",
+    "VD-035",
+    "VD-036",
+    "VD-037",
+    "VD-038",
+    "VD-039",
+    "VD-040",
+    "VD-041",
+    "VD-042",
+    "VD-043",
+    "VD-044",
+    "VD-045",
+    "VD-046",
+    "VD-047",
+    "VD-048",
+    "VD-049",
+    "VD-050",
+    "VD-051",
+    "VD-052",
+    "VD-053",
+    "VD-054",
+    "VD-055",
+    "VD-056",
+    "VD-057",
+    "VD-058",
+    "VD-059",
+    "VD-060",
+    "VD-061",
+    "VD-062",
+    "VD-063",
+    "VD-064",
+    "VD-065",
+    "VD-066",
+    "VD-068",
+    "VD-069",
+    "VD-070",
+    "VD-071",
+    "VD-072",
+    "VD-073",
+    "VD-074",
+    "VD-076",
+    "VD-077",
+    "VD-078",
+    "VD-079",
+    "VD-080",
+    "VD-081",
+    "VD-083",
+    "VD-084",
+    "VD-086",
+    "VD-088",
+    "VD-089",
+    "backend/app/modules/auth/deps.py",
+    "backend/tests/modules/test_approval.py",
+    "backend/tests/modules/test_auth.py",
+    "backend/tests/modules/test_clubmatch.py",
+    "docs/design-profile/figma-scripts/out/s2-member.full.js",
+    "docs/design-profile/figma-scripts/s2-member.js",
+    "frontend/src/components/PersonMeta.tsx",
+    "frontend/src/features/approval/api.ts",
+    "frontend/src/features/roster/api.ts",
+    "frontend/src/pages/TutorialHomePage.tsx"
+  ]
+}

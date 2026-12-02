@@ -1,0 +1,635 @@
+[
+ {
+  "step": "q-tech",
+  "answer": {
+   "choices": [
+    "smash"
+   ]
+  },
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "correct",
+   "feedback": "가장 빠르고 아래로 꽂히는 스매시예요.",
+   "marks": {
+    "smash": "correct"
+   },
+   "correct": [
+    "smash"
+   ]
+  }
+ },
+ {
+  "step": "q-tech",
+  "answer": {
+   "choices": [
+    "drop"
+   ]
+  },
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "wrong",
+   "feedback": "높은 곳에서 아래로 빠르게 꽂혔어요.",
+   "marks": {
+    "drop": "wrong",
+    "smash": "correct"
+   },
+   "correct": [
+    "smash"
+   ]
+  }
+ },
+ {
+  "step": "q-cards",
+  "answer": {
+   "choices": [
+    "C"
+   ]
+  },
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": null,
+   "target": null,
+   "techniques": {
+    "A": "clear",
+    "B": "smash",
+    "C": "drop",
+    "D": "drive"
+   },
+   "verdict": "correct",
+   "feedback": "네트 앞으로 떨어지는 드롭이에요.",
+   "marks": {
+    "C": "correct"
+   },
+   "correct": [
+    "C"
+   ]
+  }
+ },
+ {
+  "step": "q-cards",
+  "answer": {
+   "choices": [
+    "A"
+   ]
+  },
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": null,
+   "target": null,
+   "techniques": {
+    "A": "clear",
+    "B": "smash",
+    "C": "drop",
+    "D": "drive"
+   },
+   "verdict": "wrong",
+   "feedback": "드롭은 네트 앞에 떨어져요.",
+   "marks": {
+    "A": "wrong",
+    "C": "correct"
+   },
+   "correct": [
+    "C"
+   ]
+  }
+ },
+ {
+  "step": "q-multi",
+  "answer": {
+   "choices": [
+    "clear",
+    "drop",
+    "smash"
+   ]
+  },
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "correct",
+   "feedback": "세 가지 모두 맞혔어요.",
+   "marks": {
+    "clear": "correct",
+    "drop": "correct",
+    "smash": "correct"
+   },
+   "correct": [
+    "clear",
+    "drop",
+    "smash"
+   ]
+  }
+ },
+ {
+  "step": "q-multi",
+  "answer": {
+   "choices": [
+    "clear",
+    "drop"
+   ]
+  },
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "near",
+   "feedback": "빠진 정답이 있어요.",
+   "marks": {
+    "clear": "correct",
+    "drop": "correct"
+   },
+   "correct": []
+  }
+ },
+ {
+  "step": "q-multi",
+  "answer": {
+   "choices": [
+    "clear",
+    "hairpin"
+   ]
+  },
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "wrong",
+   "feedback": "정답이 아닌 보기를 골랐어요. 헤어핀은 네트 앞 낮은 타점 기술이에요.",
+   "marks": {
+    "clear": "correct",
+    "hairpin": "wrong",
+    "drop": "missed",
+    "smash": "missed"
+   },
+   "correct": [
+    "clear",
+    "drop",
+    "smash"
+   ]
+  }
+ },
+ {
+  "step": "q-inout",
+  "answer": {
+   "choices": [
+    "in"
+   ]
+  },
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "correct",
+   "feedback": "라인에 닿으면 IN이에요.",
+   "marks": {
+    "in": "correct"
+   },
+   "correct": [
+    "in"
+   ]
+  }
+ },
+ {
+  "step": "q-rule",
+  "answer": {
+   "choices": [
+    "ok"
+   ]
+  },
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "wrong",
+   "feedback": "네트에 닿으면 반칙이에요.",
+   "marks": {
+    "ok": "wrong",
+    "foul": "correct"
+   },
+   "correct": [
+    "foul"
+   ]
+  }
+ },
+ {
+  "step": "q-serve",
+  "answer": {
+   "server": "me",
+   "side": "left"
+  },
+  "expected": {
+   "after": [
+    {
+     "t": "servePos",
+     "ms": 500
+    }
+   ],
+   "serve": {
+    "server": "me",
+    "side": "left"
+   },
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "correct",
+   "feedback": "같은 서버가 좌우를 바꿔요.",
+   "marks": {
+    "me:left": "correct"
+   },
+   "correct": [
+    "me:left"
+   ]
+  }
+ },
+ {
+  "step": "q-serve",
+  "answer": {
+   "server": "partner",
+   "side": "left"
+  },
+  "expected": {
+   "after": [
+    {
+     "t": "servePos",
+     "ms": 500
+    }
+   ],
+   "serve": {
+    "server": "me",
+    "side": "left"
+   },
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "wrong",
+   "feedback": "서브팀이 이기면 같은 서버가 바꿔 서요.",
+   "marks": {
+    "partner:left": "wrong",
+    "me:left": "correct"
+   },
+   "correct": [
+    "me:left"
+   ]
+  }
+ },
+ {
+  "step": "q-serve-list",
+  "answer": {
+   "server": "me",
+   "side": "right"
+  },
+  "expected": {
+   "after": [],
+   "serve": {
+    "server": "me",
+    "side": "right"
+   },
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "correct",
+   "feedback": "서브권을 가져오면 위치는 그대로예요.",
+   "marks": {
+    "me:right": "correct"
+   },
+   "correct": [
+    "me:right"
+   ]
+  }
+ },
+ {
+  "step": "q-serve-list",
+  "answer": {
+   "server": "partner",
+   "side": "left"
+  },
+  "expected": {
+   "after": [],
+   "serve": {
+    "server": "me",
+    "side": "right"
+   },
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "wrong",
+   "feedback": "점수 짝·홀로 서버가 정해져요.",
+   "marks": {
+    "partner:left": "wrong",
+    "me:right": "correct"
+   },
+   "correct": [
+    "me:right"
+   ]
+  }
+ },
+ {
+  "step": "q-player",
+  "answer": {
+   "player": "partner"
+  },
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "correct",
+   "feedback": "왼쪽은 파트너 담당이에요.",
+   "marks": {
+    "partner": "correct"
+   },
+   "correct": [
+    "partner"
+   ]
+  }
+ },
+ {
+  "step": "q-player",
+  "answer": {
+   "player": "me"
+  },
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "wrong",
+   "feedback": "좌우 대형은 자기 쪽을 맡아요.",
+   "marks": {
+    "me": "wrong",
+    "partner": "correct"
+   },
+   "correct": [
+    "partner"
+   ]
+  }
+ },
+ {
+  "step": "q-pos",
+  "answer": {
+   "zone": 1
+  },
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "correct",
+   "feedback": "좋아요, 전위예요.",
+   "marks": {
+    "1": "correct"
+   },
+   "correct": [
+    "1",
+    "2"
+   ]
+  }
+ },
+ {
+  "step": "q-pos",
+  "answer": {
+   "zone": 3
+  },
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "near",
+   "feedback": "조금 더 앞으로.",
+   "marks": {
+    "3": "wrong"
+   },
+   "correct": [
+    "1",
+    "2"
+   ]
+  }
+ },
+ {
+  "step": "q-pos",
+  "answer": {
+   "zone": 6
+  },
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "wrong",
+   "feedback": "뒤는 파트너 자리예요.",
+   "marks": {
+    "6": "wrong"
+   },
+   "correct": [
+    "1",
+    "2"
+   ]
+  }
+ },
+ {
+  "step": "q-form",
+  "answer": {
+   "choices": [
+    "defense"
+   ]
+  },
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "correct",
+   "feedback": "수비는 좌우로 나눠요.",
+   "marks": {
+    "defense": "correct"
+   },
+   "correct": [
+    "defense"
+   ]
+  }
+ },
+ {
+  "step": "q-form",
+  "answer": {
+   "choices": [
+    "attack"
+   ]
+  },
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": null,
+   "target": null,
+   "techniques": {},
+   "verdict": "wrong",
+   "feedback": "앞뒤는 공격할 때예요.",
+   "marks": {
+    "attack": "wrong",
+    "defense": "correct"
+   },
+   "correct": [
+    "defense"
+   ]
+  }
+ },
+ {
+  "step": "q-seq",
+  "answer": {
+   "checkpoint": 0,
+   "choices": [
+    "front"
+   ]
+  },
+  "first": [],
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": {
+    "index": 0,
+    "verdict": "correct",
+    "feedback": "네트 앞을 지켜요.",
+    "last": false,
+    "allFirst": null
+   },
+   "target": null,
+   "techniques": {},
+   "verdict": "correct",
+   "feedback": "네트 앞을 지켜요.",
+   "marks": {
+    "front": "correct"
+   },
+   "correct": [
+    "front"
+   ]
+  }
+ },
+ {
+  "step": "q-seq",
+  "answer": {
+   "checkpoint": 1,
+   "choices": [
+    "defense"
+   ]
+  },
+  "first": [
+   true
+  ],
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": {
+    "index": 1,
+    "verdict": "wrong",
+    "feedback": "높은 공이 오면 공격이에요.",
+    "last": false,
+    "allFirst": null
+   },
+   "target": null,
+   "techniques": {},
+   "verdict": "wrong",
+   "feedback": "높은 공이 오면 공격이에요.",
+   "marks": {
+    "defense": "wrong",
+    "attack": "correct"
+   },
+   "correct": [
+    "attack"
+   ]
+  }
+ },
+ {
+  "step": "q-seq",
+  "answer": {
+   "checkpoint": 2,
+   "choices": [
+    "net"
+   ]
+  },
+  "first": [
+   true,
+   true
+  ],
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": {
+    "index": 2,
+    "verdict": "correct",
+    "feedback": "짧은 리턴을 마무리해요.",
+    "last": true,
+    "allFirst": true
+   },
+   "target": null,
+   "techniques": {},
+   "verdict": "correct",
+   "feedback": "짧은 리턴을 마무리해요.",
+   "marks": {
+    "net": "correct"
+   },
+   "correct": [
+    "net"
+   ]
+  }
+ },
+ {
+  "step": "q-seq",
+  "answer": {
+   "checkpoint": 2,
+   "choices": [
+    "net"
+   ]
+  },
+  "first": [
+   true,
+   false
+  ],
+  "expected": {
+   "after": [],
+   "serve": null,
+   "checkpoint": {
+    "index": 2,
+    "verdict": "correct",
+    "feedback": "짧은 리턴을 마무리해요.",
+    "last": true,
+    "allFirst": false
+   },
+   "target": null,
+   "techniques": {},
+   "verdict": "wrong",
+   "feedback": "짧은 리턴을 마무리해요.",
+   "marks": {
+    "net": "correct"
+   },
+   "correct": [
+    "net"
+   ]
+  }
+ }
+]

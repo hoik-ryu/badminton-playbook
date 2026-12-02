@@ -1,6 +1,6 @@
 ---
 doc: user-flows
-revision: 20
+revision: 22
 language: ko
 based_on:
   discovery_revision: 6

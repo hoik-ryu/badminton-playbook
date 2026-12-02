@@ -38,12 +38,23 @@ class Settings(BaseSettings):
     # Vercel 함수 한도 4.5MB보다 낮게 ---
     max_request_body_bytes: int = 4_000_000
 
+    # --- 서버리스(Vercel) 실행 여부: Vercel이 모든 함수에 VERCEL=1을 넣음(설정할 필요 없음).
+    # 켜지면 DB 연결 풀을 작게(인스턴스당 1+1) 씀 — Neon 풀러(PgBouncer) 권장.
+    # 로컬·Docker는 기본 풀 그대로 ---
+    vercel: bool = False
+
     # --- 개발용 운영진 ID/PW 로그인(로컬 전용) ---
     # 기본 꺼짐. APP_ENV=local·e2e 일 때만 켤 수 있음(그 밖에서 켜면 서버가 시작하지 않음).
     # e2e는 임시 테스트 DB에만 연결할 수 있음(app/core/dbguard.py).
     dev_login_enabled: bool = False
     dev_admin_username: str = ""
     dev_admin_password: SecretStr = SecretStr("")
+
+    # --- (CP-010, C-41) 튜토리얼 Studio 소유자: 이 사용자 ID(users.id, UUID) 한 명만
+    # Studio 화면·API를 씀.
+    # 역할(운영진·슈퍼 관리자)과 무관. 비었거나 UUID 형식이 아니면 모든 계정이 막힘(404).
+    # 로컬·운영의 사용자 ID가 다르므로 환경마다 따로 설정(계정을 다시 만들면 ID가 바뀜) ---
+    scenario_editor_owner_user_id: str = ""
 
     @property
     def dev_login_active(self) -> bool:

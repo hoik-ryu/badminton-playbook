@@ -41,11 +41,12 @@ export function replayText(j: Judgement, guided: boolean): string {
  * - restart: 회차가 없거나 만료·완료·콘텐츠 변경 → 처음부터 새 회차
  * - login: 인증 만료·계정 제한
  * - notFound: 준비 중인 스테이지 */
-export type Recovery = 'retry' | 'restart' | 'login' | 'notFound'
+export type Recovery = 'retry' | 'restart' | 'newVersion' | 'login' | 'notFound'
 export function recoveryOf(err: unknown): Recovery {
   if (!(err instanceof ApiError)) return 'retry'
   if (err.code === 'unauthenticated' || err.code === 'account_restricted' || err.status === 401) return 'login'
   if (err.code === 'stage_not_found') return 'notFound'
+  if (err.code === 'content_changed') return 'newVersion' // (CP-010, AC-193) 공개 콘텐츠가 새 버전으로 바뀜 — 처음부터
   if (['run_not_found', 'run_expired', 'run_completed', 'content_changed', 'out_of_order'].includes(err.code)) return 'restart'
   return 'retry'
 }
@@ -53,5 +54,6 @@ export function recoveryOf(err: unknown): Recovery {
 export const RECOVERY_TEXT: Record<Exclude<Recovery, 'notFound'>, string> = {
   retry: '서버에 연결하지 못했어요. 같은 선택으로 다시 보내도 점수는 바뀌지 않아요.',
   restart: '이번 진행을 이어 갈 수 없어요. 처음부터 다시 해 주세요.',
+  newVersion: '콘텐츠가 새 버전으로 바뀌었어요. 처음부터 다시 해 주세요.',
   login: '로그인이 만료되었어요. 다시 로그인해 주세요.',
 }

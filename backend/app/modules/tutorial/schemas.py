@@ -9,7 +9,7 @@ import uuid
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class CoursePassCount(BaseModel):
@@ -112,12 +112,35 @@ class RunStartRead(BaseModel):
     expiresAt: datetime  # noqa: N815
 
 
+class LessonAnswerBody(BaseModel):
+    """(CP-011) 단계형 문제 응답 — 형태별 필요한 것만(보기·칸·선수·서버·위치·순서 지점).
+
+    저장하지 않음(NFR-006)."""
+
+    model_config = ConfigDict(extra="forbid")
+    choices: list[str] | None = Field(default=None, max_length=16)
+    zone: int | None = None
+    player: str | None = Field(default=None, max_length=16)
+    server: str | None = Field(default=None, max_length=16)
+    side: Literal["left", "right"] | None = None
+    checkpoint: int | None = None
+
+
 class JudgeBody(BaseModel):
-    """판정 요청: 상황 번호(1..n)와 고른 칸 번호. 고른 칸은 저장하지 않음(NFR-006)."""
+    """판정 요청: 상황 번호(1..n)와 고른 칸 번호(기존·시나리오 형식) 또는 (CP-011) 단계형 응답.
+
+    저장하지 않음(NFR-006)."""
 
     model_config = ConfigDict(extra="forbid")
     situation: int
-    cell: int
+    cell: int | None = None
+    answer: LessonAnswerBody | None = None
+
+    @model_validator(mode="after")
+    def _one_of(self) -> "JudgeBody":
+        if self.cell is None and self.answer is None:
+            raise ValueError("cell or answer required")
+        return self
 
 
 class MoveRead(BaseModel):
@@ -220,3 +243,34 @@ class ScenarioRunReviewRead(RunReviewRead):
     """틀린 문제의 제목·질문·정답 칸·정답 피드백(코트 다시 보기 없음)."""
 
     scenarioReview: list[dict[str, Any]]  # noqa: N815
+
+
+# ── (CP-011) 단계형 교육 시나리오 응답 ──
+
+
+class LessonStageRead(StageRead):
+    """단계형 공개 조회: lesson에 처음 상태와 공개 단계.
+
+    문제 단계의 정답·해설·기술 이름 없음(AC-212)."""
+
+    format: Literal["scenario-v2"] = "scenario-v2"
+    lesson: dict[str, Any]
+
+
+class LessonJudgeRead(BaseModel):
+    """단계형 판정 결과. verdict·firstVerdict는 기존 표기(근접 = allow).
+
+    lesson은 판정 뒤 공개 내용."""
+
+    situation: int
+    verdict: Verdict
+    firstVerdict: Verdict | None  # noqa: N815 — 순서 문제의 중간 지점은 아직 없음(None)
+    points: int
+    judged: int
+    lesson: dict[str, Any]
+
+
+class LessonRunReviewRead(RunReviewRead):
+    """틀린 문제의 제목·질문·정답·정답 해설(복습 단계 연결)."""
+
+    lessonReview: list[dict[str, Any]]  # noqa: N815

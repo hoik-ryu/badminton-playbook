@@ -7,9 +7,7 @@ import { ConfirmDialog } from '../components/ConfirmDialog'
 import { PageHeader } from '../components/PageHeader'
 import { StateView } from '../components/StateView'
 import {
-  getTutorialCourses,
-  getTutorialDevStage,
-  getTutorialDevStatus,
+  getStudioPreview,
   getTutorialStage,
   judgeTutorialSituation,
   startTutorialRun,
@@ -21,6 +19,8 @@ import type { Pt } from '../features/tutorial/court/cells'
 import { StadiumCourt, type CourtMetrics, type CourtMode, type Mark, type ShuttleState } from '../features/tutorial/court/StadiumCourt'
 import { Chip, Cta, Judge, Outline, Playback, Question, Steps, TopBar } from '../features/tutorial/play/parts'
 import { ScenarioGame } from '../features/tutorial/play/ScenarioGame'
+import { LessonGame, type LessonDetail } from '../features/tutorial/lesson/LessonGame'
+import type { LessonStage } from '../features/tutorial/lesson/types'
 import type { Problem } from '../features/tutorial/scenario/types'
 import { judgeReason, judgeTitle, record, RECOVERY_TEXT, recoveryOf, replayText, scoreOf, wrongOf, type Recovery, type RunLedger } from '../features/tutorial/play/logic'
 
@@ -40,10 +40,12 @@ type Boot =
   | { kind: 'ready'; stage: TutorialStage; runId: string }
   // (CP-009, AC-187) 로컬 테스트 모드: 원본 파일로 기기 안에서 재생·판정(회차·진행 기록 없음)
   | { kind: 'test'; stage: TutorialStage; file: ScenarioStageFile; from: number }
+  // (CP-011) 단계형 테스트 모드: 원본(정답 포함)으로 같은 규칙의 기기 안 판정, 기록 없음
+  | { kind: 'testLesson'; stage: TutorialStage; file: LessonStage; from: number }
   | { kind: 'testUnavailable'; reason: 'env' | 'format' }
 
 /** SCR-103으로 넘기는 이번 회차 요약(6단계 결과 화면이 읽음) */
-export type RunSummary = { runId: string; stageId: string; score: number; total: number; wrong: { no: number; kind: 'allow' | 'wrong' }[] }
+export type RunSummary = { runId: string; stageId: string; score: number; total: number; wrong: { no: number; kind: 'allow' | 'wrong' }[]; details?: LessonDetail[] }
 
 const PLAY_MS = 1100
 /** 셔틀 높이(코트 단위): 상대가 치는 순간·선택 대기 중 멈춘 순간 */
@@ -60,14 +62,13 @@ export function StagePlayPage() {
   return <Boot key={`${stageId}-${test}-${from}`} stageId={stageId} test={test} from={from} />
 }
 
-/** 테스트 모드 스테이지 정보: 공개 API는 출시 전 과정을 주지 않으므로 원본 파일 + 과정 목록으로 만듦 */
-async function testStage(file: ScenarioStageFile): Promise<TutorialStage> {
-  const courses = await getTutorialCourses().catch(() => null)
-  const c = courses?.courses.find((x) => x.id === file.course)
+/** 테스트 모드(Studio 미리보기) 스테이지 정보: 미리보기 응답의 원본 + 과정 정보(초안 과정·스테이지도 그대로) */
+function testStage(file: ScenarioStageFile | LessonStage, course: { name: string; guided: boolean; grid: string } | null): TutorialStage {
+  const m = /^grid-(\d+)x(\d+)$/.exec(course?.grid ?? '')
   return {
-    id: file.id, course: file.course, courseName: c?.name ?? file.course, no: file.no, version: file.version, title: file.title, minutes: file.minutes,
-    thumbnail: file.thumbnail, guided: c?.guided ?? false, grid: c?.grid ?? { id: 'grid-2x3', cols: 2, rows: 3 }, passRule: { numerator: 7, denominator: 10 },
-    situations: [], format: 'scenario-v1',
+    id: file.id, course: file.course, courseName: course?.name ?? file.course, no: file.no, version: file.version, title: file.title, minutes: file.minutes,
+    thumbnail: file.thumbnail, guided: course?.guided ?? false, grid: m ? { id: course!.grid, cols: Number(m[1]), rows: Number(m[2]) } : { id: 'grid-2x3', cols: 2, rows: 3 },
+    passRule: { numerator: 7, denominator: 10 }, situations: [], format: file.format,
   }
 }
 
@@ -83,10 +84,12 @@ function Boot({ stageId, test, from }: { stageId: string; test: boolean; from: n
     setBoot({ kind: 'loading' })
     try {
       if (test) {
-        if (!(await getTutorialDevStatus())) return setBoot({ kind: 'testUnavailable', reason: 'env' })
-        const file = await getTutorialDevStage(stageId)
-        if (file.format !== 'scenario-v1') return setBoot({ kind: 'testUnavailable', reason: 'format' })
-        setBoot({ kind: 'test', stage: await testStage(file), file, from })
+        // (CP-010) Studio 소유자 미리보기(초안, 없으면 공개본). 소유자가 아니면 null(404)
+        const pv = await getStudioPreview(stageId)
+        if (!pv) return setBoot({ kind: 'testUnavailable', reason: 'env' })
+        if (pv.stage.format === 'scenario-v2') return setBoot({ kind: 'testLesson', stage: testStage(pv.stage, pv.course), file: pv.stage, from })
+        if (pv.stage.format !== 'scenario-v1') return setBoot({ kind: 'testUnavailable', reason: 'format' })
+        setBoot({ kind: 'test', stage: testStage(pv.stage, pv.course), file: pv.stage, from })
         return
       }
       const stage = await getTutorialStage(stageId)
@@ -108,6 +111,10 @@ function Boot({ stageId, test, from }: { stageId: string; test: boolean; from: n
     return () => window.clearTimeout(t)
   }, [boot.kind])
 
+  if (boot.kind === 'ready' && boot.stage.format === 'scenario-v2' && boot.stage.lesson)
+    return <LessonGame key={boot.runId} stage={boot.stage} lesson={boot.stage.lesson} source={{ kind: 'run', runId: boot.runId }} onRestart={() => void load()} />
+  if (boot.kind === 'testLesson')
+    return <LessonGame key={`l-${restarts}`} stage={boot.stage} lesson={boot.file} source={{ kind: 'test', full: boot.file, from: boot.from }} onRestart={() => setRestarts((n) => n + 1)} />
   if (boot.kind === 'ready' && boot.stage.format === 'scenario-v1' && boot.stage.scenario)
     return <ScenarioGame key={boot.runId} stage={boot.stage} source={{ kind: 'run', runId: boot.runId, problems: boot.stage.scenario.problems }} onRestart={() => void load()} />
   if (boot.kind === 'ready') return <Game key={boot.runId} stage={boot.stage} runId={boot.runId} onRestart={() => void load()} />
@@ -120,7 +127,7 @@ function Boot({ stageId, test, from }: { stageId: string; test: boolean; from: n
         <StateView
           kind="error"
           title={boot.reason === 'env' ? '테스트 모드를 쓸 수 없어요' : '테스트 모드는 시나리오 형식만 지원해요'}
-          description={boot.reason === 'env' ? '로컬 개발 서버(운영진 로그인)에서만 열 수 있어요. 기록은 저장되지 않아요.' : '이 스테이지는 기존 형식이라 일반 플레이로 확인해 주세요.'}
+          description={boot.reason === 'env' ? 'Studio에서 연 미리보기만 쓸 수 있어요. 기록은 저장되지 않아요.' : '이 스테이지는 기존 형식이라 일반 플레이로 확인해 주세요.'}
           action={
             <Button asChild variant="secondary" fullWidth>
               <Link to="/tutorial">튜토리얼 홈으로</Link>

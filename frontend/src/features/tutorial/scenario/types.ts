@@ -1,4 +1,4 @@
-// (CP-009) 튜토리얼 시나리오 공통 모듈 — 제품 게임(실제 원근 경기장)과 로컬 콘텐츠 편집기(tools/scenario-editor)가 함께 씀(같은 데이터·같은 선택이면 같은 흐름, AC-185).
+// (CP-009) 튜토리얼 시나리오 공통 모듈 — 제품 게임(실제 원근 경기장)과 콘텐츠 편집기(CP-010부터 Studio, features/studio)가 함께 씀(같은 데이터·같은 선택이면 같은 흐름, AC-185).
 // 시나리오 데이터 스키마 v1 — 편집기·미리보기 엔진이 공유하는 유일한 데이터 형식.
 // 좌표는 코트 전체 정규화 좌표: x 0(왼쪽 사이드라인)→1(오른쪽), y 0(상대 뒤 라인)→0.5(네트)→1(우리 뒤 라인).
 // 영역 번호(6·9분할)는 저장하지 않고 좌표에서 계산만 합니다(분할을 바꿔도 좌표는 그대로).
@@ -114,7 +114,9 @@ export interface Stage {
   courseId: string
   title: string
   // 제품 스테이지 매핑. (CP-009) fileHash = 마지막으로 읽거나 저장한 서버 파일 지문(동시 수정 감지), savedSig = 그때의 편집기 내보내기 지문(저장 안 된 변경 판단)
-  product?: { id: string; no: number; version: number; minutes: number; thumbnail: string | null; contentHash: string; fileHash?: string | null; savedSig?: string }
+  // (CP-010) fileHash = 마지막으로 읽거나 저장한 서버 콘텐츠 지문(초안이 있으면 초안, 없으면 공개본), baseVersion = 그때의 공개 버전,
+  // draft = 서버에 미공개 초안이 있음
+  product?: { id: string; no: number; version: number; minutes: number; thumbnail: string | null; contentHash: string; fileHash?: string | null; savedSig?: string; baseVersion?: number | null; draft?: boolean }
 }
 export interface Course {
   id: string

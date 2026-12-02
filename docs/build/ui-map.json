@@ -196,6 +196,48 @@
       "registered_at": "2026-12-02T00:53:42Z",
       "path": "frontend/src/pages/StageResultPage.tsx",
       "note": "두 부품 기존 부품으로 등록 (Recommended)"
+    },
+    "CMP-061": {
+      "source": "built",
+      "export": "PlaybackBar",
+      "registered_at": "2026-12-02T07:21:56Z",
+      "path": "frontend/src/features/tutorial/lesson/ui/views.tsx",
+      "built_by": "B3"
+    },
+    "CMP-062": {
+      "source": "built",
+      "export": "SideView",
+      "registered_at": "2026-12-02T07:21:56Z",
+      "path": "frontend/src/features/tutorial/lesson/ui/views.tsx",
+      "built_by": "B3"
+    },
+    "CMP-063": {
+      "source": "built",
+      "export": "ChoiceList",
+      "registered_at": "2026-12-02T07:21:56Z",
+      "path": "frontend/src/features/tutorial/lesson/ui/views.tsx",
+      "built_by": "B3"
+    },
+    "CMP-064": {
+      "source": "built",
+      "export": "Scoreboard",
+      "registered_at": "2026-12-02T07:21:56Z",
+      "path": "frontend/src/features/tutorial/lesson/ui/views.tsx",
+      "built_by": "B3"
+    },
+    "CMP-065": {
+      "source": "built",
+      "export": "CompareView",
+      "registered_at": "2026-12-02T07:21:57Z",
+      "path": "frontend/src/features/tutorial/lesson/ui/views.tsx",
+      "built_by": "B3"
+    },
+    "CMP-066": {
+      "source": "built",
+      "export": "LessonCard",
+      "registered_at": "2026-12-02T07:21:57Z",
+      "path": "frontend/src/features/tutorial/lesson/ui/views.tsx",
+      "built_by": "B3"
     }
   },
   "tokens": {
@@ -353,6 +395,36 @@
       "at": "2026-12-02T00:53:42Z",
       "event": "register CMP-049 (existing)",
       "note": "두 부품 기존 부품으로 등록 (Recommended)"
+    },
+    {
+      "at": "2026-12-02T07:21:56Z",
+      "event": "register CMP-061 (built)",
+      "note": ""
+    },
+    {
+      "at": "2026-12-02T07:21:56Z",
+      "event": "register CMP-062 (built)",
+      "note": ""
+    },
+    {
+      "at": "2026-12-02T07:21:56Z",
+      "event": "register CMP-063 (built)",
+      "note": ""
+    },
+    {
+      "at": "2026-12-02T07:21:56Z",
+      "event": "register CMP-064 (built)",
+      "note": ""
+    },
+    {
+      "at": "2026-12-02T07:21:57Z",
+      "event": "register CMP-065 (built)",
+      "note": ""
+    },
+    {
+      "at": "2026-12-02T07:21:57Z",
+      "event": "register CMP-066 (built)",
+      "note": ""
     }
   ]
 }

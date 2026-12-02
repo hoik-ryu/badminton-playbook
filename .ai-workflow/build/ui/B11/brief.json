@@ -4,7 +4,7 @@
   "title": "청백전 단계형 생성 페이지(SCR-241–246) — Preview r8 그대로",
   "kind": "ui",
   "goal": "(r4) Preview r8(승인 2026-11-25, design-preview 트리 fc451408…)의 레이아웃·색·카드·아이콘·이미지·여백·타이포·상호작용을 제품에 그대로 구현한다(재해석 금지, design-preview는 시각 참고만·import·복사 금지). 팀전 5단계·개인전 4단계, 단계별 저장·복원·재진입, 이탈 확인, 대진 폐기 확인, 충돌·재시도, 준비 중 삭제, 확정 후 SCR-112 연결. Preview 보류 결정 B-18(360 현행 유지)·B-21(아바타 5개+n) 적용, B-19·B-22는 이 배치에서 구현·검증 (r6) 범위는 이 배치가 바꾸는 파일 중심(기존 청백전 공용 표현 파일 ClubMatchDetailParts·ui/·clubmatch.css 제외) (r12) SCR-241·244·245의 소유를 B16으로 옮겼습니다(UX Spec r11의 라운드 상태를 B16이 구현하므로 B11 재검증과 B16 시작이 서로 막히지 않게). 이 배치는 세 화면을 touches로 둡니다.",
-  "plan_revision": 21,
+  "plan_revision": 23,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -1962,9 +1962,9 @@
     "docs/design/02-screens.md#screens": "96b00629c01467b82536575f6a6a00921e548f15b02f4969a5f076a2872f74b8",
     "docs/design/05-design-traceability.md#rows": "097ed648cde065fe5377ebe106a607f515e7c8a52ee02d6357c41f96a2c0dc56",
     "docs/build/implementation-plan.json#batches": "fe3404cf739bf5c9ee9684ba7f3d6bd7c29f1ef23b556ca256f9de6b626e654e",
-    "docs/design/04-ui-system.md": "09ada63b8441af03cf684464c9d0c013512996e67cf8db40312cbc0688c32dc0",
+    "docs/design/04-ui-system.md": "433f0da12bec72406a68e9b9622b14bc8f6ad5949b59cf02ee1fe937acd3b50c",
     "docs/design/07-design-direction.md": "080594c9a892a000f425438c0e64f9157af5c9cca5dde6010bd2de9e673964d3",
-    "docs/build/ui-map.json": "e52d92019d867c0073d3088b062653d7afe051ba7d9a18448529c402723378b3",
+    "docs/build/ui-map.json": "30d16a45840a0aa9a74f2ae40f000490d09c42f1c45ae16a53744e15c33b430e",
     "docs/design-profile/theme.json": "8aee575f0fa0432ad2fa935ff311031a37c212b5c26b9b0c81765c749d036941"
   },
   "warnings": [
@@ -4679,5 +4679,5 @@
     ],
     "digest": "d7674bd3670ad7cad07347c680648fb1c5faa6b05e3de14cc743c0eebcda808f"
   },
-  "digest": "3f39f405bbbc4a7ba3fc9967994ffdfae17c8d92ece1913775e223926207c270"
+  "digest": "056ffc828955c9e30357c1bd716224fbc6c24a5537f59e95cd8c447d05de3735"
 }
