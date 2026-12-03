@@ -34,6 +34,7 @@ from app.modules.tutorial.scenario_v2 import (
     validate_lesson,
 )
 from tests.modules.authkit import kakao_login, make_user
+from tests.modules.tutorialkit import seed_published
 
 Factory = Callable[[], TestClient]
 BASE = "/api/me/tutorial"
@@ -151,21 +152,12 @@ def _fresh_source() -> Iterator[None]:
 
 
 def publish_stage(db: Session, body: dict[str, Any]) -> None:
-    """Studio와 같은 경로: 초기값을 공개 버전 1로 넣은 뒤
-    초안 저장(등록부 초안 자동) → 함께 공개."""
-    service._ensure_seeded(db, service._rows(db, lock=True))
-    db.commit()
+    """Studio와 같은 경로: 초기값을 공개 버전 1로 명시적으로 넣은 뒤(C-47 — 서버는 파일을 읽지 않음)
+    초안 저장 → 그 스테이지만 공개(등록부의 같은 과정·순번 자리를 교체, AC-216)."""
+    seed_published(db)
     author = make_user(db, name="Studio", role="member").id
     r = service.save_draft(db, body["id"], body, None, None, author)
-    hashes = {body["id"]: r["hash"]}
-    reg = db.scalar(
-        select(TutorialContent).where(
-            TutorialContent.key == "registry", TutorialContent.state == "draft"
-        )
-    )
-    if reg is not None:
-        hashes["registry"] = reg.content_hash
-    service.publish(db, list(hashes), hashes, author)
+    service.publish(db, [body["id"]], {body["id"]: r["hash"]}, author)
 
 
 def login(make_client: Factory, db: Session, kid: str) -> TestClient:
@@ -175,30 +167,40 @@ def login(make_client: Factory, db: Session, kid: str) -> TestClient:
     return c
 
 
-@ac("AC-210")
-def test_ac_210_new_version_stage_replaces_same_course_and_number_in_registry_draft(
+@ac("AC-210", "AC-216")
+def test_ac_210_new_version_stage_replaces_same_course_and_number_on_publish(
     ac_tag: str, db: Session
 ) -> None:
-    """[AC-210] 새 ID 스테이지 초안은 같은 과정·순번 자리를 등록부 초안에서 교체
-    (공개 전엔 회원 무변경)."""
-    service._ensure_seeded(db, service._rows(db, lock=True))
-    db.commit()
+    """[AC-210] [AC-216] 새 ID 스테이지 초안은 공개 전엔 회원 무변경(등록부 초안도 건드리지 않음),
+    공개하면 공개 등록부의 같은 과정·순번 자리를 교체하고 이전 스테이지는 이력으로."""
+    seed_published(db)
     author = make_user(db, name="Studio", role="member").id
-    service.save_draft(db, SID, sample(), None, None, author)
-    reg = db.scalar(
-        select(TutorialContent).where(
-            TutorialContent.key == "registry", TutorialContent.state == "draft"
+    r = service.save_draft(db, SID, sample(), None, None, author)
+    assert r["registryDraft"] is False
+    assert (
+        db.scalar(
+            select(TutorialContent).where(
+                TutorialContent.key == "registry", TutorialContent.state == "draft"
+            )
         )
+        is None
     )
-    assert reg is not None
+
+    def published(key: str) -> TutorialContent | None:
+        return db.scalar(
+            select(TutorialContent).where(
+                TutorialContent.key == key, TutorialContent.state == "published"
+            )
+        )
+
+    reg = published("registry")
+    assert reg is not None and "starter-1-v1" in [s["id"] for s in reg.body["stages"]]
+    service.publish(db, [SID], {SID: r["hash"]}, author)
+    reg = published("registry")
+    assert reg is not None and reg.version == 2
     ids = [s["id"] for s in reg.body["stages"]]
     assert SID in ids and "starter-1-v1" not in ids
-    pub = db.scalar(
-        select(TutorialContent).where(
-            TutorialContent.key == "registry", TutorialContent.state == "published"
-        )
-    )
-    assert pub is not None and "starter-1-v1" in [s["id"] for s in pub.body["stages"]]
+    assert published("starter-1-v1") is None  # 이력으로(행은 남음)
 
 
 def ask(m: TestClient, run_id: str, no: int, **answer: Any) -> dict[str, Any]:
@@ -299,8 +301,7 @@ def test_ac_210_hidden_courses_are_not_listed_after_registry_publish(
     """[AC-210] (C-43) 등록부 과정 숨김(hidden)·이름 변경은 공개 뒤에만 회원 목록에 반영.
 
     공개 전에는 그대로."""
-    service._ensure_seeded(db, service._rows(db, lock=True))
-    db.commit()
+    seed_published(db)
     author = make_user(db, name="Studio", role="member").id
     pub = db.scalar(
         select(TutorialContent).where(

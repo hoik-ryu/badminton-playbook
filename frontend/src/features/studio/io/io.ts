@@ -1,12 +1,15 @@
-// 로컬 저장·JSON 내보내기/불러오기·기존 튜토리얼 초안 변환
+// JSON 내보내기/불러오기 · 이전 브라우저 작업 읽기(읽기 전용) · 샘플·이전 작업을 DB 과정으로 명시적 복사
+// (CP-012) 브라우저 저장소는 콘텐츠 원본이 아닙니다: 이전 편집기 저장소(STORAGE_KEY)는 읽기만 하고 쓰거나 지우지 않습니다.
 import { clone, emptyDoc, uid } from '../model/ops'
 import type { Doc, Problem } from '../model/types'
-import { isProductStage, productChanges, type AnyProductStage, type StageChange } from '../product/sync'
+import { assignProductId } from '../product/save'
+import { isProductStage, type AnyProductStage } from '../product/sync'
 import { SCHEMA_VERSION } from '../model/types'
 import { validateDoc, validateProblem } from '../validate/validate'
 
 export const STORAGE_KEY = 'smapsh.scenarioEditor.v1'
 
+/** 이전 편집기 브라우저 저장소(읽기 전용 — 'DB에 없는 이전 작업' 목록용) */
 export function loadLocal(): Doc | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
@@ -15,16 +18,6 @@ export function loadLocal(): Doc | null {
     return d.schemaVersion === SCHEMA_VERSION ? d : null
   } catch {
     return null
-  }
-}
-
-export function saveLocal(doc: Doc): { ok: true } | { ok: false; reason: string } {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(doc))
-    return { ok: true }
-  } catch (e) {
-    const quota = e instanceof DOMException && (e.name === 'QuotaExceededError' || e.code === 22)
-    return { ok: false, reason: quota ? '브라우저 저장 공간이 가득 찼습니다' : '브라우저 저장에 실패했습니다' }
   }
 }
 
@@ -38,7 +31,7 @@ export function download(name: string, data: unknown) {
 }
 
 export type ExportKind = 'draft' | 'confirmed'
-export interface ExportResult { ok: boolean; data?: Doc & { exportKind: ExportKind; scope: string; dependencyNote?: string; productChanges: StageChange[] }; errors?: string[] }
+export interface ExportResult { ok: boolean; data?: Doc & { exportKind: ExportKind; scope: string; dependencyNote?: string; }; errors?: string[] }
 
 /** 연속 문제가 이어받는 선행 문제(독립 문제까지) */
 export function dependencyChain(doc: Doc, pid: string): string[] {
@@ -81,15 +74,11 @@ export function exportScope(doc: Doc, scope: ExportTarget, kind: ExportKind): Ex
   }
   const data = subset(doc, pids)
   if (scope.kind === 'stage' && !data.stages.some((x) => x.id === scope.id)) { const st = doc.stages.find((x) => x.id === scope.id); if (st) data.stages.push(clone(st)) }
-  data.meta.productSync = doc.meta.productSync
-  // 제품 반영 식별: 내보낸 범위에 든 제품 스테이지별 추가·교체·그대로·삭제
-  const inScope = new Set(data.stages.map((x) => x.id))
-  const changes = productChanges(doc).filter((c) => inScope.has(`prod:${c.productStageId}`))
   if (kind === 'confirmed') {
     const errs = (scope.kind === 'all' ? validateDoc(data) : pids.flatMap((id) => validateProblem(data, data.problems[id]!))).filter((i) => i.level === 'error')
     if (errs.length) return { ok: false, errors: errs.map((e) => `${e.problemId ?? e.scenarioId ?? ''} ${e.message}`) }
   }
-  return { ok: true, data: { ...data, exportKind: kind, scope: scope.kind === 'all' ? 'all' : `${scope.kind}:${scope.id}`, ...(note ? { dependencyNote: note } : {}), productChanges: changes } }
+  return { ok: true, data: { ...data, exportKind: kind, scope: scope.kind === 'all' ? 'all' : `${scope.kind}:${scope.id}`, ...(note ? { dependencyNote: note } : {}) } }
 }
 
 // ── 불러오기
@@ -140,3 +129,33 @@ export function mergeDocs(cur: Doc, inc: Doc): Doc {
   return d
 }
 
+
+/** 다른 문서(샘플·이전 브라우저 작업·불러온 파일)의 스테이지 하나를 DB 과정의 새 스테이지로 복사(명시적 작업).
+ * 제품 매핑·출처·샘플 표시는 떼고, 새 DB 키(<과정>-<다음 순번>-v1)를 붙임 — 저장 전까지 DB에 없음 */
+export function copyStageTo(cur: Doc, src: Doc, stageId: string, courseId: string, taken: { course: string; no: number }[] = []): { doc: Doc; stageId: string | null } {
+  const st = src.stages.find((s) => s.id === stageId)
+  if (!st) return { doc: cur, stageId: null }
+  const sub = emptyDoc()
+  sub.courses = []
+  const { product: _p, ...rest } = clone(st)
+  void _p
+  sub.stages = [{ ...rest, courseId }]
+  sub.scenarios = src.scenarios.filter((s) => s.stageId === stageId).map((s) => {
+    const { sample: _s, productSet: _ps, ...r } = clone(s)
+    void _s
+    void _ps
+    return r
+  })
+  for (const sc of sub.scenarios) for (const id of sc.problemIds) {
+    const p = src.problems[id]
+    if (!p) continue
+    const { origin: _o, sample: _sm, ...q } = clone(p)
+    void _o
+    void _sm
+    sub.problems[id] = q as Problem
+  }
+  const merged = mergeDocs(cur, sub)
+  const nid = merged.stages[merged.stages.length - 1]!.id
+  const out = assignProductId(merged, nid, taken)
+  return { doc: out, stageId: out.stages[out.stages.length - 1]!.id }
+}

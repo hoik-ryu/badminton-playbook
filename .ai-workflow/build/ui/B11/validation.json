@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-02T07:50:39Z",
+  "at": "2026-12-03T03:32:54Z",
   "ok": true,
-  "brief_digest": "056ffc828955c9e30357c1bd716224fbc6c24a5537f59e95cd8c447d05de3735",
-  "plan_sha256": "ac2ca8e007ff1cab70345ff0bb676e29d80143be1b248672f68a1eba6522f66f",
+  "brief_digest": "1c8255abb27176da172a580def8ee9b35a7c59362e8acc5b4e92c5dd2b8c78f7",
+  "plan_sha256": "69feaa41f34bf00e9050e430ca92ec46a0e355565a51848bee16f7149171fc1e",
   "errors": [],
   "warnings": [
     "[screen_cmp_excluded] SCR-242: 02가 지정한 CMP-004를 원장 POL-001의 결정에 따라 트리에서 뺐습니다",

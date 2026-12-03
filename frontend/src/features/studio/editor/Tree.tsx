@@ -4,6 +4,7 @@ import { useState } from 'react'
 
 import * as ops from '../model/ops'
 import type { Doc } from '../model/types'
+import { assignProductId } from '../product/save'
 import { problemStatus } from '../product/sync'
 import { countByProblem, type VIssue } from '../validate/validate'
 
@@ -13,9 +14,18 @@ export interface TreeProps {
   issues: VIssue[]
   setDoc: (d: Doc) => void
   select: (pid: string | null) => void
+  /** (CP-012) 관리 영역에 보일 스테이지 */
+  stageSel?: string | null
+  selectStage?: (stageId: string) => void
+  /** DB에 있는 스테이지(초안·공개·철회 이력). DB 스테이지 삭제는 관리 영역의 「삭제」로만 */
+  inDb?: (stageId: string) => boolean
+  /** 저장되지 않은 변경이 있는 스테이지 */
+  unsaved?: (stageId: string) => boolean
+  /** DB의 모든 스테이지 과정·순번(새 스테이지 번호가 겹치지 않게) */
+  taken?: { course: string; no: number }[]
 }
 
-export function Tree({ doc, pid, issues, setDoc, select }: TreeProps) {
+export function Tree({ doc, pid, issues, setDoc, select, stageSel, selectStage, inDb, unsaved, taken }: TreeProps) {
   const counts = countByProblem(issues)
   const [closed, setClosed] = useState<Record<string, boolean>>({})
   // 기본: 과정은 펼침, 스테이지·랠리는 선택한 문제가 든 것만 펼침(문제가 많아도 한눈에)
@@ -34,22 +44,24 @@ export function Tree({ doc, pid, issues, setDoc, select }: TreeProps) {
           <div className="trow course" style={{ ['--lv' as string]: 0 }}>
             <Caret id={c.id} kind="course" />
             <span className="name">{c.name} <span className="tmeta">{c.kind === 'sample' ? '제품과 별개' : `${c.defaultGrid}분할`}</span></span>
-            {c.kind === 'product' && c.released === false && <span className="badge gray" title="제품에서 미공개(준비 중)">미공개</span>}
+            {c.kind === 'product' && c.released === false && <span className="badge gray" title="회원 화면에서 준비 중(과정 관리에서 출시)">미출시</span>}
             {c.kind === 'sample' && <span className="badge sample">검증용</span>}
-            <button className="small ghost" onClick={() => { const r = ops.addStage(doc, c.id); setDoc(r.doc) }} title="스테이지 추가">+ 스테이지</button>
+            <button className="small ghost" onClick={() => { const r = ops.addStage(doc, c.id); const d = c.kind === 'product' ? assignProductId(r.doc, r.id, taken) : r.doc; setDoc(d); selectStage?.(d.stages[d.stages.length - 1]!.id) }} title="스테이지 추가(DB에는 「초안 저장」 뒤에 생김)" data-testid={`add-stage-${c.id}`}>+ 스테이지</button>
           </div>
-          {!isClosed(c.id, 'course') && c.kind === 'product' && !doc.stages.some((s) => s.courseId === c.id) && <div className="trow" style={{ ['--lv' as string]: 1 }}><span className="faint">제품에 스테이지 없음(준비 중)</span></div>}
+          {!isClosed(c.id, 'course') && c.kind === 'product' && !doc.stages.some((s) => s.courseId === c.id) && <div className="trow" style={{ ['--lv' as string]: 1 }}><span className="faint">스테이지 없음 — 「+ 스테이지」로 시작</span></div>}
           {!isClosed(c.id, 'course') && doc.stages.filter((s) => s.courseId === c.id).map((st) => (
             <div key={st.id}>
-              <div className="trow stage" style={{ ['--lv' as string]: 1 }}>
+              <div className={`trow stage${stageSel === st.id ? ' sel' : ''}`} style={{ ['--lv' as string]: 1 }} onClick={() => selectStage?.(st.id)} data-testid="tree-stage" data-stage={st.product?.id ?? st.id}>
                 <Caret id={st.id} kind="stage" />
                 <span className="name" onDoubleClick={() => rename(st.title, (v) => { const d = ops.clone(doc); d.stages.find((x) => x.id === st.id)!.title = v; setDoc(d) })} title={`${st.title}${st.product ? ` · 제품 ${st.product.id}` : ''} — 두 번 눌러 이름 바꾸기`}>{st.title}{st.product && <span className="tmeta"> {st.product.id}</span>}</span>
-                <span className="acts">
+                {unsaved?.(st.id) && <span className="badge w" title="저장되지 않은 변경">변경</span>}
+                {inDb && !inDb(st.id) && <span className="badge gray" title="DB에 없음(초안 저장 전)">새</span>}
+                <span className="acts" onClick={(e) => e.stopPropagation()}>
                   <button className="small ghost" onClick={() => { const r = ops.addScenario(doc, st.id); const r2 = ops.addProblem(r.doc, r.id); setDoc(r2.doc); select(r2.id) }} title="랠리 추가">+ 랠리</button>
-                  <button className="icon ghost danger" aria-label="스테이지 삭제" title="스테이지 삭제" onClick={() => {
+                  {(!inDb || !inDb(st.id)) && <button className="icon ghost danger" aria-label="스테이지 삭제" title="DB에 없는 새 스테이지 지우기(DB 스테이지는 관리 영역의 「삭제」)" onClick={() => {
                     const n = doc.scenarios.filter((s) => s.stageId === st.id).reduce((m, s) => m + s.problemIds.length, 0)
-                    if (confirm(`스테이지 「${st.title}」와 안의 랠리·문제 ${n}개를 삭제합니다.`)) { setDoc(ops.deleteStage(doc, st.id)); select(null) }
-                  }}><Trash2 size={13} /></button>
+                    if (confirm(`DB에 저장된 적 없는 스테이지 「${st.title}」와 안의 랠리·문제 ${n}개를 화면에서 지웁니다.`)) { setDoc(ops.deleteStage(doc, st.id)); select(null) }
+                  }}><Trash2 size={13} /></button>}
                 </span>
               </div>
               {!isClosed(st.id, 'stage') && doc.scenarios.filter((s) => s.stageId === st.id).map((sc) => (
@@ -78,9 +90,8 @@ export function Tree({ doc, pid, issues, setDoc, select }: TreeProps) {
                         {cont ? <span className="chain"><CornerDownRight size={14} /></span> : null}
                         <span className="num">{String(i + 1).padStart(2, '0')}</span>
                         <span className="name">{p.title || '(제목 없음)'}{cont && !linkedToPrev ? <span className="tmeta"> ← {titleOf(p.link.prevId ?? '')}</span> : null}</span>
-                        {stt === 'edited' && <span className="badge mint" title="제품 원본에서 수정됨(교체 대상)">수정</span>}
-                        {stt === 'new' && !p.sample && <span className="badge ok" title="편집기에서 새로 만든 문제(추가 대상)">신규</span>}
-                        {stt === 'removed' && <span className="badge e" title="최근 가져오기에서 제품에 없음">제품 삭제</span>}
+                        {stt === 'edited' && <span className="badge mint" title="DB 내용에서 수정됨(초안 저장 대상)">수정</span>}
+                        {stt === 'new' && !p.sample && <span className="badge ok" title="새로 만든 문제(초안 저장 대상)">신규</span>}
                         {stt === 'product' && (p.origin?.review.length ?? 0) > 0 && <span className="badge w" title={p.origin!.review.join('\n')}>검토</span>}
                         {c2?.e ? <span className="dotc e" title={`오류 ${c2.e}`}>{c2.e}</span> : <span className="dotc ok" title="오류 없음" />}
                         {c2?.w ? <span className="dotc w" title={`경고 ${c2.w}`}>{c2.w}</span> : null}
@@ -105,7 +116,7 @@ export function ProblemActions({ doc, pid, setDoc, select }: { doc: Doc; pid: st
   const deps = ops.dependentsOf(doc, pid)
   return (
     <div className="stack">
-      <div className="faint">선택한 문제 · {p.link.mode === 'continued' ? '연속' : '독립'}{p.origin ? ` · 제품 ${p.origin.stageId} #${p.origin.situationNo}` : ''}</div>
+      <div className="faint">선택한 문제 · {p.link.mode === 'continued' ? '연속' : '독립'}{p.origin ? ` · ${p.origin.stageId} #${p.origin.situationNo}` : ''}</div>
       <button className="soft block" onClick={() => { const r = ops.addContinued(doc, pid); setDoc(r.doc); select(r.id) }} data-testid="add-continued"><Plus size={15} />연속 문제 추가</button>
       <div className="btnrow">
         <button className="small" onClick={() => { const r = ops.duplicateProblem(doc, pid); setDoc(r.doc); select(r.id) }} title="문제 복제"><Copy size={13} />복제</button>

@@ -23,7 +23,10 @@ from app.modules.tutorial.models import TutorialProgress, TutorialRun
 from app.modules.tutorial.registry import REGISTRY_PATH, get_registry, load_registry
 from app.modules.user.models import User
 from tests.modules.authkit import kakao_login, make_user
-from tests.modules.tutorialkit import save, start
+from tests.modules.tutorialkit import save, seeded, start  # noqa: F401 — 픽스처
+
+# (CP-012, C-47) 서버는 실행 중 파일을 읽지 않음 — 초기값 파일을 DB 공개본으로 넣고 시작
+pytestmark = pytest.mark.usefixtures("seeded")
 
 Factory = Callable[[], TestClient]
 PUT = "/api/me/tutorial/stages/{}"

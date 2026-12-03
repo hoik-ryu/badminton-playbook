@@ -113,6 +113,8 @@
 .studio-root .trow:hover { background: var(--surface); }
 .studio-root .trow.course .name { font-weight: 700; }
 .studio-root .trow.stage .name { font-weight: 600; }
+.studio-root .trow.stage { cursor: pointer; }
+.studio-root .trow.stage.sel { background: var(--mint-soft); box-shadow: inset 3px 0 0 var(--mint); }
 .studio-root .trow.rally .name { font-weight: 600; color: var(--text); }
 .studio-root .trow.problem { cursor: pointer; min-height: 34px; }
 .studio-root .trow.problem .name { color: var(--text); }

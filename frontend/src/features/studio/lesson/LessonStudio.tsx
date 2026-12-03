@@ -1,4 +1,4 @@
-import { ExternalLink, Play, Plus, RefreshCw, Rocket, Save, SkipForward } from 'lucide-react'
+import { Play, Plus, RefreshCw, Settings2, SkipForward } from 'lucide-react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
@@ -8,139 +8,216 @@ import { questionSteps } from '../../tutorial/lesson/scene'
 import { presetShot, TECHNIQUES } from '../../tutorial/lesson/shots'
 import type { LessonStage, PlayerId, QType, Step, StepKind, View } from '../../tutorial/lesson/types'
 import { QTYPE_LABEL, STEP_LABEL, TECHNIQUE_LABEL } from '../../tutorial/lesson/types'
+import { ContentPanel, RemovedNote, type Result } from '../content/ContentPanel'
+import { CourseManager } from '../content/CourseManager'
+import { RecoveryList } from '../content/RecoveryList'
+import { coursesOf, currentBody, errorLines, loadOverview, saveDraft, type Entry, type Overview } from '../content/api'
+import { dropRecovery, loadRecovery, putRecovery, type RecoveryItem } from '../content/recovery'
+import { STATUS_LABEL, STATUS_TONE, sameBody, statusKeys } from '../content/status'
 import { Section } from '../editor/ui'
-import { DevApiError, loadOverview, publishKeys, saveDraft, testUrl, type Overview } from '../product/save'
-import type { ScenarioStageFile } from '../../tutorial/api'
 import { ActionsEditor, CheckpointsEditor, ChoicesEditor, Field, HighlightsEditor, NumIn, RowTools, Sel, ShotEditor, Text } from './fields'
 import { clone, move, newQuestion, newStage, newStep, row, stepsBefore } from './model'
 
 // (CP-011, FR-027·AC-209) Studio 교육 단계 편집기 — scenario-v2 스테이지를 JSON 없이 폼으로 만들고 고침.
 //  - 단계 추가·복제·삭제·순서, 단계 종류별·문제 유형별 필요한 항목만, 기술·대형·강조 프리셋, 시점 선택
 //  - 오른쪽 미리보기 = 실제 게임 부품(LessonGame) 그대로(같은 엔진·같은 판정 규칙, 기록 없음): 이 단계부터·처음부터
-//  - 저장은 Studio API 초안(서버 검사 — 실패 이유 표시), 공개는 확인 뒤(회원 반영). '실제 게임에서 테스트'는 저장한 초안으로 새 탭
-type Row = { stage: LessonStage; base: number | null; draftHash: string | null; published: boolean; dirty: boolean }
-type Result = { ok: boolean; title: string; lines?: string[] }
-const LOCAL = 'smapsh-lesson-studio-v1'
+// (CP-012, C-47) 원본은 DB뿐: 목록은 DB 개요로만 만들고(브라우저 데이터를 자동 적용하지 않음), 저장·공개·철회·이력·삭제는
+//  시나리오 탭과 같은 관리 영역(ContentPanel, 왼쪽 패널 아래). 브라우저에는 저장 안 된 편집만 복구용으로 보관
+/** saved = 마지막으로 DB에서 읽거나 저장한 본문(없으면 DB에 없는 새 스테이지). base·draftHash = 그때의 DB 기준(동시 수정 감지) */
+type Row = { stage: LessonStage; saved: LessonStage | null; base: number | null; draftHash: string | null }
 const KINDS: StepKind[] = ['explain', 'demo', 'compare', 'question', 'action', 'summary']
 const VIEWS: [View, string][] = [['stadium', '경기장'], ['side', '옆에서'], ['both', '위+옆'], ['none', '코트 없음']]
 const QTYPES = Object.keys(QTYPE_LABEL) as QType[]
-
-function readLocal(): Record<string, LessonStage> {
-  try {
-    return JSON.parse(window.localStorage.getItem(LOCAL) ?? '{}') as Record<string, LessonStage>
-  } catch {
-    return {}
-  }
+const isLesson = (b: unknown): b is LessonStage => (b as { format?: string } | null)?.format === 'scenario-v2'
+const rowFrom = (e: Entry): Row | null => {
+  const body = currentBody(e)
+  return isLesson(body) ? { stage: clone(body), saved: clone(body), base: e.published?.version ?? null, draftHash: e.draft?.hash ?? null } : null
 }
-function writeLocal(rows: Record<string, Row>) {
-  try {
-    window.localStorage.setItem(LOCAL, JSON.stringify(Object.fromEntries(Object.entries(rows).filter(([, r]) => r.dirty).map(([k, r]) => [k, r.stage]))))
-  } catch {
-    /* 저장소를 못 쓰면 편집 중 내용은 메모리에만(초안 저장으로 서버에 남김) */
-  }
-}
+const unsavedOf = (r: Row | undefined) => !!r && (!r.saved || !sameBody(r.stage, r.saved))
 
 export function LessonStudio() {
   const [overview, setOverview] = useState<Overview | null>(null)
   const [rows, setRows] = useState<Record<string, Row>>({})
   const [sid, setSid] = useState<string | null>(null)
   const [si, setSi] = useState(0)
-  const [busy, setBusy] = useState(false)
-  const [result, setResult] = useState<Result | null>(null)
+  const [loadErr, setLoadErr] = useState<string[] | null>(null)
   const [preview, setPreview] = useState({ from: 1, key: 0 })
   const [creating, setCreating] = useState(false)
+  const [removed, setRemoved] = useState<Result | null>(null)
+  const [courses, setCourses] = useState(false)
+  const [recovery, setRecovery] = useState<Record<string, RecoveryItem>>(() => loadRecovery('lesson'))
+  /** 소유자가 아직 고르지 않은 복구 데이터(자동 보관이 덮어쓰지 않음) */
+  const [pending, setPending] = useState<Set<string>>(() => new Set(Object.keys(loadRecovery('lesson'))))
+  const mirrored = useRef(new Set<string>())
 
-  const load = useCallback(async () => {
+  const unsavedKeys = Object.entries(rows).filter(([, r]) => unsavedOf(r)).map(([k]) => k)
+  const load = useCallback(async (ask = false) => {
+    if (ask && unsavedKeys.length && !window.confirm(`저장되지 않은 변경이 있는 교육 스테이지 ${unsavedKeys.length}개가 있습니다.\nDB 내용으로 다시 열면 화면의 편집은 사라지고, 브라우저 임시 복구 데이터로만 남습니다(자동으로 적용하지 않음).`)) return
     try {
       const o = await loadOverview()
       setOverview(o)
-      const local = readLocal()
       const next: Record<string, Row> = {}
       for (const [k, e] of Object.entries(o.contents)) {
-        const body = (e.draft ?? e.published)?.body as unknown as LessonStage | undefined
-        if (body?.format !== 'scenario-v2') continue
-        next[k] = { stage: local[k] ?? body, base: e.published?.version ?? null, draftHash: e.draft?.hash ?? null, published: !!e.published, dirty: !!local[k] }
+        const r = k === 'registry' ? null : rowFrom(e)
+        if (r) next[k] = r
       }
-      for (const [k, st] of Object.entries(local)) if (!next[k]) next[k] = { stage: st, base: null, draftHash: null, published: false, dirty: true }
       setRows(next)
-      setSid((cur) => cur ?? Object.keys(next)[0] ?? null)
+      setSid((cur) => (cur && next[cur] ? cur : Object.keys(next)[0] ?? null))
+      const rec = loadRecovery('lesson')
+      setRecovery(rec)
+      setPending(new Set(Object.keys(rec)))
+      mirrored.current = new Set()
+      setLoadErr(null)
     } catch (e) {
-      setResult({ ok: false, title: 'Studio 콘텐츠를 불러오지 못했습니다', lines: [e instanceof Error ? e.message : String(e)] })
+      setLoadErr(errorLines(e))
     }
-  }, [])
+  }, [unsavedKeys.length])
+  const loaded = useRef(false)
   useEffect(() => {
+    if (loaded.current) return
+    loaded.current = true
     void load()
   }, [load])
-  useEffect(() => writeLocal(rows), [rows])
+
+  // 브라우저 임시 보관(복구용): 저장 안 된 스테이지만, 소유자가 아직 고르지 않은 복구 데이터는 덮어쓰지 않음
+  useEffect(() => {
+    const id = setTimeout(() => {
+      const live = new Set<string>()
+      for (const [k, r] of Object.entries(rows)) {
+        if (pending.has(k)) continue
+        live.add(k)
+        if (unsavedOf(r)) {
+          putRecovery('lesson', { key: k, body: r.stage as unknown as Record<string, unknown>, base: { version: r.base, draftHash: r.draftHash }, at: new Date().toISOString(), title: r.stage.title })
+          mirrored.current.add(k)
+        } else if (mirrored.current.has(k)) {
+          dropRecovery('lesson', k)
+          mirrored.current.delete(k)
+        }
+      }
+      for (const k of [...mirrored.current]) if (!live.has(k)) { dropRecovery('lesson', k); mirrored.current.delete(k) }
+    }, 400)
+    return () => clearTimeout(id)
+  }, [rows, pending])
 
   const row0 = sid ? rows[sid] : undefined
   const stage = row0?.stage
   const step = stage?.steps[Math.min(si, (stage?.steps.length ?? 1) - 1)]
-  const registry = overview?.contents.registry ? ((overview.contents.registry.draft ?? overview.contents.registry.published)!.body as unknown as { courses: { id: string; name: string; grid: string; guided: boolean }[]; stages: { id: string; course: string; no: number }[] }) : null
-  const course = registry?.courses.find((c) => c.id === stage?.course)
+  const courseRows = coursesOf(overview)
+  const course = courseRows.find((c) => c.id === stage?.course)
+  /** DB의 모든 스테이지(두 탭) + 화면의 새 스테이지 — 새 ID 버전 계산용 */
+  const taken = useMemo(() => {
+    const out = new Map<string, { id: string; course: string; no: number }>()
+    for (const [k, e] of Object.entries(overview?.contents ?? {})) {
+      const b = k === 'registry' ? null : (currentBody(e) as { course?: unknown; no?: unknown } | null)
+      if (b && typeof b.course === 'string' && typeof b.no === 'number') out.set(k, { id: k, course: b.course, no: b.no })
+    }
+    for (const [k, r] of Object.entries(rows)) out.set(k, { id: k, course: r.stage.course, no: r.stage.no })
+    return [...out.values()]
+  }, [overview, rows])
 
   const edit = (fn: (s: LessonStage) => void) => {
     if (!sid || !row0) return
     const s = clone(row0.stage)
     fn(s)
-    setRows((r) => ({ ...r, [sid]: { ...row0, stage: s, dirty: true } }))
+    setRows((r) => ({ ...r, [sid]: { ...row0, stage: s } }))
   }
   const editStep = (fn: (st: Step, s: LessonStage) => void) => edit((s) => fn(s.steps[si]!, s))
 
-  const save = async () => {
-    if (!row0 || !stage) return
-    setBusy(true)
-    try {
-      const r = await saveDraft(stage as unknown as ScenarioStageFile, row0.base, row0.draftHash)
-      setRows((x) => ({ ...x, [stage.id]: { ...row0, draftHash: r.hash, dirty: false } }))
-      setResult({ ok: true, title: `초안을 저장했습니다 · ${stage.id}`, lines: [`문제 ${questionSteps(stage).length}개 · 단계 ${stage.steps.length}개`, r.registryDraft ? '등록부 초안도 맞췄습니다(같은 과정·순번이면 새 ID로 교체 — 공개 전까지 회원에게 안 보임)' : '회원에게는 아직 보이지 않습니다'] })
-      await load()
-    } catch (e) {
-      const lines = e instanceof DevApiError ? [e.message, ...e.errors] : [String(e)]
-      setResult({ ok: false, title: '저장하지 않았습니다(서버 검사 — 공개 콘텐츠는 그대로)', lines })
-    } finally {
-      setBusy(false)
-    }
+  /** 한 콘텐츠의 DB 상태가 바뀐 뒤: 개요를 다시 읽고 그 스테이지만 갱신(편집 중이면 내용은 두고 기준만) */
+  const refreshKey = async (key: string, removed = false) => {
+    const o = await loadOverview()
+    setOverview(o)
+    const e = o.contents[key]
+    const fresh = e ? rowFrom(e) : null
+    setRows((cur) => {
+      const n = { ...cur }
+      const r = n[key]
+      if (!fresh) {
+        if (removed || (r && r.saved)) delete n[key]
+        else if (r) n[key] = { ...r, saved: null, base: null, draftHash: null }
+      } else if (r && unsavedOf(r) && !removed) n[key] = { ...r, saved: fresh.saved, base: fresh.base, draftHash: fresh.draftHash }
+      else n[key] = fresh
+      return n
+    })
+    if (removed && !fresh) setSid(null)
   }
-  const publish = async () => {
-    if (!stage || !row0?.draftHash || row0.dirty) return
-    if (!window.confirm(`${stage.id}의 초안을 공개할까요?\n공개하면 바로 회원 화면에 반영됩니다. 등록부 초안이 있으면 함께 공개합니다.`)) return
-    setBusy(true)
-    try {
-      const o = await loadOverview()
-      const hashes: Record<string, string> = { [stage.id]: row0.draftHash }
-      const reg = o.contents.registry?.draft
-      if (reg) hashes.registry = reg.hash
-      const r = await publishKeys(stage.id, hashes)
-      setResult({ ok: true, title: `공개했습니다 · ${stage.id} 버전 ${r.published[stage.id] ?? ''}` })
-      await load()
-    } catch (e) {
-      setResult({ ok: false, title: '공개하지 못했습니다(공개 콘텐츠는 그대로)', lines: e instanceof DevApiError ? [e.message, ...e.errors] : [String(e)] })
-    } finally {
-      setBusy(false)
-    }
+  const save = async (): Promise<Result> => {
+    if (!row0 || !stage) return { ok: false, title: '저장하지 않았습니다', lines: ['교육 스테이지를 고르세요'] }
+    const sent = clone(stage)
+    await saveDraft(stage.id, sent, row0.base, row0.draftHash)
+    const o = await loadOverview()
+    setOverview(o)
+    const fresh = o.contents[stage.id] ? rowFrom(o.contents[stage.id]!) : null
+    setRows((cur) => {
+      const r = cur[stage.id]
+      if (!r || !fresh) return cur
+      // 저장하는 동안 더 고쳤으면 그 편집은 두고 기준만 갱신
+      return { ...cur, [stage.id]: sameBody(r.stage, sent) ? fresh : { ...r, saved: fresh.saved, base: fresh.base, draftHash: fresh.draftHash } }
+    })
+    dropRecovery('lesson', stage.id)
+    mirrored.current.delete(stage.id)
+    return { ok: true, title: `DB 초안으로 저장했습니다 · ${stage.id}`, lines: [`문제 ${questionSteps(stage).length}개 · 단계 ${stage.steps.length}개`, '회원 화면은 「공개」 전까지 그대로입니다'] }
   }
+  const discard = () => {
+    if (!sid || !row0?.saved || !window.confirm(`${sid}의 저장되지 않은 변경을 버리고 DB 내용으로 되돌릴까요?`)) return
+    setRows((r) => ({ ...r, [sid]: { ...row0, stage: clone(row0.saved!) } }))
+  }
+  /** 복구 데이터를 편집 화면에 올림(소유자가 고를 때만). DB 기준은 지금 DB 그대로 → '저장되지 않은 변경'으로 보임 */
+  const applyRecovery = (it: RecoveryItem) => {
+    if (!isLesson(it.body)) return window.alert('교육 단계 형식이 아닙니다')
+    const e = overview?.contents[it.key]
+    const dbRow = e ? rowFrom(e) : null
+    const moved = !!dbRow && (dbRow.base !== it.base.version || dbRow.draftHash !== it.base.draftHash) && (it.base.version !== null || it.base.draftHash !== null)
+    if (!window.confirm(`${it.title ?? it.key}의 브라우저 임시 복구 데이터를 편집 화면에 적용할까요?\n${moved ? '이 데이터를 만든 뒤 DB 내용이 바뀌었습니다. 적용 뒤 DB 내용과 비교해 저장하세요.\n' : ''}DB는 「초안 저장」 전까지 바뀌지 않습니다.`)) return
+    const body = clone(it.body as unknown as LessonStage)
+    setRows((r) => ({ ...r, [it.key]: dbRow ? { ...dbRow, stage: body } : { stage: body, saved: null, base: null, draftHash: null } }))
+    setSid(it.key)
+    setSi(0)
+    setPending((s) => { const n = new Set(s); n.delete(it.key); return n })
+    mirrored.current.add(it.key)
+  }
+  const discardRecovery = (key: string) => {
+    if (!window.confirm(`${key}의 브라우저 임시 복구 데이터를 버릴까요? DB와 편집 화면은 그대로입니다.`)) return
+    dropRecovery('lesson', key)
+    setRecovery(loadRecovery('lesson'))
+    setPending((s) => { const n = new Set(s); n.delete(key); return n })
+  }
+  const inDb = (key: string) => { const e = overview?.contents[key]; return !!(e && (e.draft || e.published || e.withdrawn)) }
 
   const meta: TutorialStage | null = stage
     ? { id: stage.id, course: stage.course, courseName: course?.name ?? stage.course, no: stage.no, version: stage.version, title: stage.title, minutes: stage.minutes, thumbnail: null, guided: false, grid: { id: 'grid-2x3', cols: 2, rows: 3 }, passRule: { numerator: 7, denominator: 10 }, situations: [], format: 'scenario-v2' }
     : null
   const play = (from: number) => setPreview((p) => ({ from, key: p.key + 1 }))
+  const recoveryItems = Object.values(recovery).filter((it) => pending.has(it.key))
 
   return (
     <div className="workspace" data-testid="lesson-studio">
       <section className="panel">
-        <div className="panel-head"><h2>교육 스테이지(단계형)</h2><button className="icon ghost small" onClick={() => void load()} aria-label="다시 불러오기"><RefreshCw size={14} /></button></div>
+        <div className="panel-head">
+          <h2 title="단계형 교육 스테이지(scenario-v2)">교육 스테이지</h2>
+          <span className="row" style={{ gap: 4 }}>
+            <button className="small ghost" onClick={() => setCourses(true)} data-testid="open-courses"><Settings2 size={13} />과정 관리</button>
+            <button className="icon ghost small" onClick={() => void load(true)} aria-label="DB에서 다시 불러오기" title="DB에서 다시 불러오기"><RefreshCw size={14} /></button>
+          </span>
+        </div>
         <div className="panel-body stack">
-          {Object.values(rows).map((r) => (
-            <button key={r.stage.id} className={r.stage.id === sid ? 'on' : 'ghost'} style={{ justifyContent: 'flex-start', height: 'auto', padding: '6px 8px' }} onClick={() => { setSid(r.stage.id); setSi(0); play(1) }} data-testid={`lesson-${r.stage.id}`}>
-              <span style={{ display: 'grid', textAlign: 'left', flex: 1 }}><b>{r.stage.title}</b><span className="muted">{r.stage.id}</span></span>
-              <span className={`badge ${r.dirty ? 'w' : r.draftHash ? 'mint' : 'ok'}`}>{r.dirty ? '저장 안 됨' : r.draftHash ? '초안' : '공개'}</span>
-            </button>
-          ))}
+          {loadErr && <div className="notice bad" role="alert"><b>DB 콘텐츠를 불러오지 못했습니다</b>{loadErr.map((l, i) => <div key={i}>{l}</div>)}<button className="small" onClick={() => void load()}>다시 시도</button></div>}
+          <RecoveryList items={recoveryItems} inDb={inDb} onApply={applyRecovery} onDrop={(it) => discardRecovery(it.key)} />
+          {overview && !Object.keys(rows).length && <div className="empty" data-testid="lesson-empty">DB에 교육 스테이지가 없습니다. 「새 교육 스테이지」로 시작하세요.</div>}
+          {Object.entries(rows).map(([k, r]) => {
+            const keys = statusKeys({ entry: overview?.contents[k], unsaved: unsavedOf(r), recovery: pending.has(k) && !!recovery[k] })
+            const main = keys[0]!
+            return (
+              <button key={k} className={k === sid ? 'on' : 'ghost'} style={{ justifyContent: 'flex-start', height: 'auto', padding: '6px 8px' }} onClick={() => { setSid(k); setSi(0); setRemoved(null); play(1) }} data-testid={`lesson-${k}`}>
+                <span style={{ display: 'grid', textAlign: 'left', flex: 1 }}><b>{r.stage.title}</b><span className="muted">{k}</span></span>
+                <span className={`badge ${STATUS_TONE[main]}`} data-status-key={main}>{STATUS_LABEL[main]}</span>
+              </button>
+            )
+          })}
           {!creating ? (
-            <button className="soft small" onClick={() => setCreating(true)} data-testid="lesson-new"><Plus size={13} />새 교육 스테이지</button>
+            <button className="soft small" onClick={() => setCreating(true)} data-testid="lesson-new" disabled={!courseRows.length} title={courseRows.length ? '' : '「과정 관리」에서 과정을 먼저 만드세요'}><Plus size={13} />새 교육 스테이지</button>
           ) : (
-            <NewStage courses={registry?.courses ?? []} taken={registry?.stages ?? []} onCancel={() => setCreating(false)} onCreate={(st) => { setRows((r) => ({ ...r, [st.id]: { stage: st, base: null, draftHash: null, published: false, dirty: true } })); setSid(st.id); setSi(0); setCreating(false) }} />
+            <NewStage courses={courseRows} taken={taken} onCancel={() => setCreating(false)} onCreate={(st) => { setRows((r) => ({ ...r, [st.id]: { stage: st, saved: null, base: null, draftHash: null } })); setSid(st.id); setSi(0); setCreating(false) }} />
           )}
           {stage && (
             <>
@@ -164,11 +241,22 @@ export function LessonStudio() {
             </>
           )}
         </div>
+        {stage && sid && (
+          <div className="panel-foot stack">
+            <ContentPanel key={sid} contentKey={sid} title={stage.title} entry={overview?.contents[sid]} unsaved={unsavedOf(row0)} recovery={pending.has(sid) && !!recovery[sid]}
+              warnings={questionSteps(stage).length ? [] : ['문제 단계가 없습니다(공개하려면 최소 1개)']} testFrom={si + 1}
+              onSave={save} onDiscard={discard}
+              onApplyRecovery={recovery[sid] ? () => applyRecovery(recovery[sid]!) : undefined} onDropRecovery={() => discardRecovery(sid)}
+              refresh={(removed) => refreshKey(sid, removed)}
+              onDropLocal={() => { setRows((r) => { const n = { ...r }; delete n[sid]; return n }); setSid(null) }} onRemoved={setRemoved} />
+          </div>
+        )}
+        {!stage && removed && <div className="panel-foot stack"><RemovedNote result={removed} onClose={() => setRemoved(null)} /></div>}
       </section>
 
       <section className="panel">
         {!stage || !step ? (
-          <div className="empty">왼쪽에서 교육 스테이지를 고르거나 새로 만드세요.</div>
+          <div className="empty">{stage ? '단계가 없습니다. 왼쪽 「+ 단계 추가」로 시작하세요.' : '왼쪽에서 교육 스테이지를 고르거나 새로 만드세요.'}</div>
         ) : (
           <>
             <div className="panel-head"><h2>{si + 1}. {step.title}</h2><span className="sub">{STEP_LABEL[step.kind]} · {stage.id}</span></div>
@@ -189,23 +277,13 @@ export function LessonStudio() {
         <div className="panel-head"><h2>미리보기(실제 게임)</h2></div>
         <div className="panel-body stack">
           <span style={row}>
-            <button className="primary small" disabled={!stage} onClick={() => play(si + 1)} data-testid="play-here"><SkipForward size={13} />이 단계부터</button>
-            <button className="small" disabled={!stage} onClick={() => play(1)}><Play size={13} />처음부터</button>
+            <button className="primary small" disabled={!stage || !stage.steps.length} onClick={() => play(si + 1)} data-testid="play-here"><SkipForward size={13} />이 단계부터</button>
+            <button className="small" disabled={!stage || !stage.steps.length} onClick={() => play(1)}><Play size={13} />처음부터</button>
           </span>
-          <PreviewSlot>{stage && meta && <LessonGame key={`${stage.id}-${preview.key}`} embedded stage={meta} lesson={stage} source={{ kind: 'test', full: stage, from: preview.from }} onRestart={() => play(1)} />}</PreviewSlot>
-          <span style={row}>
-            <button className="primary small" disabled={!stage || busy || !row0?.dirty} onClick={() => void save()} data-testid="lesson-save"><Save size={13} />초안 저장</button>
-            <a className={`button small${row0 && !row0.dirty && (row0.draftHash || row0.published) ? '' : ' disabled'}`} href={stage && row0 && !row0.dirty ? testUrl(stage.id, si + 1) : undefined} target="_blank" rel="noreferrer" data-testid="lesson-test"><ExternalLink size={13} />실제 게임에서 테스트</a>
-            <button className="soft small" disabled={!row0?.draftHash || row0.dirty || busy} onClick={() => void publish()} data-testid="lesson-publish"><Rocket size={13} />공개</button>
-          </span>
-          {result && (
-            <div className={`notice ${result.ok ? 'ok' : 'bad'}`} role={result.ok ? 'status' : 'alert'} data-testid="lesson-result">
-              <b>{result.title}</b>
-              {result.lines?.filter(Boolean).slice(0, 20).map((l, i) => <div key={i}>{l}</div>)}
-            </div>
-          )}
+          <PreviewSlot>{stage && meta && stage.steps.length > 0 && <LessonGame key={`${stage.id}-${preview.key}`} embedded stage={meta} lesson={stage} source={{ kind: 'test', full: stage, from: preview.from }} onRestart={() => play(1)} />}</PreviewSlot>
         </div>
       </section>
+      {courses && <CourseManager overview={overview} refresh={async () => { const o = await loadOverview(); setOverview(o) }} onClose={() => setCourses(false)} />}
     </div>
   )
 }

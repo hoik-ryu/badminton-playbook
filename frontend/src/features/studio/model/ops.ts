@@ -113,17 +113,8 @@ export function linkToPrevious(doc: Doc, pid: string) {
 
 export const dependentsOf = (doc: Doc, pid: string) => Object.values(doc.problems).filter((q) => q.link.mode === 'continued' && q.link.prevId === pid).map((q) => q.id)
 
-/** 제품 문제를 지우면 키를 기록 — 다시 가져와도 되살리지 않음(제품 반영 때 '삭제'로 식별) */
-function markDeleted(d: Doc, p: Problem | undefined) {
-  if (!p?.origin) return
-  const key = `${p.origin.stageId}#${p.origin.situationNo}`
-  d.meta.productSync ??= { at: '', readAt: '', deleted: [] }
-  if (!d.meta.productSync.deleted.includes(key)) d.meta.productSync.deleted.push(key)
-}
-
 export function deleteProblem(doc: Doc, pid: string) {
   const d = clone(doc)
-  markDeleted(d, d.problems[pid])
   for (const qid of dependentsOf(doc, pid)) detach(doc, d.problems[qid]!)
   const p = d.problems[pid]
   if (p) {
@@ -188,7 +179,7 @@ export function deleteScenario(doc: Doc, sid: string) {
   if (!sc) return d
   // 다른 랠리에서 이 랠리 문제를 잇는 경우 스냅숏으로 분리
   for (const pid of sc.problemIds) for (const qid of dependentsOf(d, pid)) if (!sc.problemIds.includes(qid)) detach(doc, d.problems[qid]!)
-  for (const pid of sc.problemIds) { markDeleted(d, d.problems[pid]); delete d.problems[pid] }
+  for (const pid of sc.problemIds) delete d.problems[pid]
   d = { ...d, scenarios: d.scenarios.filter((s) => s.id !== sid) }
   return d
 }

@@ -4,7 +4,7 @@
   "title": "UX Spec r2·Design Direction r2 레이아웃 정합(B-04)",
   "kind": "ui",
   "goal": "FE를 승인 명세에 맞춘다: 시트 PC·모바일 공통 하단(CMP-021 presentation=bottom), PC 옆 패널·넓은 배치·왼쪽 메뉴 제거, h1 22px, 카드 그림자 제거·메뉴 목록 Flat, FE 토큰 600px. 새 부품·토큰 없음. (CP-007) 명단(SCR-211)·역할 관리(SCR-232) 목록을 공통 레이아웃·운영 홈 표현(카드 묶음·민트 아이콘 섹션 제목·아바타 행)으로 맞춤, 목록 카드 행 공통 클래스. (CP-008) 청백전 배너(SCR-111) AST-082 교체본 반영·모서리 보정 예외 제거(공통 .tab-banner), 회원 인증(SCR-231) 목록을 같은 카드 안 목록 표현(상태 배지와 조작 버튼 분리)으로 맞춤.",
-  "plan_revision": 23,
+  "plan_revision": 24,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -4232,5 +4232,5 @@
     ],
     "digest": "3abcc4a5f7a54c31ccc990150d2ec2f52193ee46f0d4b07ce7ddb7a37494e0f6"
   },
-  "digest": "4f727941b71d8e5733c36b2aac11393b3872e7a2248e59b34320cce3a2d9308c"
+  "digest": "59be6e2992e82f81ec9a38460bad6b5b29c7024add5ddd7f479230e30c33fc0b"
 }

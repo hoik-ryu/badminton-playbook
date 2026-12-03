@@ -15,6 +15,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
@@ -32,6 +33,10 @@ from tests.modules.test_clubmatch_flow import (
     result,
     settings,
 )
+from tests.modules.tutorialkit import seeded  # noqa: F401 — 픽스처
+
+# (CP-012, C-47) 명단 응답의 튜토리얼 현황은 DB 공개 콘텐츠 기준 — 초기값을 DB에 넣고 시작
+pytestmark = pytest.mark.usefixtures("seeded")
 
 Factory = Callable[[], TestClient]
 GOLDEN = Path(__file__).parents[1] / "golden" / "clubmatch_api_shapes.json"

@@ -5,7 +5,6 @@
 개편 전 스테이지 id는 레지스트리에 없으므로 진행률·현황에서 빠지고 저장은 404입니다(AC-118·119).
 """
 
-import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -118,21 +117,12 @@ def load_registry(raw: dict[str, Any]) -> Registry:
     return Registry(courses, stages, int(raw["passNumerator"]), int(raw["passDenominator"]))
 
 
-_CACHE: dict[str, Any] = {}
-
-
 def get_registry() -> Registry:
     """(CP-010) 원본은 DB 공개 버전(source.sync가 요청마다 맞춤).
-    아직 읽지 않았거나 DB에 공개 버전이 없으면 초기값 파일(아래, 파일이 바뀌면 다시 읽음)."""
+    (CP-012, C-47) 아직 읽지 않았으면 빈 등록부 — 저장소 파일로 되돌아가지 않음."""
     from app.modules.tutorial import source
 
     loaded = source.loaded()
     if loaded:
         return loaded["registry"]  # type: ignore[no-any-return]
-    st = REGISTRY_PATH.stat()
-    sig = (str(REGISTRY_PATH), st.st_mtime_ns, st.st_size)
-    if _CACHE.get("sig") != sig:
-        _CACHE.update(
-            sig=sig, reg=load_registry(json.loads(REGISTRY_PATH.read_text(encoding="utf-8")))
-        )
-    return _CACHE["reg"]  # type: ignore[no-any-return]
+    return load_registry(source.EMPTY_REGISTRY)

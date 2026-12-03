@@ -3,8 +3,8 @@
   "batch": "B3",
   "title": "튜토리얼 플레이·결과 — 기존 구현 확인",
   "kind": "ui",
-  "goal": "SCR-102·103의 기존 구현과 AC 증거를 E2로 올린다(코드 변경은 테스트만) (CP-009) 튜토리얼 콘텐츠 로컬 편집기 연동: 시나리오 형식(scenario-v1)을 기존 형식과 병행(서버 검사·판정·공개 응답 분리), 로컬 전용 저장 API(검증·백업·지문 충돌·재시작 없는 반영), 공통 재생 엔진으로 실제 원근 경기장 재생·연속 승계, 진행 기록 없는 로컬 테스트 모드, Mock이 서버 원본을 직접 읽음, 편집기(tools/scenario-editor) 저장·실제 게임 테스트 연결. (CP-010) Studio 제품 통합: 튜토리얼 콘텐츠 원본을 PostgreSQL 버전 관리 콘텐츠(tutorial_contents: 초안·공개·이력)로 옮기고(기존 파일은 공개 버전 1로 무손실 이전), 회원 응답·판정은 공개 버전만, 회차·진행 기록에 콘텐츠 버전, 진행 중 새 버전은 409 안내. 소유자 전용 Studio API(SCENARIO_EDITOR_OWNER_USER_ID, 그 외 404)와 /studio/scenarios(지연 로딩, 독립 스타일, 메뉴 없음)로 편집기 이전, Studio 초안 미리보기(기록 없음). 로컬 파일 저장 API·tools/scenario-editor 삭제. (CP-011) 단계형 교육 시나리오(scenario-v2): 설명·시연·비교·문제·해설·복습·학습 완료와 배치·자동 이동·자동 타격·셔틀·점수·서브권·대기를 단계로 자유 조합, 문제 유형 10종(위치·선수·단일·복수·기술·대형·IN/OUT·규칙·서브·순차)과 서버 판정(복수 누락=근접·오답 구분, 순차 지점별), 기술 궤적 프리셋과 경기장·옆·위+옆 시점·재생 막대·비교·궤적 카드, 점수판·복식 서브 규칙, 코트 강조·대형 프리셋, 결과 화면 세부 판정, Studio 단계 편집기(만든 그대로 실제 게임에서 동작), 6챕터 42문제 DB 초안(공개·철회 없음).",
-  "plan_revision": 23,
+  "goal": "SCR-102·103의 기존 구현과 AC 증거를 E2로 올린다(코드 변경은 테스트만) (CP-009) 튜토리얼 콘텐츠 로컬 편집기 연동: 시나리오 형식(scenario-v1)을 기존 형식과 병행(서버 검사·판정·공개 응답 분리), 로컬 전용 저장 API(검증·백업·지문 충돌·재시작 없는 반영), 공통 재생 엔진으로 실제 원근 경기장 재생·연속 승계, 진행 기록 없는 로컬 테스트 모드, Mock이 서버 원본을 직접 읽음, 편집기(tools/scenario-editor) 저장·실제 게임 테스트 연결. (CP-010) Studio 제품 통합: 튜토리얼 콘텐츠 원본을 PostgreSQL 버전 관리 콘텐츠(tutorial_contents: 초안·공개·이력)로 옮기고(기존 파일은 공개 버전 1로 무손실 이전), 회원 응답·판정은 공개 버전만, 회차·진행 기록에 콘텐츠 버전, 진행 중 새 버전은 409 안내. 소유자 전용 Studio API(SCENARIO_EDITOR_OWNER_USER_ID, 그 외 404)와 /studio/scenarios(지연 로딩, 독립 스타일, 메뉴 없음)로 편집기 이전, Studio 초안 미리보기(기록 없음). 로컬 파일 저장 API·tools/scenario-editor 삭제. (CP-011) 단계형 교육 시나리오(scenario-v2): 설명·시연·비교·문제·해설·복습·학습 완료와 배치·자동 이동·자동 타격·셔틀·점수·서브권·대기를 단계로 자유 조합, 문제 유형 10종(위치·선수·단일·복수·기술·대형·IN/OUT·규칙·서브·순차)과 서버 판정(복수 누락=근접·오답 구분, 순차 지점별), 기술 궤적 프리셋과 경기장·옆·위+옆 시점·재생 막대·비교·궤적 카드, 점수판·복식 서브 규칙, 코트 강조·대형 프리셋, 결과 화면 세부 판정, Studio 단계 편집기(만든 그대로 실제 게임에서 동작), 6챕터 42문제 DB 초안(공개·철회 없음). (CP-012) Studio를 PostgreSQL 단일 원본 콘텐츠 관리로 전환: 시나리오·교육 단계 탭이 같은 API·정책·공통 콘텐츠 관리 영역(같은 위치, 상태 6종)으로 과정·스테이지·랠리·문제·단계 CRUD와 순서, 초안 저장·삭제, 실제 게임 테스트, 스테이지 단위 공개(다른 초안·등록부 변경 동반 없음)·공개 철회·이력·복원·삭제(이력 있으면 철회+초안 정리, 없으면 완전 삭제). localStorage는 미저장 복구·UI 설정만(자동 병합·삭제 기억·자동 덮어쓰기 제거, 기존 브라우저 작업은 명시적 복구), 서버 JSON 런타임 폴백·_ensure_seeded 제거(빈 DB = 빈 상태), 초안은 완화 검사·공개 때 전체 검사. 새 마이그레이션 없음.",
+  "plan_revision": 24,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -586,7 +586,7 @@
           "states": [
             "SCR-102-ST16"
           ],
-          "target_level": null
+          "target_level": "E2"
         },
         {
           "id": "AC-197",
@@ -595,7 +595,7 @@
           "states": [
             "SCR-102-ST17"
           ],
-          "target_level": null
+          "target_level": "E2"
         },
         {
           "id": "AC-198",
@@ -605,7 +605,7 @@
             "SCR-102-ST17",
             "SCR-102-ST20"
           ],
-          "target_level": null
+          "target_level": "E2"
         },
         {
           "id": "AC-199",
@@ -615,7 +615,7 @@
             "SCR-102-ST18",
             "SCR-102-ST28"
           ],
-          "target_level": null
+          "target_level": "E2"
         },
         {
           "id": "AC-200",
@@ -627,7 +627,7 @@
             "SCR-102-ST22",
             "SCR-102-ST26"
           ],
-          "target_level": null
+          "target_level": "E2"
         },
         {
           "id": "AC-201",
@@ -636,7 +636,7 @@
           "states": [
             "SCR-102-ST20"
           ],
-          "target_level": null
+          "target_level": "E2"
         },
         {
           "id": "AC-202",
@@ -645,7 +645,7 @@
           "states": [
             "SCR-102-ST24"
           ],
-          "target_level": null
+          "target_level": "E2"
         },
         {
           "id": "AC-203",
@@ -654,7 +654,7 @@
           "states": [
             "SCR-102-ST23"
           ],
-          "target_level": null
+          "target_level": "E2"
         },
         {
           "id": "AC-204",
@@ -663,7 +663,7 @@
           "states": [
             "SCR-102-ST19"
           ],
-          "target_level": null
+          "target_level": "E2"
         },
         {
           "id": "AC-205",
@@ -672,7 +672,7 @@
           "states": [
             "SCR-102-ST25"
           ],
-          "target_level": null
+          "target_level": "E2"
         },
         {
           "id": "AC-206",
@@ -682,7 +682,7 @@
             "SCR-102-ST20",
             "SCR-102-ST27"
           ],
-          "target_level": null
+          "target_level": "E2"
         },
         {
           "id": "AC-207",
@@ -693,7 +693,7 @@
             "SCR-102-ST23",
             "SCR-102-ST28"
           ],
-          "target_level": null
+          "target_level": "E2"
         },
         {
           "id": "AC-208",
@@ -705,7 +705,7 @@
             "SCR-102-ST21",
             "SCR-102-ST26"
           ],
-          "target_level": null
+          "target_level": "E2"
         },
         {
           "id": "AC-211",
@@ -726,7 +726,7 @@
             "SCR-102-ST27",
             "SCR-102-ST28"
           ],
-          "target_level": null
+          "target_level": "E2"
         }
       ],
       "vd": [
@@ -1073,7 +1073,7 @@
           "states": [
             "SCR-103-ST8"
           ],
-          "target_level": null
+          "target_level": "E2"
         },
         {
           "id": "AC-205",
@@ -1082,7 +1082,7 @@
           "states": [
             "SCR-103-ST8"
           ],
-          "target_level": null
+          "target_level": "E2"
         },
         {
           "id": "AC-211",
@@ -1091,7 +1091,7 @@
           "states": [
             "SCR-103-ST8"
           ],
-          "target_level": null
+          "target_level": "E2"
         }
       ],
       "vd": [
@@ -1687,6 +1687,24 @@
         "depends_on": [
           "B3-T16"
         ]
+      },
+      {
+        "id": "B3-T19",
+        "layer": "be",
+        "title": "(CP-012) 서버 단일 원본: source의 JSON 런타임 폴백·studio _ensure_seeded 제거(빈 DB = 빈 목록), 초안 완화 검사·공개 때 전체 검사, 스테이지 단위 공개(그 스테이지 등록부 항목만 반영)·과정 공개 분리, 공개 철회·삭제(이력 있으면 철회+초안 정리, 없으면 완전 삭제), 과정 CRUD(빈 과정만 삭제), 기준 버전 409 유지, 테스트는 DB를 명시적으로 채움",
+        "refs": [
+          "AC-213",
+          "AC-214",
+          "AC-215",
+          "AC-216",
+          "AC-217",
+          "AC-219",
+          "AC-192",
+          "AC-194"
+        ],
+        "depends_on": [
+          "B3-T18"
+        ]
       }
     ],
     "providers": [
@@ -1741,7 +1759,14 @@
     "AC-209",
     "AC-210",
     "AC-211",
-    "AC-212"
+    "AC-212",
+    "AC-213",
+    "AC-214",
+    "AC-215",
+    "AC-216",
+    "AC-217",
+    "AC-218",
+    "AC-219"
   ],
   "test_plan": [
     {
@@ -1907,6 +1932,34 @@
     {
       "ac": "AC-212",
       "kind": "integration"
+    },
+    {
+      "ac": "AC-213",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-214",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-215",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-216",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-217",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-218",
+      "kind": "integration"
+    },
+    {
+      "ac": "AC-219",
+      "kind": "integration"
     }
   ],
   "paths": {
@@ -1938,7 +1991,13 @@
       "frontend/src/vite-env.d.ts",
       "Makefile",
       "backend/tests/golden/**",
-      "frontend/public/game/**"
+      "frontend/public/game/**",
+      "backend/tests/modules/test_roster.py",
+      "backend/tests/modules/test_member_verification.py",
+      "backend/tests/modules/tutorialkit.py",
+      "CLAUDE.md",
+      "README.md",
+      "backend/tests/modules/test_clubmatch_api_contract.py"
     ],
     "shared": []
   },
@@ -1956,7 +2015,7 @@
   "sources": {
     "docs/design/02-screens.md#screens": "66d15517acf895539c0d5dd8ce8ec0043a24f03503b2c1d4f0e8887bd3605e8c",
     "docs/design/05-design-traceability.md#rows": "243b33a32c149f021b16f09ac818311a5a198249f1a863b67fba0e7c3e60f1d5",
-    "docs/build/implementation-plan.json#batches": "e69cffea689dcd4f46ca6c088b8bb374bbd6ce0229dfc2f22aad5aca1d56f292",
+    "docs/build/implementation-plan.json#batches": "b1ae3ff78f7388c2227602247ea7d1d434943479009c797a786c5119d9059b1a",
     "docs/design/04-ui-system.md": "433f0da12bec72406a68e9b9622b14bc8f6ad5949b59cf02ee1fe937acd3b50c",
     "docs/design/07-design-direction.md": "080594c9a892a000f425438c0e64f9157af5c9cca5dde6010bd2de9e673964d3",
     "docs/build/ui-map.json": "30d16a45840a0aa9a74f2ae40f000490d09c42f1c45ae16a53744e15c33b430e",
@@ -2313,5 +2372,5 @@
       "note": "탐색 선택은 출처 기록입니다. 구현 근거는 승인된 VD·테마·자산뿐이며 후보(theme.candidate·vd-candidates)는 쓰지 않습니다."
     }
   },
-  "digest": "e4ec707396f3b1280982e8aed1c96ae6ed8d59ccc11091fd84f69c8069aafe91"
+  "digest": "927ef48401199d157218758877c3c934a30750ef1505d4e6d5eff541f34af675"
 }

@@ -4,7 +4,7 @@
   "title": "프로필 사진 화면(CP-005): 공통 Avatar 사진·셔틀콕, 프로필 시트 사진 선택·영역 조정·복원, 명단 회원 편집 삭제, Mock",
   "kind": "ui",
   "goal": "변경 계약 CP-005 화면 부분. CMP-057 Avatar에 src·셔틀콕 기본 이미지·실패 대체(VD-076 개정), 프로필 수정 시트 상단 원형 아바타+카메라 → 사진 선택/변경/기본 이미지로, 원형 영역 미리보기·위치·확대 조정(VD-088), 저장 때 프로필과 함께 반영·닫으면 미반영·실패 시 유지, 마이페이지 프로필 카드 아바타, 명단 회원 편집의 운영진 사진 삭제(이유 필수), 청백전 생성·교체 시트 Avatar에 사진 주소 전달, Mock 어댑터 같은 규칙.",
-  "plan_revision": 23,
+  "plan_revision": 24,
   "design": {
     "level": "L3",
     "workflow": "v2",
@@ -2887,5 +2887,5 @@
     ],
     "digest": "706946f2420c981f1c42d67af3aba603adb9e441fd92435cbeecabadf18e1c1b"
   },
-  "digest": "83cc568b9631aff7aae7794447c58ff5259a8da9b6f6043ce3570ae6a272c5a0"
+  "digest": "303d0fc2bc2e9460eb1f955d6299096c0e9c3286fcefb9e294a05261e15f1ce8"
 }

@@ -3,7 +3,7 @@
   "enabled": true,
   "enabled_at": "2026-11-26T05:04:51Z",
   "statement": "변경 패키지를 안전하게 활성화할 수 있다면 활성화 절차를 진행하세요. 활성화 자체에 동의합니다.",
-  "seq": 11,
+  "seq": 12,
   "packages": {
     "CP-001": {
       "id": "CP-001",
@@ -93661,7 +93661,4268 @@
         "seconds": 73.8
       },
       "finalized_at": "2026-12-02T09:39:26Z"
+    },
+    "CP-012": {
+      "id": "CP-012",
+      "uid": "c1275d805e1b4fb4a02f2c24ba98986c",
+      "status": "approved",
+      "opened_at": "2026-12-03T00:04:30Z",
+      "base": {
+        "commit": "3e7cae3b37d66d2afa47c5bed5a14c33441f22ae",
+        "dirty": {},
+        "backed_up": [],
+        "backup_dir": ".ai-workflow/changes/CP-012/pre",
+        "planning": {
+          "mode": "approved",
+          "revision": 22,
+          "approved_revision": "22",
+          "approved_hashes": {
+            "docs/planning/02-prd.md": "f968a39d1490bc5a74db58a553e3f0c23747971ca95b2824f75b5cb9933e6099",
+            "docs/planning/03-user-stories.md": "829ae86b9fd234102993ea7759cd606228c4d44aee4fbbe8ea2a185e6eb5c7c4",
+            "docs/planning/04-user-flows.md": "6b9e9a3b98ed0f634f21fab94a9fae42175dd7085005d4bbdca71b29034b7cac",
+            "docs/planning/05-acceptance-criteria.md": "7caf95acdb0ad5af57b8dd9425c6b6282338c68d1281168c0fa6475ffbeca1c4"
+          },
+          "submitted": null
+        },
+        "design_digest": "dfaf363946d096a0b7880e4b838d37c7dcd861677cd9efc998c19828846cdf21",
+        "plan": {
+          "status": "approved",
+          "revision": 24,
+          "hashes": {
+            "docs/build/implementation-plan.json": "7739b2d17e1c2ebc2335efe278505db7493733726e7f26b5ad231dad6a21e44d",
+            "docs/build/00-implementation-plan.md": "df33e2b408f61b83f25c5b57873446e889c110a2b62a1e41d66e833264b6d04a",
+            "docs/build/build-profile.toml": "dfc8a07b52acbf22a7363d948d567abc41924e4145b594bf605fd5f5cf3a2463"
+          }
+        }
+      },
+      "contract": {
+        "revision": 5,
+        "file": "docs/changes/CP-012.json",
+        "md": "docs/changes/CP-012.md",
+        "sha256": "6ca7237aba7f9e9cd20ed368b4293f006fdf917b056144e0594dfe978a7f6643",
+        "scope": {
+          "schema": "change-contract/v1",
+          "scale": "standard",
+          "scale_reason": "화면(UX Spec 화면)·게임 엔진·콘텐츠 내용 변경 없음. Studio 콘텐츠 관리 계층(두 탭 공통 API·서비스·상태·UI)과 서버 콘텐츠 원본 로직을 바로잡는 구조 개선. 기존 tutorial_contents 테이블·버전·권한(CP-010)과 두 편집기의 편집 기능은 재사용",
+          "purpose": "Studio를 PostgreSQL 단일 원본 기반 콘텐츠 관리 시스템으로 전환한다: 시나리오 탭과 교육 단계 탭이 같은 정책으로 DB 초안·공개본을 직접 편집하고(과정·스테이지·랠리·문제·교육 단계 CRUD와 순서), 초안 저장·초안 삭제·실제 게임 테스트·공개·공개 철회·이력과 복원·삭제를 같은 위치의 공통 콘텐츠 관리 영역에서 처리한다. 브라우저 localStorage를 콘텐츠 원본으로 쓰던 구조와 서버의 JSON 런타임 폴백·자동 재생성을 제거하고, 한 콘텐츠의 공개가 다른 초안이나 등록부 변경을 함께 공개하지 않게 한다",
+          "policy": "사용자 결정(2026-12-03) 원문 요약 그대로: '시나리오 탭과 교육 단계 탭 모두 PostgreSQL을 유일한 콘텐츠 원본으로 사용한다' · 'localStorage는 미저장 작업 복구 및 UI 환경설정 용도로만 허용한다' · 'localStorage 콘텐츠와 DB 콘텐츠를 자동 병합하거나, 삭제된 콘텐츠를 복원하는 기존 로직은 제거한다' · '미저장 작업 복구가 DB의 최신 버전을 자동으로 덮어쓰지 않도록 한다' · '서버의 JSON 런타임 폴백과 _ensure_seeded의 자동 재생성 동작을 제거한다' · 'DB에 콘텐츠가 없다면 빈 상태를 표시한다' · '기존 0013 마이그레이션을 훼손하지 않는다' · '검증용 샘플은 제품 콘텐츠와 분리한다. 필요한 경우 명시적으로 제품 콘텐츠에 복사할 수 있게 하되, 자동으로 제품에 포함하지 않는다' · '문제가 0개인 스테이지도 작성 중인 초안으로는 저장할 수 있도록 검토한다. 공개 시에는 기존 콘텐츠 유효성 검사를 적용한다' · '특정 콘텐츠를 공개할 때 다른 탭의 미검토 초안이나 등록부 변경이 함께 공개되지 않도록 한다' · '공개 이력이 있는 콘텐츠 삭제는 철회 및 초안 정리를 기본으로 하고, 과거 기록을 훼손하는 물리 삭제는 금지한다' · '공개 이력이 없는 신규 초안은 완전히 삭제할 수 있도록 한다' · '실제 DB 저장에 성공하지 않았는데 저장 완료로 표시하면 안 된다' · '기존 Soft Mint 디자인과 PC 전용 Studio 레이아웃을 유지' · 'CP-011에서 작성한 42개 교육 문제와 관련 초안을 보존한다. 검토 전인 CP-011 콘텐츠를 임의로 공개하지 않는다' · '기존 브라우저 편집 데이터에 DB에 없는 작업물이 있는 경우 자동 삭제하지 말고 명시적인 복구·이관 방안을 제공한다' · '두 게임 엔진의 동작, 교육 문제의 내용, 청백전 및 회원 기능은 불필요하게 변경하지 않는다' · 'Neon DB 변경, Vercel 배포, Git 커밋 및 푸시는 내가 별도로 진행한다'. 규칙: (1) 원본 = tutorial_contents(키 registry·스테이지 ID, 초안·공개·보관). 서버는 DB 공개본만 회원에게 내보내고, 공개본이 없으면 빈 목록(JSON 읽지 않음). (2) Studio는 진입 때 DB 초안(없으면 공개본)을 그대로 열고, 편집은 '저장 안 된 변경'으로만 메모리·브라우저 복구 데이터에 둠(자동 적용 없음, 기준 버전이 다르면 복구 데이터는 비교·선택만). (3) 스테이지 공개 = 그 스테이지 본문 + 공개 등록부에서 그 스테이지 항목만 반영(같은 과정·순번 항목 교체), 과정 정보(이름·순서·숨김·출시)는 '과정 공개'로 따로. (4) 철회 = 공개 등록부에서 그 항목 제거(본문 공개 행은 보관으로, 이력·학습 기록 유지). 삭제 = 공개 이력 있으면 철회 + 초안 정리, 없으면 초안 행 삭제. 과정 삭제는 스테이지가 없을 때만. (5) 초안 저장 검사는 형식·참조만(작성 중 허용: 문제 0개 등), 공개 때 전체 검사(AC-117)",
+          "ids": {
+            "add": [
+              "C-47",
+              "AC-213",
+              "AC-214",
+              "AC-215",
+              "AC-216",
+              "AC-217",
+              "AC-218",
+              "AC-219"
+            ],
+            "modify": [
+              "FR-027",
+              "C-42",
+              "AC-188",
+              "AC-192",
+              "AC-194"
+            ],
+            "remove": []
+          },
+          "keep": [
+            "두 게임 엔진(시나리오 scenario-v1·기존 상황 형식, 단계형 scenario-v2)의 재생·판정·화면(SCR-101·102·103)",
+            "교육 문제 42개와 학습 단계 초안 내용(CP-011, 미공개 유지), 기존 공개 콘텐츠 9개 키(임의 철회·삭제 없음)",
+            "tutorial_contents 테이블·버전 번호·이력 구조(0013)와 0013 마이그레이션 파일, 학습 기록·회차의 콘텐츠 버전 참조",
+            "Studio 소유자 전용 접근(SCENARIO_EDITOR_OWNER_USER_ID, 그 외 404)과 Soft Mint·PC 전용 Studio 레이아웃",
+            "두 편집기의 편집 기능(배치·타구·이동·정답·대형·연속 랠리·단계·문제 유형·프리셋·미리보기)과 JSON 가져오기·내보내기",
+            "회원·청백전·학습 기록 데이터와 화면"
+          ],
+          "design": {
+            "units": [],
+            "screens": [],
+            "files": [],
+            "path": "preview",
+            "path_reason": "UX Spec 화면·부품 변경 없음(Studio는 화면 목록 밖 소유자 전용 내부 도구, C-41). 회원 화면은 DB 빈 상태에서 기존 빈 상태를 그대로 씀. direct는 실측할 바꿀 화면이 있어야 해서 기본 경로(preview)로 두되 프리뷰 수정은 없음. 위험 태그 schema_migration은 B3가 받은 태그로, 이 패키지는 새 마이그레이션 없음(0013 유지 확인)"
+          },
+          "build": {
+            "rework": [
+              "B3"
+            ],
+            "regression": []
+          },
+          "files": [
+            "docs/planning/**",
+            "docs/build/implementation-plan.json",
+            "docs/build/00-implementation-plan.md",
+            "docs/build/ui-map.json",
+            "backend/app/modules/tutorial/**",
+            "backend/app/modules/studio/**",
+            "backend/tests/modules/test_tutorial*.py",
+            "backend/tests/modules/test_studio*.py",
+            "backend/tests/modules/test_roster.py",
+            "backend/tests/modules/test_member_verification.py",
+            "backend/tests/modules/tutorialkit.py",
+            "backend/tests/golden/**",
+            "frontend/src/features/tutorial/**",
+            "frontend/src/features/studio/**",
+            "frontend/src/pages/StudioPage.tsx",
+            "CLAUDE.md",
+            "README.md",
+            "backend/tests/modules/test_clubmatch_api_contract.py"
+          ],
+          "db_api": {
+            "migrations": [],
+            "api": {
+              "add": [
+                "POST /api/studio/content/{key}/withdraw",
+                "DELETE /api/studio/content/{key}",
+                "PUT /api/studio/courses/{course_id}",
+                "DELETE /api/studio/courses/{course_id}",
+                "POST /api/studio/courses/publish"
+              ],
+              "modify": [
+                "GET /api/studio/content",
+                "PUT /api/studio/content/{key}/draft",
+                "DELETE /api/studio/content/{key}/draft",
+                "POST /api/studio/content/{key}/publish",
+                "POST /api/studio/content/{key}/versions/{version}/restore",
+                "GET /api/me/tutorial/courses",
+                "GET /api/me/tutorial/stages/{id}"
+              ],
+              "remove": []
+            }
+          },
+          "tests": {
+            "remove": [],
+            "modify": [
+              {
+                "paths": [
+                  "backend/tests/modules/test_tutorial.py",
+                  "backend/tests/modules/test_tutorial_content.py",
+                  "backend/tests/modules/test_tutorial_db.py",
+                  "backend/tests/modules/test_tutorial_lesson.py",
+                  "backend/tests/modules/test_tutorial_runs.py",
+                  "backend/tests/modules/test_tutorial_scenario.py",
+                  "backend/tests/modules/test_roster.py",
+                  "backend/tests/modules/test_member_verification.py",
+                  "backend/tests/modules/tutorialkit.py",
+                  "backend/tests/modules/test_clubmatch_api_contract.py"
+                ],
+                "reason": "JSON 런타임 폴백 제거(C-47)로 테스트가 쓰는 초기 콘텐츠를 tutorialkit.seed_published로 명시적으로 DB에 넣도록 준비 코드만 변경, 스테이지 공개 도우미는 단일 키 공개로(검사 내용 유지)"
+              },
+              {
+                "paths": [
+                  "backend/tests/modules/test_studio.py",
+                  "backend/tests/modules/test_studio_db.py"
+                ],
+                "reason": "Studio 정책 변경(C-47: 초안 완화 검사·공개 때 전체 검사, 단일 키 공개, 등록부 자동 항목 없음)에 맞춰 AC-186·188·190·191·192·193·194 기대값 갱신, AC-213–218 테스트 추가(AC-189 접근 검사 유지)"
+              },
+              {
+                "paths": [
+                  "frontend/src/features/studio/StudioPage.test.tsx",
+                  "frontend/src/features/studio/lesson/LessonStudio.test.tsx",
+                  "frontend/src/features/studio/product/save.test.ts",
+                  "frontend/src/features/studio/product/sync.test.ts"
+                ],
+                "reason": "자동 병합·삭제 기억·syncProduct 제거와 공통 관리 영역 전환에 맞춰 기대값 갱신(DB 개요 → 편집 문서, 복구 데이터 수동 적용, 작성 중 저장 허용), AC-213–219 태그 추가"
+              }
+            ],
+            "add": [
+              {
+                "paths": [
+                  "frontend/src/features/studio/content/content.test.tsx",
+                  "frontend/src/features/studio/test/fixtures.ts"
+                ],
+                "reason": "(CP-012) 공통 콘텐츠 관리 계층 테스트(AC-216–219)와 테스트 전용 개요 고정 자료"
+              }
+            ]
+          },
+          "risky_ops": [
+            "security",
+            "permission",
+            "data_loss",
+            "schema_migration"
+          ],
+          "verification": [
+            "서버: DB에 공개본이 없으면 회원 목록·스테이지가 비어 있고 JSON을 읽지 않음, Studio 저장·공개가 JSON으로 재생성하지 않음, 재시작(캐시 초기화) 뒤 DB 내용 유지",
+            "스테이지 공개는 그 스테이지 항목만 공개 등록부에 반영(다른 초안·등록부 변경·과정 변경 미공개), 과정 공개는 과정 정보만, 원자적(실패하면 아무것도 안 바뀜)",
+            "철회·삭제: 공개 이력 있으면 철회+초안 정리(이력·학습 기록 유지), 없으면 초안 완전 삭제, 과정 삭제는 빈 과정만",
+            "초안 저장은 작성 중 허용(문제 0개 등), 공개 때 전체 검사, 기준 버전·초안 지문 충돌 409",
+            "프런트: 두 탭 공통 콘텐츠 관리 영역(같은 위치·같은 상태 표시 6종), DB 저장 성공 전 완료 표시 없음, 브라우저 복구 데이터는 자동 적용 없음, 기존 localStorage 작업물은 목록·복사·내려받기(자동 삭제 없음), 검증용 샘플은 제품과 분리",
+            "실제 브라우저(로컬, 격리된 테스트 콘텐츠): 과정·스테이지 생성→저장→새로고침 유지, 랠리·문제·교육 단계 추가·수정·삭제→저장→유지, 스테이지 삭제→재접속 뒤 재생성 없음, 새 세션에서 같은 DB 콘텐츠, 백엔드 재시작 뒤 유지, 초안 테스트가 공개본·학습 기록에 영향 없음, 공개→회원 반영, 철회→회원에서 제거, 이력·복원, 한 탭 공개가 다른 탭 초안 미공개, 빈 DB에서 JSON 자동 복원 없음, 소유자 외 화면·API 404",
+            "CP-011 초안 6개·등록부 초안 보존 확인(공개 안 함), 기존 공개 9개 키 무변경, 회원·청백전·학습 기록 행 수 무변경",
+            "전체 회귀는 공식 완료 조건일 때 최종 단계에서 1회, 디자인 검증 스크린샷은 저장소에 남기지 않음"
+          ],
+          "execution": {
+            "skip": [
+              {
+                "item": "exploration",
+                "reason": "새 디자인 방향 탐색 아님 — 기존 Studio Soft Mint·PC 레이아웃 유지"
+              }
+            ],
+            "reuse": [
+              "CP-010 tutorial_contents·버전·권한·미리보기 API",
+              "두 편집기 편집 기능(시나리오 editor, 교육 단계 lesson)",
+              "두 게임 엔진·실제 게임 테스트 모드"
+            ]
+          },
+          "review": [
+            "CMP-001",
+            "CMP-002",
+            "CMP-003",
+            "CMP-004",
+            "CMP-005",
+            "CMP-006",
+            "CMP-007",
+            "CMP-021",
+            "CMP-022",
+            "CMP-023",
+            "CMP-024",
+            "CMP-025",
+            "CMP-026",
+            "CMP-027",
+            "CMP-028",
+            "CMP-029",
+            "CMP-030",
+            "CMP-041",
+            "CMP-042",
+            "CMP-043",
+            "CMP-044",
+            "CMP-045",
+            "CMP-046",
+            "CMP-047",
+            "CMP-048",
+            "CMP-049",
+            "CMP-050",
+            "CMP-051",
+            "CMP-052",
+            "CMP-053",
+            "CMP-054",
+            "CMP-057",
+            "CMP-058",
+            "CMP-059",
+            "CMP-060",
+            "SCR-001",
+            "SCR-003",
+            "SCR-004",
+            "SCR-005",
+            "SCR-101",
+            "SCR-111",
+            "SCR-112",
+            "SCR-121",
+            "SCR-122",
+            "SCR-201",
+            "SCR-202",
+            "SCR-203",
+            "SCR-204",
+            "SCR-205",
+            "SCR-211",
+            "SCR-212",
+            "SCR-214",
+            "SCR-224",
+            "SCR-225",
+            "SCR-226",
+            "SCR-231",
+            "SCR-232",
+            "SCR-241",
+            "SCR-242",
+            "SCR-243",
+            "SCR-244",
+            "SCR-245",
+            "SCR-246",
+            "UXD-003",
+            "UXD-022",
+            "UXD-045",
+            "UXD-049",
+            "UXD-057",
+            "UXD-058",
+            "UXD-060",
+            "UXD-061",
+            "UXD-063",
+            "UXD-065",
+            "UXD-066",
+            "UXD-069",
+            "UXD-073",
+            "UXD-076",
+            "UXD-077",
+            "UXD-078",
+            "UXD-079",
+            "UXD-080",
+            "UXD-081",
+            "UXD-082",
+            "UXD-083",
+            "UXD-084",
+            "UXD-085",
+            "UXD-086",
+            "UXD-094",
+            "UXD-100",
+            "UXD-114",
+            "VD-019",
+            "VD-020",
+            "VD-026",
+            "VD-027",
+            "VD-028",
+            "VD-029",
+            "VD-030",
+            "VD-031",
+            "VD-032",
+            "VD-033",
+            "VD-034",
+            "VD-035",
+            "VD-036",
+            "VD-037",
+            "VD-038",
+            "VD-039",
+            "VD-040",
+            "VD-041",
+            "VD-042",
+            "VD-043",
+            "VD-044",
+            "VD-045",
+            "VD-046",
+            "VD-047",
+            "VD-048",
+            "VD-049",
+            "VD-050",
+            "VD-051",
+            "VD-052",
+            "VD-053",
+            "VD-054",
+            "VD-055",
+            "VD-056",
+            "VD-057",
+            "VD-058",
+            "VD-059",
+            "VD-060",
+            "VD-061",
+            "VD-062",
+            "VD-063",
+            "VD-064",
+            "VD-065",
+            "VD-066",
+            "VD-068",
+            "VD-069",
+            "VD-070",
+            "VD-071",
+            "VD-072",
+            "VD-073",
+            "VD-074",
+            "VD-076",
+            "VD-077",
+            "VD-078",
+            "VD-079",
+            "VD-080",
+            "VD-081",
+            "VD-083",
+            "VD-084",
+            "VD-086",
+            "VD-088",
+            "VD-089",
+            "backend/app/modules/auth/deps.py",
+            "backend/tests/modules/test_approval.py",
+            "backend/tests/modules/test_auth.py",
+            "backend/tests/modules/test_clubmatch.py",
+            "design-profile/asset-catalog-2026-11-19.md",
+            "docs/design-profile/figma-scripts/out/s2-member.full.js",
+            "docs/design-profile/figma-scripts/s2-member.js",
+            "frontend/src/components/PersonMeta.tsx",
+            "frontend/src/features/approval/api.ts",
+            "frontend/src/features/roster/api.ts",
+            "frontend/src/pages/TutorialHomePage.tsx",
+            "frontend/src/routes/guards.ts",
+            "permission",
+            "schema_migration",
+            "CMP-061",
+            "CMP-062",
+            "CMP-063",
+            "CMP-064",
+            "CMP-065",
+            "CMP-066",
+            "SCR-102",
+            "SCR-103",
+            "backend/alembic/versions/20261202_0013_add_tutorial_contents.py"
+          ]
+        }
+      },
+      "contract_approvals": [
+        {
+          "revision": 3,
+          "contract_sha256": "c107af19aef01eec9fcfac216ff9454cb3de4fdf1cdf7504fffb23a56f00da4b",
+          "impact_digest": "3513f33edb8e21f066ccc293d67c626d91d93e9a5b5a656758ea6528b09898c8",
+          "base": {
+            "planning_approved": {
+              "docs/planning/02-prd.md": "f968a39d1490bc5a74db58a553e3f0c23747971ca95b2824f75b5cb9933e6099",
+              "docs/planning/03-user-stories.md": "829ae86b9fd234102993ea7759cd606228c4d44aee4fbbe8ea2a185e6eb5c7c4",
+              "docs/planning/04-user-flows.md": "6b9e9a3b98ed0f634f21fab94a9fae42175dd7085005d4bbdca71b29034b7cac",
+              "docs/planning/05-acceptance-criteria.md": "7caf95acdb0ad5af57b8dd9425c6b6282338c68d1281168c0fa6475ffbeca1c4"
+            },
+            "design": "dfaf363946d096a0b7880e4b838d37c7dcd861677cd9efc998c19828846cdf21",
+            "plan": {
+              "docs/build/implementation-plan.json": "7739b2d17e1c2ebc2335efe278505db7493733726e7f26b5ad231dad6a21e44d",
+              "docs/build/00-implementation-plan.md": "df33e2b408f61b83f25c5b57873446e889c110a2b62a1e41d66e833264b6d04a",
+              "docs/build/build-profile.toml": "dfc8a07b52acbf22a7363d948d567abc41924e4145b594bf605fd5f5cf3a2463"
+            }
+          },
+          "statement": "CP-012 계약 승인 (Recommended)",
+          "kind": "user",
+          "impact_scope": [
+            "CMP-001",
+            "CMP-022",
+            "CMP-023",
+            "CMP-026",
+            "CMP-027",
+            "CMP-030",
+            "CMP-046",
+            "CMP-049",
+            "CMP-061",
+            "CMP-062",
+            "CMP-063",
+            "CMP-064",
+            "CMP-065",
+            "CMP-066",
+            "SCR-101",
+            "SCR-102",
+            "SCR-103",
+            "VD-026",
+            "VD-027",
+            "VD-028",
+            "VD-029",
+            "VD-030",
+            "VD-031",
+            "VD-033",
+            "VD-037",
+            "VD-038",
+            "VD-039",
+            "VD-040",
+            "VD-041",
+            "VD-042",
+            "VD-044",
+            "VD-045",
+            "VD-047",
+            "VD-048"
+          ],
+          "user_scope": {
+            "rework": [
+              "B3"
+            ],
+            "regression": []
+          },
+          "at": "2026-12-03T00:09:30Z",
+          "digest": "fc1f5c2549755fee8f83ad7aedff0b1523acf4653f6a8d68df1b820580c9b04d"
+        },
+        {
+          "revision": 4,
+          "contract_sha256": "dee832340585b942d2996f9857a95e07ef1d8f032c8c596463776d52f1e6dcf6",
+          "impact_digest": "acdc17a162cb2975e57c96003e8ebcc1200cf31c1a9dd17d34bd409aa8639a6f",
+          "base": {
+            "planning_approved": {
+              "docs/planning/02-prd.md": "f968a39d1490bc5a74db58a553e3f0c23747971ca95b2824f75b5cb9933e6099",
+              "docs/planning/03-user-stories.md": "829ae86b9fd234102993ea7759cd606228c4d44aee4fbbe8ea2a185e6eb5c7c4",
+              "docs/planning/04-user-flows.md": "6b9e9a3b98ed0f634f21fab94a9fae42175dd7085005d4bbdca71b29034b7cac",
+              "docs/planning/05-acceptance-criteria.md": "7caf95acdb0ad5af57b8dd9425c6b6282338c68d1281168c0fa6475ffbeca1c4"
+            },
+            "design": "dfaf363946d096a0b7880e4b838d37c7dcd861677cd9efc998c19828846cdf21",
+            "plan": {
+              "docs/build/implementation-plan.json": "7739b2d17e1c2ebc2335efe278505db7493733726e7f26b5ad231dad6a21e44d",
+              "docs/build/00-implementation-plan.md": "df33e2b408f61b83f25c5b57873446e889c110a2b62a1e41d66e833264b6d04a",
+              "docs/build/build-profile.toml": "dfc8a07b52acbf22a7363d948d567abc41924e4145b594bf605fd5f5cf3a2463"
+            }
+          },
+          "statement": "CP-012 계약 r4 승인 (Recommended)",
+          "kind": "user",
+          "impact_scope": [
+            "CMP-001",
+            "CMP-022",
+            "CMP-023",
+            "CMP-026",
+            "CMP-027",
+            "CMP-030",
+            "CMP-046",
+            "CMP-049",
+            "CMP-061",
+            "CMP-062",
+            "CMP-063",
+            "CMP-064",
+            "CMP-065",
+            "CMP-066",
+            "SCR-101",
+            "SCR-102",
+            "SCR-103",
+            "VD-026",
+            "VD-027",
+            "VD-028",
+            "VD-029",
+            "VD-030",
+            "VD-031",
+            "VD-033",
+            "VD-037",
+            "VD-038",
+            "VD-039",
+            "VD-040",
+            "VD-041",
+            "VD-042",
+            "VD-044",
+            "VD-045",
+            "VD-047",
+            "VD-048"
+          ],
+          "user_scope": {
+            "rework": [
+              "B3"
+            ],
+            "regression": []
+          },
+          "at": "2026-12-03T00:36:41Z",
+          "digest": "828f244c02074f063938ec394ae256c14197f1ba761a04a55344eca85e293ff4"
+        },
+        {
+          "revision": 5,
+          "contract_sha256": "6ca7237aba7f9e9cd20ed368b4293f006fdf917b056144e0594dfe978a7f6643",
+          "impact_digest": "82323d0c37a1282c05aaadd69edcf40023f768f9b8fb11bbb9485821eb78f1a3",
+          "base": {
+            "planning_approved": {
+              "docs/planning/02-prd.md": "f968a39d1490bc5a74db58a553e3f0c23747971ca95b2824f75b5cb9933e6099",
+              "docs/planning/03-user-stories.md": "829ae86b9fd234102993ea7759cd606228c4d44aee4fbbe8ea2a185e6eb5c7c4",
+              "docs/planning/04-user-flows.md": "6b9e9a3b98ed0f634f21fab94a9fae42175dd7085005d4bbdca71b29034b7cac",
+              "docs/planning/05-acceptance-criteria.md": "7caf95acdb0ad5af57b8dd9425c6b6282338c68d1281168c0fa6475ffbeca1c4"
+            },
+            "design": "dfaf363946d096a0b7880e4b838d37c7dcd861677cd9efc998c19828846cdf21",
+            "plan": {
+              "docs/build/implementation-plan.json": "7739b2d17e1c2ebc2335efe278505db7493733726e7f26b5ad231dad6a21e44d",
+              "docs/build/00-implementation-plan.md": "df33e2b408f61b83f25c5b57873446e889c110a2b62a1e41d66e833264b6d04a",
+              "docs/build/build-profile.toml": "dfc8a07b52acbf22a7363d948d567abc41924e4145b594bf605fd5f5cf3a2463"
+            }
+          },
+          "statement": "CP-012 계약 r5 승인 (Recommended)",
+          "kind": "user",
+          "impact_scope": [
+            "CMP-001",
+            "CMP-022",
+            "CMP-023",
+            "CMP-026",
+            "CMP-027",
+            "CMP-030",
+            "CMP-046",
+            "CMP-049",
+            "CMP-061",
+            "CMP-062",
+            "CMP-063",
+            "CMP-064",
+            "CMP-065",
+            "CMP-066",
+            "SCR-101",
+            "SCR-102",
+            "SCR-103",
+            "VD-026",
+            "VD-027",
+            "VD-028",
+            "VD-029",
+            "VD-030",
+            "VD-031",
+            "VD-033",
+            "VD-037",
+            "VD-038",
+            "VD-039",
+            "VD-040",
+            "VD-041",
+            "VD-042",
+            "VD-044",
+            "VD-045",
+            "VD-047",
+            "VD-048"
+          ],
+          "user_scope": {
+            "rework": [
+              "B3"
+            ],
+            "regression": []
+          },
+          "at": "2026-12-03T01:20:28Z",
+          "digest": "21c3f3f412b772e33a7e4a8b5335db4ece5c5138e751770d31018dea719b4569"
+        }
+      ],
+      "impact": {
+        "seeds": [
+          "AC-188",
+          "AC-192",
+          "AC-194",
+          "C-42",
+          "FR-027"
+        ],
+        "added": [
+          "AC-213",
+          "AC-214",
+          "AC-215",
+          "AC-216",
+          "AC-217",
+          "AC-218",
+          "AC-219",
+          "C-47"
+        ],
+        "removed": [],
+        "items": [
+          {
+            "node": "batch:B3",
+            "loc": "docs/build/implementation-plan.json#B3",
+            "kind": "batch",
+            "stage": null,
+            "level": "direct",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3"
+            ],
+            "why": "AC-188, AC-192, AC-194을(를) 직접 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-188:27137189",
+            "loc": "docs/design/05-design-traceability.md#AC-188",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "direct",
+            "path": [
+              "AC-188",
+              "docs/design/05-design-traceability.md#AC-188"
+            ],
+            "why": "AC-188을(를) 직접 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-192:9774895",
+            "loc": "docs/design/05-design-traceability.md#AC-192",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "direct",
+            "path": [
+              "AC-192",
+              "docs/design/05-design-traceability.md#AC-192"
+            ],
+            "why": "AC-192을(를) 직접 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-194:86135100",
+            "loc": "docs/design/05-design-traceability.md#AC-194",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "direct",
+            "path": [
+              "AC-194",
+              "docs/design/05-design-traceability.md#AC-194"
+            ],
+            "why": "AC-194을(를) 직접 참조"
+          },
+          {
+            "node": "preview-manifest:SCR-102",
+            "loc": "design-preview/preview.manifest.json#SCR-102",
+            "kind": "preview_manifest",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "design-preview/preview.manifest.json#SCR-102"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "preview-manifest:SCR-103",
+            "loc": "design-preview/preview.manifest.json#SCR-103",
+            "kind": "preview_manifest",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "design-preview/preview.manifest.json#SCR-103"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "preview:design-preview/src/components/smapsh/Layout.tsx",
+            "loc": "design-preview/src/components/smapsh/Layout.tsx",
+            "kind": "preview_file",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "design-preview/src/components/smapsh/Layout.tsx"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조 · 여러 화면이 함께 쓰는 공용 파일(다른 화면 회귀 검토 필요)"
+          },
+          {
+            "node": "preview:design-preview/src/components/smapsh/StadiumCourt.tsx",
+            "loc": "design-preview/src/components/smapsh/StadiumCourt.tsx",
+            "kind": "preview_file",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "design-preview/src/components/smapsh/StadiumCourt.tsx"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조 · 여러 화면이 함께 쓰는 공용 파일(다른 화면 회귀 검토 필요)"
+          },
+          {
+            "node": "preview:design-preview/src/components/smapsh/TutorialCourt.tsx",
+            "loc": "design-preview/src/components/smapsh/TutorialCourt.tsx",
+            "kind": "preview_file",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "design-preview/src/components/smapsh/TutorialCourt.tsx"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조 · 여러 화면이 함께 쓰는 공용 파일(다른 화면 회귀 검토 필요)"
+          },
+          {
+            "node": "preview:design-preview/src/components/smapsh/courtProjection.ts",
+            "loc": "design-preview/src/components/smapsh/courtProjection.ts",
+            "kind": "preview_file",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "design-preview/src/components/smapsh/courtProjection.ts"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조 · 여러 화면이 함께 쓰는 공용 파일(다른 화면 회귀 검토 필요)"
+          },
+          {
+            "node": "preview:design-preview/src/components/smapsh/lesson/shots.ts",
+            "loc": "design-preview/src/components/smapsh/lesson/shots.ts",
+            "kind": "preview_file",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "design-preview/src/components/smapsh/lesson/shots.ts"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "preview:design-preview/src/components/smapsh/lesson/views.tsx",
+            "loc": "design-preview/src/components/smapsh/lesson/views.tsx",
+            "kind": "preview_file",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "design-preview/src/components/smapsh/lesson/views.tsx"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "preview:design-preview/src/mock/tutorial.ts",
+            "loc": "design-preview/src/mock/tutorial.ts",
+            "kind": "preview_file",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "design-preview/src/mock/tutorial.ts"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조 · 여러 화면이 함께 쓰는 공용 파일(다른 화면 회귀 검토 필요)"
+          },
+          {
+            "node": "preview:design-preview/src/mock/tutorialFlow.ts",
+            "loc": "design-preview/src/mock/tutorialFlow.ts",
+            "kind": "preview_file",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "design-preview/src/mock/tutorialFlow.ts"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조 · 여러 화면이 함께 쓰는 공용 파일(다른 화면 회귀 검토 필요)"
+          },
+          {
+            "node": "preview:design-preview/src/screens/SCR-102-lesson.tsx",
+            "loc": "design-preview/src/screens/SCR-102-lesson.tsx",
+            "kind": "preview_file",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "design-preview/src/screens/SCR-102-lesson.tsx"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "preview:design-preview/src/screens/SCR-102.tsx",
+            "loc": "design-preview/src/screens/SCR-102.tsx",
+            "kind": "preview_file",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "design-preview/src/screens/SCR-102.tsx"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "preview:design-preview/src/screens/SCR-103.tsx",
+            "loc": "design-preview/src/screens/SCR-103.tsx",
+            "kind": "preview_file",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "design-preview/src/screens/SCR-103.tsx"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "docs/design/01-information-architecture.md:SCR-102:81504218",
+            "loc": "docs/design/01-information-architecture.md#SCR-102",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/01-information-architecture.md#SCR-102"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/01-information-architecture.md:SCR-103:69039071",
+            "loc": "docs/design/01-information-architecture.md#SCR-103",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/01-information-architecture.md#SCR-103"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:'다시 하기':67245302",
+            "loc": "docs/design/02-screens.md#'다시 하기'",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#'다시 하기'"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:'다음 상황':5651127",
+            "loc": "docs/design/02-screens.md#'다음 상황'",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/02-screens.md#'다음 상황'"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:'다음 스테이지':35434813",
+            "loc": "docs/design/02-screens.md#'다음 스테이지'",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#'다음 스테이지'"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:'이어서 하기' 누르기:90761053",
+            "loc": "docs/design/02-screens.md#'이어서 하기' 누르기",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#'이어서 하기' 누르기"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "SCR-101",
+            "loc": "docs/design/02-screens.md#SCR-101",
+            "kind": "design_block",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-101"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "SCR-102",
+            "loc": "docs/design/02-screens.md#SCR-102",
+            "kind": "design_block",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102:79882543",
+            "loc": "docs/design/02-screens.md#SCR-102",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST1:31378419",
+            "loc": "docs/design/02-screens.md#SCR-102-ST1",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST1"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST10:72017217",
+            "loc": "docs/design/02-screens.md#SCR-102-ST10",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST10"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST11:45729730",
+            "loc": "docs/design/02-screens.md#SCR-102-ST11",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST11"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST12:97445675",
+            "loc": "docs/design/02-screens.md#SCR-102-ST12",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST12"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST13:66180175",
+            "loc": "docs/design/02-screens.md#SCR-102-ST13",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST13"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST14:47368839",
+            "loc": "docs/design/02-screens.md#SCR-102-ST14",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST14"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST15:12840162",
+            "loc": "docs/design/02-screens.md#SCR-102-ST15",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST15"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST16:27564249",
+            "loc": "docs/design/02-screens.md#SCR-102-ST16",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST16"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST17:10479095",
+            "loc": "docs/design/02-screens.md#SCR-102-ST17",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST17"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST18:37984634",
+            "loc": "docs/design/02-screens.md#SCR-102-ST18",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST18"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST19:55629753",
+            "loc": "docs/design/02-screens.md#SCR-102-ST19",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST19"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST2:59929213",
+            "loc": "docs/design/02-screens.md#SCR-102-ST2",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST2"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST20:72021858",
+            "loc": "docs/design/02-screens.md#SCR-102-ST20",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST20"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST21:39339312",
+            "loc": "docs/design/02-screens.md#SCR-102-ST21",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST21"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST22:73208133",
+            "loc": "docs/design/02-screens.md#SCR-102-ST22",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST22"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST23:4858422",
+            "loc": "docs/design/02-screens.md#SCR-102-ST23",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST23"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST24:44170203",
+            "loc": "docs/design/02-screens.md#SCR-102-ST24",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST24"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST25:8285362",
+            "loc": "docs/design/02-screens.md#SCR-102-ST25",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST25"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST26:28132690",
+            "loc": "docs/design/02-screens.md#SCR-102-ST26",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST26"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST27:6260126",
+            "loc": "docs/design/02-screens.md#SCR-102-ST27",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST27"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST28:30077616",
+            "loc": "docs/design/02-screens.md#SCR-102-ST28",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST28"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST4:73504478",
+            "loc": "docs/design/02-screens.md#SCR-102-ST4",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST4"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST5:16707488",
+            "loc": "docs/design/02-screens.md#SCR-102-ST5",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST5"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST7:57611919",
+            "loc": "docs/design/02-screens.md#SCR-102-ST7",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST7"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST8:48265563",
+            "loc": "docs/design/02-screens.md#SCR-102-ST8",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST8"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-102-ST9:80555340",
+            "loc": "docs/design/02-screens.md#SCR-102-ST9",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-102-ST9"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "SCR-103",
+            "loc": "docs/design/02-screens.md#SCR-103",
+            "kind": "design_block",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#SCR-103"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-103:99731005",
+            "loc": "docs/design/02-screens.md#SCR-103",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/02-screens.md#SCR-103"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-103-ST1:49929457",
+            "loc": "docs/design/02-screens.md#SCR-103-ST1",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/02-screens.md#SCR-103-ST1"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-103-ST2:22870397",
+            "loc": "docs/design/02-screens.md#SCR-103-ST2",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/02-screens.md#SCR-103-ST2"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-103-ST4:16639424",
+            "loc": "docs/design/02-screens.md#SCR-103-ST4",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/02-screens.md#SCR-103-ST4"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-103-ST7:18223132",
+            "loc": "docs/design/02-screens.md#SCR-103-ST7",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/02-screens.md#SCR-103-ST7"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:SCR-103-ST8:91022202",
+            "loc": "docs/design/02-screens.md#SCR-103-ST8",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/02-screens.md#SCR-103-ST8"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "docs/design/02-screens.md:스테이지 행 누르기:50514643",
+            "loc": "docs/design/02-screens.md#스테이지 행 누르기",
+            "kind": "table_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/02-screens.md#스테이지 행 누르기"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/03-screen-flows.md:FLOW-006-S1b:93111812",
+            "loc": "docs/design/03-screen-flows.md#FLOW-006-S1b",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/03-screen-flows.md#FLOW-006-S1b"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/03-screen-flows.md:FLOW-006-S1c:78479713",
+            "loc": "docs/design/03-screen-flows.md#FLOW-006-S1c",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/03-screen-flows.md#FLOW-006-S1c"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/03-screen-flows.md:FLOW-006-S2:17741686",
+            "loc": "docs/design/03-screen-flows.md#FLOW-006-S2",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/03-screen-flows.md#FLOW-006-S2"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/03-screen-flows.md:FLOW-006-S3:39658167",
+            "loc": "docs/design/03-screen-flows.md#FLOW-006-S3",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/03-screen-flows.md#FLOW-006-S3"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/03-screen-flows.md:FLOW-006-S3a:1058996",
+            "loc": "docs/design/03-screen-flows.md#FLOW-006-S3a",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/03-screen-flows.md#FLOW-006-S3a"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/03-screen-flows.md:FLOW-006-S3b:47728141",
+            "loc": "docs/design/03-screen-flows.md#FLOW-006-S3b",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/03-screen-flows.md#FLOW-006-S3b"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/03-screen-flows.md:FLOW-006-S4:48745335",
+            "loc": "docs/design/03-screen-flows.md#FLOW-006-S4",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/03-screen-flows.md#FLOW-006-S4"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/03-screen-flows.md:FLOW-006-S4a:56858629",
+            "loc": "docs/design/03-screen-flows.md#FLOW-006-S4a",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/03-screen-flows.md#FLOW-006-S4a"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/03-screen-flows.md:FLOW-006-S4b:35823271",
+            "loc": "docs/design/03-screen-flows.md#FLOW-006-S4b",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/03-screen-flows.md#FLOW-006-S4b"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/03-screen-flows.md:FLOW-006-S5:40606083",
+            "loc": "docs/design/03-screen-flows.md#FLOW-006-S5",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/03-screen-flows.md#FLOW-006-S5"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/03-screen-flows.md:FLOW-006-S6:58701864",
+            "loc": "docs/design/03-screen-flows.md#FLOW-006-S6",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/03-screen-flows.md#FLOW-006-S6"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "docs/design/03-screen-flows.md:FLOW-006-S6a:55755774",
+            "loc": "docs/design/03-screen-flows.md#FLOW-006-S6a",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/03-screen-flows.md#FLOW-006-S6a"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "docs/design/03-screen-flows.md:SCR-102:64404210",
+            "loc": "docs/design/03-screen-flows.md#SCR-102",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/03-screen-flows.md#SCR-102"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "CMP-001",
+            "loc": "docs/design/04-ui-system.md#CMP-001",
+            "kind": "design_block",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/04-ui-system.md#CMP-001"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "CMP-022",
+            "loc": "docs/design/04-ui-system.md#CMP-022",
+            "kind": "design_block",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/04-ui-system.md#CMP-022"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "CMP-023",
+            "loc": "docs/design/04-ui-system.md#CMP-023",
+            "kind": "design_block",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/04-ui-system.md#CMP-023"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "CMP-026",
+            "loc": "docs/design/04-ui-system.md#CMP-026",
+            "kind": "design_block",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/04-ui-system.md#CMP-026"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "CMP-027",
+            "loc": "docs/design/04-ui-system.md#CMP-027",
+            "kind": "design_block",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/04-ui-system.md#CMP-027"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "CMP-030",
+            "loc": "docs/design/04-ui-system.md#CMP-030",
+            "kind": "design_block",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/04-ui-system.md#CMP-030"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "CMP-046",
+            "loc": "docs/design/04-ui-system.md#CMP-046",
+            "kind": "design_block",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/04-ui-system.md#CMP-046"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "CMP-049",
+            "loc": "docs/design/04-ui-system.md#CMP-049",
+            "kind": "design_block",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/04-ui-system.md#CMP-049"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "CMP-061",
+            "loc": "docs/design/04-ui-system.md#CMP-061",
+            "kind": "design_block",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/04-ui-system.md#CMP-061"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "CMP-062",
+            "loc": "docs/design/04-ui-system.md#CMP-062",
+            "kind": "design_block",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/04-ui-system.md#CMP-062"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "CMP-063",
+            "loc": "docs/design/04-ui-system.md#CMP-063",
+            "kind": "design_block",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/04-ui-system.md#CMP-063"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "CMP-064",
+            "loc": "docs/design/04-ui-system.md#CMP-064",
+            "kind": "design_block",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/04-ui-system.md#CMP-064"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "CMP-065",
+            "loc": "docs/design/04-ui-system.md#CMP-065",
+            "kind": "design_block",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/04-ui-system.md#CMP-065"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "CMP-066",
+            "loc": "docs/design/04-ui-system.md#CMP-066",
+            "kind": "design_block",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/04-ui-system.md#CMP-066"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:(r3) 튜토리얼 난이도·분할·MVP:73638895",
+            "loc": "docs/design/05-design-traceability.md#(r3) 튜토리얼 난이도·분할·MVP",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#(r3) 튜토리얼 난이도·분할·MVP"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-090:86924608",
+            "loc": "docs/design/05-design-traceability.md#AC-090",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-090"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-091:39837271",
+            "loc": "docs/design/05-design-traceability.md#AC-091",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-091"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-092:850234",
+            "loc": "docs/design/05-design-traceability.md#AC-092",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-092"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-094:44423403",
+            "loc": "docs/design/05-design-traceability.md#AC-094",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/05-design-traceability.md#AC-094"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-095:15139514",
+            "loc": "docs/design/05-design-traceability.md#AC-095",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-095"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-111:19335654",
+            "loc": "docs/design/05-design-traceability.md#AC-111",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-111"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-112:93893209",
+            "loc": "docs/design/05-design-traceability.md#AC-112",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-112"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-113:87767775",
+            "loc": "docs/design/05-design-traceability.md#AC-113",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-113"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-114:44233511",
+            "loc": "docs/design/05-design-traceability.md#AC-114",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-114"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-115:26193047",
+            "loc": "docs/design/05-design-traceability.md#AC-115",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-115"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-116:37173458",
+            "loc": "docs/design/05-design-traceability.md#AC-116",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-116"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-119:77032270",
+            "loc": "docs/design/05-design-traceability.md#AC-119",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-119"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-185:60634173",
+            "loc": "docs/design/05-design-traceability.md#AC-185",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-185"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-187:20948907",
+            "loc": "docs/design/05-design-traceability.md#AC-187",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-187"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-193:6662973",
+            "loc": "docs/design/05-design-traceability.md#AC-193",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-193"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-196:41205630",
+            "loc": "docs/design/05-design-traceability.md#AC-196",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-196"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-197:92006182",
+            "loc": "docs/design/05-design-traceability.md#AC-197",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-197"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-198:23500738",
+            "loc": "docs/design/05-design-traceability.md#AC-198",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-198"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-199:49173427",
+            "loc": "docs/design/05-design-traceability.md#AC-199",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-199"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-200:54309477",
+            "loc": "docs/design/05-design-traceability.md#AC-200",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-200"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-201:59454219",
+            "loc": "docs/design/05-design-traceability.md#AC-201",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-201"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-202:86014309",
+            "loc": "docs/design/05-design-traceability.md#AC-202",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-202"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-203:35447647",
+            "loc": "docs/design/05-design-traceability.md#AC-203",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-203"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-204:24465341",
+            "loc": "docs/design/05-design-traceability.md#AC-204",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-204"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-205:33200639",
+            "loc": "docs/design/05-design-traceability.md#AC-205",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-205"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-206:34589941",
+            "loc": "docs/design/05-design-traceability.md#AC-206",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-206"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-207:71967478",
+            "loc": "docs/design/05-design-traceability.md#AC-207",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-207"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-208:65264490",
+            "loc": "docs/design/05-design-traceability.md#AC-208",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-208"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:AC-211:47711818",
+            "loc": "docs/design/05-design-traceability.md#AC-211",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#AC-211"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:US-024:47922156",
+            "loc": "docs/design/05-design-traceability.md#US-024",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#US-024"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:US-025:5747421",
+            "loc": "docs/design/05-design-traceability.md#US-025",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/05-design-traceability.md#US-025"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:UXD-059:37061345",
+            "loc": "docs/design/05-design-traceability.md#UXD-059",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#UXD-059"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:UXD-060:18367067",
+            "loc": "docs/design/05-design-traceability.md#UXD-060",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#UXD-060"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:UXD-061:33119772",
+            "loc": "docs/design/05-design-traceability.md#UXD-061",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#UXD-061"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:UXD-064:10519385",
+            "loc": "docs/design/05-design-traceability.md#UXD-064",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#UXD-064"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:UXD-064:50786607",
+            "loc": "docs/design/05-design-traceability.md#UXD-064",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#UXD-064"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:UXD-065:23157961",
+            "loc": "docs/design/05-design-traceability.md#UXD-065",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/05-design-traceability.md#UXD-065"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:UXD-069:65224582",
+            "loc": "docs/design/05-design-traceability.md#UXD-069",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#UXD-069"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:UXD-077:16576937",
+            "loc": "docs/design/05-design-traceability.md#UXD-077",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#UXD-077"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:UXD-078:559647",
+            "loc": "docs/design/05-design-traceability.md#UXD-078",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#UXD-078"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:UXD-079:69294595",
+            "loc": "docs/design/05-design-traceability.md#UXD-079",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#UXD-079"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:UXD-080:79485830",
+            "loc": "docs/design/05-design-traceability.md#UXD-080",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#UXD-080"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:UXD-081:81720673",
+            "loc": "docs/design/05-design-traceability.md#UXD-081",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#UXD-081"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:UXD-083:40516670",
+            "loc": "docs/design/05-design-traceability.md#UXD-083",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/05-design-traceability.md#UXD-083"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:접근성:17402005",
+            "loc": "docs/design/05-design-traceability.md#접근성",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#접근성"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/05-design-traceability.md:접근성:67071403",
+            "loc": "docs/design/05-design-traceability.md#접근성",
+            "kind": "trace_row",
+            "stage": "ux_spec",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/05-design-traceability.md#접근성"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/06-preview-review.md:(r5) 회귀:50566097",
+            "loc": "docs/design/06-preview-review.md#(r5) 회귀",
+            "kind": "table_row",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/06-preview-review.md#(r5) 회귀"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/06-preview-review.md:B-07:36494830",
+            "loc": "docs/design/06-preview-review.md#B-07",
+            "kind": "table_row",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/06-preview-review.md#B-07"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/06-preview-review.md:B-15:25628699",
+            "loc": "docs/design/06-preview-review.md#B-15",
+            "kind": "table_row",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/06-preview-review.md#B-15"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/06-preview-review.md:FB-010–013:32043556",
+            "loc": "docs/design/06-preview-review.md#FB-010–013",
+            "kind": "table_row",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/06-preview-review.md#FB-010–013"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/06-preview-review.md:FB-014:68490464",
+            "loc": "docs/design/06-preview-review.md#FB-014",
+            "kind": "table_row",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/06-preview-review.md#FB-014"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/06-preview-review.md:FB-015:11993400",
+            "loc": "docs/design/06-preview-review.md#FB-015",
+            "kind": "table_row",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/06-preview-review.md#FB-015"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/06-preview-review.md:FB-017:97267100",
+            "loc": "docs/design/06-preview-review.md#FB-017",
+            "kind": "table_row",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/06-preview-review.md#FB-017"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/06-preview-review.md:SCR-102:97816947",
+            "loc": "docs/design/06-preview-review.md#SCR-102",
+            "kind": "table_row",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/06-preview-review.md#SCR-102"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/06-preview-review.md:SCR-102:62914284",
+            "loc": "docs/design/06-preview-review.md#SCR-102",
+            "kind": "table_row",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/06-preview-review.md#SCR-102"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/06-preview-review.md:SCR-103:31859391",
+            "loc": "docs/design/06-preview-review.md#SCR-103",
+            "kind": "table_row",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/06-preview-review.md#SCR-103"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "docs/design/06-preview-review.md:글자 대비(경기장 밖):34606142",
+            "loc": "docs/design/06-preview-review.md#글자 대비(경기장 밖)",
+            "kind": "table_row",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/06-preview-review.md#글자 대비(경기장 밖)"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/06-preview-review.md:칸 번호 글자 크기:50996849",
+            "loc": "docs/design/06-preview-review.md#칸 번호 글자 크기",
+            "kind": "table_row",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/06-preview-review.md#칸 번호 글자 크기"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/06-preview-review.md:튜토리얼 코트 번호:35224777",
+            "loc": "docs/design/06-preview-review.md#튜토리얼 코트 번호",
+            "kind": "table_row",
+            "stage": "preview",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/06-preview-review.md#튜토리얼 코트 번호"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/07-design-direction.md::911093",
+            "loc": "docs/design/07-design-direction.md#",
+            "kind": "table_row",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/07-design-direction.md#"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "docs/design/07-design-direction.md:SCR-102:70297523",
+            "loc": "docs/design/07-design-direction.md#SCR-102",
+            "kind": "table_row",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/07-design-direction.md#SCR-102"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "docs/design/07-design-direction.md:SCR-103:24379816",
+            "loc": "docs/design/07-design-direction.md#SCR-103",
+            "kind": "table_row",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/07-design-direction.md#SCR-103"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "VD-026",
+            "loc": "docs/design/07-design-direction.md#VD-026",
+            "kind": "design_block",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/07-design-direction.md#VD-026"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "VD-027",
+            "loc": "docs/design/07-design-direction.md#VD-027",
+            "kind": "design_block",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/07-design-direction.md#VD-027"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "VD-028",
+            "loc": "docs/design/07-design-direction.md#VD-028",
+            "kind": "design_block",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/07-design-direction.md#VD-028"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "VD-029",
+            "loc": "docs/design/07-design-direction.md#VD-029",
+            "kind": "design_block",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/07-design-direction.md#VD-029"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "VD-030",
+            "loc": "docs/design/07-design-direction.md#VD-030",
+            "kind": "design_block",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/07-design-direction.md#VD-030"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "VD-031",
+            "loc": "docs/design/07-design-direction.md#VD-031",
+            "kind": "design_block",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/07-design-direction.md#VD-031"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "VD-033",
+            "loc": "docs/design/07-design-direction.md#VD-033",
+            "kind": "design_block",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/07-design-direction.md#VD-033"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "VD-037",
+            "loc": "docs/design/07-design-direction.md#VD-037",
+            "kind": "design_block",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/07-design-direction.md#VD-037"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "VD-038",
+            "loc": "docs/design/07-design-direction.md#VD-038",
+            "kind": "design_block",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/07-design-direction.md#VD-038"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "VD-039",
+            "loc": "docs/design/07-design-direction.md#VD-039",
+            "kind": "design_block",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/07-design-direction.md#VD-039"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "VD-040",
+            "loc": "docs/design/07-design-direction.md#VD-040",
+            "kind": "design_block",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/07-design-direction.md#VD-040"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "VD-041",
+            "loc": "docs/design/07-design-direction.md#VD-041",
+            "kind": "design_block",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/07-design-direction.md#VD-041"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "VD-042",
+            "loc": "docs/design/07-design-direction.md#VD-042",
+            "kind": "design_block",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/07-design-direction.md#VD-042"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "VD-044",
+            "loc": "docs/design/07-design-direction.md#VD-044",
+            "kind": "design_block",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/07-design-direction.md#VD-044"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "VD-045",
+            "loc": "docs/design/07-design-direction.md#VD-045",
+            "kind": "design_block",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-103",
+              "docs/design/07-design-direction.md#VD-045"
+            ],
+            "why": "영향 화면 SCR-103을(를) 참조"
+          },
+          {
+            "node": "VD-047",
+            "loc": "docs/design/07-design-direction.md#VD-047",
+            "kind": "design_block",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/07-design-direction.md#VD-047"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          },
+          {
+            "node": "VD-048",
+            "loc": "docs/design/07-design-direction.md#VD-048",
+            "kind": "design_block",
+            "stage": "design_direction",
+            "level": "indirect",
+            "path": [
+              "AC-188",
+              "docs/build/implementation-plan.json#B3",
+              "SCR-102",
+              "docs/design/07-design-direction.md#VD-048"
+            ],
+            "why": "영향 화면 SCR-102을(를) 참조"
+          }
+        ],
+        "direct": [
+          "docs/build/implementation-plan.json#B3",
+          "docs/design/05-design-traceability.md#AC-188",
+          "docs/design/05-design-traceability.md#AC-192",
+          "docs/design/05-design-traceability.md#AC-194"
+        ],
+        "indirect": [
+          "design-preview/preview.manifest.json#SCR-102",
+          "design-preview/preview.manifest.json#SCR-103",
+          "design-preview/src/components/smapsh/Layout.tsx",
+          "design-preview/src/components/smapsh/StadiumCourt.tsx",
+          "design-preview/src/components/smapsh/TutorialCourt.tsx",
+          "design-preview/src/components/smapsh/courtProjection.ts",
+          "design-preview/src/components/smapsh/lesson/shots.ts",
+          "design-preview/src/components/smapsh/lesson/views.tsx",
+          "design-preview/src/mock/tutorial.ts",
+          "design-preview/src/mock/tutorialFlow.ts",
+          "design-preview/src/screens/SCR-102-lesson.tsx",
+          "design-preview/src/screens/SCR-102.tsx",
+          "design-preview/src/screens/SCR-103.tsx",
+          "docs/design/01-information-architecture.md#SCR-102",
+          "docs/design/01-information-architecture.md#SCR-103",
+          "docs/design/02-screens.md#'다시 하기'",
+          "docs/design/02-screens.md#'다음 상황'",
+          "docs/design/02-screens.md#'다음 스테이지'",
+          "docs/design/02-screens.md#'이어서 하기' 누르기",
+          "docs/design/02-screens.md#SCR-101",
+          "docs/design/02-screens.md#SCR-102",
+          "docs/design/02-screens.md#SCR-102-ST1",
+          "docs/design/02-screens.md#SCR-102-ST10",
+          "docs/design/02-screens.md#SCR-102-ST11",
+          "docs/design/02-screens.md#SCR-102-ST12",
+          "docs/design/02-screens.md#SCR-102-ST13",
+          "docs/design/02-screens.md#SCR-102-ST14",
+          "docs/design/02-screens.md#SCR-102-ST15",
+          "docs/design/02-screens.md#SCR-102-ST16",
+          "docs/design/02-screens.md#SCR-102-ST17",
+          "docs/design/02-screens.md#SCR-102-ST18",
+          "docs/design/02-screens.md#SCR-102-ST19",
+          "docs/design/02-screens.md#SCR-102-ST2",
+          "docs/design/02-screens.md#SCR-102-ST20",
+          "docs/design/02-screens.md#SCR-102-ST21",
+          "docs/design/02-screens.md#SCR-102-ST22",
+          "docs/design/02-screens.md#SCR-102-ST23",
+          "docs/design/02-screens.md#SCR-102-ST24",
+          "docs/design/02-screens.md#SCR-102-ST25",
+          "docs/design/02-screens.md#SCR-102-ST26",
+          "docs/design/02-screens.md#SCR-102-ST27",
+          "docs/design/02-screens.md#SCR-102-ST28",
+          "docs/design/02-screens.md#SCR-102-ST4",
+          "docs/design/02-screens.md#SCR-102-ST5",
+          "docs/design/02-screens.md#SCR-102-ST7",
+          "docs/design/02-screens.md#SCR-102-ST8",
+          "docs/design/02-screens.md#SCR-102-ST9",
+          "docs/design/02-screens.md#SCR-103",
+          "docs/design/02-screens.md#SCR-103-ST1",
+          "docs/design/02-screens.md#SCR-103-ST2",
+          "docs/design/02-screens.md#SCR-103-ST4",
+          "docs/design/02-screens.md#SCR-103-ST7",
+          "docs/design/02-screens.md#SCR-103-ST8",
+          "docs/design/02-screens.md#스테이지 행 누르기",
+          "docs/design/03-screen-flows.md#FLOW-006-S1b",
+          "docs/design/03-screen-flows.md#FLOW-006-S1c",
+          "docs/design/03-screen-flows.md#FLOW-006-S2",
+          "docs/design/03-screen-flows.md#FLOW-006-S3",
+          "docs/design/03-screen-flows.md#FLOW-006-S3a",
+          "docs/design/03-screen-flows.md#FLOW-006-S3b",
+          "docs/design/03-screen-flows.md#FLOW-006-S4",
+          "docs/design/03-screen-flows.md#FLOW-006-S4a",
+          "docs/design/03-screen-flows.md#FLOW-006-S4b",
+          "docs/design/03-screen-flows.md#FLOW-006-S5",
+          "docs/design/03-screen-flows.md#FLOW-006-S6",
+          "docs/design/03-screen-flows.md#FLOW-006-S6a",
+          "docs/design/03-screen-flows.md#SCR-102",
+          "docs/design/04-ui-system.md#CMP-001",
+          "docs/design/04-ui-system.md#CMP-022",
+          "docs/design/04-ui-system.md#CMP-023",
+          "docs/design/04-ui-system.md#CMP-026",
+          "docs/design/04-ui-system.md#CMP-027",
+          "docs/design/04-ui-system.md#CMP-030",
+          "docs/design/04-ui-system.md#CMP-046",
+          "docs/design/04-ui-system.md#CMP-049",
+          "docs/design/04-ui-system.md#CMP-061",
+          "docs/design/04-ui-system.md#CMP-062",
+          "docs/design/04-ui-system.md#CMP-063",
+          "docs/design/04-ui-system.md#CMP-064",
+          "docs/design/04-ui-system.md#CMP-065",
+          "docs/design/04-ui-system.md#CMP-066",
+          "docs/design/05-design-traceability.md#(r3) 튜토리얼 난이도·분할·MVP",
+          "docs/design/05-design-traceability.md#AC-090",
+          "docs/design/05-design-traceability.md#AC-091",
+          "docs/design/05-design-traceability.md#AC-092",
+          "docs/design/05-design-traceability.md#AC-094",
+          "docs/design/05-design-traceability.md#AC-095",
+          "docs/design/05-design-traceability.md#AC-111",
+          "docs/design/05-design-traceability.md#AC-112",
+          "docs/design/05-design-traceability.md#AC-113",
+          "docs/design/05-design-traceability.md#AC-114",
+          "docs/design/05-design-traceability.md#AC-115",
+          "docs/design/05-design-traceability.md#AC-116",
+          "docs/design/05-design-traceability.md#AC-119",
+          "docs/design/05-design-traceability.md#AC-185",
+          "docs/design/05-design-traceability.md#AC-187",
+          "docs/design/05-design-traceability.md#AC-193",
+          "docs/design/05-design-traceability.md#AC-196",
+          "docs/design/05-design-traceability.md#AC-197",
+          "docs/design/05-design-traceability.md#AC-198",
+          "docs/design/05-design-traceability.md#AC-199",
+          "docs/design/05-design-traceability.md#AC-200",
+          "docs/design/05-design-traceability.md#AC-201",
+          "docs/design/05-design-traceability.md#AC-202",
+          "docs/design/05-design-traceability.md#AC-203",
+          "docs/design/05-design-traceability.md#AC-204",
+          "docs/design/05-design-traceability.md#AC-205",
+          "docs/design/05-design-traceability.md#AC-206",
+          "docs/design/05-design-traceability.md#AC-207",
+          "docs/design/05-design-traceability.md#AC-208",
+          "docs/design/05-design-traceability.md#AC-211",
+          "docs/design/05-design-traceability.md#US-024",
+          "docs/design/05-design-traceability.md#US-025",
+          "docs/design/05-design-traceability.md#UXD-059",
+          "docs/design/05-design-traceability.md#UXD-060",
+          "docs/design/05-design-traceability.md#UXD-061",
+          "docs/design/05-design-traceability.md#UXD-064",
+          "docs/design/05-design-traceability.md#UXD-065",
+          "docs/design/05-design-traceability.md#UXD-069",
+          "docs/design/05-design-traceability.md#UXD-077",
+          "docs/design/05-design-traceability.md#UXD-078",
+          "docs/design/05-design-traceability.md#UXD-079",
+          "docs/design/05-design-traceability.md#UXD-080",
+          "docs/design/05-design-traceability.md#UXD-081",
+          "docs/design/05-design-traceability.md#UXD-083",
+          "docs/design/05-design-traceability.md#접근성",
+          "docs/design/06-preview-review.md#(r5) 회귀",
+          "docs/design/06-preview-review.md#B-07",
+          "docs/design/06-preview-review.md#B-15",
+          "docs/design/06-preview-review.md#FB-010–013",
+          "docs/design/06-preview-review.md#FB-014",
+          "docs/design/06-preview-review.md#FB-015",
+          "docs/design/06-preview-review.md#FB-017",
+          "docs/design/06-preview-review.md#SCR-102",
+          "docs/design/06-preview-review.md#SCR-103",
+          "docs/design/06-preview-review.md#글자 대비(경기장 밖)",
+          "docs/design/06-preview-review.md#칸 번호 글자 크기",
+          "docs/design/06-preview-review.md#튜토리얼 코트 번호",
+          "docs/design/07-design-direction.md#",
+          "docs/design/07-design-direction.md#SCR-102",
+          "docs/design/07-design-direction.md#SCR-103",
+          "docs/design/07-design-direction.md#VD-026",
+          "docs/design/07-design-direction.md#VD-027",
+          "docs/design/07-design-direction.md#VD-028",
+          "docs/design/07-design-direction.md#VD-029",
+          "docs/design/07-design-direction.md#VD-030",
+          "docs/design/07-design-direction.md#VD-031",
+          "docs/design/07-design-direction.md#VD-033",
+          "docs/design/07-design-direction.md#VD-037",
+          "docs/design/07-design-direction.md#VD-038",
+          "docs/design/07-design-direction.md#VD-039",
+          "docs/design/07-design-direction.md#VD-040",
+          "docs/design/07-design-direction.md#VD-041",
+          "docs/design/07-design-direction.md#VD-042",
+          "docs/design/07-design-direction.md#VD-044",
+          "docs/design/07-design-direction.md#VD-045",
+          "docs/design/07-design-direction.md#VD-047",
+          "docs/design/07-design-direction.md#VD-048"
+        ],
+        "screens": [
+          "SCR-102",
+          "SCR-103"
+        ],
+        "review_screens": [
+          "SCR-101"
+        ],
+        "design_units": [
+          "CMP-001",
+          "CMP-022",
+          "CMP-023",
+          "CMP-026",
+          "CMP-027",
+          "CMP-030",
+          "CMP-046",
+          "CMP-049",
+          "CMP-061",
+          "CMP-062",
+          "CMP-063",
+          "CMP-064",
+          "CMP-065",
+          "CMP-066",
+          "SCR-101",
+          "SCR-102",
+          "SCR-103",
+          "VD-026",
+          "VD-027",
+          "VD-028",
+          "VD-029",
+          "VD-030",
+          "VD-031",
+          "VD-033",
+          "VD-037",
+          "VD-038",
+          "VD-039",
+          "VD-040",
+          "VD-041",
+          "VD-042",
+          "VD-044",
+          "VD-045",
+          "VD-047",
+          "VD-048"
+        ],
+        "preview_files": [
+          "design-preview/src/components/smapsh/Layout.tsx",
+          "design-preview/src/components/smapsh/StadiumCourt.tsx",
+          "design-preview/src/components/smapsh/TutorialCourt.tsx",
+          "design-preview/src/components/smapsh/courtProjection.ts",
+          "design-preview/src/components/smapsh/lesson/shots.ts",
+          "design-preview/src/components/smapsh/lesson/views.tsx",
+          "design-preview/src/mock/tutorial.ts",
+          "design-preview/src/mock/tutorialFlow.ts",
+          "design-preview/src/screens/SCR-102-lesson.tsx",
+          "design-preview/src/screens/SCR-102.tsx",
+          "design-preview/src/screens/SCR-103.tsx"
+        ],
+        "stages_affected": [
+          "design_direction",
+          "preview",
+          "ux_spec"
+        ],
+        "stages_inherited": [
+          "ux_planning"
+        ],
+        "batches": [
+          "B3"
+        ],
+        "code_mentions": {
+          "backend/alembic/versions/20261202_0013_add_tutorial_contents.py": [
+            "C-42"
+          ],
+          "backend/app/modules/studio/router.py": [
+            "C-42",
+            "FR-027"
+          ],
+          "backend/app/modules/studio/service.py": [
+            "AC-194",
+            "C-42"
+          ],
+          "backend/app/modules/tutorial/models.py": [
+            "C-42"
+          ],
+          "backend/app/modules/tutorial/router.py": [
+            "C-42"
+          ],
+          "backend/app/modules/tutorial/source.py": [
+            "C-42"
+          ],
+          "backend/tests/modules/test_studio.py": [
+            "AC-188",
+            "AC-192",
+            "AC-194"
+          ],
+          "backend/tests/modules/test_studio_db.py": [
+            "AC-192",
+            "AC-194"
+          ],
+          "backend/tests/modules/test_tutorial.py": [
+            "C-42"
+          ],
+          "frontend/src/features/studio/StudioPage.test.tsx": [
+            "AC-188"
+          ],
+          "frontend/src/features/studio/lesson/LessonStudio.test.tsx": [
+            "AC-192"
+          ],
+          "frontend/src/features/studio/lesson/LessonStudio.tsx": [
+            "FR-027"
+          ],
+          "frontend/src/features/studio/product/save.test.ts": [
+            "AC-188"
+          ],
+          "frontend/src/pages/StudioPage.tsx": [
+            "FR-027"
+          ]
+        },
+        "doc_mentions": {},
+        "dangling_refs": [],
+        "historical_refs": [],
+        "widened": [
+          "추가 ID(AC-213, AC-214, AC-215, AC-216, AC-217, AC-218, AC-219, C-47)는 아직 참조가 없어 영향 화면을 기계적으로 정할 수 없습니다. 계약에 화면·디자인 단위를 명시해야 합니다",
+          "VD-026가 SCR-102 외 SCR-103에도 적용됩니다: 그 화면을 검토 범위에 넣습니다(연쇄 확대 없음)",
+          "VD-027가 SCR-102 외 SCR-103에도 적용됩니다: 그 화면을 검토 범위에 넣습니다(연쇄 확대 없음)",
+          "VD-029가 SCR-102 외 SCR-103에도 적용됩니다: 그 화면을 검토 범위에 넣습니다(연쇄 확대 없음)",
+          "VD-031가 SCR-102 외 SCR-103에도 적용됩니다: 그 화면을 검토 범위에 넣습니다(연쇄 확대 없음)",
+          "VD-038가 SCR-102 외 SCR-101, SCR-103에도 적용됩니다: 그 화면을 검토 범위에 넣습니다(연쇄 확대 없음)",
+          "VD-039가 SCR-102 외 SCR-101, SCR-103에도 적용됩니다: 그 화면을 검토 범위에 넣습니다(연쇄 확대 없음)",
+          "VD-040가 SCR-102 외 SCR-101, SCR-103에도 적용됩니다: 그 화면을 검토 범위에 넣습니다(연쇄 확대 없음)",
+          "VD-041가 SCR-102 외 SCR-101, SCR-103에도 적용됩니다: 그 화면을 검토 범위에 넣습니다(연쇄 확대 없음)",
+          "VD-042가 SCR-102 외 SCR-101, SCR-103에도 적용됩니다: 그 화면을 검토 범위에 넣습니다(연쇄 확대 없음)",
+          "VD-047가 SCR-102 외 SCR-101, SCR-103에도 적용됩니다: 그 화면을 검토 범위에 넣습니다(연쇄 확대 없음)",
+          "VD-048가 SCR-102 외 SCR-101, SCR-103에도 적용됩니다: 그 화면을 검토 범위에 넣습니다(연쇄 확대 없음)"
+        ],
+        "digest": "82323d0c37a1282c05aaadd69edcf40023f768f9b8fb11bbb9485821eb78f1a3"
+      },
+      "planning_diff": {
+        "known": true,
+        "added": [
+          "AC-213",
+          "AC-214",
+          "AC-215",
+          "AC-216",
+          "AC-217",
+          "AC-218",
+          "AC-219",
+          "C-47"
+        ],
+        "modified": [
+          "AC-188",
+          "AC-192",
+          "AC-194",
+          "C-42",
+          "FR-027"
+        ],
+        "removed": []
+      },
+      "gaps": {
+        "design_units": [],
+        "batches": [],
+        "code_files": [],
+        "planning_ids": []
+      },
+      "planning": {
+        "proposal": {
+          "revision": 23,
+          "hashes": {
+            "docs/planning/02-prd.md": "38a60cd1062be8535189d433dfff5500d518773609011a52da5ee81b7c825a0f",
+            "docs/planning/03-user-stories.md": "c5d13e723635abefb90d2a99d78fd2ec10e8020a48e9f85384cd992367c02770",
+            "docs/planning/04-user-flows.md": "211c91115019a405d1d2a70a6a486210110719e8427aaa9832510c3d41d55388",
+            "docs/planning/05-acceptance-criteria.md": "b524ca9868be970dddd6de6fb2fa324370fcf8db7fb11bd3f7f66430dcf53315"
+          },
+          "mode": "approved",
+          "at": "2026-12-03T00:10:59Z"
+        }
+      },
+      "design": {
+        "reviewed_unchanged": [
+          {
+            "unit": "CMP-001",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "CMP-022",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "CMP-023",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "CMP-026",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "CMP-027",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "CMP-030",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "CMP-046",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "CMP-049",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "CMP-061",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "CMP-062",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "CMP-063",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "CMP-064",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "CMP-065",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "CMP-066",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "SCR-101",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "SCR-102",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "SCR-103",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "VD-026",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "VD-027",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "VD-028",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "VD-029",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "VD-030",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "VD-031",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "VD-033",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "VD-037",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "VD-038",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "VD-039",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "VD-040",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "VD-041",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "VD-042",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "VD-044",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "VD-045",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "VD-047",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          },
+          {
+            "unit": "VD-048",
+            "reason": "CP-012는 소유자 전용 Studio의 저장 구조·API·관리 영역 변경이다. 회원 화면(SCR-101–103)과 공통 컴포넌트·시각 결정의 표현·구성·문구는 바꾸지 않는다(공개 철회·삭제된 스테이지가 목록에서 빠지는 것은 기존 화면 규칙 그대로의 데이터 변화). 계약 design 범위 비어 있음.",
+            "at": "2026-12-03T00:12:55Z"
+          }
+        ]
+      },
+      "build": {
+        "plan_proposal": {
+          "hashes": {
+            "docs/build/implementation-plan.json": "0c5da1b5990693a57ee5775f6d65b1e83ef27c4928c72fb460ab5bfaa946981c",
+            "docs/build/00-implementation-plan.md": "b468871cb24a1ec8fd51f7585234f778f8672a263501494c424fdcbd2276b214",
+            "docs/build/build-profile.toml": "dfc8a07b52acbf22a7363d948d567abc41924e4145b594bf605fd5f5cf3a2463"
+          },
+          "changed_batches": [
+            "B3"
+          ],
+          "at": "2026-12-03T00:36:51Z"
+        }
+      },
+      "final": {
+        "bundle": {
+          "package": "CP-012",
+          "uid": "c1275d805e1b4fb4a02f2c24ba98986c",
+          "contract": {
+            "revision": 5,
+            "sha256": "6ca7237aba7f9e9cd20ed368b4293f006fdf917b056144e0594dfe978a7f6643",
+            "approval_digest": "21c3f3f412b772e33a7e4a8b5335db4ece5c5138e751770d31018dea719b4569"
+          },
+          "planning": {
+            "revision": 23,
+            "hashes": {
+              "docs/planning/02-prd.md": "38a60cd1062be8535189d433dfff5500d518773609011a52da5ee81b7c825a0f",
+              "docs/planning/03-user-stories.md": "c5d13e723635abefb90d2a99d78fd2ec10e8020a48e9f85384cd992367c02770",
+              "docs/planning/04-user-flows.md": "211c91115019a405d1d2a70a6a486210110719e8427aaa9832510c3d41d55388",
+              "docs/planning/05-acceptance-criteria.md": "b524ca9868be970dddd6de6fb2fa324370fcf8db7fb11bd3f7f66430dcf53315"
+            },
+            "mode": "approved",
+            "at": "2026-12-03T00:10:59Z"
+          },
+          "design": {
+            "cr": null,
+            "path": "preview"
+          },
+          "reviewed_unchanged": [
+            "CMP-001",
+            "CMP-002",
+            "CMP-003",
+            "CMP-004",
+            "CMP-005",
+            "CMP-006",
+            "CMP-007",
+            "CMP-021",
+            "CMP-022",
+            "CMP-023",
+            "CMP-024",
+            "CMP-025",
+            "CMP-026",
+            "CMP-027",
+            "CMP-028",
+            "CMP-029",
+            "CMP-030",
+            "CMP-041",
+            "CMP-042",
+            "CMP-043",
+            "CMP-044",
+            "CMP-045",
+            "CMP-046",
+            "CMP-047",
+            "CMP-048",
+            "CMP-049",
+            "CMP-050",
+            "CMP-051",
+            "CMP-052",
+            "CMP-053",
+            "CMP-054",
+            "CMP-057",
+            "CMP-058",
+            "CMP-059",
+            "CMP-060",
+            "CMP-061",
+            "CMP-062",
+            "CMP-063",
+            "CMP-064",
+            "CMP-065",
+            "CMP-066",
+            "SCR-001",
+            "SCR-003",
+            "SCR-004",
+            "SCR-005",
+            "SCR-101",
+            "SCR-102",
+            "SCR-103",
+            "SCR-111",
+            "SCR-112",
+            "SCR-121",
+            "SCR-122",
+            "SCR-201",
+            "SCR-202",
+            "SCR-203",
+            "SCR-204",
+            "SCR-205",
+            "SCR-211",
+            "SCR-212",
+            "SCR-214",
+            "SCR-224",
+            "SCR-225",
+            "SCR-226",
+            "SCR-231",
+            "SCR-232",
+            "SCR-241",
+            "SCR-242",
+            "SCR-243",
+            "SCR-244",
+            "SCR-245",
+            "SCR-246",
+            "UXD-003",
+            "UXD-022",
+            "UXD-045",
+            "UXD-049",
+            "UXD-057",
+            "UXD-058",
+            "UXD-060",
+            "UXD-061",
+            "UXD-063",
+            "UXD-065",
+            "UXD-066",
+            "UXD-069",
+            "UXD-073",
+            "UXD-076",
+            "UXD-077",
+            "UXD-078",
+            "UXD-079",
+            "UXD-080",
+            "UXD-081",
+            "UXD-082",
+            "UXD-083",
+            "UXD-084",
+            "UXD-085",
+            "UXD-086",
+            "UXD-094",
+            "UXD-100",
+            "UXD-114",
+            "VD-019",
+            "VD-020",
+            "VD-026",
+            "VD-027",
+            "VD-028",
+            "VD-029",
+            "VD-030",
+            "VD-031",
+            "VD-032",
+            "VD-033",
+            "VD-034",
+            "VD-035",
+            "VD-036",
+            "VD-037",
+            "VD-038",
+            "VD-039",
+            "VD-040",
+            "VD-041",
+            "VD-042",
+            "VD-043",
+            "VD-044",
+            "VD-045",
+            "VD-046",
+            "VD-047",
+            "VD-048",
+            "VD-049",
+            "VD-050",
+            "VD-051",
+            "VD-052",
+            "VD-053",
+            "VD-054",
+            "VD-055",
+            "VD-056",
+            "VD-057",
+            "VD-058",
+            "VD-059",
+            "VD-060",
+            "VD-061",
+            "VD-062",
+            "VD-063",
+            "VD-064",
+            "VD-065",
+            "VD-066",
+            "VD-068",
+            "VD-069",
+            "VD-070",
+            "VD-071",
+            "VD-072",
+            "VD-073",
+            "VD-074",
+            "VD-076",
+            "VD-077",
+            "VD-078",
+            "VD-079",
+            "VD-080",
+            "VD-081",
+            "VD-083",
+            "VD-084",
+            "VD-086",
+            "VD-088",
+            "VD-089",
+            "backend/alembic/versions/20261202_0013_add_tutorial_contents.py",
+            "backend/app/modules/auth/deps.py",
+            "backend/tests/modules/test_approval.py",
+            "backend/tests/modules/test_auth.py",
+            "backend/tests/modules/test_clubmatch.py",
+            "design-profile/asset-catalog-2026-11-19.md",
+            "docs/design-profile/figma-scripts/out/s2-member.full.js",
+            "docs/design-profile/figma-scripts/s2-member.js",
+            "frontend/src/components/PersonMeta.tsx",
+            "frontend/src/features/approval/api.ts",
+            "frontend/src/features/roster/api.ts",
+            "frontend/src/pages/TutorialHomePage.tsx",
+            "frontend/src/routes/guards.ts",
+            "permission",
+            "schema_migration"
+          ],
+          "plan": {
+            "hashes": {
+              "docs/build/implementation-plan.json": "0c5da1b5990693a57ee5775f6d65b1e83ef27c4928c72fb460ab5bfaa946981c",
+              "docs/build/00-implementation-plan.md": "b468871cb24a1ec8fd51f7585234f778f8672a263501494c424fdcbd2276b214",
+              "docs/build/build-profile.toml": "dfc8a07b52acbf22a7363d948d567abc41924e4145b594bf605fd5f5cf3a2463"
+            },
+            "changed_batches": [
+              "B3"
+            ],
+            "at": "2026-12-03T00:36:51Z"
+          },
+          "batches": {
+            "B0": {
+              "status": "approved",
+              "run_id": "20261203-112237-9fc404",
+              "digest": "a7229b74037c57f58fea2c8982e415a78144a8378769a66a1fcc3e3b6fce4a97",
+              "package": "CP-012",
+              "ui_evidence": null,
+              "scope": "regression_engine"
+            },
+            "B10": {
+              "status": "verified",
+              "run_id": "20261203-112352-072355",
+              "digest": "e6050e3344f89df0ca2088365534c0253529e0364d28f666d015d611fde42fb3",
+              "package": "CP-012",
+              "ui_evidence": null,
+              "scope": "regression_engine"
+            },
+            "B11": {
+              "status": "verified",
+              "run_id": "20261203-123306-6591ed",
+              "digest": "643735f4a6fa2fceedaec78ad3d48fa7ecb128ba0a4d47678f1d404b409060aa",
+              "package": "CP-012",
+              "ui_evidence": "c7f0f557f8b61672139a0b7ed91391c30e81f053b260f9fcd494ab28cb228910",
+              "scope": "regression_engine"
+            },
+            "B12": {
+              "status": "verified",
+              "run_id": "20261203-112627-681b4f",
+              "digest": "eb80a4f943917d37efe059e550d264aa27126319be5d2a25ab92aa718c82a98a",
+              "package": "CP-012",
+              "ui_evidence": null,
+              "scope": "regression_engine"
+            },
+            "B13": {
+              "status": "verified",
+              "run_id": "20261203-112745-c61b4f",
+              "digest": "07dcc32b4e49ccf7854ad70565bc1feb76f6a818d71fee0711ab3c53d0746256",
+              "package": "CP-012",
+              "ui_evidence": null,
+              "scope": "regression_engine"
+            },
+            "B14": {
+              "status": "verified",
+              "run_id": "20261203-124841-70e498",
+              "digest": "10efdb7a7c064d00c775979c0fb93bd8234cb7e5703251d7bb4ed9d86999f1e1",
+              "package": "CP-012",
+              "ui_evidence": "4b3de0262c2365d64b42d30a68b2e5bc95366fe0eefa67630cd1c4f76b567eda",
+              "scope": "regression_engine"
+            },
+            "B15": {
+              "status": "verified",
+              "run_id": "20261203-113017-493eda",
+              "digest": "d1f5c4a510b756a277889a3245fd20603b1fe5f487ecd97f678e4c98513f31ea",
+              "package": "CP-012",
+              "ui_evidence": null,
+              "scope": "regression_engine"
+            },
+            "B16": {
+              "status": "verified",
+              "run_id": "20261203-124532-47a006",
+              "digest": "08882a7fd75a4c1830ed74a0b3b99592d31013dae005aabc73c5ab9a23d5273b",
+              "package": "CP-012",
+              "ui_evidence": "5924686febc55a0af8344d05d592bd8af484fb5fbdb1168cedf41939ebe18fef",
+              "scope": "regression_engine"
+            },
+            "B17": {
+              "status": "verified",
+              "run_id": "20261203-123653-5e8ffa",
+              "digest": "5783728d379677553599960a381ccd0065af713a1c0d98d1473a3f61e8065dd4",
+              "package": "CP-012",
+              "ui_evidence": "d41b6f164da7a2c81caf85e5f9a945500a40f7c877bec5263fd3a340cb2bfb21",
+              "scope": "regression_engine"
+            },
+            "B18": {
+              "status": "verified",
+              "run_id": "20261203-113405-6bab4f",
+              "digest": "5e8d1fee26fbf750c40417e9b9c559a3fafc5d15083629a01132a8693fda6aeb",
+              "package": "CP-012",
+              "ui_evidence": null,
+              "scope": "regression_engine"
+            },
+            "B19": {
+              "status": "verified",
+              "run_id": "20261203-125003-c2e52a",
+              "digest": "0b360c6a0073edcd26ca92ce9abc33d8237f77308418ba2cdd3d757b2879945b",
+              "package": "CP-012",
+              "ui_evidence": "96f4121fe20a1e6c5b17f7cb22c17c981498335351b434aea3ecf88cccca5bb2",
+              "scope": "regression_engine"
+            },
+            "B20": {
+              "status": "verified",
+              "run_id": "20261203-123927-6d329b",
+              "digest": "f8bd5c73b45dfc77133c4af6c63688bf765c79d86a40f744123b4abe1b255e74",
+              "package": "CP-012",
+              "ui_evidence": "a5abff333a6c78c6a5d398ce7b6bef4f8ed66ba40348540597fd7d48d53f4fe0",
+              "scope": "regression_engine"
+            },
+            "B21": {
+              "status": "verified",
+              "run_id": "20261203-125637-9140f0",
+              "digest": "96e2dadfd378bc76553f5c9807fffe044208d0eca7ac51a2294aa2378044cb30",
+              "package": "CP-012",
+              "ui_evidence": null,
+              "scope": "regression_engine"
+            },
+            "B22": {
+              "status": "verified",
+              "run_id": "20261203-124052-103eac",
+              "digest": "32398ec48ace16959f353e3520ddbb18ee71e9214baf69a9c0c54b6aff597c77",
+              "package": "CP-012",
+              "ui_evidence": "db86be7df169e5275fec7c81c7dfa05395655c2303dbc715d2e9fd76f5703e47",
+              "scope": "regression_engine"
+            },
+            "B23": {
+              "status": "verified",
+              "run_id": "20261203-125754-e631c4",
+              "digest": "48ccd7251dec6b0f219ed16c420bf25e697e4b03f9163851f6060a64ce0d6605",
+              "package": "CP-012",
+              "ui_evidence": null,
+              "scope": "regression_engine"
+            },
+            "B24": {
+              "status": "verified",
+              "run_id": "20261203-124215-0c8c72",
+              "digest": "b1740a158bb02a41e568b040325eaf55b405392aae8daa05075815d9b901f027",
+              "package": "CP-012",
+              "ui_evidence": "34fb7bda21e1f7737b79f60f8b7f5d5d65545fd401c47dd0f655d3cc38c76c84",
+              "scope": "regression_engine"
+            },
+            "B3": {
+              "status": "verified",
+              "run_id": "20261203-124654-6aee5a",
+              "digest": "4efcc644762b6c220f5ec87747803685e701e907e86b7cf535e70be187888be5",
+              "package": "CP-012",
+              "ui_evidence": "635537fa599c33f6b2119f945b4078767a245360c7d4fd38f3899faa467797a3",
+              "scope": "rework"
+            },
+            "B7": {
+              "status": "verified",
+              "run_id": "20261203-125127-22afd7",
+              "digest": "ab4cf1946a668e17def8878efca0723017514575bb05d211814993dc25d4be4a",
+              "package": "CP-012",
+              "ui_evidence": "a333537dd8f21b65f276473699c3f1e35e7e6f63a28facda62efc241b0b54b34",
+              "scope": "regression_engine"
+            }
+          },
+          "regression": {
+            "at": "2026-12-03T03:59:16Z",
+            "results": {
+              "B21": "verified",
+              "B23": "verified",
+              "B0": "approved",
+              "B10": "verified",
+              "B11": "verified",
+              "B12": "verified",
+              "B13": "verified",
+              "B14": "verified",
+              "B15": "verified",
+              "B16": "verified",
+              "B17": "verified",
+              "B18": "verified",
+              "B19": "verified",
+              "B20": "verified",
+              "B22": "verified",
+              "B24": "verified",
+              "B3": "verified",
+              "B7": "verified"
+            }
+          },
+          "impact_digest": "82323d0c37a1282c05aaadd69edcf40023f768f9b8fb11bbb9485821eb78f1a3",
+          "stages_affected": [
+            "design_direction",
+            "preview",
+            "ux_spec"
+          ],
+          "stages_inherited": [
+            "ux_planning"
+          ],
+          "artifacts_after": {
+            "CLAUDE.md": "ffb99a38ede52580f38d3b8461cdf5fbb7515264e6db3cdfae81c649281c05d5",
+            "README.md": "b6b0ab24b47d6999fe5f12f4eb9cb7601aea54fbf2340fbe92e126889d090a96",
+            "backend/app/modules/studio/router.py": "827aa7ccefd62df3d5b07b5a654dab20a1cf14327de78815c562f8e2c7ff9cea",
+            "backend/app/modules/studio/service.py": "8f2d84c7a2e6c67d76927ac0ef336a15186f379ddc2555adbb10179b94c64ec9",
+            "backend/app/modules/tutorial/content.py": "661298e6720939111f3d50e3dc383de6c6cf6a506463f06c14dbc39ac906f2e6",
+            "backend/app/modules/tutorial/registry.py": "68de8c6b2d99c2a76a2cc83f5b1e32001be5796725db347aaa53b6ac76623812",
+            "backend/app/modules/tutorial/source.py": "499b276f4d5ba348ab8fe5c6fbedb5a82deb33375c5d566f961c86039ee323ab",
+            "backend/tests/modules/test_clubmatch_api_contract.py": "9432eadaf4d4e5ed61704e9a85d131751db21596ca735d2a0bb031e76880e819",
+            "backend/tests/modules/test_roster.py": "2cb86081999d98ba5187cd5e3d785423aa0d40f3cb351142a46585c582dd33e1",
+            "backend/tests/modules/test_studio.py": "b14397d483b422892732c096155087b387e7e1aaa962c4721d1fd13b4feee6a7",
+            "backend/tests/modules/test_studio_db.py": "b5e38c6d8b50077ce17b24aa8fa2c739a4cdc69b0f9eff4b66f211f8f7ab2625",
+            "backend/tests/modules/test_tutorial.py": "d33928830603f1d7758bade54289649efcbf044e81de21fb0367d5d210695e7f",
+            "backend/tests/modules/test_tutorial_content.py": "f41f65b41a4e65100fca8326a519b216473b37a3425107b02915da23d162f724",
+            "backend/tests/modules/test_tutorial_lesson.py": "984dd5c22674f3a449af07bc919b6ebcfee00b723ebc0366df2349d0183235b0",
+            "backend/tests/modules/test_tutorial_runs.py": "9dae5bfb14a4fcf94d7742783cbd40321368799f1c7240ca96f58e0277592d61",
+            "backend/tests/modules/test_tutorial_scenario.py": "7c075cf98ceed6564abc24c77fb4b1dcb9a0819e9311175a8e8af05e5f3ddaad",
+            "backend/tests/modules/tutorialkit.py": "dacb6df7b894455e2a65fec9d4010ef207c47b8650407c24c4edfc5ade4c9dd7",
+            "docs/build/00-implementation-plan.md": "b468871cb24a1ec8fd51f7585234f778f8672a263501494c424fdcbd2276b214",
+            "docs/build/implementation-plan.json": "0c5da1b5990693a57ee5775f6d65b1e83ef27c4928c72fb460ab5bfaa946981c",
+            "docs/changes/CP-012.json": "6ca7237aba7f9e9cd20ed368b4293f006fdf917b056144e0594dfe978a7f6643",
+            "docs/changes/CP-012.md": "999e08fdcf0ec346d47c58f2f0b91bddcf8df434e19d0e7291b0699c332c9834",
+            "docs/planning/02-prd.md": "38a60cd1062be8535189d433dfff5500d518773609011a52da5ee81b7c825a0f",
+            "docs/planning/03-user-stories.md": "c5d13e723635abefb90d2a99d78fd2ec10e8020a48e9f85384cd992367c02770",
+            "docs/planning/04-user-flows.md": "211c91115019a405d1d2a70a6a486210110719e8427aaa9832510c3d41d55388",
+            "docs/planning/05-acceptance-criteria.md": "b524ca9868be970dddd6de6fb2fa324370fcf8db7fb11bd3f7f66430dcf53315",
+            "frontend/src/features/studio/App.tsx": "12849caf69ccde438c817f184f9a429c986b38ccb7ff91b8b3ff6d38f772f47f",
+            "frontend/src/features/studio/StudioPage.test.tsx": "a8c3228f8a07ca79ec7f9b0b79b75ff18558ef9c17517dc0565eb8a2624bb248",
+            "frontend/src/features/studio/content/ContentPanel.tsx": "cc5dd2260f8f4ca5112504982c7daa5053eccd5880993a4eb65f041d930ce9f4",
+            "frontend/src/features/studio/content/CourseManager.tsx": "c3ef5814c29e05357bca7cdc530ba4d9b0a6f465decc49f687f46ce2236bd5c1",
+            "frontend/src/features/studio/content/RecoveryList.tsx": "dc2f6546f7ee529390644a11693935781dd9546fda301d2b380804343d2e2575",
+            "frontend/src/features/studio/content/api.ts": "d96f4b87b1319c8e4e181b0c18c3137a0143a0aedaea4405bba5b83a89c81b93",
+            "frontend/src/features/studio/content/content.test.tsx": "f225f82ad6554df32fa8151796af5615c2badfffdd574968101745def76834e6",
+            "frontend/src/features/studio/content/recovery.ts": "506a7fd6296cc48ead71aadd299baa364e201904a4f870901452bfe4315b60c2",
+            "frontend/src/features/studio/content/status.ts": "61646d0562157cf3ab406588395716e3d3cdf9b662e0b5852fc832d5a896fd9f",
+            "frontend/src/features/studio/editor/Editor.tsx": "64c55762ffed3c1f70505b3cdc7dd38408bc69b95d4291bf030b7214ab65fc8d",
+            "frontend/src/features/studio/editor/ProductPanel.tsx": null,
+            "frontend/src/features/studio/editor/Tree.tsx": "560344eee043e1161c7ae3c1003830bfa5b1e9f73e055409ba4ead9e70646947",
+            "frontend/src/features/studio/io/io.ts": "ae1d71c902e3c08e00ed5d3cf3ccb7c3f6372b48192403ac5e69afd2ffa319ac",
+            "frontend/src/features/studio/lesson/LessonStudio.test.tsx": "e64aeba2fa6065e18f912b8f5c3382f522f72e482bd33b1e45918e92749a840d",
+            "frontend/src/features/studio/lesson/LessonStudio.tsx": "06961240c52124d06c22a285fa7f3f0c3aa9eb6e6a0e6f74b46c71284c1713dc",
+            "frontend/src/features/studio/model/ops.ts": "30c08cf7aeffcca3b18e16fe2fc2457d65a6dd42a6cb3c4a1994c6e2b58212b6",
+            "frontend/src/features/studio/product/save.test.ts": "19b3965f3888daf3f10b6b0f2ab8fff7d50fc0ad653ba4a5dbeec5704e89c67e",
+            "frontend/src/features/studio/product/save.ts": "f446b789a4c8255b2e7a50ba73e0c57e7c1c8f2c596acd7778816e1198ded07a",
+            "frontend/src/features/studio/product/source.ts": null,
+            "frontend/src/features/studio/product/sync.test.ts": "9d90b670c89d55eeb4bc95400799fb74ca975880d37e031e57bdd4ef9afe13d1",
+            "frontend/src/features/studio/product/sync.ts": "fa1d1b00708769e028d94dfea0cab6bbc6da5a12c1675cb7c1fdcb1c4577a64c",
+            "frontend/src/features/studio/studio.css": "054f52b0f37bf4198ef0c8cfd6fa5e1b4e41e13a8cd9ba7d47da81c2b97df3c6",
+            "frontend/src/features/studio/test/fixtures.ts": "c26c520686b9d5f6bd6efa8fdf3a4df813be7b24a68225aef997c719f775ad04"
+          },
+          "artifacts_before": {
+            "CLAUDE.md": "cc9653ee80462bae81cce8c84acc1ad7463f74691d73e0f1c3c5d7d02e0456ae",
+            "README.md": "13af29943a3cd68f668d0a274debf8ef6a0d852450ada6e9dffd82e5bf5ac35e",
+            "backend/app/modules/studio/router.py": "e2af805c75693839223e2753801a40f6e8fdc5868faad0e4d7b0d50c0322d151",
+            "backend/app/modules/studio/service.py": "be5f3808341b414573160e968cb3ac0456f6c390b6adb36ba627c0d900a565d4",
+            "backend/app/modules/tutorial/content.py": "d8548165f7c53d94c011e8bf8df6d24ec24de7707ecf812d7844bc9fa9d544c2",
+            "backend/app/modules/tutorial/registry.py": "99c391e89ac80f0ed144307d21195fdbc9b4e33047ead6d109b8d7438560fa76",
+            "backend/app/modules/tutorial/source.py": "cbb126cbf4cff4a6ee5de9cbf6455c06203c22f5c2978b3edd00755f5de60f24",
+            "backend/tests/modules/test_clubmatch_api_contract.py": "14292254f28462cf59766f6761f2349c0986e9c62b7febd557a9e91528704b97",
+            "backend/tests/modules/test_roster.py": "e370a7bbd03e63875259f36ccab9c0869b55b163b9114406b162ab226ea16ef8",
+            "backend/tests/modules/test_studio.py": "aef1925f9f8962133f8075c9d5655252bb7e9104e56eeff9b4a4688298c2c347",
+            "backend/tests/modules/test_studio_db.py": "cfe40e63c6c9e08c99f6857e0c50e195fd153d894fe0908683c8cf547bb021f7",
+            "backend/tests/modules/test_tutorial.py": "631c3103dfc27dee3174ea05689a2154439fc9232995428ee04b37e7544ed16b",
+            "backend/tests/modules/test_tutorial_content.py": "daae4df2f14e69ba602564993773f32d7f003237ca92924cf250e03d7fb6dcac",
+            "backend/tests/modules/test_tutorial_lesson.py": "9bb3089c7a941627aa3cbf3d7997cadd6c6979cecf93c3995d2d5c314e10e6c3",
+            "backend/tests/modules/test_tutorial_runs.py": "91238e37146390c56fd662377cf5bc371e686afc08bfeede1f0685d701cecd35",
+            "backend/tests/modules/test_tutorial_scenario.py": "83b4b4cc57e360929e3cb984c960ddd83fe9e7d9d719dcbac282d66bd3cd4ee8",
+            "backend/tests/modules/tutorialkit.py": "1080ecedce0450ce22b7d001573199ea549f45550eaec6cd3cb9578f375679e1",
+            "docs/build/00-implementation-plan.md": "df33e2b408f61b83f25c5b57873446e889c110a2b62a1e41d66e833264b6d04a",
+            "docs/build/implementation-plan.json": "7739b2d17e1c2ebc2335efe278505db7493733726e7f26b5ad231dad6a21e44d",
+            "docs/changes/CP-012.json": null,
+            "docs/changes/CP-012.md": null,
+            "docs/planning/02-prd.md": "f968a39d1490bc5a74db58a553e3f0c23747971ca95b2824f75b5cb9933e6099",
+            "docs/planning/03-user-stories.md": "829ae86b9fd234102993ea7759cd606228c4d44aee4fbbe8ea2a185e6eb5c7c4",
+            "docs/planning/04-user-flows.md": "6b9e9a3b98ed0f634f21fab94a9fae42175dd7085005d4bbdca71b29034b7cac",
+            "docs/planning/05-acceptance-criteria.md": "7caf95acdb0ad5af57b8dd9425c6b6282338c68d1281168c0fa6475ffbeca1c4",
+            "frontend/src/features/studio/App.tsx": "e2dd6378c43ffc8f54f9399a26477bf559c2ed871113ee500bad291661e99e42",
+            "frontend/src/features/studio/StudioPage.test.tsx": "eb2ed3bb898e53b4ff22f745fdb9270a364a4461f737e8b526e8091e4f9c712f",
+            "frontend/src/features/studio/content/ContentPanel.tsx": null,
+            "frontend/src/features/studio/content/CourseManager.tsx": null,
+            "frontend/src/features/studio/content/RecoveryList.tsx": null,
+            "frontend/src/features/studio/content/api.ts": null,
+            "frontend/src/features/studio/content/content.test.tsx": null,
+            "frontend/src/features/studio/content/recovery.ts": null,
+            "frontend/src/features/studio/content/status.ts": null,
+            "frontend/src/features/studio/editor/Editor.tsx": "f23c219aade810751649b34f0bb533479bc75edf853f1b5544299253feab903f",
+            "frontend/src/features/studio/editor/ProductPanel.tsx": "84256bde9827c403b9c88ad03a586e332eb23ef69ea68438894f5790c9b39c3e",
+            "frontend/src/features/studio/editor/Tree.tsx": "e3bdc18a7354767551820bb35609e9b3395c3f62e2a59f0ef7f1991cf21d0c86",
+            "frontend/src/features/studio/io/io.ts": "51d1175109473cf137d84926d10825bdb70b91a9d00ec291ab400e45eae9b1ee",
+            "frontend/src/features/studio/lesson/LessonStudio.test.tsx": "f6d75bb5434b805f65c0fa46c5f42e6ad6ac5b5abb184685d5a3aa1e5b034444",
+            "frontend/src/features/studio/lesson/LessonStudio.tsx": "60d09f389c9cf3f27a8bd3935cc3008f4f1bd5eacb4834fabca69b7c0f1bc46e",
+            "frontend/src/features/studio/model/ops.ts": "2a983ec9bd51f33d4f84c1f26cb69a0e195afb103f23ff284f943db57c876214",
+            "frontend/src/features/studio/product/save.test.ts": "ceee47a8ed16285aa9846e808857efb00499124abbaf620b7cc53800ec8d7d71",
+            "frontend/src/features/studio/product/save.ts": "778686b77a651934de98b5c67995788872a64d57ca660f7460d857909c0365a9",
+            "frontend/src/features/studio/product/source.ts": "dfd90bbb765b07a11515b92b97947edc661b9b3a84fc8a5c87ada514822ce331",
+            "frontend/src/features/studio/product/sync.test.ts": "43f0873bc59e2ac4d37b6ce35963acc7323979f9e1264886d8a8f8a3a27b78de",
+            "frontend/src/features/studio/product/sync.ts": "ba3f651ed3eee9fb4a6ba540b3e55cf3a2973d13ee4a72579b16a906f4aa08f7",
+            "frontend/src/features/studio/studio.css": "21e791d538a84d5bf2d4266f629d1a1b78890cd37486395353aedaa8fe729369",
+            "frontend/src/features/studio/test/fixtures.ts": null
+          },
+          "preexisting_uncommitted": [],
+          "execution": {
+            "scale": "standard",
+            "required": [
+              "planning_docs",
+              "design_change",
+              "preview",
+              "rework"
+            ],
+            "skipped": {
+              "exploration": "새 디자인 방향 탐색 아님 — 기존 Studio Soft Mint·PC 레이아웃 유지"
+            },
+            "reuse": [
+              "승인 단계 ux_planning(영향 없음 — 재승인 없음)",
+              "CP-010 tutorial_contents·버전·권한·미리보기 API",
+              "두 편집기 편집 기능(시나리오 editor, 교육 단계 lesson)",
+              "두 게임 엔진·실제 게임 테스트 모드"
+            ],
+            "performed": {
+              "planning_docs": 4,
+              "build_plan": 2
+            }
+          }
+        },
+        "digest": "c9c4575ab6631aacccf179b0067819818ed901b84e509ba832be4057f40c06c0",
+        "submitted_at": "2026-12-03T03:59:29Z",
+        "statement": "CP-012 최종 승인 (Recommended)",
+        "at": "2026-12-03T04:27:59Z"
+      },
+      "finalize": {
+        "planning": {
+          "done": true,
+          "at": "2026-12-03T04:27:59Z"
+        },
+        "design": {
+          "done": true,
+          "at": "2026-12-03T04:27:59Z"
+        },
+        "build": {
+          "done": true,
+          "at": "2026-12-03T04:28:09Z"
+        }
+      },
+      "escalations": [],
+      "history": [
+        {
+          "at": "2026-12-03T00:04:30Z",
+          "event": "opened",
+          "mode": "approved"
+        },
+        {
+          "at": "2026-12-03T00:04:42Z",
+          "event": "contract_amended",
+          "revision": 2,
+          "reason": "open 보완 안내(review·risky_ops·design.path) 반영",
+          "technical": [
+            "review 추가: ['CMP-061', 'CMP-062', 'CMP-063', 'CMP-064', 'CMP-065', 'CMP-066', 'SCR-102', 'SCR-103', 'backend/alembic/versions/20261202_0013_add_tutorial_contents.py']",
+            "디자인 실행 경로 direct → preview (검증 강화)",
+            "디자인 실행 경로 판단 근거 문구"
+          ],
+          "substantive": [
+            "위험 작업 추가: ['schema_migration']"
+          ]
+        },
+        {
+          "at": "2026-12-03T00:04:49Z",
+          "event": "contract_amended",
+          "revision": 3,
+          "reason": "preview 생략 항목 제거(경로 기본값 유지)",
+          "technical": [
+            "실행 계획(생략·재사용 항목) 조정 — 안전 하한선은 생략 불가(계약 공백으로 검사)"
+          ],
+          "substantive": []
+        },
+        {
+          "at": "2026-12-03T00:09:30Z",
+          "event": "contract_approved",
+          "revision": 3,
+          "digest": "fc1f5c254975"
+        },
+        {
+          "at": "2026-12-03T00:10:24Z",
+          "event": "planning_snapshot",
+          "revision": 23
+        },
+        {
+          "at": "2026-12-03T00:10:59Z",
+          "event": "planning_snapshot",
+          "revision": 23
+        },
+        {
+          "at": "2026-12-03T00:13:40Z",
+          "event": "plan_snapshot",
+          "changed": [
+            "B3"
+          ]
+        },
+        {
+          "at": "2026-12-03T00:36:36Z",
+          "event": "contract_amended",
+          "revision": 4,
+          "reason": "빈 DB = 빈 상태(C-47)로 청백전 API 모양 골든 테스트가 파일 폴백에 기대던 튜토리얼 현황을 잃음 — 테스트에 DB 초기값 준비만 추가",
+          "technical": [],
+          "substantive": [
+            "files 추가: ['backend/tests/modules/test_clubmatch_api_contract.py']",
+            "tests.modify 추가: ['backend/tests/modules/test_clubmatch_api_contract.py']"
+          ]
+        },
+        {
+          "at": "2026-12-03T00:36:41Z",
+          "event": "contract_approved",
+          "revision": 4,
+          "digest": "828f244c0207"
+        },
+        {
+          "at": "2026-12-03T00:36:51Z",
+          "event": "plan_snapshot",
+          "changed": [
+            "B3"
+          ]
+        },
+        {
+          "at": "2026-12-03T01:11:03Z",
+          "event": "contract_amended",
+          "revision": 5,
+          "reason": "빌드 엔진이 인식하는 tests 형식({paths, reason})으로 변환 — 테스트 파일 경로는 r4와 같음, 새 테스트 파일 2개는 tests.add",
+          "technical": [
+            "tests.modify 제거: ['backend/tests/modules/test_clubmatch_api_contract.py', 'backend/tests/modules/test_member_verification.py', 'backend/tests/modules/test_roster.py', 'backend/tests/modules/test_studio.py', 'backend/tests/modules/test_studio_db.py', 'backend/tests/modules/test_tutorial.py', 'backend/tests/modules/test_tutorial_content.py', 'backend/tests/modules/test_tutorial_db.py', 'backend/tests/modules/test_tutorial_lesson.py', 'backend/tests/modules/test_tutorial_runs.py', 'backend/tests/modules/test_tutorial_scenario.py', 'backend/tests/modules/tutorialkit.py', 'frontend/src/features/studio/StudioPage.test.tsx', 'frontend/src/features/studio/lesson/LessonStudio.test.tsx', 'frontend/src/features/studio/product/save.test.ts', 'frontend/src/features/studio/product/sync.test.ts']",
+            "tests.add 추가: ['{\"paths\": [\"frontend/src/features/studio/content/content.test.tsx\", \"frontend/src/features/studio/test/fixtures.ts\"], \"reason\": \"(CP-012) 공통 콘텐츠 관리 계층 테스트(AC-216–219)와 테스트 전용 개요 고정 자료\"}']"
+          ],
+          "substantive": [
+            "tests.modify 추가: ['{\"paths\": [\"backend/tests/modules/test_studio.py\", \"backend/tests/modules/test_studio_db.py\"], \"reason\": \"Studio 정책 변경(C-47: 초안 완화 검사·공개 때 전체 검사, 단일 키 공개, 등록부 자동 항목 없음)에 맞춰 AC-186·188·190·191·192·193·194 기대값 갱신, AC-213–218 테스트 추가(AC-189 접근 검사 유지)\"}', '{\"paths\": [\"backend/tests/modules/test_tutorial.py\", \"backend/tests/modules/test_tutorial_content.py\", \"backend/tests/modules/test_tutorial_db.py\", \"backend/tests/modules/test_tutorial_lesson.py\", \"backend/tests/modules/test_tutorial_runs.py\", \"backend/tests/modules/test_tutorial_scenario.py\", \"backend/tests/modules/test_roster.py\", \"backend/tests/modules/test_member_verification.py\", \"backend/tests/modules/tutorialkit.py\", \"backend/tests/modules/test_clubmatch_api_contract.py\"], \"reason\": \"JSON 런타임 폴백 제거(C-47)로 테스트가 쓰는 초기 콘텐츠를 tutorialkit.seed_published로 명시적으로 DB에 넣도록 준비 코드만 변경, 스테이지 공개 도우미는 단일 키 공개로(검사 내용 유지)\"}', '{\"paths\": [\"frontend/src/features/studio/StudioPage.test.tsx\", \"frontend/src/features/studio/lesson/LessonStudio.test.tsx\", \"frontend/src/features/studio/product/save.test.ts\", \"frontend/src/features/studio/product/sync.test.ts\"], \"reason\": \"자동 병합·삭제 기억·syncProduct 제거와 공통 관리 영역 전환에 맞춰 기대값 갱신(DB 개요 → 편집 문서, 복구 데이터 수동 적용, 작성 중 저장 허용), AC-213–219 태그 추가\"}']"
+          ]
+        },
+        {
+          "at": "2026-12-03T01:20:28Z",
+          "event": "contract_approved",
+          "revision": 5,
+          "digest": "21c3f3f412b7"
+        },
+        {
+          "at": "2026-12-03T02:44:25Z",
+          "event": "regression",
+          "ok": false
+        },
+        {
+          "at": "2026-12-03T03:48:20Z",
+          "event": "regression",
+          "ok": false
+        },
+        {
+          "at": "2026-12-03T03:52:48Z",
+          "event": "regression",
+          "ok": true
+        },
+        {
+          "at": "2026-12-03T03:59:17Z",
+          "event": "regression",
+          "ok": true
+        },
+        {
+          "at": "2026-12-03T03:59:29Z",
+          "event": "final_submitted",
+          "digest": "c9c4575ab663"
+        },
+        {
+          "at": "2026-12-03T04:27:59Z",
+          "event": "final_approved",
+          "digest": "c9c4575ab663"
+        },
+        {
+          "at": "2026-12-03T04:28:09Z",
+          "event": "finalized"
+        }
+      ],
+      "regression": {
+        "at": "2026-12-03T03:59:16Z",
+        "ok": true,
+        "results": {
+          "B21": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261203-125637-9140f0",
+            "error": null,
+            "executed": true
+          },
+          "B23": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261203-125754-e631c4",
+            "error": null,
+            "executed": true
+          },
+          "B0": {
+            "code": 0,
+            "status": "approved",
+            "run_id": "20261203-112237-9fc404",
+            "reused": true
+          },
+          "B10": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261203-112352-072355",
+            "reused": true
+          },
+          "B11": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261203-123306-6591ed",
+            "reused": true
+          },
+          "B12": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261203-112627-681b4f",
+            "reused": true
+          },
+          "B13": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261203-112745-c61b4f",
+            "reused": true
+          },
+          "B14": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261203-124841-70e498",
+            "reused": true
+          },
+          "B15": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261203-113017-493eda",
+            "reused": true
+          },
+          "B16": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261203-124532-47a006",
+            "reused": true
+          },
+          "B17": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261203-123653-5e8ffa",
+            "reused": true
+          },
+          "B18": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261203-113405-6bab4f",
+            "reused": true
+          },
+          "B19": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261203-125003-c2e52a",
+            "reused": true
+          },
+          "B20": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261203-123927-6d329b",
+            "reused": true
+          },
+          "B22": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261203-124052-103eac",
+            "reused": true
+          },
+          "B24": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261203-124215-0c8c72",
+            "reused": true
+          },
+          "B3": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261203-124654-6aee5a",
+            "reused": true
+          },
+          "B7": {
+            "code": 0,
+            "status": "verified",
+            "run_id": "20261203-125127-22afd7",
+            "reused": true
+          }
+        },
+        "artifacts": "967970851f794d13756c7f88d1ded5a0d73ad82a8bfe8422394ec0c829383759",
+        "executed": [
+          "B21",
+          "B23"
+        ],
+        "reused": [
+          "B0",
+          "B10",
+          "B11",
+          "B12",
+          "B13",
+          "B14",
+          "B15",
+          "B16",
+          "B17",
+          "B18",
+          "B19",
+          "B20",
+          "B22",
+          "B24",
+          "B3",
+          "B7"
+        ],
+        "seconds": 160.0
+      },
+      "finalized_at": "2026-12-03T04:28:09Z"
     }
   },
-  "updated_at": "2026-12-02T09:39:26Z"
+  "updated_at": "2026-12-03T04:28:09Z"
 }

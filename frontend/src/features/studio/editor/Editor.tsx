@@ -7,8 +7,9 @@ import { sideOf, zoneCenter, zoneNumbers } from '../geometry/zones'
 import { defaultState, inheritedState, newMove, newShot } from '../model/ops'
 import type { EntityId, Formation, Grid, PlayerId, Problem, Pt, ShuttleStatus, State, Verdict } from '../model/types'
 import { PLAYER_LABEL, PLAYERS, VERDICT_LABEL } from '../model/types'
-import { loadProductSnapshot } from '../product/source'
-import { problemStatus, revertToProduct, STATUS_LABEL } from '../product/sync'
+import { problemStatus, type ProblemStatus } from '../product/sync'
+
+const PROBLEM_LABEL: Record<ProblemStatus, string> = { product: 'DB 내용과 같음', edited: '수정됨(저장 전)', new: '새 문제(저장 전)' }
 import { validateProblem } from '../validate/validate'
 import { Court, type Marker, type PathLine } from './Court'
 import { ENTITY_COLOR, ptLabel } from './labels'
@@ -317,35 +318,26 @@ function ProblemInfo({ ctx }: { ctx: Ctx }) {
 function StatusBadge({ p }: { p: Problem }) {
   const st = problemStatus(p)
   if (p.sample) return null
-  const cls = st === 'product' ? 'gray' : st === 'edited' ? 'mint' : st === 'new' ? 'ok' : 'e'
-  return <span className={`badge ${cls}`} data-testid="problem-status">{STATUS_LABEL[st]}</span>
+  const cls = st === 'product' ? 'gray' : st === 'edited' ? 'mint' : 'ok'
+  return <span className={`badge ${cls}`} data-testid="problem-status">{PROBLEM_LABEL[st]}</span>
 }
 
-/** 제품에서 가져온 문제: 출처·검토 필요 항목·원본 되돌리기 */
+/** DB 콘텐츠의 문제: 출처·검토 필요 항목. 되돌리기는 스테이지 단위(관리 영역의 「변경 취소」 = DB 내용으로) */
 function OriginInfo({ ctx }: { ctx: Ctx }) {
-  const { p, edit } = ctx
+  const { p } = ctx
   const o = p.origin
   if (!o) return null
   const st = problemStatus(p)
-  const revert = async () => {
-    if (!confirm('이 문제의 편집 내용을 버리고 제품 원본 변환 상태로 되돌립니다.')) return
-    const { snap } = await loadProductSnapshot()
-    const d2 = revertToProduct(ctx.doc, p.id, snap)
-    if (!d2) return alert('제품 원본에서 이 문제를 찾을 수 없습니다')
-    edit((_q, d) => { d.problems[p.id] = d2.problems[p.id]! })
-  }
   return (
-    <Section title={<>제품 출처 <span className="faint">{o.stageId} · 상황 {o.situationNo}</span></>} open={st !== 'edited'} extra={<StatusBadge p={p} />}>
-      <div className="faint">원본 Studio DB 콘텐츠 {o.stageId} · 불러온 시각 {new Date(o.importedAt).toLocaleString('ko-KR')}</div>
-      {st === 'edited' && <div className="note ok">제품 원본에서 수정했습니다 — 제품 반영 시 이 상황을 교체하는 후보입니다</div>}
-      {st === 'removed' && <div className="note bad">최근 가져오기에서 제품에 없던 문제입니다(지우지 않고 표시만)</div>}
+    <Section title={<>DB 출처 <span className="faint">{o.stageId} · {o.situationNo}번째</span></>} open={st !== 'edited'} extra={<StatusBadge p={p} />}>
+      <div className="faint">DB 콘텐츠 {o.stageId} · 연 시각 {new Date(o.importedAt).toLocaleString('ko-KR')}</div>
+      {st === 'edited' && <div className="note ok">DB 내용에서 수정했습니다 — 「초안 저장」으로 DB 초안에 반영되고, 「변경 취소」로 DB 내용으로 되돌릴 수 있습니다</div>}
       {o.review.length > 0 && (
         <div className="stack" style={{ gap: 4 }}>
           <div className="flabel">검토 필요(원본에 없어 비워 두었거나 기본값을 쓴 정보)</div>
           {o.review.map((r) => <div key={r} className="note warn" style={{ padding: '4px 8px' }}>{r}</div>)}
         </div>
       )}
-      {st === 'edited' && <button className="small" onClick={() => void revert()}>제품 원본으로 되돌리기</button>}
     </Section>
   )
 }

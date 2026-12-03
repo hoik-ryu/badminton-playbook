@@ -1,9 +1,11 @@
-// 제품 튜토리얼 콘텐츠 → 편집기 단방향 가져오기(읽기 전용). 제품 파일은 절대 쓰지 않습니다.
-// 원본: backend/app/modules/tutorial/stage_registry.json + content/<stage_id>.json (DB 아님 — 서버가 파일을 읽어 내려줌)
-// ID는 제품 식별자에서 결정적으로 만들어(prod:<stage>#<no>) 다시 가져와도 같은 문제가 반복 생성되지 않습니다.
+// (CP-012, C-47) DB 콘텐츠(Studio API 개요) → 편집 문서. 원본은 DB뿐이고, 편집 문서는 매번 DB에서 새로 만듭니다
+// (브라우저 저장소와 합치거나 지운 문제를 기억해 되살리지 않는 일을 하지 않음 — 그런 병합 로직은 없앴습니다).
+// 기존 형식(상황) 스테이지는 편집기 문제로 변환해 열고, 저장하면 시나리오 형식(scenario-v1)으로 DB 초안이 됩니다.
+// ID는 제품 식별자에서 결정적으로 만들어(prod:<stage>#<no>) 다시 열어도 같은 문제 ID입니다.
 import { SHOT_PRESET } from '../engine/engine'
 import { zoneCenter, zoneNumbers } from '../geometry/zones'
-import { clone } from '../model/ops'
+import { currentBody, type Entry, type Overview } from '../content/api'
+import { clone, emptyDoc } from '../model/ops'
 import { applyStageFile, buildStageFile, fileSig } from './save'
 import type { AnswerMap, Course, Doc, Grid, Problem, Pt, ShotEvent, State } from '../model/types'
 
@@ -28,8 +30,6 @@ export interface ProductRegistry { passNumerator?: number; passDenominator?: num
 export interface ScenarioStageFile { id: string; course: string; no: number; version: number; title: string; minutes: number; thumbnail: string | null; format: 'scenario-v1'; rallies: { id: string; title: string; kind?: string; problemIds: string[] }[]; problems: (Omit<Problem, 'scenarioId'> & { scenarioId?: string })[] }
 export type AnyProductStage = ProductStage | ScenarioStageFile
 export const isScenarioFile = (s: AnyProductStage): s is ScenarioStageFile => (s as ScenarioStageFile).format === 'scenario-v1'
-/** stages: 기존 형식·시나리오 형식 모두(키마다 초안이 있으면 초안). hashes: 서버 콘텐츠 지문, meta: 공개 버전·초안 여부(Studio API로 읽었을 때) */
-export interface ProductSnapshot { readAt: string; source: string; registry: ProductRegistry | null; stages: AnyProductStage[]; hashes?: Record<string, string | null>; meta?: Record<string, { version: number | null; draft: boolean; draftHash: string | null; publishedHash: string | null }> }
 
 const W = 61
 const L = 134
@@ -105,199 +105,121 @@ export function convertWithHash(stage: ProductStage, s: ProductSituation, grid: 
 }
 
 // ── 문제 상태
-export type ProblemStatus = 'product' | 'edited' | 'new' | 'removed'
+export type ProblemStatus = 'product' | 'edited' | 'new'
 export function problemStatus(p: Problem): ProblemStatus {
   if (!p.origin) return 'new'
-  if (p.origin.removedInProduct) return 'removed'
   return problemHash(p) === p.origin.baseHash ? 'product' : 'edited'
 }
-export const STATUS_LABEL: Record<ProblemStatus, string> = { product: '제품 원본', edited: '수정됨', new: '신규', removed: '제품에서 삭제됨' }
 
-// ── 기존 로컬 데이터 정리(데이터 손실 없음): 검증용 샘플을 별도 '검증용 샘플' 과정으로 분리
 export const SAMPLE_COURSE: Course = { id: 'sample', name: '검증용 샘플', defaultGrid: 9, kind: 'sample', order: 99 }
-export function migrate(doc: Doc): Doc {
-  const d = clone(doc)
-  const sampleStages = d.stages.filter((st) => st.courseId !== 'sample' && (st.id === 'S-sample' || (d.scenarios.some((s) => s.stageId === st.id) && d.scenarios.filter((s) => s.stageId === st.id).every((s) => s.sample))))
-  if (sampleStages.length || !d.courses.some((c) => c.id === 'sample')) {
-    if (!d.courses.some((c) => c.id === 'sample')) d.courses.push(clone(SAMPLE_COURSE))
-    for (const st of sampleStages) st.courseId = 'sample'
+
+/** 시나리오 탭이 다루는 스테이지(단계형 scenario-v2는 교육 단계 탭) */
+export const isLessonBody = (b: unknown) => (b as { format?: string } | null)?.format === 'scenario-v2'
+
+/** 개요의 과정(등록부 초안이 있으면 초안, 없으면 공개본) → 편집기 과정 */
+export function coursesFromOverview(o: Overview): Course[] {
+  const reg = (o.contents.registry?.draft?.body ?? o.contents.registry?.published?.body) as ProductRegistry | undefined
+  return [...(reg?.courses ?? [])].sort((a, b) => a.order - b.order).map((pc) => ({ id: pc.id, name: pc.name, defaultGrid: gridOf(pc.grid) ?? 9, kind: 'product' as const, order: pc.order, released: pc.released, productGrid: pc.grid, guided: pc.guided, description: pc.description }))
+}
+
+/** 시나리오 탭이 여는 DB 스테이지 키(등록부·교육 단계 형식 제외) */
+export const scenarioKeys = (o: Overview) => Object.entries(o.contents).filter(([k, e]) => k !== 'registry' && currentBody(e) && !isLessonBody(currentBody(e))).map(([k]) => k)
+
+/** DB 항목 하나 → 편집 문서에 스테이지로 추가(본문 = 초안 > 공개본 > 철회된 마지막 공개본). 지문·기준은 그 DB 상태로 기록 */
+function addEntry(doc: Doc, key: string, e: Entry, now: string): Doc {
+  const ps = currentBody(e) as unknown as AnyProductStage
+  let d = doc
+  if (!d.courses.some((c) => c.id === ps.course)) {
+    d = clone(d)
+    d.courses.push({ id: ps.course, name: `${ps.course}(과정 정보 없음)`, defaultGrid: 9, kind: 'product', order: 900 })
+  }
+  d = isScenarioFile(ps) ? applyStageFile(d, ps, e.draft?.hash ?? null) : addLegacyStage(d, ps, now)
+  const st = d.stages.find((x) => x.id === productStageId(key))
+  if (st?.product) {
+    st.product.baseVersion = e.published?.version ?? null
+    st.product.draft = !!e.draft
+    st.product.fileHash = e.draft?.hash ?? null
+    const built = buildStageFile(d, st.id, false).file
+    st.product.savedSig = built ? fileSig(built) : ''
   }
   return d
 }
 
-// ── 가져오기
-export interface Conflict { key: string; problemId: string; title: string; stageId: string; situationNo: number; productNew: Problem }
-export interface SyncReport {
-  coursesAdded: string[]
-  coursesUpdated: string[]
-  stagesAdded: string[]
-  problemsAdded: string[]
-  problemsUpdated: string[] // 제품이 바뀌었고 편집하지 않은 문제 → 자동 갱신
-  unchanged: number
-  conflicts: Conflict[] // 제품도 바뀌고 편집본도 있음 → 사용자가 선택
-  removedInProduct: string[] // 편집기에는 있으나 제품에서 사라짐(지우지 않고 표시만)
-  skippedDeleted: string[] // 편집기에서 지운 제품 문제(되살리지 않음)
-  missingFiles: string[] // 등록부에는 있으나 콘텐츠 파일 없음
-  stageConflicts?: string[] // (CP-009) 시나리오 형식: 제품 파일도 바뀌고 편집기에도 저장 안 된 변경 → 편집본 유지(덮어쓰지 않음)
+/** 과정 순서 → 순번 순으로 스테이지 정렬(새 스테이지는 과정 안 맨 뒤) */
+export function sortStages(doc: Doc): Doc {
+  const ci = (c: string) => { const i = doc.courses.findIndex((k) => k.id === c); return i < 0 ? 999 : i }
+  const no = (s: Doc['stages'][number]) => s.product?.no ?? 9999
+  doc.stages = [...doc.stages].sort((a, b) => ci(a.courseId) - ci(b.courseId) || no(a) - no(b))
+  return doc
 }
 
-export function syncProduct(doc: Doc, snap: ProductSnapshot): { doc: Doc; report: SyncReport } {
-  const d = migrate(doc)
+/** DB 개요 → 편집 문서(매번 새로 만듦, 브라우저 데이터와 병합하지 않음) */
+export function docFromOverview(o: Overview): Doc {
+  let doc = emptyDoc()
+  doc.courses = coursesFromOverview(o)
   const now = new Date().toISOString()
-  const r: SyncReport = { coursesAdded: [], coursesUpdated: [], stagesAdded: [], problemsAdded: [], problemsUpdated: [], unchanged: 0, conflicts: [], removedInProduct: [], skippedDeleted: [], missingFiles: [], stageConflicts: [] }
-  const deleted = new Set(d.meta.productSync?.deleted ?? [])
-  const reg = snap.registry
-  const regCourses: ProductCourse[] = reg?.courses ?? [...new Set(snap.stages.map((s) => s.course))].map((id, i) => ({ id, name: id, order: i + 1, grid: '', released: true, guided: false, description: null }))
-  // 과정: 제품 순서대로 맨 앞에, 메타데이터만 갱신(사용자 데이터는 건드리지 않음)
-  for (const pc of regCourses) {
-    let c = d.courses.find((x) => x.id === pc.id)
-    const g = gridOf(pc.grid)
-    const meta: Partial<Course> = { name: pc.name, kind: 'product', order: pc.order, released: pc.released, productGrid: pc.grid, guided: pc.guided, description: pc.description, ...(g ? { defaultGrid: g } : {}) }
-    if (!c) { c = { id: pc.id, name: pc.name, defaultGrid: g ?? 9, ...meta } as Course; d.courses.push(c); r.coursesAdded.push(pc.id) }
-    else if (Object.entries(meta).some(([k, v]) => (c as unknown as Record<string, unknown>)[k] !== v)) { Object.assign(c, meta); r.coursesUpdated.push(pc.id) }
-  }
-  d.courses.sort((a, b) => (a.order ?? (a.kind === 'sample' ? 99 : 50)) - (b.order ?? (b.kind === 'sample' ? 99 : 50)))
-  // 스테이지: 등록부 순서(과정 순서 → 스테이지 번호)
-  const regStages = reg?.stages ?? snap.stages.map((s) => ({ id: s.id, course: s.course, no: s.no, situations: isScenarioFile(s) ? s.problems.length : s.situations.length }))
-  for (const rs of regStages) {
-    const ps = snap.stages.find((s) => s.id === rs.id)
-    if (!ps) { r.missingFiles.push(rs.id); continue }
-    if (isScenarioFile(ps)) { syncScenarioStage(d, ps, snap.hashes?.[ps.id], r); continue }
-    const course = regCourses.find((c) => c.id === ps.course)
-    const grid = gridOf(course?.grid) ?? 9
-    const sid = productStageId(ps.id)
-    let st = d.stages.find((x) => x.id === sid)
-    const pmeta = { id: ps.id, no: ps.no, version: ps.version, minutes: ps.minutes, thumbnail: ps.thumbnail ?? null, contentHash: stageHash(ps) }
-    if (!st) {
-      st = { id: sid, courseId: ps.course, title: `${ps.no}. ${ps.title}`, product: pmeta }
-      d.stages.push(st)
-      r.stagesAdded.push(ps.id)
-    } else st.product = pmeta
-    let set = d.scenarios.find((x) => x.id === productSetId(ps.id))
-    if (!set) { set = { id: productSetId(ps.id), stageId: sid, title: `제품 문제 (${ps.id})`, kind: 'set', problemIds: [], productSet: true }; d.scenarios.push(set) }
-    const seen = new Set<string>()
-    for (const s of ps.situations) {
-      const key = problemKey(ps.id, s.no)
-      seen.add(key)
-      const fresh = convertWithHash(ps, s, grid, now)
-      const cur = Object.values(d.problems).find((p) => p.origin?.stageId === ps.id && p.origin.situationNo === s.no)
-      if (!cur) {
-        if (deleted.has(key)) { r.skippedDeleted.push(key); continue }
-        if (d.problems[fresh.id]) fresh.id = `${fresh.id}~${Date.now().toString(36)}`
-        d.problems[fresh.id] = fresh
-        const target = d.scenarios.find((x) => x.id === productSetId(ps.id))!
-        target.problemIds.push(fresh.id)
-        r.problemsAdded.push(key)
-        continue
-      }
-      if (cur.origin!.removedInProduct) cur.origin!.removedInProduct = false
-      if (fresh.origin!.baseHash === cur.origin!.baseHash) { r.unchanged++; continue }
-      if (problemHash(cur) === cur.origin!.baseHash) {
-        // 편집하지 않은 원본 → 제품 변경을 그대로 반영(소속 랠리·연결은 유지)
-        const keep = { id: cur.id, scenarioId: cur.scenarioId, link: cur.link, initial: cur.link.mode === 'continued' ? null : fresh.initial }
-        d.problems[cur.id] = { ...fresh, ...keep, origin: { ...fresh.origin!, baseHash: '' } }
-        d.problems[cur.id]!.origin!.baseHash = problemHash(d.problems[cur.id]!)
-        r.problemsUpdated.push(key)
-      } else r.conflicts.push({ key, problemId: cur.id, title: cur.title, stageId: ps.id, situationNo: s.no, productNew: fresh })
-    }
-    for (const p of Object.values(d.problems)) if (p.origin?.stageId === ps.id && !seen.has(problemKey(ps.id, p.origin.situationNo)) && !p.origin.removedInProduct) { p.origin.removedInProduct = true; r.removedInProduct.push(problemKey(ps.id, p.origin.situationNo)) }
-  }
-  // 스테이지 순서: 과정 순서 → 제품 스테이지(번호순) → 편집기에서 만든 스테이지(만든 순서)
-  const corder = new Map(d.courses.map((c, i) => [c.id, i]))
-  d.stages = d.stages.map((x, i) => ({ x, i })).sort((a, b) => (corder.get(a.x.courseId) ?? 999) - (corder.get(b.x.courseId) ?? 999) || (a.x.product ? 0 : 1) - (b.x.product ? 0 : 1) || (a.x.product?.no ?? 0) - (b.x.product?.no ?? 0) || a.i - b.i).map(({ x }) => x)
-  d.meta.productSync = { at: now, readAt: snap.readAt, deleted: [...deleted] }
-  return { doc: d, report: r }
+  for (const key of scenarioKeys(o)) doc = addEntry(doc, key, o.contents[key]!, now)
+  return sortStages(doc)
 }
 
-/** (CP-009) 시나리오 형식 스테이지: 문제·랠리를 그대로 가져옴. 편집기에 저장 안 된 변경이 있고 제품도 바뀌었으면 편집본 유지(충돌 보고) */
-function syncScenarioStage(d: Doc, ps: ScenarioStageFile, hash: string | null | undefined, r: SyncReport) {
+/** 편집 문서에서 스테이지 하나(랠리·문제 포함)를 뺌 */
+export function removeStage(doc: Doc, stageId: string): Doc {
+  const d = clone(doc)
+  for (const sc of d.scenarios.filter((s) => s.stageId === stageId)) for (const id of sc.problemIds) delete d.problems[id]
+  d.scenarios = d.scenarios.filter((s) => s.stageId !== stageId)
+  d.stages = d.stages.filter((s) => s.id !== stageId)
+  return d
+}
+
+/** 한 스테이지를 지금 DB 상태로 다시 엶(그 스테이지의 화면 편집은 버림). DB에 없으면 편집 문서에서도 뺌 */
+export function reloadStage(doc: Doc, o: Overview, key: string): Doc {
+  let d = removeStage(doc, productStageId(key))
+  const e = o.contents[key]
+  if (e && currentBody(e) && !isLessonBody(currentBody(e))) d = addEntry(d, key, e, new Date().toISOString())
+  return sortStages(d)
+}
+
+/** DB 기준(공개 버전·초안 유무·초안 지문·DB 본문 지문)만 지금 DB로 갱신 — 화면 편집 내용은 그대로 */
+export function syncStageMeta(doc: Doc, o: Overview, key: string): Doc {
+  const ref = reloadStage(emptyWith(doc), o, key).stages.find((s) => s.id === productStageId(key))?.product
+  const d = clone(doc)
+  const st = d.stages.find((s) => s.id === productStageId(key))
+  if (st?.product) {
+    st.product.baseVersion = ref?.baseVersion ?? null
+    st.product.draft = ref?.draft ?? false
+    st.product.fileHash = ref?.fileHash ?? null
+    st.product.savedSig = ref?.savedSig ?? ''
+  }
+  return d
+}
+const emptyWith = (doc: Doc): Doc => ({ ...emptyDoc(), courses: clone(doc.courses) })
+
+/** 기존 형식(상황) 스테이지 → 편집기 스테이지 + '제품 문제' 묶음(원본에 없는 정보는 비우고 검토 필요로 표시) */
+function addLegacyStage(doc: Doc, ps: ProductStage, now: string): Doc {
+  const d = clone(doc)
+  const grid = gridOf(d.courses.find((c) => c.id === ps.course)?.productGrid) ?? 9
   const sid = productStageId(ps.id)
-  const st = d.stages.find((x) => x.id === sid)
-  const sig = fileSig(ps)
-  if (st?.product && ((hash && st.product.fileHash === hash) || st.product.savedSig === sig)) {
-    if (hash && st.product.fileHash !== hash) st.product.fileHash = hash
-    r.unchanged += ps.problems.length
-    return
+  d.stages.push({ id: sid, courseId: ps.course, title: `${ps.no}. ${ps.title}`, product: { id: ps.id, no: ps.no, version: ps.version, minutes: ps.minutes, thumbnail: ps.thumbnail ?? null, contentHash: stageHash(ps) } })
+  const set = { id: productSetId(ps.id), stageId: sid, title: `제품 문제 (${ps.id})`, kind: 'set' as const, problemIds: [] as string[], productSet: true }
+  for (const s of ps.situations) {
+    const p = convertWithHash(ps, s, grid, now)
+    d.problems[p.id] = p
+    set.problemIds.push(p.id)
   }
-  if (st) {
-    const built = buildStageFile(d, sid).file
-    const edited = st.product?.savedSig
-      ? !built || fileSig(built) !== st.product.savedSig
-      : d.scenarios.filter((s) => s.stageId === sid).flatMap((s) => s.problemIds).some((id) => { const p = d.problems[id]; return !!p && problemStatus(p) !== 'product' })
-    if (edited) { r.stageConflicts!.push(ps.id); return }
-  }
-  const nd = applyStageFile(d, ps, hash)
-  d.stages = nd.stages
-  d.scenarios = nd.scenarios
-  d.problems = nd.problems
-  if (st) r.problemsUpdated.push(...ps.problems.map((_, i) => problemKey(ps.id, i + 1)))
-  else { r.stagesAdded.push(ps.id); r.problemsAdded.push(...ps.problems.map((_, i) => problemKey(ps.id, i + 1))) }
-}
-
-export type ConflictChoice = 'keep' | 'product' | 'both'
-/** 충돌 해결: keep = 편집본 유지(원본 지문만 새 제품 기준으로), product = 제품 원본으로 교체(편집본은 같은 랠리에 사본 보관), both = 둘 다(제품 원본을 새 문제로 추가) */
-export function resolveConflicts(doc: Doc, conflicts: Conflict[], choices: Record<string, ConflictChoice>): Doc {
-  const d = clone(doc)
-  for (const c of conflicts) {
-    const cur = d.problems[c.problemId]
-    if (!cur) continue
-    const ch = choices[c.key] ?? 'keep'
-    const fresh = clone(c.productNew)
-    if (ch === 'keep') { cur.origin = { ...cur.origin!, baseHash: fresh.origin!.baseHash, review: fresh.origin!.review }; continue }
-    const sc = d.scenarios.find((s) => s.id === cur.scenarioId)
-    if (ch === 'product') {
-      const backup = clone(cur)
-      backup.id = `${cur.id}~편집본${Date.now().toString(36)}`
-      backup.title = `${cur.title} (편집본 보관)`
-      delete backup.origin
-      d.problems[backup.id] = backup
-      sc?.problemIds.splice(sc.problemIds.indexOf(cur.id) + 1, 0, backup.id)
-      d.problems[cur.id] = { ...fresh, id: cur.id, scenarioId: cur.scenarioId, link: cur.link, initial: cur.link.mode === 'continued' ? null : fresh.initial }
-      d.problems[cur.id]!.origin!.baseHash = problemHash(d.problems[cur.id]!)
-    } else {
-      delete cur.origin // 편집본은 '신규' 문제로 남김
-      fresh.id = `${fresh.id}~제품${Date.now().toString(36)}`
-      fresh.origin!.baseHash = problemHash(fresh)
-      d.problems[fresh.id] = fresh
-      sc?.problemIds.splice(sc.problemIds.indexOf(cur.id) + 1, 0, fresh.id)
-    }
-  }
+  d.scenarios.push(set)
   return d
 }
 
-/** 제품 원본으로 되돌리기(편집 취소) */
-export function revertToProduct(doc: Doc, pid: string, snap: ProductSnapshot): Doc | null {
-  const p = doc.problems[pid]
-  const ps = p?.origin ? snap.stages.find((s) => s.id === p.origin!.stageId) : undefined
-  if (ps && isScenarioFile(ps)) return null
-  const sit = ps?.situations.find((s) => s.no === p!.origin!.situationNo)
-  if (!p || !ps || !sit) return null
-  const grid = gridOf(snap.registry?.courses.find((c) => c.id === ps.course)?.grid) ?? 9
-  const d = clone(doc)
-  const fresh = convertWithHash(ps, sit, grid, new Date().toISOString())
-  d.problems[pid] = { ...fresh, id: pid, scenarioId: p.scenarioId, link: { mode: 'independent', prevId: null } }
-  d.problems[pid]!.origin!.baseHash = problemHash(d.problems[pid]!)
-  return d
-}
+/** 문서 → 시나리오 탭이 보여 줄 스테이지 키(제품 ID) */
+export const stageKeyOf = (doc: Doc, stageId: string) => doc.stages.find((s) => s.id === stageId)?.product?.id ?? null
 
-/** 제품 반영 식별용 변경 요약(스테이지별): 추가·교체(수정)·그대로·편집기에서 삭제·제품에서 삭제 */
-export interface StageChange { productStageId: string; course: string; added: string[]; replaced: { situationNo: number; problemId: string }[]; unchanged: number[]; deletedInEditor: number[]; removedInProduct: number[] }
-export function productChanges(doc: Doc): StageChange[] {
-  const deleted = doc.meta.productSync?.deleted ?? []
-  return doc.stages.filter((st) => st.product).map((st) => {
-    const pids = doc.scenarios.filter((s) => s.stageId === st.id).flatMap((s) => s.problemIds).filter((id) => doc.problems[id])
-    const ps = pids.map((id) => doc.problems[id]!)
-    return {
-      productStageId: st.product!.id,
-      course: st.courseId,
-      added: ps.filter((p) => !p.origin).map((p) => p.id),
-      replaced: ps.filter((p) => p.origin && problemStatus(p) === 'edited').map((p) => ({ situationNo: p.origin!.situationNo, problemId: p.id })),
-      unchanged: ps.filter((p) => p.origin && problemStatus(p) === 'product').map((p) => p.origin!.situationNo),
-      deletedInEditor: deleted.filter((k) => k.startsWith(`${st.product!.id}#`)).map((k) => Number(k.split('#')[1])),
-      removedInProduct: ps.filter((p) => p.origin?.removedInProduct).map((p) => p.origin!.situationNo),
-    }
-  })
-}
-
-/** 개별 콘텐츠 파일(제품 형식)만 불러온 경우의 스냅숏 */
+/** 개별 콘텐츠 파일(제품 형식)인지 */
 export const isProductStage = (x: unknown): x is AnyProductStage => !!x && typeof x === 'object' && ('situations' in (x as object) || (x as { format?: string }).format === 'scenario-v1') && 'course' in (x as object) && 'id' in (x as object)
+
+/** 과정 목록만 지금 DB(등록부 초안 > 공개본)로 바꿈. DB에 없는 과정을 쓰는 스테이지가 있으면 자리 표시 과정을 남김 */
+export function withCourses(doc: Doc, o: Overview): Doc {
+  const d = clone(doc)
+  d.courses = coursesFromOverview(o)
+  for (const st of d.stages) if (!d.courses.some((c) => c.id === st.courseId)) d.courses.push({ id: st.courseId, name: `${st.courseId}(과정 정보 없음)`, defaultGrid: 9, kind: 'product', order: 900 })
+  return sortStages(d)
+}

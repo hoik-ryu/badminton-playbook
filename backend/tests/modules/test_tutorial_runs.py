@@ -17,7 +17,10 @@ from sqlalchemy.orm import Session
 from app.modules.tutorial.content import cell_center, get_content
 from app.modules.tutorial.models import TutorialProgress, TutorialRun
 from tests.modules.authkit import kakao_login, make_user
-from tests.modules.tutorialkit import cell_for, complete, judge, play_run, save, start
+from tests.modules.tutorialkit import cell_for, complete, judge, play_run, save, seeded, start  # noqa: F401 — 픽스처
+
+# (CP-012, C-47) 서버는 실행 중 파일을 읽지 않음 — 초기값 파일을 DB 공개본으로 넣고 시작
+pytestmark = pytest.mark.usefixtures("seeded")
 
 Factory = Callable[[], TestClient]
 ST = "starter-2-v1"  # 6칸, 허용 칸 있음

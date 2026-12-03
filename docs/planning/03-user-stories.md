@@ -1,6 +1,6 @@
 ---
 doc: user-stories
-revision: 22
+revision: 23
 language: ko
 based_on:
   discovery_revision: 6

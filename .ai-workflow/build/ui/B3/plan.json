@@ -1,7 +1,7 @@
 {
   "format": "pb-ui-plan/v1",
   "batch": "B3",
-  "brief_digest": "e4ec707396f3b1280982e8aed1c96ae6ed8d59ccc11091fd84f69c8069aafe91",
+  "brief_digest": "927ef48401199d157218758877c3c934a30750ef1505d4e6d5eff541f34af675",
   "screens": {
     "SCR-102": {
       "tree": [
@@ -886,6 +886,7 @@
     "SCR-103: 시나리오 형식 틀린 문제는 scenarioReview(제목·질문·정답 칸·해설)를 글로 보여 줌(기존 형식은 경기장 재생 그대로).",
     "CMP-046(StadiumCourt)·CMP-049(Bar)는 기존 튜토리얼 구현을 대응표에 기존 부품으로 등록(사용자 확인 2026-12-02). SCR-103 틀린 상황 목록은 CMP-030 행 모양을 따름.",
     "(CP-010) Studio(/studio/scenarios)는 UX Spec 화면 목록 밖의 소유자 전용 내부 도구(사용자 결정, C-41)라 이 Plan의 screens에 없음. SCR-102는 ST4(새 버전 안내)·ST15(Studio 초안 미리보기) 문구만 바뀜.",
-    "(CP-011) 단계형 교육 스테이지(scenario-v2)는 LessonGame이 그림: 같은 CMP-046 경기장(highlights·path·pickPlayers 추가)과 새 교육 부품 CMP-061–066(lesson/ui/views.tsx). 디자인 기준은 승인 대기 중인 동작 프리뷰(SCR-102-ST16–ST28·SCR-103-ST8, 사용자 확인 2026-12-02, 시각 참고만). Studio 단계 편집기는 UX Spec 화면 목록 밖(C-41)."
+    "(CP-011) 단계형 교육 스테이지(scenario-v2)는 LessonGame이 그림: 같은 CMP-046 경기장(highlights·path·pickPlayers 추가)과 새 교육 부품 CMP-061–066(lesson/ui/views.tsx). 디자인 기준은 승인 대기 중인 동작 프리뷰(SCR-102-ST16–ST28·SCR-103-ST8, 사용자 확인 2026-12-02, 시각 참고만). Studio 단계 편집기는 UX Spec 화면 목록 밖(C-41).",
+    "(CP-012) 회원 화면(SCR-102·103) 표현 변경 없음. 바뀌는 것은 UX Spec 화면 목록 밖 소유자 전용 Studio(C-41)의 콘텐츠 관리 영역(두 탭 같은 위치·상태 6종)과 저장 구조뿐. 공개 철회·삭제된 스테이지는 기존 목록 규칙대로 데이터에서 빠짐."
   ]
 }

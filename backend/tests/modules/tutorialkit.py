@@ -4,14 +4,62 @@
 wc = 오답 뒤 재도전 정답(점수 0), ac = 허용 뒤 재도전 정답.
 """
 
+import json
+from collections.abc import Iterator
+from datetime import UTC, datetime
 from typing import Any
 
+import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session, sessionmaker
 
-from app.modules.tutorial.content import get_content
-from app.modules.tutorial.registry import get_registry
+from app.modules.tutorial import source
+from app.modules.tutorial.content import CONTENT_DIR, content_hash, get_content, parse_stage
+from app.modules.tutorial.models import TutorialContent
+from app.modules.tutorial.registry import REGISTRY_PATH, get_registry
 
 BASE = "/api/me/tutorial"
+
+
+def seed_rows() -> dict[str, dict[str, Any]]:
+    """저장소 초기값 파일(마이그레이션 0013 재현용) → 키별 본문. 테스트에서만 씀(C-47)."""
+    out: dict[str, dict[str, Any]] = {
+        source.REGISTRY_KEY: json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+    }
+    for f in sorted(CONTENT_DIR.glob("*.json")):
+        raw = json.loads(f.read_text(encoding="utf-8"))
+        out[raw["id"]] = raw
+    return out
+
+
+def seed_published(db: Session) -> None:
+    """(CP-012) 테스트 DB에 초기값 파일을 공개 버전 1로 명시적으로 넣음(0013과 같은 값).
+    서버는 실행 중 파일을 읽지 않으므로(빈 DB = 빈 상태) 콘텐츠가 필요한 테스트는 이것으로 준비."""
+    now = datetime.now(UTC)
+    for key, body in seed_rows().items():
+        h = (
+            source.registry_hash(body)
+            if key == source.REGISTRY_KEY
+            else content_hash(parse_stage(body))
+        )
+        db.add(
+            TutorialContent(
+                key=key, version=1, state="published", body=body, content_hash=h, published_at=now
+            )
+        )
+    db.commit()
+    source.reset()
+    source.sync(db)
+
+
+@pytest.fixture
+def seeded(db_factory: sessionmaker[Session]) -> Iterator[None]:
+    """모듈에서 `pytestmark = pytest.mark.usefixtures("seeded")`로 씀: 공개 콘텐츠 = 초기값 파일."""
+    source.reset()
+    with db_factory() as s:
+        seed_published(s)
+    yield
+    source.reset()
 
 
 def cell_for(stage_id: str, situation: int, kind: str) -> int:

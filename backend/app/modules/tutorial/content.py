@@ -2,7 +2,9 @@
 
 근거: docs/workflow-proposals/tutorial-mvp-implementation-plan.md
 
-스테이지마다 `content/<stage_id>.json` 한 파일. 형식은 PRD 7.3 ① 상황 데이터 항목을 따릅니다.
+스테이지 본문 형식(PRD 7.3 ① 상황 데이터 항목). (CP-010) 원본은 DB(tutorial_contents) 공개
+버전이고, (CP-012, C-47) 저장소의 `content/<stage_id>.json`은 마이그레이션 0013 재현·명시적
+이관·테스트에만 씁니다.
 - 좌표는 기존 코트 좌표계(가로 0–61, 세로 0–134, 네트 y=67, 내 편 y 67–134, ASM-035)
 - 칸 번호는 과정 분할(레지스트리 grid)의 1..열×행, 왼쪽→오른쪽·위→아래(C-27)
 - 판정용 데이터(정답·허용 칸, 떨어지는 지점, 파트너 목표, 칸별 이동 목표점, 해설)는 서버 전용입니다.
@@ -15,15 +17,13 @@
 
 import hashlib
 import json
-import threading
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Annotated, Any, cast
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.modules.tutorial import registry as registry_module
-from app.modules.tutorial.registry import Registry, get_registry
+from app.modules.tutorial.registry import Registry
 from app.modules.tutorial.scenario import (
     SCENARIO_FORMAT,
     ScenarioStage,
@@ -239,39 +239,14 @@ def load_stage_files(content_dir: Path) -> dict[str, AnyStage]:
     return out
 
 
-_CACHE: dict[str, Any] = {}
-_LOCK = threading.Lock()
-
-
-def content_signature() -> tuple[tuple[str, int, int], ...]:
-    """(CP-009) 등록부·콘텐츠 파일 이름·수정 시각·크기. 바뀌면 다시 읽음(AC-186)."""
-    files = [registry_module.REGISTRY_PATH, *sorted(CONTENT_DIR.glob("*.json"))]
-    out = []
-    for f in files:
-        st = f.stat()
-        out.append((str(f), st.st_mtime_ns, st.st_size))
-    return tuple(out)
-
-
 def get_stages() -> dict[str, AnyStage]:
-    """서버 콘텐츠(검사 통과): id → StageContent | ScenarioStage. 형식·정합성 오류면 ValueError.
-    파일이 바뀌면 다음 호출에서 다시 읽고 검사합니다(로컬 편집기 저장 반영, AC-186). 로컬 저장 API는
-    쓰기 전에 같은 검사를 하므로 잘못된 파일이 쓰이지 않습니다."""
+    """서버 콘텐츠(검사 통과): id → StageContent | ScenarioStage | LessonStage.
+    (CP-010) DB 공개 버전(source.sync).
+    (CP-012, C-47) 아직 읽지 않았으면 빈 목록 — 저장소 파일을 읽지 않음."""
     from app.modules.tutorial import source
 
     loaded = source.loaded()
-    if loaded:  # (CP-010) DB 공개 버전(source.sync)
-        return loaded["stages"]  # type: ignore[no-any-return]
-    sig = content_signature()
-    with _LOCK:
-        if _CACHE.get("sig") == sig:
-            return _CACHE["stages"]  # type: ignore[no-any-return]
-        stages = load_stage_files(CONTENT_DIR)
-        errors = validate_content(get_registry(), stages)
-        if errors:
-            raise ValueError("tutorial content invalid:\n" + "\n".join(errors))
-        _CACHE.update(sig=sig, stages=stages)
-        return stages
+    return loaded["stages"] if loaded else {}
 
 
 def get_content() -> dict[str, StageContent]:

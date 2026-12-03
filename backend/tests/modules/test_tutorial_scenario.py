@@ -24,6 +24,7 @@ from app.modules.tutorial.content import CONTENT_DIR
 from app.modules.tutorial.models import TutorialContent
 from app.modules.tutorial.scenario import ScenarioStage, validate_scenario
 from tests.modules.authkit import kakao_login, make_user
+from tests.modules.tutorialkit import seed_published
 
 Factory = Callable[[], TestClient]
 BASE = "/api/me/tutorial"
@@ -218,9 +219,9 @@ def _fresh_source() -> Iterator[None]:
 
 
 def publish_stage(db: Session, body: dict[str, Any]) -> None:
-    """Studio와 같은 경로로 스테이지를 공개(초기값을 공개 버전 1로 넣은 뒤 초안 저장 → 공개)."""
-    service._ensure_seeded(db, service._rows(db, lock=True))
-    db.commit()
+    """Studio와 같은 경로로 스테이지를 공개(초기값을 공개 버전 1로 명시적으로 넣은 뒤 초안 저장 →
+    그 스테이지만 공개)."""
+    seed_published(db)
     author = make_user(db, name="Studio", role="member").id
     pub = db.scalar(
         select(TutorialContent).where(
@@ -228,15 +229,7 @@ def publish_stage(db: Session, body: dict[str, Any]) -> None:
         )
     )
     r = service.save_draft(db, body["id"], body, pub.version if pub else None, None, author)
-    hashes = {body["id"]: r["hash"]}
-    reg = db.scalar(
-        select(TutorialContent).where(
-            TutorialContent.key == "registry", TutorialContent.state == "draft"
-        )
-    )
-    if reg is not None:
-        hashes["registry"] = reg.content_hash
-    service.publish(db, list(hashes), hashes, author)
+    service.publish(db, [body["id"]], {body["id"]: r["hash"]}, author)
 
 
 def login(make_client: Factory, db: Session, kid: str, role: str = "member") -> TestClient:
